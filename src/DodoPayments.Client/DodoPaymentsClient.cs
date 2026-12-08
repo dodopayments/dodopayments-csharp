@@ -248,6 +248,18 @@ public sealed class DodoPaymentsClient : IDodoPaymentsClient
         get { return _appInstallation.Value; }
     }
 
+    readonly Lazy<IAuditLogService> _auditLogs;
+    public IAuditLogService AuditLogs
+    {
+        get { return _auditLogs.Value; }
+    }
+
+    readonly Lazy<ISecurityHistoryService> _securityHistory;
+    public ISecurityHistoryService SecurityHistory
+    {
+        get { return _securityHistory.Value; }
+    }
+
     /// <inheritdoc/>
     public Task RevokeWorkloadIdentityToken(CancellationToken cancellationToken = default)
     {
@@ -290,6 +302,8 @@ public sealed class DodoPaymentsClient : IDodoPaymentsClient
         _productCollections = new(() => new ProductCollectionService(this));
         _moderation = new(() => new ModerationService(this));
         _appInstallation = new(() => new AppInstallationService(this));
+        _auditLogs = new(() => new AuditLogService(this));
+        _securityHistory = new(() => new SecurityHistoryService(this));
     }
 
     public DodoPaymentsClient(ClientOptions options)
@@ -543,6 +557,18 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         get { return _appInstallation.Value; }
     }
 
+    readonly Lazy<IAuditLogServiceWithRawResponse> _auditLogs;
+    public IAuditLogServiceWithRawResponse AuditLogs
+    {
+        get { return _auditLogs.Value; }
+    }
+
+    readonly Lazy<ISecurityHistoryServiceWithRawResponse> _securityHistory;
+    public ISecurityHistoryServiceWithRawResponse SecurityHistory
+    {
+        get { return _securityHistory.Value; }
+    }
+
     /// <inheritdoc/>
     public async Task<HttpResponse> Execute<T>(
         HttpRequest<T> request,
@@ -585,6 +611,7 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
     )
         where T : ParamsBase
     {
+        var idempotencyHeaderValue = string.Format("stainless-csharp-retry-{0}", Guid.NewGuid());
         var maxRetries = this.MaxRetries ?? ClientOptions.DefaultMaxRetries;
         var retries = 0;
         while (true)
@@ -592,7 +619,13 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
             HttpResponse? response = null;
             try
             {
-                response = await ExecuteOnce(request, retries, accessToken, cancellationToken)
+                response = await ExecuteOnce(
+                        request,
+                        retries,
+                        accessToken,
+                        idempotencyHeaderValue,
+                        cancellationToken
+                    )
                     .ConfigureAwait(false);
             }
             catch (Exception e)
@@ -644,6 +677,7 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         HttpRequest<T> request,
         int retryCount,
         string? accessToken,
+        string idempotencyHeaderValue,
         CancellationToken cancellationToken = default
     )
         where T : ParamsBase
@@ -664,6 +698,10 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         if (!requestMessage.Headers.Contains("x-stainless-retry-count"))
         {
             requestMessage.Headers.Add("x-stainless-retry-count", retryCount.ToString());
+        }
+        if (!requestMessage.Headers.Contains("X-Idempotency-Key"))
+        {
+            requestMessage.Headers.Add("X-Idempotency-Key", idempotencyHeaderValue);
         }
         using CancellationTokenSource timeoutCts = new(
             this.Timeout ?? ClientOptions.DefaultTimeout
@@ -845,6 +883,8 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         _productCollections = new(() => new ProductCollectionServiceWithRawResponse(this));
         _moderation = new(() => new ModerationServiceWithRawResponse(this));
         _appInstallation = new(() => new AppInstallationServiceWithRawResponse(this));
+        _auditLogs = new(() => new AuditLogServiceWithRawResponse(this));
+        _securityHistory = new(() => new SecurityHistoryServiceWithRawResponse(this));
     }
 
     public DodoPaymentsClientWithRawResponse(ClientOptions options)

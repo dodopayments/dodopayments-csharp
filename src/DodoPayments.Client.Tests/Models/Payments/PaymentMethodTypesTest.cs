@@ -113,6 +113,8 @@ public class PaymentMethodTypesTest : TestBase
     [InlineData(PaymentMethodTypes.NaverPay)]
     [InlineData(PaymentMethodTypes.Payco)]
     [InlineData(PaymentMethodTypes.Satispay)]
+    [InlineData(PaymentMethodTypes.Splitit)]
+    [InlineData(PaymentMethodTypes.StripeLink)]
     public void Validation_Works(PaymentMethodTypes rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -238,6 +240,8 @@ public class PaymentMethodTypesTest : TestBase
     [InlineData(PaymentMethodTypes.NaverPay)]
     [InlineData(PaymentMethodTypes.Payco)]
     [InlineData(PaymentMethodTypes.Satispay)]
+    [InlineData(PaymentMethodTypes.Splitit)]
+    [InlineData(PaymentMethodTypes.StripeLink)]
     public void SerializationRoundtrip_Works(PaymentMethodTypes rawValue)
     {
         // force implicit conversion because Theory can't do that for us
