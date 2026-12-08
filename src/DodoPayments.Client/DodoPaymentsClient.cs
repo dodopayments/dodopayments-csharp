@@ -585,6 +585,7 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
     )
         where T : ParamsBase
     {
+        var idempotencyHeaderValue = string.Format("stainless-csharp-retry-{0}", Guid.NewGuid());
         var maxRetries = this.MaxRetries ?? ClientOptions.DefaultMaxRetries;
         var retries = 0;
         while (true)
@@ -592,7 +593,13 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
             HttpResponse? response = null;
             try
             {
-                response = await ExecuteOnce(request, retries, accessToken, cancellationToken)
+                response = await ExecuteOnce(
+                        request,
+                        retries,
+                        accessToken,
+                        idempotencyHeaderValue,
+                        cancellationToken
+                    )
                     .ConfigureAwait(false);
             }
             catch (Exception e)
@@ -644,6 +651,7 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         HttpRequest<T> request,
         int retryCount,
         string? accessToken,
+        string idempotencyHeaderValue,
         CancellationToken cancellationToken = default
     )
         where T : ParamsBase
@@ -664,6 +672,10 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         if (!requestMessage.Headers.Contains("x-stainless-retry-count"))
         {
             requestMessage.Headers.Add("x-stainless-retry-count", retryCount.ToString());
+        }
+        if (!requestMessage.Headers.Contains("X-Idempotency-Key"))
+        {
+            requestMessage.Headers.Add("X-Idempotency-Key", idempotencyHeaderValue);
         }
         using CancellationTokenSource timeoutCts = new(
             this.Timeout ?? ClientOptions.DefaultTimeout
