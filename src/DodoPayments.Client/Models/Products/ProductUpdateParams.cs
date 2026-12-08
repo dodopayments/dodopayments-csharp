@@ -282,6 +282,21 @@ public record class ProductUpdateParams : ParamsBase
     }
 
     /// <summary>
+    /// The note that the receipt email and the receipt PDF of a purchase show for
+    /// this product, 1 to 1000 characters, not only white space. Send `null` to
+    /// remove the note. Omit the field to keep the note.
+    /// </summary>
+    public string? ReceiptNote
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("receipt_note");
+        }
+        init { this._rawBodyData.Set("receipt_note", value); }
+    }
+
+    /// <summary>
     /// Tax category of the product.
     /// </summary>
     public ApiEnum<string, TaxCategory>? TaxCategory
