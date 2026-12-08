@@ -180,6 +180,65 @@ public class RetriesTest : TestBase
     }
 
     [Fact]
+    public async Task IdempotencyHeader_Works()
+    {
+        string? headerValue = null;
+
+        var callCount = 0;
+
+        var handlerMock = new Mock<HttpMessageHandler>();
+        handlerMock
+            .Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>()
+            )
+            .Returns<HttpRequestMessage, CancellationToken>(
+                (req, _) =>
+                {
+                    headerValue ??= Enumerable.Single(req.Headers.GetValues("X-Idempotency-Key"));
+
+                    return Task.FromResult(
+                        new HttpResponseMessage()
+                        {
+                            StatusCode =
+                                callCount++ == 0
+                                    ? HttpStatusCode.ServiceUnavailable
+                                    : HttpStatusCode.OK,
+                            Content = new StringContent("foo"),
+                        }
+                    );
+                }
+            );
+
+        var httpClient = new HttpClient(handlerMock.Object);
+
+        DodoPaymentsClient client = new() { HttpClient = httpClient, MaxRetries = 2 };
+
+        var resp = await client.WithRawResponse.Execute(
+            new HttpRequest<BlankParams> { Method = HttpMethod.Post, Params = new() },
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
+        handlerMock
+            .Protected()
+            .Verify(
+                "SendAsync",
+                Times.Exactly(2),
+                ItExpr.Is<HttpRequestMessage>(
+                    (req) =>
+                        req.Method == HttpMethod.Post
+                        && req.RequestUri == new Uri("http://localhost/something")
+                        && Enumerable.Single(req.Headers.GetValues("X-Idempotency-Key"))
+                            == headerValue
+                ),
+                ItExpr.IsAny<CancellationToken>()
+            );
+    }
+
+    [Fact]
     public async Task OverwrittenRetryCountHeader_Works()
     {
         var handlerMock = new Mock<HttpMessageHandler>();
