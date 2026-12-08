@@ -1536,6 +1536,19 @@ public sealed record class File : JsonModel
     }
 
     /// <summary>
+    /// The type of the file. Use it to select the route that reads the file.
+    /// </summary>
+    public required ApiEnum<string, Source> Source
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, Source>>("source");
+        }
+        init { this._rawData.Set("source", value); }
+    }
+
+    /// <summary>
     /// Optional content-type declared at upload.
     /// </summary>
     public string? ContentType
@@ -1568,6 +1581,7 @@ public sealed record class File : JsonModel
         _ = this.ExpiresIn;
         _ = this.FileID;
         _ = this.Filename;
+        this.Source.Validate();
         _ = this.ContentType;
         _ = this.FileSize;
     }
@@ -1605,6 +1619,49 @@ class FileFromRaw : IFromRawJson<File>
     /// <inheritdoc/>
     public File FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         File.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The type of the file. Use it to select the route that reads the file.
+/// </summary>
+[JsonConverter(typeof(SourceConverter))]
+public enum Source
+{
+    Legacy,
+    Digital,
+}
+
+sealed class SourceConverter : JsonConverter<Source>
+{
+    public override Source Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "legacy" => Source.Legacy,
+            "digital" => Source.Digital,
+            _ => (Source)(-1),
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, Source value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                Source.Legacy => "legacy",
+                Source.Digital => "digital",
+                _ => throw new DodoPaymentsInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
 }
 
 [JsonConverter(

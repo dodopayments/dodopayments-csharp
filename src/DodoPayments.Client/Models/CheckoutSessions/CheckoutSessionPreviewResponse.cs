@@ -6,6 +6,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
+using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Models.CheckoutSessions;
@@ -77,8 +78,9 @@ public sealed record class CheckoutSessionPreviewResponse : JsonModel
     }
 
     /// <summary>
-    /// False when the customer can confirm this session with no card. True for every
-    /// other cart, including a one-time cart.
+    /// False when the customer can confirm this session with no card: a one-time
+    /// cart whose total due today is 0, or a subscription cart that passes the card-optional
+    /// gate. True for every other cart.
     /// </summary>
     public required bool PaymentMethodRequired
     {
@@ -606,16 +608,16 @@ public sealed record class ProductCart : JsonModel
         init { this._rawData.Set("tax_rate", value); }
     }
 
-    public IReadOnlyList<Addon>? Addons
+    public IReadOnlyList<ProductCartAddon>? Addons
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<Addon>>("addons");
+            return this._rawData.GetNullableStruct<ImmutableArray<ProductCartAddon>>("addons");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<Addon>?>(
+            this._rawData.Set<ImmutableArray<ProductCartAddon>?>(
                 "addons",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -976,8 +978,8 @@ class MeterFromRaw : IFromRawJson<Meter>
         Meter.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(JsonModelConverter<Addon, AddonFromRaw>))]
-public sealed record class Addon : JsonModel
+[JsonConverter(typeof(JsonModelConverter<ProductCartAddon, ProductCartAddonFromRaw>))]
+public sealed record class ProductCartAddon : JsonModel
 {
     public required string AddonID
     {
@@ -1051,6 +1053,21 @@ public sealed record class Addon : JsonModel
             return this._rawData.GetNotNullStruct<int>("og_price");
         }
         init { this._rawData.Set("og_price", value); }
+    }
+
+    /// <summary>
+    /// The pricing model of the addon.
+    /// </summary>
+    public required ApiEnum<string, AddonPricingModel> PricingModel
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, AddonPricingModel>>(
+                "pricing_model"
+            );
+        }
+        init { this._rawData.Set("pricing_model", value); }
     }
 
     public required int Quantity
@@ -1137,6 +1154,19 @@ public sealed record class Addon : JsonModel
         init { this._rawData.Set("discount_amount", value); }
     }
 
+    /// <summary>
+    /// The tiers that set the line price, in the addon currency. Absent for a flat addon.
+    /// </summary>
+    public PriceBreakdown? PriceBreakdown
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<PriceBreakdown>("price_breakdown");
+        }
+        init { this._rawData.Set("price_breakdown", value); }
+    }
+
     public int? Tax
     {
         get
@@ -1157,6 +1187,7 @@ public sealed record class Addon : JsonModel
         _ = this.Name;
         this.OgCurrency.Validate();
         _ = this.OgPrice;
+        this.PricingModel.Validate();
         _ = this.Quantity;
         _ = this.SingleQuantityPrice;
         this.TaxCategory.Validate();
@@ -1164,42 +1195,45 @@ public sealed record class Addon : JsonModel
         _ = this.TaxRate;
         _ = this.Description;
         _ = this.DiscountAmount;
+        this.PriceBreakdown?.Validate();
         _ = this.Tax;
     }
 
-    public Addon() { }
+    public ProductCartAddon() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Addon(Addon addon)
-        : base(addon) { }
+    public ProductCartAddon(ProductCartAddon productCartAddon)
+        : base(productCartAddon) { }
 #pragma warning restore CS8618
 
-    public Addon(IReadOnlyDictionary<string, JsonElement> rawData)
+    public ProductCartAddon(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    Addon(FrozenDictionary<string, JsonElement> rawData)
+    ProductCartAddon(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="AddonFromRaw.FromRawUnchecked"/>
-    public static Addon FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    /// <inheritdoc cref="ProductCartAddonFromRaw.FromRawUnchecked"/>
+    public static ProductCartAddon FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class AddonFromRaw : IFromRawJson<Addon>
+class ProductCartAddonFromRaw : IFromRawJson<ProductCartAddon>
 {
     /// <inheritdoc/>
-    public Addon FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        Addon.FromRawUnchecked(rawData);
+    public ProductCartAddon FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        ProductCartAddon.FromRawUnchecked(rawData);
 }
 
 /// <summary>

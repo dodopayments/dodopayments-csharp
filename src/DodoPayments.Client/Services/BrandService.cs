@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Brands;
+using DodoPayments.Client.Services.Brands;
 
 namespace DodoPayments.Client.Services;
 
@@ -32,6 +33,13 @@ public sealed class BrandService : IBrandService
         _client = client;
 
         _withRawResponse = new(() => new BrandServiceWithRawResponse(client.WithRawResponse));
+        _policies = new(() => new PolicyService(client));
+    }
+
+    readonly Lazy<IPolicyService> _policies;
+    public IPolicyService Policies
+    {
+        get { return _policies.Value; }
     }
 
     /// <inheritdoc/>
@@ -169,6 +177,14 @@ public sealed class BrandServiceWithRawResponse : IBrandServiceWithRawResponse
     public BrandServiceWithRawResponse(IDodoPaymentsClientWithRawResponse client)
     {
         _client = client;
+
+        _policies = new(() => new PolicyServiceWithRawResponse(client));
+    }
+
+    readonly Lazy<IPolicyServiceWithRawResponse> _policies;
+    public IPolicyServiceWithRawResponse Policies
+    {
+        get { return _policies.Value; }
     }
 
     /// <inheritdoc/>

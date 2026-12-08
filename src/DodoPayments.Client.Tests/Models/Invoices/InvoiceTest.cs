@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
+using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.Invoices;
 using DodoPayments.Client.Models.Misc;
 using Payments = DodoPayments.Client.Models.Payments;
@@ -75,6 +76,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -166,6 +169,8 @@ public class InvoiceTest : TestBase
                 Name = "name",
                 PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PricingCaption = "pricing_caption",
+                PricingModel = AddonPricingModel.Flat,
                 ProductID = "product_id",
                 SubscriptionID = "subscription_id",
                 TaxRate = 0,
@@ -336,6 +341,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -437,6 +444,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -535,6 +544,8 @@ public class InvoiceTest : TestBase
                 Name = "name",
                 PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PricingCaption = "pricing_caption",
+                PricingModel = AddonPricingModel.Flat,
                 ProductID = "product_id",
                 SubscriptionID = "subscription_id",
                 TaxRate = 0,
@@ -705,6 +716,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -1091,6 +1104,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,

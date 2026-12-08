@@ -413,6 +413,27 @@ public record class Data : ModelBase
         }
     }
 
+    public DateTimeOffset? TermsAcceptedAt
+    {
+        get
+        {
+            return Match<DateTimeOffset?>(
+                payment: (x) => x.TermsAcceptedAt,
+                subscription: (_) => null,
+                refund: (_) => null,
+                dispute: (x) => x.TermsAcceptedAt,
+                licenseKey: (_) => null,
+                payout: (_) => null,
+                creditLedgerEntry: (_) => null,
+                creditBalanceLow: (_) => null,
+                abandonedCheckout: (_) => null,
+                dunningAttempt: (_) => null,
+                entitlementGrant: (_) => null,
+                invoice: (_) => null
+            );
+        }
+    }
+
     public DateTimeOffset? UpdatedAt
     {
         get
@@ -1475,6 +1496,28 @@ sealed class DataConverter : JsonConverter<Data>
 [JsonConverter(typeof(JsonModelConverter<Payment, PaymentFromRaw>))]
 public sealed record class Payment : JsonModel
 {
+    /// <summary>
+    /// The policy links that the customer accepted, one item for each brand. Empty
+    /// when `terms_accepted` is false.
+    /// </summary>
+    public required IReadOnlyList<Payments::AcceptedPolicy> AcceptedPolicies
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<Payments::AcceptedPolicy>>(
+                "accepted_policies"
+            );
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<Payments::AcceptedPolicy>>(
+                "accepted_policies",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     public required Payments::BillingAddress Billing
     {
         get
@@ -1779,6 +1822,21 @@ public sealed record class Payment : JsonModel
                 ImmutableArray.ToImmutableArray(value)
             );
         }
+    }
+
+    /// <summary>
+    /// True when the customer accepted the policy links of the merchant at checkout.
+    /// A later payment of the same subscription (a renewal, a retry or a plan change)
+    /// shows the acceptance of the first payment of the subscription.
+    /// </summary>
+    public required bool TermsAccepted
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("terms_accepted");
+        }
+        init { this._rawData.Set("terms_accepted", value); }
     }
 
     /// <summary>
@@ -2223,6 +2281,20 @@ public sealed record class Payment : JsonModel
     }
 
     /// <summary>
+    /// The time when the customer accepted the policy links. Null when `terms_accepted`
+    /// is false.
+    /// </summary>
+    public DateTimeOffset? TermsAcceptedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("terms_accepted_at");
+        }
+        init { this._rawData.Set("terms_accepted_at", value); }
+    }
+
+    /// <summary>
     /// How the cardholder completed the 3DS authentication.
     /// </summary>
     public ApiEnum<string, Payments::ThreeDSFlow>? ThreeDSFlow
@@ -2308,6 +2380,7 @@ public sealed record class Payment : JsonModel
     public static implicit operator Payments::Payment(Payment payment) =>
         new()
         {
+            AcceptedPolicies = payment.AcceptedPolicies,
             Billing = payment.Billing,
             BrandID = payment.BrandID,
             BusinessID = payment.BusinessID,
@@ -2328,6 +2401,7 @@ public sealed record class Payment : JsonModel
             SettlementAmount = payment.SettlementAmount,
             SettlementCurrency = payment.SettlementCurrency,
             SubscriptionIds = payment.SubscriptionIds,
+            TermsAccepted = payment.TermsAccepted,
             TotalAmount = payment.TotalAmount,
             CardExpMonth = payment.CardExpMonth,
             CardExpYear = payment.CardExpYear,
@@ -2355,6 +2429,7 @@ public sealed record class Payment : JsonModel
             Status = payment.Status,
             SubscriptionID = payment.SubscriptionID,
             Tax = payment.Tax,
+            TermsAcceptedAt = payment.TermsAcceptedAt,
             ThreeDSFlow = payment.ThreeDSFlow,
             ThreeDSStatus = payment.ThreeDSStatus,
             ThreeDSVersion = payment.ThreeDSVersion,
@@ -2364,6 +2439,10 @@ public sealed record class Payment : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        foreach (var item in this.AcceptedPolicies)
+        {
+            item.Validate();
+        }
         this.Billing.Validate();
         _ = this.BrandID;
         _ = this.BusinessID;
@@ -2396,6 +2475,7 @@ public sealed record class Payment : JsonModel
         _ = this.SettlementAmount;
         this.SettlementCurrency.Validate();
         _ = this.SubscriptionIds;
+        _ = this.TermsAccepted;
         _ = this.TotalAmount;
         _ = this.CardExpMonth;
         _ = this.CardExpYear;
@@ -2432,6 +2512,7 @@ public sealed record class Payment : JsonModel
         this.Status?.Validate();
         _ = this.SubscriptionID;
         _ = this.Tax;
+        _ = this.TermsAcceptedAt;
         this.ThreeDSFlow?.Validate();
         this.ThreeDSStatus?.Validate();
         _ = this.ThreeDSVersion;
@@ -3530,6 +3611,20 @@ public sealed record class Refund : JsonModel
     }
 
     /// <summary>
+    /// True when Dodo Payments made this refund automatically because of an Ethoca
+    /// alert on the payment. An Ethoca alert refund is always a full refund.
+    /// </summary>
+    public required bool IsRefundedByEthoca
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("is_refunded_by_ethoca");
+        }
+        init { this._rawData.Set("is_refunded_by_ethoca", value); }
+    }
+
+    /// <summary>
     /// Arbitrary key-value metadata. Values can be string, integer, number, or boolean.
     /// </summary>
     public required IReadOnlyDictionary<string, MetadataItem> Metadata
@@ -3700,6 +3795,7 @@ public sealed record class Refund : JsonModel
             CreatedAt = refund.CreatedAt,
             Customer = refund.Customer,
             IsPartial = refund.IsPartial,
+            IsRefundedByEthoca = refund.IsRefundedByEthoca,
             Metadata = refund.Metadata,
             PaymentID = refund.PaymentID,
             RefundID = refund.RefundID,
@@ -3720,6 +3816,7 @@ public sealed record class Refund : JsonModel
         _ = this.CreatedAt;
         this.Customer.Validate();
         _ = this.IsPartial;
+        _ = this.IsRefundedByEthoca;
         foreach (var item in this.Metadata.Values)
         {
             item.Validate();
@@ -3782,6 +3879,27 @@ class RefundFromRaw : IFromRawJson<Refund>
 [JsonConverter(typeof(JsonModelConverter<Dispute, DisputeFromRaw>))]
 public sealed record class Dispute : JsonModel
 {
+    /// <summary>
+    /// The policy links that the customer accepted, one item for each brand.
+    /// </summary>
+    public required IReadOnlyList<Payments::AcceptedPolicy> AcceptedPolicies
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<Payments::AcceptedPolicy>>(
+                "accepted_policies"
+            );
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<Payments::AcceptedPolicy>>(
+                "accepted_policies",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <summary>
     /// The amount involved in the dispute, represented as a string to accommodate precision.
     /// </summary>
@@ -3909,8 +4027,8 @@ public sealed record class Dispute : JsonModel
 
     /// <summary>
     /// Which processor handled the underlying payment. `stripe` / `adyen` for BYOP
-    /// routes (the merchant's own Hyperswitch connector); `dodo` for everything
-    /// Dodo processed itself.
+    /// routes (the merchant's own payment connector); `dodo` for everything Dodo
+    /// processed itself.
     /// </summary>
     public required ApiEnum<string, Disputes::PaymentProvider> PaymentProvider
     {
@@ -3922,6 +4040,20 @@ public sealed record class Dispute : JsonModel
             );
         }
         init { this._rawData.Set("payment_provider", value); }
+    }
+
+    /// <summary>
+    /// The time by which the merchant must respond to the dispute, in UTC. An open
+    /// dispute that has no response by this time is accepted.
+    /// </summary>
+    public required DateTimeOffset RespondBy
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("respond_by");
+        }
+        init { this._rawData.Set("respond_by", value); }
     }
 
     /// <summary>
@@ -3963,6 +4095,21 @@ public sealed record class Dispute : JsonModel
         init { this._rawData.Set("remarks", value); }
     }
 
+    /// <summary>
+    /// The time when the customer accepted the policy links of the merchant at checkout.
+    /// For a payment of a subscription, this is the acceptance of the first payment.
+    /// Null when the customer accepted no policy links.
+    /// </summary>
+    public DateTimeOffset? TermsAcceptedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("terms_accepted_at");
+        }
+        init { this._rawData.Set("terms_accepted_at", value); }
+    }
+
     public JsonElement PayloadType
     {
         get
@@ -3976,6 +4123,7 @@ public sealed record class Dispute : JsonModel
     public static implicit operator Disputes::GetDispute(Dispute dispute) =>
         new()
         {
+            AcceptedPolicies = dispute.AcceptedPolicies,
             Amount = dispute.Amount,
             BrandID = dispute.BrandID,
             BusinessID = dispute.BusinessID,
@@ -3987,14 +4135,20 @@ public sealed record class Dispute : JsonModel
             DisputeStatus = dispute.DisputeStatus,
             PaymentID = dispute.PaymentID,
             PaymentProvider = dispute.PaymentProvider,
+            RespondBy = dispute.RespondBy,
             IsResolvedByRdr = dispute.IsResolvedByRdr,
             Reason = dispute.Reason,
             Remarks = dispute.Remarks,
+            TermsAcceptedAt = dispute.TermsAcceptedAt,
         };
 
     /// <inheritdoc/>
     public override void Validate()
     {
+        foreach (var item in this.AcceptedPolicies)
+        {
+            item.Validate();
+        }
         _ = this.Amount;
         _ = this.BrandID;
         _ = this.BusinessID;
@@ -4006,9 +4160,11 @@ public sealed record class Dispute : JsonModel
         this.DisputeStatus.Validate();
         _ = this.PaymentID;
         this.PaymentProvider.Validate();
+        _ = this.RespondBy;
         _ = this.IsResolvedByRdr;
         _ = this.Reason;
         _ = this.Remarks;
+        _ = this.TermsAcceptedAt;
         if (!JsonElement.DeepEquals(this.PayloadType, JsonSerializer.SerializeToElement("Dispute")))
         {
             throw new DodoPaymentsInvalidDataException("Invalid value given for constant");
