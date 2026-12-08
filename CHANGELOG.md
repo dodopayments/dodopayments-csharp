@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.47.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.46.0...v6.47.0) (2026-12-08)
+
+
+### Features
+
+* **api:** audit logs, catalog translations, brand policies and Ethoca refunds; list query filters sent as repeated keys ([23d871a](https://github.com/dodopayments/dodopayments-csharp/commit/23d871ac5ea9fee34511e162a629f13ea6e6ccb4))
+
 ## [6.46.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.45.0...v6.46.0) (2026-12-08)
 
 
