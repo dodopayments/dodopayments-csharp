@@ -27,6 +27,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -51,6 +52,7 @@ public class RefundTest : TestBase
             PhoneNumber = "phone_number",
         };
         bool expectedIsPartial = true;
+        bool expectedIsRefundedByEthoca = true;
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         string expectedPaymentID = "payment_id";
         string expectedRefundID = "refund_id";
@@ -70,6 +72,7 @@ public class RefundTest : TestBase
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCustomer, model.Customer);
         Assert.Equal(expectedIsPartial, model.IsPartial);
+        Assert.Equal(expectedIsRefundedByEthoca, model.IsRefundedByEthoca);
         Assert.Equal(expectedMetadata.Count, model.Metadata.Count);
         foreach (var item in expectedMetadata)
         {
@@ -105,6 +108,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -140,6 +144,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -168,6 +173,7 @@ public class RefundTest : TestBase
             PhoneNumber = "phone_number",
         };
         bool expectedIsPartial = true;
+        bool expectedIsRefundedByEthoca = true;
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         string expectedPaymentID = "payment_id";
         string expectedRefundID = "refund_id";
@@ -187,6 +193,7 @@ public class RefundTest : TestBase
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCustomer, deserialized.Customer);
         Assert.Equal(expectedIsPartial, deserialized.IsPartial);
+        Assert.Equal(expectedIsRefundedByEthoca, deserialized.IsRefundedByEthoca);
         Assert.Equal(expectedMetadata.Count, deserialized.Metadata.Count);
         foreach (var item in expectedMetadata)
         {
@@ -222,6 +229,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -254,6 +262,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -291,6 +300,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -317,6 +327,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -361,6 +372,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -394,6 +406,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",

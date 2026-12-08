@@ -12,7 +12,9 @@ namespace DodoPayments.Client.Models.Payouts.Breakup.Details;
 /// Downloads the complete payout breakup as a CSV file. Each row represents a balance
 /// ledger entry with columns: Ledger ID, Event Type, Original Amount, Original Currency,
 /// Reference Object ID, Description, Created At, USD Equivalent Amount, and Payout
-/// Currency Amount.
+/// Currency Amount. A settlement batch payout shows a row in the payout currency
+/// at its native amount, and a row in a different currency at the mid-market rate
+/// of the payout's conversion. The `currency_conversion` line holds only the conversion fee.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that

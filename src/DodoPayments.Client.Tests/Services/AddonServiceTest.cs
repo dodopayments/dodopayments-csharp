@@ -13,7 +13,6 @@ public class AddonServiceTest : TestBase
             {
                 Currency = Currency.Aed,
                 Name = "name",
-                Price = 0,
                 TaxCategory = TaxCategory.DigitalProducts,
             },
             TestContext.Current.CancellationToken
