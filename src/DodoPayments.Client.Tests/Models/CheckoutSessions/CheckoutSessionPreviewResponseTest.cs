@@ -1722,7 +1722,7 @@ public class ProductCartTest : TestBase
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
         bool expectedTaxInclusive = true;
         int expectedTaxRate = 0;
-        List<ProductCartAddon> expectedAddons =
+        List<Addon> expectedAddons =
         [
             new()
             {
@@ -2016,7 +2016,7 @@ public class ProductCartTest : TestBase
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
         bool expectedTaxInclusive = true;
         int expectedTaxRate = 0;
-        List<ProductCartAddon> expectedAddons =
+        List<Addon> expectedAddons =
         [
             new()
             {
@@ -2756,12 +2756,12 @@ public class MeterTest : TestBase
     }
 }
 
-public class ProductCartAddonTest : TestBase
+public class AddonTest : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new ProductCartAddon
+        var model = new Addon
         {
             AddonID = "addon_id",
             Currency = Currency.Aed,
@@ -2852,7 +2852,7 @@ public class ProductCartAddonTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new ProductCartAddon
+        var model = new Addon
         {
             AddonID = "addon_id",
             Currency = Currency.Aed,
@@ -2889,10 +2889,7 @@ public class ProductCartAddonTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProductCartAddon>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<Addon>(json, ModelBase.SerializerOptions);
 
         Assert.Equal(model, deserialized);
     }
@@ -2900,7 +2897,7 @@ public class ProductCartAddonTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new ProductCartAddon
+        var model = new Addon
         {
             AddonID = "addon_id",
             Currency = Currency.Aed,
@@ -2937,10 +2934,7 @@ public class ProductCartAddonTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ProductCartAddon>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized = JsonSerializer.Deserialize<Addon>(element, ModelBase.SerializerOptions);
         Assert.NotNull(deserialized);
 
         string expectedAddonID = "addon_id";
@@ -2998,7 +2992,7 @@ public class ProductCartAddonTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new ProductCartAddon
+        var model = new Addon
         {
             AddonID = "addon_id",
             Currency = Currency.Aed,
@@ -3040,7 +3034,7 @@ public class ProductCartAddonTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new ProductCartAddon
+        var model = new Addon
         {
             AddonID = "addon_id",
             Currency = Currency.Aed,
@@ -3070,7 +3064,7 @@ public class ProductCartAddonTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new ProductCartAddon
+        var model = new Addon
         {
             AddonID = "addon_id",
             Currency = Currency.Aed,
@@ -3093,7 +3087,7 @@ public class ProductCartAddonTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new ProductCartAddon
+        var model = new Addon
         {
             AddonID = "addon_id",
             Currency = Currency.Aed,
@@ -3128,7 +3122,7 @@ public class ProductCartAddonTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new ProductCartAddon
+        var model = new Addon
         {
             AddonID = "addon_id",
             Currency = Currency.Aed,
@@ -3156,7 +3150,7 @@ public class ProductCartAddonTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new ProductCartAddon
+        var model = new Addon
         {
             AddonID = "addon_id",
             Currency = Currency.Aed,
@@ -3192,7 +3186,7 @@ public class ProductCartAddonTest : TestBase
             Tax = 0,
         };
 
-        ProductCartAddon copied = new(model);
+        Addon copied = new(model);
 
         Assert.Equal(model, copied);
     }

@@ -38,16 +38,16 @@ public sealed record class ProductItemReq : JsonModel
     /// The add-ons of this product line. A subscription line bills them on each renewal.
     /// A one-time line charges them one time.
     /// </summary>
-    public IReadOnlyList<Addon>? Addons
+    public IReadOnlyList<CheckoutAddon>? Addons
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<Addon>>("addons");
+            return this._rawData.GetNullableStruct<ImmutableArray<CheckoutAddon>>("addons");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<Addon>?>(
+            this._rawData.Set<ImmutableArray<CheckoutAddon>?>(
                 "addons",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -146,107 +146,6 @@ class ProductItemReqFromRaw : IFromRawJson<ProductItemReq>
     /// <inheritdoc/>
     public ProductItemReq FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         ProductItemReq.FromRawUnchecked(rawData);
-}
-
-/// <summary>
-/// One add-on of a checkout session line.
-/// </summary>
-[JsonConverter(typeof(JsonModelConverter<Addon, AddonFromRaw>))]
-public sealed record class Addon : JsonModel
-{
-    public required string AddonID
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<string>("addon_id");
-        }
-        init { this._rawData.Set("addon_id", value); }
-    }
-
-    /// <summary>
-    /// Number of units of this addon.
-    /// </summary>
-    public required int Quantity
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<int>("quantity");
-        }
-        init { this._rawData.Set("quantity", value); }
-    }
-
-    /// <summary>
-    /// The maximum quantity of this add-on for this session, for one unit of the
-    /// product. It replaces the add-on maximum. Omit it to keep the add-on maximum.
-    /// </summary>
-    public int? MaxQuantity
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>("max_quantity");
-        }
-        init { this._rawData.Set("max_quantity", value); }
-    }
-
-    /// <summary>
-    /// The minimum quantity of this add-on for this session, for one unit of the
-    /// product. It replaces the add-on minimum. Omit it to keep the add-on minimum.
-    /// </summary>
-    public int? MinQuantity
-    {
-        get
-        {
-            this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<int>("min_quantity");
-        }
-        init { this._rawData.Set("min_quantity", value); }
-    }
-
-    /// <inheritdoc/>
-    public override void Validate()
-    {
-        _ = this.AddonID;
-        _ = this.Quantity;
-        _ = this.MaxQuantity;
-        _ = this.MinQuantity;
-    }
-
-    public Addon() { }
-
-#pragma warning disable CS8618
-    [SetsRequiredMembers]
-    public Addon(Addon addon)
-        : base(addon) { }
-#pragma warning restore CS8618
-
-    public Addon(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-
-#pragma warning disable CS8618
-    [SetsRequiredMembers]
-    Addon(FrozenDictionary<string, JsonElement> rawData)
-    {
-        this._rawData = new(rawData);
-    }
-#pragma warning restore CS8618
-
-    /// <inheritdoc cref="AddonFromRaw.FromRawUnchecked"/>
-    public static Addon FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
-    {
-        return new(FrozenDictionary.ToFrozenDictionary(rawData));
-    }
-}
-
-class AddonFromRaw : IFromRawJson<Addon>
-{
-    /// <inheritdoc/>
-    public Addon FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        Addon.FromRawUnchecked(rawData);
 }
 
 /// <summary>

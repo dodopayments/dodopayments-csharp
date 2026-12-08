@@ -608,16 +608,16 @@ public sealed record class ProductCart : JsonModel
         init { this._rawData.Set("tax_rate", value); }
     }
 
-    public IReadOnlyList<ProductCartAddon>? Addons
+    public IReadOnlyList<Addon>? Addons
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<ProductCartAddon>>("addons");
+            return this._rawData.GetNullableStruct<ImmutableArray<Addon>>("addons");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<ProductCartAddon>?>(
+            this._rawData.Set<ImmutableArray<Addon>?>(
                 "addons",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -978,8 +978,8 @@ class MeterFromRaw : IFromRawJson<Meter>
         Meter.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(JsonModelConverter<ProductCartAddon, ProductCartAddonFromRaw>))]
-public sealed record class ProductCartAddon : JsonModel
+[JsonConverter(typeof(JsonModelConverter<Addon, AddonFromRaw>))]
+public sealed record class Addon : JsonModel
 {
     public required string AddonID
     {
@@ -1199,41 +1199,39 @@ public sealed record class ProductCartAddon : JsonModel
         _ = this.Tax;
     }
 
-    public ProductCartAddon() { }
+    public Addon() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public ProductCartAddon(ProductCartAddon productCartAddon)
-        : base(productCartAddon) { }
+    public Addon(Addon addon)
+        : base(addon) { }
 #pragma warning restore CS8618
 
-    public ProductCartAddon(IReadOnlyDictionary<string, JsonElement> rawData)
+    public Addon(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    ProductCartAddon(FrozenDictionary<string, JsonElement> rawData)
+    Addon(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="ProductCartAddonFromRaw.FromRawUnchecked"/>
-    public static ProductCartAddon FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
+    /// <inheritdoc cref="AddonFromRaw.FromRawUnchecked"/>
+    public static Addon FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class ProductCartAddonFromRaw : IFromRawJson<ProductCartAddon>
+class AddonFromRaw : IFromRawJson<Addon>
 {
     /// <inheritdoc/>
-    public ProductCartAddon FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        ProductCartAddon.FromRawUnchecked(rawData);
+    public Addon FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Addon.FromRawUnchecked(rawData);
 }
 
 /// <summary>
