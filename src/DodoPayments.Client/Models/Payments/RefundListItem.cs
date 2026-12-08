@@ -53,6 +53,20 @@ public sealed record class RefundListItem : JsonModel
     }
 
     /// <summary>
+    /// True when Dodo Payments made this refund automatically because of an Ethoca
+    /// alert on the payment. An Ethoca alert refund is always a full refund.
+    /// </summary>
+    public required bool IsRefundedByEthoca
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("is_refunded_by_ethoca");
+        }
+        init { this._rawData.Set("is_refunded_by_ethoca", value); }
+    }
+
+    /// <summary>
     /// The unique identifier of the payment associated with the refund.
     /// </summary>
     public required string PaymentID
@@ -180,6 +194,7 @@ public sealed record class RefundListItem : JsonModel
         _ = this.BusinessID;
         _ = this.CreatedAt;
         _ = this.IsPartial;
+        _ = this.IsRefundedByEthoca;
         _ = this.PaymentID;
         _ = this.RefundID;
         this.Status.Validate();

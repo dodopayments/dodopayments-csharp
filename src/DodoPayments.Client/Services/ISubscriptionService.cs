@@ -213,8 +213,10 @@ public interface ISubscriptionService
     );
 
     /// <summary>
-    /// Creates an invoice-led subscription and a paid $0 invoice for the trial. The
-    /// first invoice after the trial bills at `trial_ends_at`.
+    /// Creates an invoice-led subscription and a first invoice for the trial. A free
+    /// trial gets a paid $0 invoice. A paid trial gets an open invoice for the trial
+    /// fee, and the subscription starts when the customer pays it. The first invoice
+    /// after the trial bills the full price at `trial_ends_at`.
     /// </summary>
     Task<SubscriptionStartTrialResponse> StartTrial(
         SubscriptionStartTrialParams parameters,
