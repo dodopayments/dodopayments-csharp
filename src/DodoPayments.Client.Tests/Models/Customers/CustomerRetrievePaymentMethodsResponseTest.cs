@@ -22,6 +22,7 @@ public class CustomerRetrievePaymentMethodsResponseTest : TestBase
                 {
                     PaymentMethod = PaymentMethod.Card,
                     PaymentMethodID = "payment_method_id",
+                    VaultStored = true,
                     Card = new()
                     {
                         CardHolderName = "card_holder_name",
@@ -45,6 +46,7 @@ public class CustomerRetrievePaymentMethodsResponseTest : TestBase
             {
                 PaymentMethod = PaymentMethod.Card,
                 PaymentMethodID = "payment_method_id",
+                VaultStored = true,
                 Card = new()
                 {
                     CardHolderName = "card_holder_name",
@@ -79,6 +81,7 @@ public class CustomerRetrievePaymentMethodsResponseTest : TestBase
                 {
                     PaymentMethod = PaymentMethod.Card,
                     PaymentMethodID = "payment_method_id",
+                    VaultStored = true,
                     Card = new()
                     {
                         CardHolderName = "card_holder_name",
@@ -116,6 +119,7 @@ public class CustomerRetrievePaymentMethodsResponseTest : TestBase
                 {
                     PaymentMethod = PaymentMethod.Card,
                     PaymentMethodID = "payment_method_id",
+                    VaultStored = true,
                     Card = new()
                     {
                         CardHolderName = "card_holder_name",
@@ -146,6 +150,7 @@ public class CustomerRetrievePaymentMethodsResponseTest : TestBase
             {
                 PaymentMethod = PaymentMethod.Card,
                 PaymentMethodID = "payment_method_id",
+                VaultStored = true,
                 Card = new()
                 {
                     CardHolderName = "card_holder_name",
@@ -180,6 +185,7 @@ public class CustomerRetrievePaymentMethodsResponseTest : TestBase
                 {
                     PaymentMethod = PaymentMethod.Card,
                     PaymentMethodID = "payment_method_id",
+                    VaultStored = true,
                     Card = new()
                     {
                         CardHolderName = "card_holder_name",
@@ -211,6 +217,7 @@ public class CustomerRetrievePaymentMethodsResponseTest : TestBase
                 {
                     PaymentMethod = PaymentMethod.Card,
                     PaymentMethodID = "payment_method_id",
+                    VaultStored = true,
                     Card = new()
                     {
                         CardHolderName = "card_holder_name",
@@ -243,6 +250,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
         {
             PaymentMethod = PaymentMethod.Card,
             PaymentMethodID = "payment_method_id",
+            VaultStored = true,
             Card = new()
             {
                 CardHolderName = "card_holder_name",
@@ -260,6 +268,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
 
         ApiEnum<string, PaymentMethod> expectedPaymentMethod = PaymentMethod.Card;
         string expectedPaymentMethodID = "payment_method_id";
+        bool expectedVaultStored = true;
         Card expectedCard = new()
         {
             CardHolderName = "card_holder_name",
@@ -276,6 +285,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
 
         Assert.Equal(expectedPaymentMethod, model.PaymentMethod);
         Assert.Equal(expectedPaymentMethodID, model.PaymentMethodID);
+        Assert.Equal(expectedVaultStored, model.VaultStored);
         Assert.Equal(expectedCard, model.Card);
         Assert.Equal(expectedLastUsedAt, model.LastUsedAt);
         Assert.Equal(expectedPaymentMethodType, model.PaymentMethodType);
@@ -289,6 +299,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
         {
             PaymentMethod = PaymentMethod.Card,
             PaymentMethodID = "payment_method_id",
+            VaultStored = true,
             Card = new()
             {
                 CardHolderName = "card_holder_name",
@@ -320,6 +331,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
         {
             PaymentMethod = PaymentMethod.Card,
             PaymentMethodID = "payment_method_id",
+            VaultStored = true,
             Card = new()
             {
                 CardHolderName = "card_holder_name",
@@ -344,6 +356,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
 
         ApiEnum<string, PaymentMethod> expectedPaymentMethod = PaymentMethod.Card;
         string expectedPaymentMethodID = "payment_method_id";
+        bool expectedVaultStored = true;
         Card expectedCard = new()
         {
             CardHolderName = "card_holder_name",
@@ -360,6 +373,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
 
         Assert.Equal(expectedPaymentMethod, deserialized.PaymentMethod);
         Assert.Equal(expectedPaymentMethodID, deserialized.PaymentMethodID);
+        Assert.Equal(expectedVaultStored, deserialized.VaultStored);
         Assert.Equal(expectedCard, deserialized.Card);
         Assert.Equal(expectedLastUsedAt, deserialized.LastUsedAt);
         Assert.Equal(expectedPaymentMethodType, deserialized.PaymentMethodType);
@@ -373,6 +387,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
         {
             PaymentMethod = PaymentMethod.Card,
             PaymentMethodID = "payment_method_id",
+            VaultStored = true,
             Card = new()
             {
                 CardHolderName = "card_holder_name",
@@ -398,6 +413,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
         {
             PaymentMethod = PaymentMethod.Card,
             PaymentMethodID = "payment_method_id",
+            VaultStored = true,
         };
 
         Assert.Null(model.Card);
@@ -417,6 +433,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
         {
             PaymentMethod = PaymentMethod.Card,
             PaymentMethodID = "payment_method_id",
+            VaultStored = true,
         };
 
         model.Validate();
@@ -429,6 +446,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
         {
             PaymentMethod = PaymentMethod.Card,
             PaymentMethodID = "payment_method_id",
+            VaultStored = true,
 
             Card = null,
             LastUsedAt = null,
@@ -453,6 +471,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
         {
             PaymentMethod = PaymentMethod.Card,
             PaymentMethodID = "payment_method_id",
+            VaultStored = true,
 
             Card = null,
             LastUsedAt = null,
@@ -470,6 +489,7 @@ public class CustomerRetrievePaymentMethodsResponseItemTest : TestBase
         {
             PaymentMethod = PaymentMethod.Card,
             PaymentMethodID = "payment_method_id",
+            VaultStored = true,
             Card = new()
             {
                 CardHolderName = "card_holder_name",

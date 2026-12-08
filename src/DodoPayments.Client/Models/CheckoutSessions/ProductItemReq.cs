@@ -5,7 +5,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Models.CheckoutSessions;
 
@@ -36,18 +35,19 @@ public sealed record class ProductItemReq : JsonModel
     }
 
     /// <summary>
-    /// only valid if product is a subscription
+    /// The add-ons of this product line. A subscription line bills them on each renewal.
+    /// A one-time line charges them one time.
     /// </summary>
-    public IReadOnlyList<AttachAddon>? Addons
+    public IReadOnlyList<CheckoutAddon>? Addons
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<AttachAddon>>("addons");
+            return this._rawData.GetNullableStruct<ImmutableArray<CheckoutAddon>>("addons");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<AttachAddon>?>(
+            this._rawData.Set<ImmutableArray<CheckoutAddon>?>(
                 "addons",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
