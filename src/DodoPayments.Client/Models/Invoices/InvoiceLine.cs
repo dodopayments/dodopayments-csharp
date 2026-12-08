@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
+using DodoPayments.Client.Models.Addons;
 
 namespace DodoPayments.Client.Models.Invoices;
 
@@ -131,6 +132,37 @@ public sealed record class InvoiceLine : JsonModel
         init { this._rawData.Set("period_start", value); }
     }
 
+    /// <summary>
+    /// The pricing caption of a Volume or Graduated addon line, for example "Graduated
+    /// pricing: 10 × $9.00 + 15 × $7.20". It uses the amount of the line. Absent
+    /// for each other line.
+    /// </summary>
+    public string? PricingCaption
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("pricing_caption");
+        }
+        init { this._rawData.Set("pricing_caption", value); }
+    }
+
+    /// <summary>
+    /// The pricing model of an addon line. It is `flat` for an addon line with no
+    /// tiers. Absent for each other line.
+    /// </summary>
+    public ApiEnum<string, AddonPricingModel>? PricingModel
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, AddonPricingModel>>(
+                "pricing_model"
+            );
+        }
+        init { this._rawData.Set("pricing_model", value); }
+    }
+
     public string? ProductID
     {
         get
@@ -141,6 +173,10 @@ public sealed record class InvoiceLine : JsonModel
         init { this._rawData.Set("product_id", value); }
     }
 
+    /// <summary>
+    /// The subscription of the line. An addon line with no subscription belongs
+    /// to the one-time product in `product_id`.
+    /// </summary>
     public string? SubscriptionID
     {
         get
@@ -178,6 +214,8 @@ public sealed record class InvoiceLine : JsonModel
         _ = this.Name;
         _ = this.PeriodEnd;
         _ = this.PeriodStart;
+        _ = this.PricingCaption;
+        this.PricingModel?.Validate();
         _ = this.ProductID;
         _ = this.SubscriptionID;
         _ = this.TaxRate;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -65,6 +66,20 @@ public sealed record class AddonResponse : JsonModel
     }
 
     /// <summary>
+    /// The minimum quantity of the addon for each unit of the product. A value of
+    /// 1 or more makes the addon required.
+    /// </summary>
+    public required int MinQuantity
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("min_quantity");
+        }
+        init { this._rawData.Set("min_quantity", value); }
+    }
+
+    /// <summary>
     /// Name of the Addon
     /// </summary>
     public required string Name
@@ -78,7 +93,8 @@ public sealed record class AddonResponse : JsonModel
     }
 
     /// <summary>
-    /// Amount of the addon
+    /// The unit price of a flat addon. For the volume and graduated pricing models,
+    /// the first tier price.
     /// </summary>
     public required int Price
     {
@@ -88,6 +104,21 @@ public sealed record class AddonResponse : JsonModel
             return this._rawData.GetNotNullStruct<int>("price");
         }
         init { this._rawData.Set("price", value); }
+    }
+
+    /// <summary>
+    /// The pricing model of the addon.
+    /// </summary>
+    public required ApiEnum<string, AddonPricingModel> PricingModel
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, AddonPricingModel>>(
+                "pricing_model"
+            );
+        }
+        init { this._rawData.Set("pricing_model", value); }
     }
 
     /// <summary>
@@ -142,6 +173,39 @@ public sealed record class AddonResponse : JsonModel
         init { this._rawData.Set("image", value); }
     }
 
+    /// <summary>
+    /// The maximum quantity of the addon for each unit of the product. Null means
+    /// no limit.
+    /// </summary>
+    public int? MaxQuantity
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("max_quantity");
+        }
+        init { this._rawData.Set("max_quantity", value); }
+    }
+
+    /// <summary>
+    /// The tiers of a volume or a graduated addon. Absent for a flat addon.
+    /// </summary>
+    public IReadOnlyList<AddonPriceTier>? PriceTiers
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<AddonPriceTier>>("price_tiers");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<AddonPriceTier>?>(
+                "price_tiers",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -149,12 +213,19 @@ public sealed record class AddonResponse : JsonModel
         _ = this.BusinessID;
         _ = this.CreatedAt;
         this.Currency.Validate();
+        _ = this.MinQuantity;
         _ = this.Name;
         _ = this.Price;
+        this.PricingModel.Validate();
         this.TaxCategory.Validate();
         _ = this.UpdatedAt;
         _ = this.Description;
         _ = this.Image;
+        _ = this.MaxQuantity;
+        foreach (var item in this.PriceTiers ?? [])
+        {
+            item.Validate();
+        }
     }
 
     public AddonResponse() { }
