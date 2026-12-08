@@ -45,6 +45,7 @@ public abstract record class ModelBase
         Converters =
         {
             new FrozenDictionaryConverterFactory(),
+            new ApiEnumConverterFactory(),
             new ApiEnumConverter<string, Currency>(),
             new ApiEnumConverter<string, Payments::ChargeType>(),
             new ApiEnumConverter<string, Payments::IntentStatus>(),
