@@ -6,6 +6,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
+using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Models.CheckoutSessions;
@@ -77,8 +78,9 @@ public sealed record class CheckoutSessionPreviewResponse : JsonModel
     }
 
     /// <summary>
-    /// False when the customer can confirm this session with no card. True for every
-    /// other cart, including a one-time cart.
+    /// False when the customer can confirm this session with no card: a one-time
+    /// cart whose total due today is 0, or a subscription cart that passes the card-optional
+    /// gate. True for every other cart.
     /// </summary>
     public required bool PaymentMethodRequired
     {
@@ -1053,6 +1055,21 @@ public sealed record class Addon : JsonModel
         init { this._rawData.Set("og_price", value); }
     }
 
+    /// <summary>
+    /// The pricing model of the addon.
+    /// </summary>
+    public required ApiEnum<string, AddonPricingModel> PricingModel
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, AddonPricingModel>>(
+                "pricing_model"
+            );
+        }
+        init { this._rawData.Set("pricing_model", value); }
+    }
+
     public required int Quantity
     {
         get
@@ -1137,6 +1154,19 @@ public sealed record class Addon : JsonModel
         init { this._rawData.Set("discount_amount", value); }
     }
 
+    /// <summary>
+    /// The tiers that set the line price, in the addon currency. Absent for a flat addon.
+    /// </summary>
+    public PriceBreakdown? PriceBreakdown
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<PriceBreakdown>("price_breakdown");
+        }
+        init { this._rawData.Set("price_breakdown", value); }
+    }
+
     public int? Tax
     {
         get
@@ -1157,6 +1187,7 @@ public sealed record class Addon : JsonModel
         _ = this.Name;
         this.OgCurrency.Validate();
         _ = this.OgPrice;
+        this.PricingModel.Validate();
         _ = this.Quantity;
         _ = this.SingleQuantityPrice;
         this.TaxCategory.Validate();
@@ -1164,6 +1195,7 @@ public sealed record class Addon : JsonModel
         _ = this.TaxRate;
         _ = this.Description;
         _ = this.DiscountAmount;
+        this.PriceBreakdown?.Validate();
         _ = this.Tax;
     }
 

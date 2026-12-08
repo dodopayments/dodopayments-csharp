@@ -21,6 +21,16 @@ public class PaymentProcessingWebhookEventTest : TestBase
             BusinessID = "business_id",
             Data = new()
             {
+                AcceptedPolicies =
+                [
+                    new()
+                    {
+                        BrandID = "brand_id",
+                        TermsOfService = "terms_of_service",
+                        PrivacyPolicy = "privacy_policy",
+                        RefundPolicy = "refund_policy",
+                    },
+                ],
                 Billing = new()
                 {
                     Country = CountryCode.Af,
@@ -54,6 +64,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         DisputeStage = DisputeDisputeStage.PreDispute,
                         DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
+                        RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -71,6 +82,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         BusinessID = "business_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsPartial = true,
+                        IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
                         Status = RefundStatus.Succeeded,
@@ -98,6 +110,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                 SettlementAmount = 0,
                 SettlementCurrency = Currency.Aed,
                 SubscriptionIds = ["string"],
+                TermsAccepted = true,
                 TotalAmount = 0,
                 CardExpMonth = "card_exp_month",
                 CardExpYear = "card_exp_year",
@@ -140,12 +153,21 @@ public class PaymentProcessingWebhookEventTest : TestBase
                 PaymentMethod = "payment_method",
                 PaymentMethodID = "payment_method_id",
                 PaymentMethodType = "payment_method_type",
-                ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+                ProductCart =
+                [
+                    new()
+                    {
+                        ProductID = "product_id",
+                        Quantity = 0,
+                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    },
+                ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
                 Tax = 0,
+                TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
@@ -157,6 +179,16 @@ public class PaymentProcessingWebhookEventTest : TestBase
         string expectedBusinessID = "business_id";
         Payments::Payment expectedData = new()
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -190,6 +222,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                     DisputeStage = DisputeDisputeStage.PreDispute,
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -207,6 +240,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = RefundStatus.Succeeded,
@@ -232,6 +266,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -274,12 +309,21 @@ public class PaymentProcessingWebhookEventTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
@@ -302,6 +346,16 @@ public class PaymentProcessingWebhookEventTest : TestBase
             BusinessID = "business_id",
             Data = new()
             {
+                AcceptedPolicies =
+                [
+                    new()
+                    {
+                        BrandID = "brand_id",
+                        TermsOfService = "terms_of_service",
+                        PrivacyPolicy = "privacy_policy",
+                        RefundPolicy = "refund_policy",
+                    },
+                ],
                 Billing = new()
                 {
                     Country = CountryCode.Af,
@@ -335,6 +389,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         DisputeStage = DisputeDisputeStage.PreDispute,
                         DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
+                        RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -352,6 +407,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         BusinessID = "business_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsPartial = true,
+                        IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
                         Status = RefundStatus.Succeeded,
@@ -379,6 +435,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                 SettlementAmount = 0,
                 SettlementCurrency = Currency.Aed,
                 SubscriptionIds = ["string"],
+                TermsAccepted = true,
                 TotalAmount = 0,
                 CardExpMonth = "card_exp_month",
                 CardExpYear = "card_exp_year",
@@ -421,12 +478,21 @@ public class PaymentProcessingWebhookEventTest : TestBase
                 PaymentMethod = "payment_method",
                 PaymentMethodID = "payment_method_id",
                 PaymentMethodType = "payment_method_type",
-                ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+                ProductCart =
+                [
+                    new()
+                    {
+                        ProductID = "product_id",
+                        Quantity = 0,
+                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    },
+                ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
                 Tax = 0,
+                TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
@@ -452,6 +518,16 @@ public class PaymentProcessingWebhookEventTest : TestBase
             BusinessID = "business_id",
             Data = new()
             {
+                AcceptedPolicies =
+                [
+                    new()
+                    {
+                        BrandID = "brand_id",
+                        TermsOfService = "terms_of_service",
+                        PrivacyPolicy = "privacy_policy",
+                        RefundPolicy = "refund_policy",
+                    },
+                ],
                 Billing = new()
                 {
                     Country = CountryCode.Af,
@@ -485,6 +561,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         DisputeStage = DisputeDisputeStage.PreDispute,
                         DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
+                        RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -502,6 +579,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         BusinessID = "business_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsPartial = true,
+                        IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
                         Status = RefundStatus.Succeeded,
@@ -529,6 +607,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                 SettlementAmount = 0,
                 SettlementCurrency = Currency.Aed,
                 SubscriptionIds = ["string"],
+                TermsAccepted = true,
                 TotalAmount = 0,
                 CardExpMonth = "card_exp_month",
                 CardExpYear = "card_exp_year",
@@ -571,12 +650,21 @@ public class PaymentProcessingWebhookEventTest : TestBase
                 PaymentMethod = "payment_method",
                 PaymentMethodID = "payment_method_id",
                 PaymentMethodType = "payment_method_type",
-                ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+                ProductCart =
+                [
+                    new()
+                    {
+                        ProductID = "product_id",
+                        Quantity = 0,
+                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    },
+                ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
                 Tax = 0,
+                TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
@@ -595,6 +683,16 @@ public class PaymentProcessingWebhookEventTest : TestBase
         string expectedBusinessID = "business_id";
         Payments::Payment expectedData = new()
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -628,6 +726,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                     DisputeStage = DisputeDisputeStage.PreDispute,
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -645,6 +744,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = RefundStatus.Succeeded,
@@ -670,6 +770,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -712,12 +813,21 @@ public class PaymentProcessingWebhookEventTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
@@ -740,6 +850,16 @@ public class PaymentProcessingWebhookEventTest : TestBase
             BusinessID = "business_id",
             Data = new()
             {
+                AcceptedPolicies =
+                [
+                    new()
+                    {
+                        BrandID = "brand_id",
+                        TermsOfService = "terms_of_service",
+                        PrivacyPolicy = "privacy_policy",
+                        RefundPolicy = "refund_policy",
+                    },
+                ],
                 Billing = new()
                 {
                     Country = CountryCode.Af,
@@ -773,6 +893,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         DisputeStage = DisputeDisputeStage.PreDispute,
                         DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
+                        RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -790,6 +911,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         BusinessID = "business_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsPartial = true,
+                        IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
                         Status = RefundStatus.Succeeded,
@@ -817,6 +939,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                 SettlementAmount = 0,
                 SettlementCurrency = Currency.Aed,
                 SubscriptionIds = ["string"],
+                TermsAccepted = true,
                 TotalAmount = 0,
                 CardExpMonth = "card_exp_month",
                 CardExpYear = "card_exp_year",
@@ -859,12 +982,21 @@ public class PaymentProcessingWebhookEventTest : TestBase
                 PaymentMethod = "payment_method",
                 PaymentMethodID = "payment_method_id",
                 PaymentMethodType = "payment_method_type",
-                ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+                ProductCart =
+                [
+                    new()
+                    {
+                        ProductID = "product_id",
+                        Quantity = 0,
+                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    },
+                ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
                 Tax = 0,
+                TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
@@ -884,6 +1016,16 @@ public class PaymentProcessingWebhookEventTest : TestBase
             BusinessID = "business_id",
             Data = new()
             {
+                AcceptedPolicies =
+                [
+                    new()
+                    {
+                        BrandID = "brand_id",
+                        TermsOfService = "terms_of_service",
+                        PrivacyPolicy = "privacy_policy",
+                        RefundPolicy = "refund_policy",
+                    },
+                ],
                 Billing = new()
                 {
                     Country = CountryCode.Af,
@@ -917,6 +1059,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         DisputeStage = DisputeDisputeStage.PreDispute,
                         DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
+                        RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -934,6 +1077,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         BusinessID = "business_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsPartial = true,
+                        IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
                         Status = RefundStatus.Succeeded,
@@ -961,6 +1105,7 @@ public class PaymentProcessingWebhookEventTest : TestBase
                 SettlementAmount = 0,
                 SettlementCurrency = Currency.Aed,
                 SubscriptionIds = ["string"],
+                TermsAccepted = true,
                 TotalAmount = 0,
                 CardExpMonth = "card_exp_month",
                 CardExpYear = "card_exp_year",
@@ -1003,12 +1148,21 @@ public class PaymentProcessingWebhookEventTest : TestBase
                 PaymentMethod = "payment_method",
                 PaymentMethodID = "payment_method_id",
                 PaymentMethodType = "payment_method_type",
-                ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+                ProductCart =
+                [
+                    new()
+                    {
+                        ProductID = "product_id",
+                        Quantity = 0,
+                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    },
+                ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
                 Tax = 0,
+                TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
