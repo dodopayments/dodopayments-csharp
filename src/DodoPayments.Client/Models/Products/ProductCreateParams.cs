@@ -280,6 +280,20 @@ public record class ProductCreateParams : ParamsBase
         init { this._rawBodyData.Set("pricing_mode", value); }
     }
 
+    /// <summary>
+    /// The note that the receipt email and the receipt PDF of a purchase show for
+    /// this product, 1 to 1000 characters, not only white space.
+    /// </summary>
+    public string? ReceiptNote
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("receipt_note");
+        }
+        init { this._rawBodyData.Set("receipt_note", value); }
+    }
+
     public ProductCreateParams() { }
 
 #pragma warning disable CS8618

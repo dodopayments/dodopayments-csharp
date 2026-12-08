@@ -15,6 +15,32 @@ namespace DodoPayments.Client.Models.CheckoutSessions;
 public sealed record class CheckoutSessionCustomization : JsonModel
 {
     /// <summary>
+    /// Which checkout the buyer sees. `express` always uses the single-page checkout,
+    /// whatever the value of `feature_flags.single_page`.
+    ///
+    /// <para>Default is `standard`</para>
+    /// </summary>
+    public ApiEnum<string, CheckoutVariant>? CheckoutVariant
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, CheckoutVariant>>(
+                "checkout_variant"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("checkout_variant", value);
+        }
+    }
+
+    /// <summary>
     /// Force the checkout interface to render in a specific language (e.g. `en`, `es`)
     /// </summary>
     public string? ForceLanguage
@@ -28,10 +54,10 @@ public sealed record class CheckoutSessionCustomization : JsonModel
     }
 
     /// <summary>
-    /// How a single-page checkout shows the payment methods. You can set it only
-    /// when `feature_flags.single_page` is true.
+    /// How a single-page checkout shows the payment methods. Set it only with `feature_flags.single_page:
+    /// true`. Otherwise, Dodo Payments can ignore it or refuse the request.
     ///
-    /// <para>Default is `accordion`.</para>
+    /// <para>If you do not set it, Dodo Payments selects the layout.</para>
     /// </summary>
     public ApiEnum<string, PaymentMethodLayout>? PaymentMethodLayout
     {
@@ -43,6 +69,56 @@ public sealed record class CheckoutSessionCustomization : JsonModel
             );
         }
         init { this._rawData.Set("payment_method_layout", value); }
+    }
+
+    /// <summary>
+    /// Show a discount code field in an inline single-page checkout. Inline checkouts
+    /// have no order summary, so the field is off unless you enable it here. It has
+    /// no effect when `feature_flags.allow_discount_code` is false, or outside an
+    /// inline single-page checkout.
+    ///
+    /// <para>Default is false</para>
+    /// </summary>
+    public bool? ShowInlineDiscountInput
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("show_inline_discount_input");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("show_inline_discount_input", value);
+        }
+    }
+
+    /// <summary>
+    /// Show the payment methods that are not express (wallet) methods in an express
+    /// checkout. It has no effect when `checkout_variant` is `standard`.
+    ///
+    /// <para>Default is true</para>
+    /// </summary>
+    public bool? ShowNonExpressPaymentMethods
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("show_non_express_payment_methods");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("show_non_express_payment_methods", value);
+        }
     }
 
     /// <summary>
@@ -122,8 +198,11 @@ public sealed record class CheckoutSessionCustomization : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        this.CheckoutVariant?.Validate();
         _ = this.ForceLanguage;
         this.PaymentMethodLayout?.Validate();
+        _ = this.ShowInlineDiscountInput;
+        _ = this.ShowNonExpressPaymentMethods;
         _ = this.ShowOnDemandTag;
         _ = this.ShowOrderDetails;
         this.Theme?.Validate();
@@ -169,10 +248,60 @@ class CheckoutSessionCustomizationFromRaw : IFromRawJson<CheckoutSessionCustomiz
 }
 
 /// <summary>
-/// How a single-page checkout shows the payment methods. You can set it only when
-/// `feature_flags.single_page` is true.
+/// Which checkout the buyer sees. `express` always uses the single-page checkout,
+/// whatever the value of `feature_flags.single_page`.
 ///
-/// <para>Default is `accordion`.</para>
+/// <para>Default is `standard`</para>
+/// </summary>
+[JsonConverter(typeof(CheckoutVariantConverter))]
+public enum CheckoutVariant
+{
+    Standard,
+    Express,
+}
+
+sealed class CheckoutVariantConverter : JsonConverter<CheckoutVariant>
+{
+    public override CheckoutVariant Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "standard" => CheckoutVariant.Standard,
+            "express" => CheckoutVariant.Express,
+            _ => (CheckoutVariant)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        CheckoutVariant value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                CheckoutVariant.Standard => "standard",
+                CheckoutVariant.Express => "express",
+                _ => throw new DodoPaymentsInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// How a single-page checkout shows the payment methods. Set it only with `feature_flags.single_page:
+/// true`. Otherwise, Dodo Payments can ignore it or refuse the request.
+///
+/// <para>If you do not set it, Dodo Payments selects the layout.</para>
 /// </summary>
 [JsonConverter(typeof(PaymentMethodLayoutConverter))]
 public enum PaymentMethodLayout

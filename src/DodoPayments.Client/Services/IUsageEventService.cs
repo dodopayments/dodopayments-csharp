@@ -65,7 +65,8 @@ public interface IUsageEventService
     /// customer ID - **Event name filtering**: Filter by event type/name -
     /// **Meter-based filtering**: Use a meter ID to apply the meter's event name and
     /// filter criteria automatically - **Time range filtering**: Filter events within a
-    /// specific date range - **Pagination**: Navigate through large result sets</para>
+    /// specific date range. With no `start`, the endpoint returns the events of the 30
+    /// days before `end` - **Pagination**: Navigate through large result sets</para>
     ///
     /// <para>## Meter Integration: When using `meter_id`, the endpoint automatically
     /// applies: - The meter's configured `event_name` filter - The meter's custom

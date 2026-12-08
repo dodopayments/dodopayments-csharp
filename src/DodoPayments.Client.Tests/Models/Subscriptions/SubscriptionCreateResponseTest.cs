@@ -33,7 +33,15 @@ public class SubscriptionCreateResponseTest : TestBase
             DiscountID = "discount_id",
             DiscountIds = ["string"],
             ExpiresOn = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            OneTimeProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            OneTimeProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             PaymentLink = "payment_link",
             TrialAmount = 0,
         };
@@ -58,7 +66,12 @@ public class SubscriptionCreateResponseTest : TestBase
         DateTimeOffset expectedExpiresOn = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         List<OneTimeProductCart> expectedOneTimeProductCart =
         [
-            new() { ProductID = "product_id", Quantity = 0 },
+            new()
+            {
+                ProductID = "product_id",
+                Quantity = 0,
+                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            },
         ];
         string expectedPaymentLink = "payment_link";
         int expectedTrialAmount = 0;
@@ -122,7 +135,15 @@ public class SubscriptionCreateResponseTest : TestBase
             DiscountID = "discount_id",
             DiscountIds = ["string"],
             ExpiresOn = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            OneTimeProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            OneTimeProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             PaymentLink = "payment_link",
             TrialAmount = 0,
         };
@@ -159,7 +180,15 @@ public class SubscriptionCreateResponseTest : TestBase
             DiscountID = "discount_id",
             DiscountIds = ["string"],
             ExpiresOn = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            OneTimeProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            OneTimeProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             PaymentLink = "payment_link",
             TrialAmount = 0,
         };
@@ -191,7 +220,12 @@ public class SubscriptionCreateResponseTest : TestBase
         DateTimeOffset expectedExpiresOn = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         List<OneTimeProductCart> expectedOneTimeProductCart =
         [
-            new() { ProductID = "product_id", Quantity = 0 },
+            new()
+            {
+                ProductID = "product_id",
+                Quantity = 0,
+                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            },
         ];
         string expectedPaymentLink = "payment_link";
         int expectedTrialAmount = 0;
@@ -255,7 +289,15 @@ public class SubscriptionCreateResponseTest : TestBase
             DiscountID = "discount_id",
             DiscountIds = ["string"],
             ExpiresOn = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            OneTimeProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            OneTimeProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             PaymentLink = "payment_link",
             TrialAmount = 0,
         };
@@ -424,7 +466,15 @@ public class SubscriptionCreateResponseTest : TestBase
             DiscountID = "discount_id",
             DiscountIds = ["string"],
             ExpiresOn = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            OneTimeProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            OneTimeProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             PaymentLink = "payment_link",
             TrialAmount = 0,
         };
@@ -440,19 +490,36 @@ public class OneTimeProductCartTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new OneTimeProductCart { ProductID = "product_id", Quantity = 0 };
+        var model = new OneTimeProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+            Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+        };
 
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
+        List<AddonCartResponseItem> expectedAddons = [new() { AddonID = "addon_id", Quantity = 0 }];
 
         Assert.Equal(expectedProductID, model.ProductID);
         Assert.Equal(expectedQuantity, model.Quantity);
+        Assert.NotNull(model.Addons);
+        Assert.Equal(expectedAddons.Count, model.Addons.Count);
+        for (int i = 0; i < expectedAddons.Count; i++)
+        {
+            Assert.Equal(expectedAddons[i], model.Addons[i]);
+        }
     }
 
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new OneTimeProductCart { ProductID = "product_id", Quantity = 0 };
+        var model = new OneTimeProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+            Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<OneTimeProductCart>(
@@ -466,7 +533,12 @@ public class OneTimeProductCartTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new OneTimeProductCart { ProductID = "product_id", Quantity = 0 };
+        var model = new OneTimeProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+            Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<OneTimeProductCart>(
@@ -477,13 +549,42 @@ public class OneTimeProductCartTest : TestBase
 
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
+        List<AddonCartResponseItem> expectedAddons = [new() { AddonID = "addon_id", Quantity = 0 }];
 
         Assert.Equal(expectedProductID, deserialized.ProductID);
         Assert.Equal(expectedQuantity, deserialized.Quantity);
+        Assert.NotNull(deserialized.Addons);
+        Assert.Equal(expectedAddons.Count, deserialized.Addons.Count);
+        for (int i = 0; i < expectedAddons.Count; i++)
+        {
+            Assert.Equal(expectedAddons[i], deserialized.Addons[i]);
+        }
     }
 
     [Fact]
     public void Validation_Works()
+    {
+        var model = new OneTimeProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+            Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new OneTimeProductCart { ProductID = "product_id", Quantity = 0 };
+
+        Assert.Null(model.Addons);
+        Assert.False(model.RawData.ContainsKey("addons"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
         var model = new OneTimeProductCart { ProductID = "product_id", Quantity = 0 };
 
@@ -491,9 +592,45 @@ public class OneTimeProductCartTest : TestBase
     }
 
     [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new OneTimeProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+
+            // Null should be interpreted as omitted for these properties
+            Addons = null,
+        };
+
+        Assert.Null(model.Addons);
+        Assert.False(model.RawData.ContainsKey("addons"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new OneTimeProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+
+            // Null should be interpreted as omitted for these properties
+            Addons = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new OneTimeProductCart { ProductID = "product_id", Quantity = 0 };
+        var model = new OneTimeProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+            Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+        };
 
         OneTimeProductCart copied = new(model);
 
