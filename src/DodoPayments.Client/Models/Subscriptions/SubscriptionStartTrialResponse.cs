@@ -17,7 +17,7 @@ namespace DodoPayments.Client.Models.Subscriptions;
 public sealed record class SubscriptionStartTrialResponse : JsonModel
 {
     /// <summary>
-    /// The paid $0 invoice of the trial.
+    /// The first invoice. It covers the trial.
     /// </summary>
     public required string InvoiceID
     {

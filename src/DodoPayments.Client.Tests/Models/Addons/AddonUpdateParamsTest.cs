@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.Misc;
@@ -16,8 +17,20 @@ public class AddonUpdateParamsTest : TestBase
             Currency = Currency.Aed,
             Description = "description",
             ImageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            MaxQuantity = 0,
+            MinQuantity = 0,
             Name = "name",
             Price = 0,
+            PriceTiers =
+            [
+                new()
+                {
+                    Min = 0,
+                    UnitPrice = 0,
+                    Max = 0,
+                },
+            ],
+            PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
         };
 
@@ -25,16 +38,37 @@ public class AddonUpdateParamsTest : TestBase
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         string expectedDescription = "description";
         string expectedImageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+        int expectedMaxQuantity = 0;
+        int expectedMinQuantity = 0;
         string expectedName = "name";
         int expectedPrice = 0;
+        List<AddonPriceTier> expectedPriceTiers =
+        [
+            new()
+            {
+                Min = 0,
+                UnitPrice = 0,
+                Max = 0,
+            },
+        ];
+        ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
 
         Assert.Equal(expectedID, parameters.ID);
         Assert.Equal(expectedCurrency, parameters.Currency);
         Assert.Equal(expectedDescription, parameters.Description);
         Assert.Equal(expectedImageID, parameters.ImageID);
+        Assert.Equal(expectedMaxQuantity, parameters.MaxQuantity);
+        Assert.Equal(expectedMinQuantity, parameters.MinQuantity);
         Assert.Equal(expectedName, parameters.Name);
         Assert.Equal(expectedPrice, parameters.Price);
+        Assert.NotNull(parameters.PriceTiers);
+        Assert.Equal(expectedPriceTiers.Count, parameters.PriceTiers.Count);
+        for (int i = 0; i < expectedPriceTiers.Count; i++)
+        {
+            Assert.Equal(expectedPriceTiers[i], parameters.PriceTiers[i]);
+        }
+        Assert.Equal(expectedPricingModel, parameters.PricingModel);
         Assert.Equal(expectedTaxCategory, parameters.TaxCategory);
     }
 
@@ -49,10 +83,18 @@ public class AddonUpdateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("description"));
         Assert.Null(parameters.ImageID);
         Assert.False(parameters.RawBodyData.ContainsKey("image_id"));
+        Assert.Null(parameters.MaxQuantity);
+        Assert.False(parameters.RawBodyData.ContainsKey("max_quantity"));
+        Assert.Null(parameters.MinQuantity);
+        Assert.False(parameters.RawBodyData.ContainsKey("min_quantity"));
         Assert.Null(parameters.Name);
         Assert.False(parameters.RawBodyData.ContainsKey("name"));
         Assert.Null(parameters.Price);
         Assert.False(parameters.RawBodyData.ContainsKey("price"));
+        Assert.Null(parameters.PriceTiers);
+        Assert.False(parameters.RawBodyData.ContainsKey("price_tiers"));
+        Assert.Null(parameters.PricingModel);
+        Assert.False(parameters.RawBodyData.ContainsKey("pricing_model"));
         Assert.Null(parameters.TaxCategory);
         Assert.False(parameters.RawBodyData.ContainsKey("tax_category"));
     }
@@ -67,8 +109,12 @@ public class AddonUpdateParamsTest : TestBase
             Currency = null,
             Description = null,
             ImageID = null,
+            MaxQuantity = null,
+            MinQuantity = null,
             Name = null,
             Price = null,
+            PriceTiers = null,
+            PricingModel = null,
             TaxCategory = null,
         };
 
@@ -78,10 +124,18 @@ public class AddonUpdateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("description"));
         Assert.Null(parameters.ImageID);
         Assert.True(parameters.RawBodyData.ContainsKey("image_id"));
+        Assert.Null(parameters.MaxQuantity);
+        Assert.True(parameters.RawBodyData.ContainsKey("max_quantity"));
+        Assert.Null(parameters.MinQuantity);
+        Assert.True(parameters.RawBodyData.ContainsKey("min_quantity"));
         Assert.Null(parameters.Name);
         Assert.True(parameters.RawBodyData.ContainsKey("name"));
         Assert.Null(parameters.Price);
         Assert.True(parameters.RawBodyData.ContainsKey("price"));
+        Assert.Null(parameters.PriceTiers);
+        Assert.True(parameters.RawBodyData.ContainsKey("price_tiers"));
+        Assert.Null(parameters.PricingModel);
+        Assert.True(parameters.RawBodyData.ContainsKey("pricing_model"));
         Assert.Null(parameters.TaxCategory);
         Assert.True(parameters.RawBodyData.ContainsKey("tax_category"));
     }
@@ -110,8 +164,20 @@ public class AddonUpdateParamsTest : TestBase
             Currency = Currency.Aed,
             Description = "description",
             ImageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            MaxQuantity = 0,
+            MinQuantity = 0,
             Name = "name",
             Price = 0,
+            PriceTiers =
+            [
+                new()
+                {
+                    Min = 0,
+                    UnitPrice = 0,
+                    Max = 0,
+                },
+            ],
+            PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
         };
 

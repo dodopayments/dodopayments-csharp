@@ -333,6 +333,20 @@ public sealed record class Product : JsonModel
         init { this._rawData.Set("product_collection_id", value); }
     }
 
+    /// <summary>
+    /// The note that the receipt email and the receipt PDF of a purchase show for
+    /// this product. `null` shows that the product has no note.
+    /// </summary>
+    public string? ReceiptNote
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("receipt_note");
+        }
+        init { this._rawData.Set("receipt_note", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -367,6 +381,7 @@ public sealed record class Product : JsonModel
         _ = this.Name;
         this.PricingMode?.Validate();
         _ = this.ProductCollectionID;
+        _ = this.ReceiptNote;
     }
 
     [Obsolete("Required properties are deprecated: license_key_enabled")]
