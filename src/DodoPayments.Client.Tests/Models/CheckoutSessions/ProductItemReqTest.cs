@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.CheckoutSessions;
-using DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.CheckoutSessions;
 
@@ -15,7 +14,16 @@ public class ProductItemReqTest : TestBase
         {
             ProductID = "product_id",
             Quantity = 0,
-            Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            Addons =
+            [
+                new()
+                {
+                    AddonID = "addon_id",
+                    Quantity = 0,
+                    MaxQuantity = 1,
+                    MinQuantity = 0,
+                },
+            ],
             Amount = 0,
             CreditEntitlements =
             [
@@ -29,7 +37,16 @@ public class ProductItemReqTest : TestBase
 
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
-        List<AttachAddon> expectedAddons = [new() { AddonID = "addon_id", Quantity = 0 }];
+        List<CheckoutAddon> expectedAddons =
+        [
+            new()
+            {
+                AddonID = "addon_id",
+                Quantity = 0,
+                MaxQuantity = 1,
+                MinQuantity = 0,
+            },
+        ];
         int expectedAmount = 0;
         List<CreditEntitlement> expectedCreditEntitlements =
         [
@@ -64,7 +81,16 @@ public class ProductItemReqTest : TestBase
         {
             ProductID = "product_id",
             Quantity = 0,
-            Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            Addons =
+            [
+                new()
+                {
+                    AddonID = "addon_id",
+                    Quantity = 0,
+                    MaxQuantity = 1,
+                    MinQuantity = 0,
+                },
+            ],
             Amount = 0,
             CreditEntitlements =
             [
@@ -92,7 +118,16 @@ public class ProductItemReqTest : TestBase
         {
             ProductID = "product_id",
             Quantity = 0,
-            Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            Addons =
+            [
+                new()
+                {
+                    AddonID = "addon_id",
+                    Quantity = 0,
+                    MaxQuantity = 1,
+                    MinQuantity = 0,
+                },
+            ],
             Amount = 0,
             CreditEntitlements =
             [
@@ -113,7 +148,16 @@ public class ProductItemReqTest : TestBase
 
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
-        List<AttachAddon> expectedAddons = [new() { AddonID = "addon_id", Quantity = 0 }];
+        List<CheckoutAddon> expectedAddons =
+        [
+            new()
+            {
+                AddonID = "addon_id",
+                Quantity = 0,
+                MaxQuantity = 1,
+                MinQuantity = 0,
+            },
+        ];
         int expectedAmount = 0;
         List<CreditEntitlement> expectedCreditEntitlements =
         [
@@ -148,7 +192,16 @@ public class ProductItemReqTest : TestBase
         {
             ProductID = "product_id",
             Quantity = 0,
-            Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            Addons =
+            [
+                new()
+                {
+                    AddonID = "addon_id",
+                    Quantity = 0,
+                    MaxQuantity = 1,
+                    MinQuantity = 0,
+                },
+            ],
             Amount = 0,
             CreditEntitlements =
             [
@@ -228,7 +281,16 @@ public class ProductItemReqTest : TestBase
         {
             ProductID = "product_id",
             Quantity = 0,
-            Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            Addons =
+            [
+                new()
+                {
+                    AddonID = "addon_id",
+                    Quantity = 0,
+                    MaxQuantity = 1,
+                    MinQuantity = 0,
+                },
+            ],
             Amount = 0,
             CreditEntitlements =
             [

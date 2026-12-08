@@ -305,7 +305,7 @@ public sealed record class CheckoutSessionRequest : JsonModel
     /// If true, only zipcode is required when confirm is true; other address fields
     /// remain optional
     ///
-    /// <para>Default is true when `feature_flags.single_page` is true. Otherwise,
+    /// <para>Default is true when the session uses the single-page flow. Otherwise,
     /// default is false.</para>
     /// </summary>
     public bool? MinimalAddress

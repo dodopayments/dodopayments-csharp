@@ -20,7 +20,16 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -32,6 +41,7 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                     ],
                 },
             ],
+            Locale = "locale",
             AllowedPaymentMethodTypes = [Payments::PaymentMethodTypes.Ach],
             BillingAddress = new()
             {
@@ -60,8 +70,11 @@ public class CheckoutSessionPreviewParamsTest : TestBase
             CustomerBusinessName = "customer_business_name",
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -136,6 +149,7 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             Force3ds = true,
@@ -168,7 +182,16 @@ public class CheckoutSessionPreviewParamsTest : TestBase
             {
                 ProductID = "product_id",
                 Quantity = 0,
-                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                Addons =
+                [
+                    new()
+                    {
+                        AddonID = "addon_id",
+                        Quantity = 0,
+                        MaxQuantity = 1,
+                        MinQuantity = 0,
+                    },
+                ],
                 Amount = 0,
                 CreditEntitlements =
                 [
@@ -180,6 +203,7 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 ],
             },
         ];
+        string expectedLocale = "locale";
         List<ApiEnum<string, Payments::PaymentMethodTypes>> expectedAllowedPaymentMethodTypes =
         [
             Payments::PaymentMethodTypes.Ach,
@@ -213,8 +237,11 @@ public class CheckoutSessionPreviewParamsTest : TestBase
         string expectedCustomerBusinessName = "customer_business_name";
         CheckoutSessionCustomization expectedCustomization = new()
         {
+            CheckoutVariant = CheckoutVariant.Standard,
             ForceLanguage = "force_language",
             PaymentMethodLayout = PaymentMethodLayout.Accordion,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
             Theme = Theme.Dark,
@@ -289,6 +316,7 @@ public class CheckoutSessionPreviewParamsTest : TestBase
             RequireCardholderName = true,
             RequirePhoneNumber = true,
             RequireTaxID = true,
+            RequireTermsAcceptance = true,
             SinglePage = true,
         };
         bool expectedForce3ds = true;
@@ -319,6 +347,7 @@ public class CheckoutSessionPreviewParamsTest : TestBase
         {
             Assert.Equal(expectedProductCart[i], parameters.ProductCart[i]);
         }
+        Assert.Equal(expectedLocale, parameters.Locale);
         Assert.NotNull(parameters.AllowedPaymentMethodTypes);
         Assert.Equal(
             expectedAllowedPaymentMethodTypes.Count,
@@ -383,7 +412,16 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -444,6 +482,8 @@ public class CheckoutSessionPreviewParamsTest : TestBase
             TaxID = "tax_id",
         };
 
+        Assert.Null(parameters.Locale);
+        Assert.False(parameters.RawQueryData.ContainsKey("locale"));
         Assert.Null(parameters.Confirm);
         Assert.False(parameters.RawBodyData.ContainsKey("confirm"));
         Assert.Null(parameters.Customization);
@@ -467,7 +507,16 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -528,6 +577,7 @@ public class CheckoutSessionPreviewParamsTest : TestBase
             TaxID = "tax_id",
 
             // Null should be interpreted as omitted for these properties
+            Locale = null,
             Confirm = null,
             Customization = null,
             FeatureFlags = null,
@@ -535,6 +585,8 @@ public class CheckoutSessionPreviewParamsTest : TestBase
             ShowSavedPaymentMethods = null,
         };
 
+        Assert.Null(parameters.Locale);
+        Assert.False(parameters.RawQueryData.ContainsKey("locale"));
         Assert.Null(parameters.Confirm);
         Assert.False(parameters.RawBodyData.ContainsKey("confirm"));
         Assert.Null(parameters.Customization);
@@ -558,7 +610,16 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -570,11 +631,15 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                     ],
                 },
             ],
+            Locale = "locale",
             Confirm = true,
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -647,6 +712,7 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             ShortLink = true,
@@ -702,7 +768,16 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -714,11 +789,15 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                     ],
                 },
             ],
+            Locale = "locale",
             Confirm = true,
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -791,6 +870,7 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             ShortLink = true,
@@ -865,7 +945,16 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -877,12 +966,16 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                     ],
                 },
             ],
+            Locale = "locale",
         };
 
         var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
 
         Assert.True(
-            TestBase.UrisEqual(new Uri("https://live.dodopayments.com/checkouts/preview"), url)
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/checkouts/preview?locale=locale"),
+                url
+            )
         );
     }
 
@@ -897,7 +990,16 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -909,6 +1011,7 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                     ],
                 },
             ],
+            Locale = "locale",
             AllowedPaymentMethodTypes = [Payments::PaymentMethodTypes.Ach],
             BillingAddress = new()
             {
@@ -937,8 +1040,11 @@ public class CheckoutSessionPreviewParamsTest : TestBase
             CustomerBusinessName = "customer_business_name",
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -1013,6 +1119,7 @@ public class CheckoutSessionPreviewParamsTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             Force3ds = true,

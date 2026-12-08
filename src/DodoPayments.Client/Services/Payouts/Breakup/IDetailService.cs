@@ -30,7 +30,11 @@ public interface IDetailService
     /// Returns paginated individual balance ledger entries for a payout. Each entry is
     /// converted into the payout's currency at the rate the payout settled at. Supports
     /// pagination via `page_size` (default 10, max 100) and `page_number` (default 0)
-    /// query parameters.
+    /// query parameters. A settlement batch payout shows a row in the payout currency
+    /// at its native amount, and a row in a different currency at the mid-market rate
+    /// of the payout's conversion. The `currency_conversion` line holds only the
+    /// conversion fee. `unattributed` is the payout amount less the sum of its rows in
+    /// the payout currency.
     /// </summary>
     Task<DetailListPage> List(
         DetailListParams parameters,
@@ -48,7 +52,10 @@ public interface IDetailService
     /// Downloads the complete payout breakup as a CSV file. Each row represents a
     /// balance ledger entry with columns: Ledger ID, Event Type, Original Amount,
     /// Original Currency, Reference Object ID, Description, Created At, USD Equivalent
-    /// Amount, and Payout Currency Amount.
+    /// Amount, and Payout Currency Amount. A settlement batch payout shows a row in the
+    /// payout currency at its native amount, and a row in a different currency at the
+    /// mid-market rate of the payout's conversion. The `currency_conversion` line holds
+    /// only the conversion fee.
     /// </summary>
     Task DownloadCsv(
         DetailDownloadCsvParams parameters,
@@ -59,6 +66,25 @@ public interface IDetailService
     Task DownloadCsv(
         string payoutID,
         DetailDownloadCsvParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Downloads the complete payout breakup as an XLSX workbook. The workbook has the
+    /// same 9 columns and rows as the CSV download. A null value is an empty cell. A
+    /// breakup over 100000 rows is refused with a 422.
+    ///
+    /// <para>It's the caller's responsibility to dispose the returned response.</para>
+    /// </summary>
+    Task<HttpResponse> DownloadXlsx(
+        DetailDownloadXlsxParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="DownloadXlsx(DetailDownloadXlsxParams, CancellationToken)"/>
+    Task<HttpResponse> DownloadXlsx(
+        string payoutID,
+        DetailDownloadXlsxParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }
@@ -105,6 +131,22 @@ public interface IDetailServiceWithRawResponse
     Task<HttpResponse> DownloadCsv(
         string payoutID,
         DetailDownloadCsvParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>get /payouts/{payout_id}/breakup/details/xlsx</c>, but is otherwise the
+    /// same as <see cref="IDetailService.DownloadXlsx(DetailDownloadXlsxParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse> DownloadXlsx(
+        DetailDownloadXlsxParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="DownloadXlsx(DetailDownloadXlsxParams, CancellationToken)"/>
+    Task<HttpResponse> DownloadXlsx(
+        string payoutID,
+        DetailDownloadXlsxParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }

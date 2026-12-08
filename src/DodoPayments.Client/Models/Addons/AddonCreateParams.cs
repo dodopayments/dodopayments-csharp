@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
@@ -50,19 +51,6 @@ public record class AddonCreateParams : ParamsBase
     }
 
     /// <summary>
-    /// Amount of the addon
-    /// </summary>
-    public required int Price
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullStruct<int>("price");
-        }
-        init { this._rawBodyData.Set("price", value); }
-    }
-
-    /// <summary>
     /// Tax category applied to this Addon
     /// </summary>
     public required ApiEnum<string, TaxCategory> TaxCategory
@@ -86,6 +74,103 @@ public record class AddonCreateParams : ParamsBase
             return this._rawBodyData.GetNullableClass<string>("description");
         }
         init { this._rawBodyData.Set("description", value); }
+    }
+
+    /// <summary>
+    /// The maximum quantity of the addon for each unit of the product. It must be
+    /// equal to or more than `min_quantity`, and 1 or more. Omit it for no limit.
+    /// </summary>
+    public int? MaxQuantity
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<int>("max_quantity");
+        }
+        init { this._rawBodyData.Set("max_quantity", value); }
+    }
+
+    /// <summary>
+    /// The minimum quantity of the addon for each unit of the product. A value of
+    /// 1 or more makes the addon required. The default is 0.
+    /// </summary>
+    public int? MinQuantity
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<int>("min_quantity");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawBodyData.Set("min_quantity", value);
+        }
+    }
+
+    /// <summary>
+    /// The unit price of a flat addon. It is necessary for the flat pricing model.
+    /// For the volume and graduated pricing models, the server stores the first tier price.
+    /// </summary>
+    public int? Price
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<int>("price");
+        }
+        init { this._rawBodyData.Set("price", value); }
+    }
+
+    /// <summary>
+    /// The tiers of a volume or a graduated addon: 2 to 20 tiers. The first tier
+    /// starts at 1. Each next tier starts at the max of the previous tier plus 1.
+    /// Only the last tier has a null max. A volume tier needs a unit_price of 1
+    /// or more. A graduated tier can have a unit_price of 0, but not all tiers.
+    /// </summary>
+    public IReadOnlyList<AddonPriceTier>? PriceTiers
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<AddonPriceTier>>(
+                "price_tiers"
+            );
+        }
+        init
+        {
+            this._rawBodyData.Set<ImmutableArray<AddonPriceTier>?>(
+                "price_tiers",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// The pricing model of the addon. The default is `flat`.
+    /// </summary>
+    public ApiEnum<string, AddonPricingModel>? PricingModel
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, AddonPricingModel>>(
+                "pricing_model"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawBodyData.Set("pricing_model", value);
+        }
     }
 
     public AddonCreateParams() { }

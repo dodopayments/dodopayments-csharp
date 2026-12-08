@@ -138,6 +138,20 @@ public sealed record class DisputeListResponse : JsonModel
     }
 
     /// <summary>
+    /// The time by which the merchant must respond to the dispute, in UTC. An open
+    /// dispute that has no response by this time is accepted.
+    /// </summary>
+    public required DateTimeOffset RespondBy
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("respond_by");
+        }
+        init { this._rawData.Set("respond_by", value); }
+    }
+
+    /// <summary>
     /// Whether the dispute was resolved by Rapid Dispute Resolution
     /// </summary>
     public bool? IsResolvedByRdr
@@ -162,6 +176,7 @@ public sealed record class DisputeListResponse : JsonModel
         this.DisputeStatus.Validate();
         _ = this.PaymentID;
         this.PaymentProvider.Validate();
+        _ = this.RespondBy;
         _ = this.IsResolvedByRdr;
     }
 
