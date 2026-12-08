@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.Misc;
@@ -14,22 +15,115 @@ public class AddonCreateParamsTest : TestBase
         {
             Currency = Currency.Aed,
             Name = "name",
-            Price = 0,
             TaxCategory = TaxCategory.DigitalProducts,
             Description = "description",
+            MaxQuantity = 0,
+            MinQuantity = 0,
+            Price = 0,
+            PriceTiers =
+            [
+                new()
+                {
+                    Min = 0,
+                    UnitPrice = 0,
+                    Max = 0,
+                },
+            ],
+            PricingModel = AddonPricingModel.Flat,
         };
 
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         string expectedName = "name";
-        int expectedPrice = 0;
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
         string expectedDescription = "description";
+        int expectedMaxQuantity = 0;
+        int expectedMinQuantity = 0;
+        int expectedPrice = 0;
+        List<AddonPriceTier> expectedPriceTiers =
+        [
+            new()
+            {
+                Min = 0,
+                UnitPrice = 0,
+                Max = 0,
+            },
+        ];
+        ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
 
         Assert.Equal(expectedCurrency, parameters.Currency);
         Assert.Equal(expectedName, parameters.Name);
-        Assert.Equal(expectedPrice, parameters.Price);
         Assert.Equal(expectedTaxCategory, parameters.TaxCategory);
         Assert.Equal(expectedDescription, parameters.Description);
+        Assert.Equal(expectedMaxQuantity, parameters.MaxQuantity);
+        Assert.Equal(expectedMinQuantity, parameters.MinQuantity);
+        Assert.Equal(expectedPrice, parameters.Price);
+        Assert.NotNull(parameters.PriceTiers);
+        Assert.Equal(expectedPriceTiers.Count, parameters.PriceTiers.Count);
+        for (int i = 0; i < expectedPriceTiers.Count; i++)
+        {
+            Assert.Equal(expectedPriceTiers[i], parameters.PriceTiers[i]);
+        }
+        Assert.Equal(expectedPricingModel, parameters.PricingModel);
+    }
+
+    [Fact]
+    public void OptionalNonNullableParamsUnsetAreNotSet_Works()
+    {
+        var parameters = new AddonCreateParams
+        {
+            Currency = Currency.Aed,
+            Name = "name",
+            TaxCategory = TaxCategory.DigitalProducts,
+            Description = "description",
+            MaxQuantity = 0,
+            Price = 0,
+            PriceTiers =
+            [
+                new()
+                {
+                    Min = 0,
+                    UnitPrice = 0,
+                    Max = 0,
+                },
+            ],
+        };
+
+        Assert.Null(parameters.MinQuantity);
+        Assert.False(parameters.RawBodyData.ContainsKey("min_quantity"));
+        Assert.Null(parameters.PricingModel);
+        Assert.False(parameters.RawBodyData.ContainsKey("pricing_model"));
+    }
+
+    [Fact]
+    public void OptionalNonNullableParamsSetToNullAreNotSet_Works()
+    {
+        var parameters = new AddonCreateParams
+        {
+            Currency = Currency.Aed,
+            Name = "name",
+            TaxCategory = TaxCategory.DigitalProducts,
+            Description = "description",
+            MaxQuantity = 0,
+            Price = 0,
+            PriceTiers =
+            [
+                new()
+                {
+                    Min = 0,
+                    UnitPrice = 0,
+                    Max = 0,
+                },
+            ],
+
+            // Null should be interpreted as omitted for these properties
+            MinQuantity = null,
+            PricingModel = null,
+        };
+
+        Assert.Null(parameters.MinQuantity);
+        Assert.False(parameters.RawBodyData.ContainsKey("min_quantity"));
+        Assert.Null(parameters.PricingModel);
+        Assert.False(parameters.RawBodyData.ContainsKey("pricing_model"));
     }
 
     [Fact]
@@ -39,12 +133,19 @@ public class AddonCreateParamsTest : TestBase
         {
             Currency = Currency.Aed,
             Name = "name",
-            Price = 0,
             TaxCategory = TaxCategory.DigitalProducts,
+            MinQuantity = 0,
+            PricingModel = AddonPricingModel.Flat,
         };
 
         Assert.Null(parameters.Description);
         Assert.False(parameters.RawBodyData.ContainsKey("description"));
+        Assert.Null(parameters.MaxQuantity);
+        Assert.False(parameters.RawBodyData.ContainsKey("max_quantity"));
+        Assert.Null(parameters.Price);
+        Assert.False(parameters.RawBodyData.ContainsKey("price"));
+        Assert.Null(parameters.PriceTiers);
+        Assert.False(parameters.RawBodyData.ContainsKey("price_tiers"));
     }
 
     [Fact]
@@ -54,14 +155,24 @@ public class AddonCreateParamsTest : TestBase
         {
             Currency = Currency.Aed,
             Name = "name",
-            Price = 0,
             TaxCategory = TaxCategory.DigitalProducts,
+            MinQuantity = 0,
+            PricingModel = AddonPricingModel.Flat,
 
             Description = null,
+            MaxQuantity = null,
+            Price = null,
+            PriceTiers = null,
         };
 
         Assert.Null(parameters.Description);
         Assert.True(parameters.RawBodyData.ContainsKey("description"));
+        Assert.Null(parameters.MaxQuantity);
+        Assert.True(parameters.RawBodyData.ContainsKey("max_quantity"));
+        Assert.Null(parameters.Price);
+        Assert.True(parameters.RawBodyData.ContainsKey("price"));
+        Assert.Null(parameters.PriceTiers);
+        Assert.True(parameters.RawBodyData.ContainsKey("price_tiers"));
     }
 
     [Fact]
@@ -71,7 +182,6 @@ public class AddonCreateParamsTest : TestBase
         {
             Currency = Currency.Aed,
             Name = "name",
-            Price = 0,
             TaxCategory = TaxCategory.DigitalProducts,
         };
 
@@ -87,9 +197,21 @@ public class AddonCreateParamsTest : TestBase
         {
             Currency = Currency.Aed,
             Name = "name",
-            Price = 0,
             TaxCategory = TaxCategory.DigitalProducts,
             Description = "description",
+            MaxQuantity = 0,
+            MinQuantity = 0,
+            Price = 0,
+            PriceTiers =
+            [
+                new()
+                {
+                    Min = 0,
+                    UnitPrice = 0,
+                    Max = 0,
+                },
+            ],
+            PricingModel = AddonPricingModel.Flat,
         };
 
         AddonCreateParams copied = new(parameters);

@@ -68,6 +68,7 @@ public class ProductCreateParamsTest : TestBase
             LicenseKeyEnabled = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PricingMode = PricingMode.ByCurrency,
+            ReceiptNote = "receipt_note",
         };
 
         string expectedName = "name";
@@ -125,6 +126,7 @@ public class ProductCreateParamsTest : TestBase
         bool expectedLicenseKeyEnabled = true;
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         ApiEnum<string, PricingMode> expectedPricingMode = PricingMode.ByCurrency;
+        string expectedReceiptNote = "receipt_note";
 
         Assert.Equal(expectedName, parameters.Name);
         Assert.Equal(expectedPrice, parameters.Price);
@@ -163,6 +165,7 @@ public class ProductCreateParamsTest : TestBase
             Assert.Equal(value, parameters.Metadata[item.Key]);
         }
         Assert.Equal(expectedPricingMode, parameters.PricingMode);
+        Assert.Equal(expectedReceiptNote, parameters.ReceiptNote);
     }
 
     [Fact]
@@ -220,6 +223,7 @@ public class ProductCreateParamsTest : TestBase
             LicenseKeyDuration = new() { Count = 0, Interval = TimeInterval.Day },
             LicenseKeyEnabled = true,
             PricingMode = PricingMode.ByCurrency,
+            ReceiptNote = "receipt_note",
         };
 
         Assert.Null(parameters.Metadata);
@@ -281,6 +285,7 @@ public class ProductCreateParamsTest : TestBase
             LicenseKeyDuration = new() { Count = 0, Interval = TimeInterval.Day },
             LicenseKeyEnabled = true,
             PricingMode = PricingMode.ByCurrency,
+            ReceiptNote = "receipt_note",
 
             // Null should be interpreted as omitted for these properties
             Metadata = null,
@@ -333,6 +338,8 @@ public class ProductCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("license_key_enabled"));
         Assert.Null(parameters.PricingMode);
         Assert.False(parameters.RawBodyData.ContainsKey("pricing_mode"));
+        Assert.Null(parameters.ReceiptNote);
+        Assert.False(parameters.RawBodyData.ContainsKey("receipt_note"));
     }
 
     [Fact]
@@ -366,6 +373,7 @@ public class ProductCreateParamsTest : TestBase
             LicenseKeyDuration = null,
             LicenseKeyEnabled = null,
             PricingMode = null,
+            ReceiptNote = null,
         };
 
         Assert.Null(parameters.Addons);
@@ -390,6 +398,8 @@ public class ProductCreateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("license_key_enabled"));
         Assert.Null(parameters.PricingMode);
         Assert.True(parameters.RawBodyData.ContainsKey("pricing_mode"));
+        Assert.Null(parameters.ReceiptNote);
+        Assert.True(parameters.RawBodyData.ContainsKey("receipt_note"));
     }
 
     [Fact]
@@ -473,6 +483,7 @@ public class ProductCreateParamsTest : TestBase
             LicenseKeyEnabled = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PricingMode = PricingMode.ByCurrency,
+            ReceiptNote = "receipt_note",
         };
 
         ProductCreateParams copied = new(parameters);

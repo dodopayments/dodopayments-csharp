@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
 using System.Text;
@@ -66,6 +67,36 @@ public record class AddonUpdateParams : ParamsBase
     }
 
     /// <summary>
+    /// The maximum quantity of the addon for each unit of the product. Pass `null`
+    /// to remove the limit, omit to keep it unchanged. Current subscriptions do
+    /// not change.
+    /// </summary>
+    public int? MaxQuantity
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<int>("max_quantity");
+        }
+        init { this._rawBodyData.Set("max_quantity", value); }
+    }
+
+    /// <summary>
+    /// The minimum quantity of the addon for each unit of the product. A value of
+    /// 1 or more makes the addon required. Omit it to keep the current value. Current
+    /// subscriptions do not change.
+    /// </summary>
+    public int? MinQuantity
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<int>("min_quantity");
+        }
+        init { this._rawBodyData.Set("min_quantity", value); }
+    }
+
+    /// <summary>
     /// Name of the Addon, optional and must be at most 100 characters.
     /// </summary>
     public string? Name
@@ -79,7 +110,8 @@ public record class AddonUpdateParams : ParamsBase
     }
 
     /// <summary>
-    /// Amount of the addon
+    /// The unit price of a flat addon. For the volume and graduated pricing models,
+    /// the server stores the first tier price.
     /// </summary>
     public int? Price
     {
@@ -89,6 +121,44 @@ public record class AddonUpdateParams : ParamsBase
             return this._rawBodyData.GetNullableStruct<int>("price");
         }
         init { this._rawBodyData.Set("price", value); }
+    }
+
+    /// <summary>
+    /// The tiers of a volume or a graduated addon. Omit them to keep the current
+    /// tiers. A change to the flat pricing model removes the tiers.
+    /// </summary>
+    public IReadOnlyList<AddonPriceTier>? PriceTiers
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<ImmutableArray<AddonPriceTier>>(
+                "price_tiers"
+            );
+        }
+        init
+        {
+            this._rawBodyData.Set<ImmutableArray<AddonPriceTier>?>(
+                "price_tiers",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// The pricing model of the addon. Omit it to keep the current model. A change
+    /// applies to new carts and later changes, not to renewals.
+    /// </summary>
+    public ApiEnum<string, AddonPricingModel>? PricingModel
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, AddonPricingModel>>(
+                "pricing_model"
+            );
+        }
+        init { this._rawBodyData.Set("pricing_model", value); }
     }
 
     /// <summary>
