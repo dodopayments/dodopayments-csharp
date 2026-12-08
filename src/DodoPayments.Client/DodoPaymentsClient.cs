@@ -248,6 +248,18 @@ public sealed class DodoPaymentsClient : IDodoPaymentsClient
         get { return _appInstallation.Value; }
     }
 
+    readonly Lazy<IAuditLogService> _auditLogs;
+    public IAuditLogService AuditLogs
+    {
+        get { return _auditLogs.Value; }
+    }
+
+    readonly Lazy<ISecurityHistoryService> _securityHistory;
+    public ISecurityHistoryService SecurityHistory
+    {
+        get { return _securityHistory.Value; }
+    }
+
     /// <inheritdoc/>
     public Task RevokeWorkloadIdentityToken(CancellationToken cancellationToken = default)
     {
@@ -290,6 +302,8 @@ public sealed class DodoPaymentsClient : IDodoPaymentsClient
         _productCollections = new(() => new ProductCollectionService(this));
         _moderation = new(() => new ModerationService(this));
         _appInstallation = new(() => new AppInstallationService(this));
+        _auditLogs = new(() => new AuditLogService(this));
+        _securityHistory = new(() => new SecurityHistoryService(this));
     }
 
     public DodoPaymentsClient(ClientOptions options)
@@ -541,6 +555,18 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
     public IAppInstallationServiceWithRawResponse AppInstallation
     {
         get { return _appInstallation.Value; }
+    }
+
+    readonly Lazy<IAuditLogServiceWithRawResponse> _auditLogs;
+    public IAuditLogServiceWithRawResponse AuditLogs
+    {
+        get { return _auditLogs.Value; }
+    }
+
+    readonly Lazy<ISecurityHistoryServiceWithRawResponse> _securityHistory;
+    public ISecurityHistoryServiceWithRawResponse SecurityHistory
+    {
+        get { return _securityHistory.Value; }
     }
 
     /// <inheritdoc/>
@@ -857,6 +883,8 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         _productCollections = new(() => new ProductCollectionServiceWithRawResponse(this));
         _moderation = new(() => new ModerationServiceWithRawResponse(this));
         _appInstallation = new(() => new AppInstallationServiceWithRawResponse(this));
+        _auditLogs = new(() => new AuditLogServiceWithRawResponse(this));
+        _securityHistory = new(() => new SecurityHistoryServiceWithRawResponse(this));
     }
 
     public DodoPaymentsClientWithRawResponse(ClientOptions options)

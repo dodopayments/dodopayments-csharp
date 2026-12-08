@@ -20,7 +20,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -60,8 +69,11 @@ public class CheckoutSessionRequestTest : TestBase
             CustomerBusinessName = "customer_business_name",
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -136,6 +148,7 @@ public class CheckoutSessionRequestTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             Force3ds = true,
@@ -168,7 +181,16 @@ public class CheckoutSessionRequestTest : TestBase
             {
                 ProductID = "product_id",
                 Quantity = 0,
-                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                Addons =
+                [
+                    new()
+                    {
+                        AddonID = "addon_id",
+                        Quantity = 0,
+                        MaxQuantity = 1,
+                        MinQuantity = 0,
+                    },
+                ],
                 Amount = 0,
                 CreditEntitlements =
                 [
@@ -213,8 +235,11 @@ public class CheckoutSessionRequestTest : TestBase
         string expectedCustomerBusinessName = "customer_business_name";
         CheckoutSessionCustomization expectedCustomization = new()
         {
+            CheckoutVariant = CheckoutVariant.Standard,
             ForceLanguage = "force_language",
             PaymentMethodLayout = PaymentMethodLayout.Accordion,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
             Theme = Theme.Dark,
@@ -289,6 +314,7 @@ public class CheckoutSessionRequestTest : TestBase
             RequireCardholderName = true,
             RequirePhoneNumber = true,
             RequireTaxID = true,
+            RequireTermsAcceptance = true,
             SinglePage = true,
         };
         bool expectedForce3ds = true;
@@ -380,7 +406,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -420,8 +455,11 @@ public class CheckoutSessionRequestTest : TestBase
             CustomerBusinessName = "customer_business_name",
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -496,6 +534,7 @@ public class CheckoutSessionRequestTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             Force3ds = true,
@@ -542,7 +581,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -582,8 +630,11 @@ public class CheckoutSessionRequestTest : TestBase
             CustomerBusinessName = "customer_business_name",
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -658,6 +709,7 @@ public class CheckoutSessionRequestTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             Force3ds = true,
@@ -697,7 +749,16 @@ public class CheckoutSessionRequestTest : TestBase
             {
                 ProductID = "product_id",
                 Quantity = 0,
-                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                Addons =
+                [
+                    new()
+                    {
+                        AddonID = "addon_id",
+                        Quantity = 0,
+                        MaxQuantity = 1,
+                        MinQuantity = 0,
+                    },
+                ],
                 Amount = 0,
                 CreditEntitlements =
                 [
@@ -742,8 +803,11 @@ public class CheckoutSessionRequestTest : TestBase
         string expectedCustomerBusinessName = "customer_business_name";
         CheckoutSessionCustomization expectedCustomization = new()
         {
+            CheckoutVariant = CheckoutVariant.Standard,
             ForceLanguage = "force_language",
             PaymentMethodLayout = PaymentMethodLayout.Accordion,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
             Theme = Theme.Dark,
@@ -818,6 +882,7 @@ public class CheckoutSessionRequestTest : TestBase
             RequireCardholderName = true,
             RequirePhoneNumber = true,
             RequireTaxID = true,
+            RequireTermsAcceptance = true,
             SinglePage = true,
         };
         bool expectedForce3ds = true;
@@ -912,7 +977,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -952,8 +1026,11 @@ public class CheckoutSessionRequestTest : TestBase
             CustomerBusinessName = "customer_business_name",
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -1028,6 +1105,7 @@ public class CheckoutSessionRequestTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             Force3ds = true,
@@ -1068,7 +1146,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -1152,7 +1239,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -1227,7 +1323,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -1318,7 +1423,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -1400,7 +1514,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -1415,8 +1538,11 @@ public class CheckoutSessionRequestTest : TestBase
             Confirm = true,
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -1489,6 +1615,7 @@ public class CheckoutSessionRequestTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             ShortLink = true,
@@ -1544,7 +1671,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -1559,8 +1695,11 @@ public class CheckoutSessionRequestTest : TestBase
             Confirm = true,
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -1633,6 +1772,7 @@ public class CheckoutSessionRequestTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             ShortLink = true,
@@ -1653,7 +1793,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -1668,8 +1817,11 @@ public class CheckoutSessionRequestTest : TestBase
             Confirm = true,
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -1742,6 +1894,7 @@ public class CheckoutSessionRequestTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             ShortLink = true,
@@ -1816,7 +1969,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -1831,8 +1993,11 @@ public class CheckoutSessionRequestTest : TestBase
             Confirm = true,
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -1905,6 +2070,7 @@ public class CheckoutSessionRequestTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             ShortLink = true,
@@ -1944,7 +2110,16 @@ public class CheckoutSessionRequestTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
-                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Quantity = 0,
+                            MaxQuantity = 1,
+                            MinQuantity = 0,
+                        },
+                    ],
                     Amount = 0,
                     CreditEntitlements =
                     [
@@ -1984,8 +2159,11 @@ public class CheckoutSessionRequestTest : TestBase
             CustomerBusinessName = "customer_business_name",
             Customization = new()
             {
+                CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
+                ShowInlineDiscountInput = true,
+                ShowNonExpressPaymentMethods = true,
                 ShowOnDemandTag = true,
                 ShowOrderDetails = true,
                 Theme = Theme.Dark,
@@ -2060,6 +2238,7 @@ public class CheckoutSessionRequestTest : TestBase
                 RequireCardholderName = true,
                 RequirePhoneNumber = true,
                 RequireTaxID = true,
+                RequireTermsAcceptance = true,
                 SinglePage = true,
             },
             Force3ds = true,

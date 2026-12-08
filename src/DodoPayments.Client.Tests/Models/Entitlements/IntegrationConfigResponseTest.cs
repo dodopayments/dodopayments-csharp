@@ -88,6 +88,7 @@ public class IntegrationConfigResponseTest : TestBase
                         ExpiresIn = 0,
                         FileID = "file_id",
                         Filename = "filename",
+                        Source = Source.Legacy,
                         ContentType = "content_type",
                         FileSize = 0,
                     },
@@ -234,6 +235,7 @@ public class IntegrationConfigResponseTest : TestBase
                         ExpiresIn = 0,
                         FileID = "file_id",
                         Filename = "filename",
+                        Source = Source.Legacy,
                         ContentType = "content_type",
                         FileSize = 0,
                     },
@@ -869,6 +871,7 @@ public class IntegrationConfigResponseDigitalFilesConfigTest : TestBase
                         ExpiresIn = 0,
                         FileID = "file_id",
                         Filename = "filename",
+                        Source = Source.Legacy,
                         ContentType = "content_type",
                         FileSize = 0,
                     },
@@ -888,6 +891,7 @@ public class IntegrationConfigResponseDigitalFilesConfigTest : TestBase
                     ExpiresIn = 0,
                     FileID = "file_id",
                     Filename = "filename",
+                    Source = Source.Legacy,
                     ContentType = "content_type",
                     FileSize = 0,
                 },
@@ -914,6 +918,7 @@ public class IntegrationConfigResponseDigitalFilesConfigTest : TestBase
                         ExpiresIn = 0,
                         FileID = "file_id",
                         Filename = "filename",
+                        Source = Source.Legacy,
                         ContentType = "content_type",
                         FileSize = 0,
                     },
@@ -947,6 +952,7 @@ public class IntegrationConfigResponseDigitalFilesConfigTest : TestBase
                         ExpiresIn = 0,
                         FileID = "file_id",
                         Filename = "filename",
+                        Source = Source.Legacy,
                         ContentType = "content_type",
                         FileSize = 0,
                     },
@@ -973,6 +979,7 @@ public class IntegrationConfigResponseDigitalFilesConfigTest : TestBase
                     ExpiresIn = 0,
                     FileID = "file_id",
                     Filename = "filename",
+                    Source = Source.Legacy,
                     ContentType = "content_type",
                     FileSize = 0,
                 },
@@ -999,6 +1006,7 @@ public class IntegrationConfigResponseDigitalFilesConfigTest : TestBase
                         ExpiresIn = 0,
                         FileID = "file_id",
                         Filename = "filename",
+                        Source = Source.Legacy,
                         ContentType = "content_type",
                         FileSize = 0,
                     },
@@ -1026,6 +1034,7 @@ public class IntegrationConfigResponseDigitalFilesConfigTest : TestBase
                         ExpiresIn = 0,
                         FileID = "file_id",
                         Filename = "filename",
+                        Source = Source.Legacy,
                         ContentType = "content_type",
                         FileSize = 0,
                     },
@@ -1056,6 +1065,7 @@ public class DigitalFilesTest : TestBase
                     ExpiresIn = 0,
                     FileID = "file_id",
                     Filename = "filename",
+                    Source = Source.Legacy,
                     ContentType = "content_type",
                     FileSize = 0,
                 },
@@ -1072,6 +1082,7 @@ public class DigitalFilesTest : TestBase
                 ExpiresIn = 0,
                 FileID = "file_id",
                 Filename = "filename",
+                Source = Source.Legacy,
                 ContentType = "content_type",
                 FileSize = 0,
             },
@@ -1101,6 +1112,7 @@ public class DigitalFilesTest : TestBase
                     ExpiresIn = 0,
                     FileID = "file_id",
                     Filename = "filename",
+                    Source = Source.Legacy,
                     ContentType = "content_type",
                     FileSize = 0,
                 },
@@ -1131,6 +1143,7 @@ public class DigitalFilesTest : TestBase
                     ExpiresIn = 0,
                     FileID = "file_id",
                     Filename = "filename",
+                    Source = Source.Legacy,
                     ContentType = "content_type",
                     FileSize = 0,
                 },
@@ -1154,6 +1167,7 @@ public class DigitalFilesTest : TestBase
                 ExpiresIn = 0,
                 FileID = "file_id",
                 Filename = "filename",
+                Source = Source.Legacy,
                 ContentType = "content_type",
                 FileSize = 0,
             },
@@ -1183,6 +1197,7 @@ public class DigitalFilesTest : TestBase
                     ExpiresIn = 0,
                     FileID = "file_id",
                     Filename = "filename",
+                    Source = Source.Legacy,
                     ContentType = "content_type",
                     FileSize = 0,
                 },
@@ -1207,6 +1222,7 @@ public class DigitalFilesTest : TestBase
                     ExpiresIn = 0,
                     FileID = "file_id",
                     Filename = "filename",
+                    Source = Source.Legacy,
                     ContentType = "content_type",
                     FileSize = 0,
                 },
@@ -1232,6 +1248,7 @@ public class DigitalFilesTest : TestBase
                     ExpiresIn = 0,
                     FileID = "file_id",
                     Filename = "filename",
+                    Source = Source.Legacy,
                     ContentType = "content_type",
                     FileSize = 0,
                 },
@@ -1254,6 +1271,7 @@ public class DigitalFilesTest : TestBase
                     ExpiresIn = 0,
                     FileID = "file_id",
                     Filename = "filename",
+                    Source = Source.Legacy,
                     ContentType = "content_type",
                     FileSize = 0,
                 },
@@ -1282,6 +1300,7 @@ public class DigitalFilesTest : TestBase
                     ExpiresIn = 0,
                     FileID = "file_id",
                     Filename = "filename",
+                    Source = Source.Legacy,
                     ContentType = "content_type",
                     FileSize = 0,
                 },
@@ -1307,6 +1326,7 @@ public class DigitalFilesTest : TestBase
                     ExpiresIn = 0,
                     FileID = "file_id",
                     Filename = "filename",
+                    Source = Source.Legacy,
                     ContentType = "content_type",
                     FileSize = 0,
                 },
@@ -1332,6 +1352,7 @@ public class FileTest : TestBase
             ExpiresIn = 0,
             FileID = "file_id",
             Filename = "filename",
+            Source = Source.Legacy,
             ContentType = "content_type",
             FileSize = 0,
         };
@@ -1340,6 +1361,7 @@ public class FileTest : TestBase
         long expectedExpiresIn = 0;
         string expectedFileID = "file_id";
         string expectedFilename = "filename";
+        ApiEnum<string, Source> expectedSource = Source.Legacy;
         string expectedContentType = "content_type";
         long expectedFileSize = 0;
 
@@ -1347,6 +1369,7 @@ public class FileTest : TestBase
         Assert.Equal(expectedExpiresIn, model.ExpiresIn);
         Assert.Equal(expectedFileID, model.FileID);
         Assert.Equal(expectedFilename, model.Filename);
+        Assert.Equal(expectedSource, model.Source);
         Assert.Equal(expectedContentType, model.ContentType);
         Assert.Equal(expectedFileSize, model.FileSize);
     }
@@ -1360,6 +1383,7 @@ public class FileTest : TestBase
             ExpiresIn = 0,
             FileID = "file_id",
             Filename = "filename",
+            Source = Source.Legacy,
             ContentType = "content_type",
             FileSize = 0,
         };
@@ -1379,6 +1403,7 @@ public class FileTest : TestBase
             ExpiresIn = 0,
             FileID = "file_id",
             Filename = "filename",
+            Source = Source.Legacy,
             ContentType = "content_type",
             FileSize = 0,
         };
@@ -1391,6 +1416,7 @@ public class FileTest : TestBase
         long expectedExpiresIn = 0;
         string expectedFileID = "file_id";
         string expectedFilename = "filename";
+        ApiEnum<string, Source> expectedSource = Source.Legacy;
         string expectedContentType = "content_type";
         long expectedFileSize = 0;
 
@@ -1398,6 +1424,7 @@ public class FileTest : TestBase
         Assert.Equal(expectedExpiresIn, deserialized.ExpiresIn);
         Assert.Equal(expectedFileID, deserialized.FileID);
         Assert.Equal(expectedFilename, deserialized.Filename);
+        Assert.Equal(expectedSource, deserialized.Source);
         Assert.Equal(expectedContentType, deserialized.ContentType);
         Assert.Equal(expectedFileSize, deserialized.FileSize);
     }
@@ -1411,6 +1438,7 @@ public class FileTest : TestBase
             ExpiresIn = 0,
             FileID = "file_id",
             Filename = "filename",
+            Source = Source.Legacy,
             ContentType = "content_type",
             FileSize = 0,
         };
@@ -1427,6 +1455,7 @@ public class FileTest : TestBase
             ExpiresIn = 0,
             FileID = "file_id",
             Filename = "filename",
+            Source = Source.Legacy,
         };
 
         Assert.Null(model.ContentType);
@@ -1444,6 +1473,7 @@ public class FileTest : TestBase
             ExpiresIn = 0,
             FileID = "file_id",
             Filename = "filename",
+            Source = Source.Legacy,
         };
 
         model.Validate();
@@ -1458,6 +1488,7 @@ public class FileTest : TestBase
             ExpiresIn = 0,
             FileID = "file_id",
             Filename = "filename",
+            Source = Source.Legacy,
 
             ContentType = null,
             FileSize = null,
@@ -1478,6 +1509,7 @@ public class FileTest : TestBase
             ExpiresIn = 0,
             FileID = "file_id",
             Filename = "filename",
+            Source = Source.Legacy,
 
             ContentType = null,
             FileSize = null,
@@ -1495,6 +1527,7 @@ public class FileTest : TestBase
             ExpiresIn = 0,
             FileID = "file_id",
             Filename = "filename",
+            Source = Source.Legacy,
             ContentType = "content_type",
             FileSize = 0,
         };
@@ -1502,6 +1535,64 @@ public class FileTest : TestBase
         File copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class SourceTest : TestBase
+{
+    [Theory]
+    [InlineData(Source.Legacy)]
+    [InlineData(Source.Digital)]
+    public void Validation_Works(Source rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, Source> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Source>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<DodoPaymentsInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(Source.Legacy)]
+    [InlineData(Source.Digital)]
+    public void SerializationRoundtrip_Works(Source rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, Source> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Source>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Source>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Source>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
     }
 }
 

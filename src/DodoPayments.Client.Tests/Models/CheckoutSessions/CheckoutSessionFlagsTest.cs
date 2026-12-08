@@ -30,6 +30,7 @@ public class CheckoutSessionFlagsTest : TestBase
             RequireCardholderName = true,
             RequirePhoneNumber = true,
             RequireTaxID = true,
+            RequireTermsAcceptance = true,
             SinglePage = true,
         };
 
@@ -52,6 +53,7 @@ public class CheckoutSessionFlagsTest : TestBase
         bool expectedRequireCardholderName = true;
         bool expectedRequirePhoneNumber = true;
         bool expectedRequireTaxID = true;
+        bool expectedRequireTermsAcceptance = true;
         bool expectedSinglePage = true;
 
         Assert.Equal(expectedAllowCurrencySelection, model.AllowCurrencySelection);
@@ -76,6 +78,7 @@ public class CheckoutSessionFlagsTest : TestBase
         Assert.Equal(expectedRequireCardholderName, model.RequireCardholderName);
         Assert.Equal(expectedRequirePhoneNumber, model.RequirePhoneNumber);
         Assert.Equal(expectedRequireTaxID, model.RequireTaxID);
+        Assert.Equal(expectedRequireTermsAcceptance, model.RequireTermsAcceptance);
         Assert.Equal(expectedSinglePage, model.SinglePage);
     }
 
@@ -103,6 +106,7 @@ public class CheckoutSessionFlagsTest : TestBase
             RequireCardholderName = true,
             RequirePhoneNumber = true,
             RequireTaxID = true,
+            RequireTermsAcceptance = true,
             SinglePage = true,
         };
 
@@ -139,6 +143,7 @@ public class CheckoutSessionFlagsTest : TestBase
             RequireCardholderName = true,
             RequirePhoneNumber = true,
             RequireTaxID = true,
+            RequireTermsAcceptance = true,
             SinglePage = true,
         };
 
@@ -168,6 +173,7 @@ public class CheckoutSessionFlagsTest : TestBase
         bool expectedRequireCardholderName = true;
         bool expectedRequirePhoneNumber = true;
         bool expectedRequireTaxID = true;
+        bool expectedRequireTermsAcceptance = true;
         bool expectedSinglePage = true;
 
         Assert.Equal(expectedAllowCurrencySelection, deserialized.AllowCurrencySelection);
@@ -192,6 +198,7 @@ public class CheckoutSessionFlagsTest : TestBase
         Assert.Equal(expectedRequireCardholderName, deserialized.RequireCardholderName);
         Assert.Equal(expectedRequirePhoneNumber, deserialized.RequirePhoneNumber);
         Assert.Equal(expectedRequireTaxID, deserialized.RequireTaxID);
+        Assert.Equal(expectedRequireTermsAcceptance, deserialized.RequireTermsAcceptance);
         Assert.Equal(expectedSinglePage, deserialized.SinglePage);
     }
 
@@ -219,6 +226,7 @@ public class CheckoutSessionFlagsTest : TestBase
             RequireCardholderName = true,
             RequirePhoneNumber = true,
             RequireTaxID = true,
+            RequireTermsAcceptance = true,
             SinglePage = true,
         };
 
@@ -268,6 +276,8 @@ public class CheckoutSessionFlagsTest : TestBase
         Assert.False(model.RawData.ContainsKey("require_phone_number"));
         Assert.Null(model.RequireTaxID);
         Assert.False(model.RawData.ContainsKey("require_tax_id"));
+        Assert.Null(model.RequireTermsAcceptance);
+        Assert.False(model.RawData.ContainsKey("require_terms_acceptance"));
         Assert.Null(model.SinglePage);
         Assert.False(model.RawData.ContainsKey("single_page"));
     }
@@ -305,6 +315,7 @@ public class CheckoutSessionFlagsTest : TestBase
             RequireCardholderName = null,
             RequirePhoneNumber = null,
             RequireTaxID = null,
+            RequireTermsAcceptance = null,
             SinglePage = null,
         };
 
@@ -346,6 +357,8 @@ public class CheckoutSessionFlagsTest : TestBase
         Assert.False(model.RawData.ContainsKey("require_phone_number"));
         Assert.Null(model.RequireTaxID);
         Assert.False(model.RawData.ContainsKey("require_tax_id"));
+        Assert.Null(model.RequireTermsAcceptance);
+        Assert.False(model.RawData.ContainsKey("require_terms_acceptance"));
         Assert.Null(model.SinglePage);
         Assert.False(model.RawData.ContainsKey("single_page"));
     }
@@ -375,6 +388,7 @@ public class CheckoutSessionFlagsTest : TestBase
             RequireCardholderName = null,
             RequirePhoneNumber = null,
             RequireTaxID = null,
+            RequireTermsAcceptance = null,
             SinglePage = null,
         };
 
@@ -405,6 +419,7 @@ public class CheckoutSessionFlagsTest : TestBase
             RequireCardholderName = true,
             RequirePhoneNumber = true,
             RequireTaxID = true,
+            RequireTermsAcceptance = true,
             SinglePage = true,
         };
 

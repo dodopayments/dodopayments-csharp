@@ -105,6 +105,7 @@ public class ProductTest : TestBase
             Name = "name",
             PricingMode = PricingMode.ByCurrency,
             ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
         };
 
         string expectedBrandID = "brand_id";
@@ -198,6 +199,7 @@ public class ProductTest : TestBase
         string expectedName = "name";
         ApiEnum<string, PricingMode> expectedPricingMode = PricingMode.ByCurrency;
         string expectedProductCollectionID = "product_collection_id";
+        string expectedReceiptNote = "receipt_note";
 
         Assert.Equal(expectedBrandID, model.BrandID);
         Assert.Equal(expectedBusinessID, model.BusinessID);
@@ -240,6 +242,7 @@ public class ProductTest : TestBase
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedPricingMode, model.PricingMode);
         Assert.Equal(expectedProductCollectionID, model.ProductCollectionID);
+        Assert.Equal(expectedReceiptNote, model.ReceiptNote);
     }
 
     [Fact]
@@ -334,6 +337,7 @@ public class ProductTest : TestBase
             Name = "name",
             PricingMode = PricingMode.ByCurrency,
             ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -434,6 +438,7 @@ public class ProductTest : TestBase
             Name = "name",
             PricingMode = PricingMode.ByCurrency,
             ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -534,6 +539,7 @@ public class ProductTest : TestBase
         string expectedName = "name";
         ApiEnum<string, PricingMode> expectedPricingMode = PricingMode.ByCurrency;
         string expectedProductCollectionID = "product_collection_id";
+        string expectedReceiptNote = "receipt_note";
 
         Assert.Equal(expectedBrandID, deserialized.BrandID);
         Assert.Equal(expectedBusinessID, deserialized.BusinessID);
@@ -576,6 +582,7 @@ public class ProductTest : TestBase
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedPricingMode, deserialized.PricingMode);
         Assert.Equal(expectedProductCollectionID, deserialized.ProductCollectionID);
+        Assert.Equal(expectedReceiptNote, deserialized.ReceiptNote);
     }
 
     [Fact]
@@ -670,6 +677,7 @@ public class ProductTest : TestBase
             Name = "name",
             PricingMode = PricingMode.ByCurrency,
             ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
         };
 
         model.Validate();
@@ -763,6 +771,8 @@ public class ProductTest : TestBase
         Assert.False(model.RawData.ContainsKey("pricing_mode"));
         Assert.Null(model.ProductCollectionID);
         Assert.False(model.RawData.ContainsKey("product_collection_id"));
+        Assert.Null(model.ReceiptNote);
+        Assert.False(model.RawData.ContainsKey("receipt_note"));
     }
 
     [Fact]
@@ -913,6 +923,7 @@ public class ProductTest : TestBase
             Name = null,
             PricingMode = null,
             ProductCollectionID = null,
+            ReceiptNote = null,
         };
 
         Assert.Null(model.Addons);
@@ -935,6 +946,8 @@ public class ProductTest : TestBase
         Assert.True(model.RawData.ContainsKey("pricing_mode"));
         Assert.Null(model.ProductCollectionID);
         Assert.True(model.RawData.ContainsKey("product_collection_id"));
+        Assert.Null(model.ReceiptNote);
+        Assert.True(model.RawData.ContainsKey("receipt_note"));
     }
 
     [Fact]
@@ -1014,6 +1027,7 @@ public class ProductTest : TestBase
             Name = null,
             PricingMode = null,
             ProductCollectionID = null,
+            ReceiptNote = null,
         };
 
         model.Validate();
@@ -1111,6 +1125,7 @@ public class ProductTest : TestBase
             Name = "name",
             PricingMode = PricingMode.ByCurrency,
             ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
         };
 
         Product copied = new(model);

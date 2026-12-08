@@ -70,6 +70,7 @@ public class ProductUpdateParamsTest : TestBase
                 TaxInclusive = true,
             },
             PricingMode = PricingMode.ByCurrency,
+            ReceiptNote = "receipt_note",
             TaxCategory = TaxCategory.DigitalProducts,
         };
 
@@ -130,6 +131,7 @@ public class ProductUpdateParamsTest : TestBase
             TaxInclusive = true,
         };
         ApiEnum<string, PricingMode> expectedPricingMode = PricingMode.ByCurrency;
+        string expectedReceiptNote = "receipt_note";
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
 
         Assert.Equal(expectedID, parameters.ID);
@@ -170,6 +172,7 @@ public class ProductUpdateParamsTest : TestBase
         Assert.Equal(expectedName, parameters.Name);
         Assert.Equal(expectedPrice, parameters.Price);
         Assert.Equal(expectedPricingMode, parameters.PricingMode);
+        Assert.Equal(expectedReceiptNote, parameters.ReceiptNote);
         Assert.Equal(expectedTaxCategory, parameters.TaxCategory);
     }
 
@@ -208,6 +211,8 @@ public class ProductUpdateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("price"));
         Assert.Null(parameters.PricingMode);
         Assert.False(parameters.RawBodyData.ContainsKey("pricing_mode"));
+        Assert.Null(parameters.ReceiptNote);
+        Assert.False(parameters.RawBodyData.ContainsKey("receipt_note"));
         Assert.Null(parameters.TaxCategory);
         Assert.False(parameters.RawBodyData.ContainsKey("tax_category"));
     }
@@ -234,6 +239,7 @@ public class ProductUpdateParamsTest : TestBase
             Name = null,
             Price = null,
             PricingMode = null,
+            ReceiptNote = null,
             TaxCategory = null,
         };
 
@@ -267,6 +273,8 @@ public class ProductUpdateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("price"));
         Assert.Null(parameters.PricingMode);
         Assert.True(parameters.RawBodyData.ContainsKey("pricing_mode"));
+        Assert.Null(parameters.ReceiptNote);
+        Assert.True(parameters.RawBodyData.ContainsKey("receipt_note"));
         Assert.Null(parameters.TaxCategory);
         Assert.True(parameters.RawBodyData.ContainsKey("tax_category"));
     }
@@ -344,6 +352,7 @@ public class ProductUpdateParamsTest : TestBase
                 TaxInclusive = true,
             },
             PricingMode = PricingMode.ByCurrency,
+            ReceiptNote = "receipt_note",
             TaxCategory = TaxCategory.DigitalProducts,
         };
 
