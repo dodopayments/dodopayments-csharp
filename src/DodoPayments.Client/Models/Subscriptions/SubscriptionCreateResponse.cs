@@ -319,11 +319,39 @@ public sealed record class OneTimeProductCart : JsonModel
         init { this._rawData.Set("quantity", value); }
     }
 
+    /// <summary>
+    /// The add-ons of this product line. Empty when the line has no add-ons.
+    /// </summary>
+    public IReadOnlyList<AddonCartResponseItem>? Addons
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<AddonCartResponseItem>>("addons");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<AddonCartResponseItem>?>(
+                "addons",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ProductID;
         _ = this.Quantity;
+        foreach (var item in this.Addons ?? [])
+        {
+            item.Validate();
+        }
     }
 
     public OneTimeProductCart() { }

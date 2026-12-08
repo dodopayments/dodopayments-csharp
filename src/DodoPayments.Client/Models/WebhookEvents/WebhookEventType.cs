@@ -36,6 +36,7 @@ public enum WebhookEventType
     SubscriptionPlanChanged,
     SubscriptionUpdated,
     SubscriptionUpdatePaymentMethod,
+    SubscriptionPaymentMethodInactive,
     InvoiceFinalized,
     InvoiceSent,
     InvoicePaid,
@@ -105,6 +106,8 @@ sealed class WebhookEventTypeConverter : JsonConverter<WebhookEventType>
             "subscription.updated" => WebhookEventType.SubscriptionUpdated,
             "subscription.update_payment_method" =>
                 WebhookEventType.SubscriptionUpdatePaymentMethod,
+            "subscription.payment_method_inactive" =>
+                WebhookEventType.SubscriptionPaymentMethodInactive,
             "invoice.finalized" => WebhookEventType.InvoiceFinalized,
             "invoice.sent" => WebhookEventType.InvoiceSent,
             "invoice.paid" => WebhookEventType.InvoicePaid,
@@ -176,6 +179,8 @@ sealed class WebhookEventTypeConverter : JsonConverter<WebhookEventType>
                 WebhookEventType.SubscriptionUpdated => "subscription.updated",
                 WebhookEventType.SubscriptionUpdatePaymentMethod =>
                     "subscription.update_payment_method",
+                WebhookEventType.SubscriptionPaymentMethodInactive =>
+                    "subscription.payment_method_inactive",
                 WebhookEventType.InvoiceFinalized => "invoice.finalized",
                 WebhookEventType.InvoiceSent => "invoice.sent",
                 WebhookEventType.InvoicePaid => "invoice.paid",

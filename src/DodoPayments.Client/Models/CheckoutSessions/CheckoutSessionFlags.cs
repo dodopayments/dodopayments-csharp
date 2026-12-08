@@ -427,10 +427,41 @@ public sealed record class CheckoutSessionFlags : JsonModel
     }
 
     /// <summary>
-    /// If true, the session uses the single-page checkout flow: the page initializes
-    /// the payment at load time and confirms it in place, with no separate payment page.
+    /// If true, the checkout page shows a checkbox for each brand of the purchase
+    /// with policy links. Set the links with `PUT /brands/{id}/policies`. The customer
+    /// must tick each checkbox before the payment. Dodo records each acceptance
+    /// with the payment.
+    ///
+    /// <para>A minimum of one brand of the checkout must have policy links. You cannot
+    /// use this flag with `confirm: true`.</para>
     ///
     /// <para>Default is false</para>
+    /// </summary>
+    public bool? RequireTermsAcceptance
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("require_terms_acceptance");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("require_terms_acceptance", value);
+        }
+    }
+
+    /// <summary>
+    /// If true, the session uses the single-page checkout flow. The page initializes
+    /// the payment at load time and confirms it in place, with no separate payment page.
+    ///
+    /// <para>If false, the session uses the two-page flow.</para>
+    ///
+    /// <para>If you do not set it, Dodo Payments selects the flow for the session.</para>
     /// </summary>
     public bool? SinglePage
     {
@@ -472,6 +503,7 @@ public sealed record class CheckoutSessionFlags : JsonModel
         _ = this.RequireCardholderName;
         _ = this.RequirePhoneNumber;
         _ = this.RequireTaxID;
+        _ = this.RequireTermsAcceptance;
         _ = this.SinglePage;
     }
 

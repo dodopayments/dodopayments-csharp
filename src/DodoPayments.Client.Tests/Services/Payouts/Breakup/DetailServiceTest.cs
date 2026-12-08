@@ -24,4 +24,14 @@ public class DetailServiceTest : TestBase
             TestContext.Current.CancellationToken
         );
     }
+
+    [Fact]
+    public async Task DownloadXlsx_Works()
+    {
+        await this.client.Payouts.Breakup.Details.DownloadXlsx(
+            "pyt_zFTrrn4sk3x3y2vjDBW3T",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+    }
 }
