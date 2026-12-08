@@ -79,6 +79,27 @@ public sealed class DetailService : IDetailService
         await this.DownloadCsv(parameters with { PayoutID = payoutID }, cancellationToken)
             .ConfigureAwait(false);
     }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse> DownloadXlsx(
+        DetailDownloadXlsxParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.WithRawResponse.DownloadXlsx(parameters, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse> DownloadXlsx(
+        string payoutID,
+        DetailDownloadXlsxParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.DownloadXlsx(parameters with { PayoutID = payoutID }, cancellationToken);
+    }
 }
 
 /// <inheritdoc/>
@@ -171,5 +192,36 @@ public sealed class DetailServiceWithRawResponse : IDetailServiceWithRawResponse
         parameters ??= new();
 
         return this.DownloadCsv(parameters with { PayoutID = payoutID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse> DownloadXlsx(
+        DetailDownloadXlsxParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.PayoutID == null)
+        {
+            throw new DodoPaymentsInvalidDataException("'parameters.PayoutID' cannot be null");
+        }
+
+        HttpRequest<DetailDownloadXlsxParams> request = new()
+        {
+            Method = HttpMethod.Get,
+            Params = parameters,
+        };
+        return this._client.Execute(request, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse> DownloadXlsx(
+        string payoutID,
+        DetailDownloadXlsxParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.DownloadXlsx(parameters with { PayoutID = payoutID }, cancellationToken);
     }
 }

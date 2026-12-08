@@ -22,12 +22,24 @@ public class AddonListPageResponseTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = Currency.Aed,
+                    MinQuantity = 0,
                     Name = "name",
                     Price = 0,
+                    PricingModel = AddonPricingModel.Flat,
                     TaxCategory = TaxCategory.DigitalProducts,
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Description = "description",
                     Image = "image",
+                    MaxQuantity = 0,
+                    PriceTiers =
+                    [
+                        new()
+                        {
+                            Min = 0,
+                            UnitPrice = 0,
+                            Max = 0,
+                        },
+                    ],
                 },
             ],
         };
@@ -40,12 +52,24 @@ public class AddonListPageResponseTest : TestBase
                 BusinessID = "business_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = Currency.Aed,
+                MinQuantity = 0,
                 Name = "name",
                 Price = 0,
+                PricingModel = AddonPricingModel.Flat,
                 TaxCategory = TaxCategory.DigitalProducts,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Description = "description",
                 Image = "image",
+                MaxQuantity = 0,
+                PriceTiers =
+                [
+                    new()
+                    {
+                        Min = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
             },
         ];
 
@@ -69,12 +93,24 @@ public class AddonListPageResponseTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = Currency.Aed,
+                    MinQuantity = 0,
                     Name = "name",
                     Price = 0,
+                    PricingModel = AddonPricingModel.Flat,
                     TaxCategory = TaxCategory.DigitalProducts,
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Description = "description",
                     Image = "image",
+                    MaxQuantity = 0,
+                    PriceTiers =
+                    [
+                        new()
+                        {
+                            Min = 0,
+                            UnitPrice = 0,
+                            Max = 0,
+                        },
+                    ],
                 },
             ],
         };
@@ -101,12 +137,24 @@ public class AddonListPageResponseTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = Currency.Aed,
+                    MinQuantity = 0,
                     Name = "name",
                     Price = 0,
+                    PricingModel = AddonPricingModel.Flat,
                     TaxCategory = TaxCategory.DigitalProducts,
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Description = "description",
                     Image = "image",
+                    MaxQuantity = 0,
+                    PriceTiers =
+                    [
+                        new()
+                        {
+                            Min = 0,
+                            UnitPrice = 0,
+                            Max = 0,
+                        },
+                    ],
                 },
             ],
         };
@@ -126,12 +174,24 @@ public class AddonListPageResponseTest : TestBase
                 BusinessID = "business_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = Currency.Aed,
+                MinQuantity = 0,
                 Name = "name",
                 Price = 0,
+                PricingModel = AddonPricingModel.Flat,
                 TaxCategory = TaxCategory.DigitalProducts,
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Description = "description",
                 Image = "image",
+                MaxQuantity = 0,
+                PriceTiers =
+                [
+                    new()
+                    {
+                        Min = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
             },
         ];
 
@@ -155,12 +215,24 @@ public class AddonListPageResponseTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = Currency.Aed,
+                    MinQuantity = 0,
                     Name = "name",
                     Price = 0,
+                    PricingModel = AddonPricingModel.Flat,
                     TaxCategory = TaxCategory.DigitalProducts,
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Description = "description",
                     Image = "image",
+                    MaxQuantity = 0,
+                    PriceTiers =
+                    [
+                        new()
+                        {
+                            Min = 0,
+                            UnitPrice = 0,
+                            Max = 0,
+                        },
+                    ],
                 },
             ],
         };
@@ -181,12 +253,24 @@ public class AddonListPageResponseTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = Currency.Aed,
+                    MinQuantity = 0,
                     Name = "name",
                     Price = 0,
+                    PricingModel = AddonPricingModel.Flat,
                     TaxCategory = TaxCategory.DigitalProducts,
                     UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Description = "description",
                     Image = "image",
+                    MaxQuantity = 0,
+                    PriceTiers =
+                    [
+                        new()
+                        {
+                            Min = 0,
+                            UnitPrice = 0,
+                            Max = 0,
+                        },
+                    ],
                 },
             ],
         };

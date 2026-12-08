@@ -125,6 +125,25 @@ public sealed record class CustomerRetrievePaymentMethodsResponseItem : JsonMode
         init { this._rawData.Set("payment_method_id", value); }
     }
 
+    /// <summary>
+    /// False for a card that is saved without its card number, only with its mandate
+    /// (RBI card-on-file rules for cards issued in India). Renewals and other merchant-initiated
+    /// charges can use it. A payment that the customer starts cannot: the customer
+    /// must enter the card details again. True for every other saved payment method.
+    /// </summary>
+    public required bool VaultStored
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("vault_stored");
+        }
+        init { this._rawData.Set("vault_stored", value); }
+    }
+
+    /// <summary>
+    /// The card behind a payment method, as a succeeded payment recorded it.
+    /// </summary>
     public Card? Card
     {
         get
@@ -177,6 +196,7 @@ public sealed record class CustomerRetrievePaymentMethodsResponseItem : JsonMode
     {
         this.PaymentMethod.Validate();
         _ = this.PaymentMethodID;
+        _ = this.VaultStored;
         this.Card?.Validate();
         _ = this.LastUsedAt;
         this.PaymentMethodType?.Validate();
@@ -309,6 +329,9 @@ sealed class PaymentMethodConverter : JsonConverter<PaymentMethod>
     }
 }
 
+/// <summary>
+/// The card behind a payment method, as a succeeded payment recorded it.
+/// </summary>
 [JsonConverter(typeof(JsonModelConverter<Card, CardFromRaw>))]
 public sealed record class Card : JsonModel
 {
