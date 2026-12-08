@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.46.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.45.0...v6.46.0) (2026-12-08)
+
+
+### Features
+
+* **client:** send an X-Idempotency-Key with each call that is not a GET ([8ca7dd5](https://github.com/dodopayments/dodopayments-csharp/commit/8ca7dd51a44bc097ccd529b3f65e64abc4330038))
+* **client:** send an X-Idempotency-Key with each call that is not a GET ([f42089b](https://github.com/dodopayments/dodopayments-csharp/commit/f42089b24f48f3088f7ef25932adbd2f1de66d29))
+
 ## [6.45.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.44.0...v6.45.0) (2026-11-16)
 
 
