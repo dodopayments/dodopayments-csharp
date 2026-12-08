@@ -118,6 +118,8 @@ public enum PaymentMethodTypes
     NaverPay,
     Payco,
     Satispay,
+    Splitit,
+    StripeLink,
 }
 
 sealed class PaymentMethodTypesConverter : JsonConverter<PaymentMethodTypes>
@@ -235,6 +237,8 @@ sealed class PaymentMethodTypesConverter : JsonConverter<PaymentMethodTypes>
             "naver_pay" => PaymentMethodTypes.NaverPay,
             "payco" => PaymentMethodTypes.Payco,
             "satispay" => PaymentMethodTypes.Satispay,
+            "splitit" => PaymentMethodTypes.Splitit,
+            "stripe_link" => PaymentMethodTypes.StripeLink,
             _ => (PaymentMethodTypes)(-1),
         };
     }
@@ -354,6 +358,8 @@ sealed class PaymentMethodTypesConverter : JsonConverter<PaymentMethodTypes>
                 PaymentMethodTypes.NaverPay => "naver_pay",
                 PaymentMethodTypes.Payco => "payco",
                 PaymentMethodTypes.Satispay => "satispay",
+                PaymentMethodTypes.Splitit => "splitit",
+                PaymentMethodTypes.StripeLink => "stripe_link",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

@@ -1,0 +1,128 @@
+using System;
+using System.Collections.Frozen;
+using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using System.Net.Http;
+using System.Text.Json;
+using DodoPayments.Client.Core;
+
+namespace DodoPayments.Client.Models.Payouts.Breakup.Details;
+
+/// <summary>
+/// Downloads the complete payout breakup as an XLSX workbook. The workbook has the
+/// same 9 columns and rows as the CSV download. A null value is an empty cell. A
+/// breakup over 100000 rows is refused with a 422.
+///
+/// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
+/// breaking changes in non-major versions. We may add new methods in the future that
+/// cause existing derived classes to break.</para>
+/// </summary>
+public record class DetailDownloadXlsxParams : ParamsBase
+{
+    public string? PayoutID { get; init; }
+
+    public DetailDownloadXlsxParams() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public DetailDownloadXlsxParams(DetailDownloadXlsxParams detailDownloadXlsxParams)
+        : base(detailDownloadXlsxParams)
+    {
+        this.PayoutID = detailDownloadXlsxParams.PayoutID;
+    }
+#pragma warning restore CS8618
+
+    public DetailDownloadXlsxParams(
+        IReadOnlyDictionary<string, JsonElement> rawHeaderData,
+        IReadOnlyDictionary<string, JsonElement> rawQueryData
+    )
+    {
+        this._rawHeaderData = new(rawHeaderData);
+        this._rawQueryData = new(rawQueryData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    DetailDownloadXlsxParams(
+        FrozenDictionary<string, JsonElement> rawHeaderData,
+        FrozenDictionary<string, JsonElement> rawQueryData,
+        string payoutID
+    )
+    {
+        this._rawHeaderData = new(rawHeaderData);
+        this._rawQueryData = new(rawQueryData);
+        this.PayoutID = payoutID;
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="IFromRawJson{T}.FromRawUnchecked"/>
+    public static DetailDownloadXlsxParams FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawHeaderData,
+        IReadOnlyDictionary<string, JsonElement> rawQueryData,
+        string payoutID
+    )
+    {
+        return new(
+            FrozenDictionary.ToFrozenDictionary(rawHeaderData),
+            FrozenDictionary.ToFrozenDictionary(rawQueryData),
+            payoutID
+        );
+    }
+
+    public override string ToString() =>
+        JsonSerializer.Serialize(
+            FriendlyJsonPrinter.PrintValue(
+                new Dictionary<string, JsonElement>()
+                {
+                    ["PayoutID"] = JsonSerializer.SerializeToElement(this.PayoutID),
+                    ["HeaderData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawHeaderData.Freeze())
+                    ),
+                    ["QueryData"] = FriendlyJsonPrinter.PrintValue(
+                        JsonSerializer.SerializeToElement(this._rawQueryData.Freeze())
+                    ),
+                }
+            ),
+            ModelBase.ToStringSerializerOptions
+        );
+
+    public virtual bool Equals(DetailDownloadXlsxParams? other)
+    {
+        if (other == null)
+        {
+            return false;
+        }
+        return (this.PayoutID?.Equals(other.PayoutID) ?? other.PayoutID == null)
+            && this._rawHeaderData.Equals(other._rawHeaderData)
+            && this._rawQueryData.Equals(other._rawQueryData);
+    }
+
+    public override Uri Url(ClientOptions options)
+    {
+        return new UriBuilder(
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/payouts/{0}/breakup/details/xlsx", this.PayoutID)
+        )
+        {
+            Query = this.QueryString(options),
+        }.Uri;
+    }
+
+    internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
+    {
+        ParamsBase.AddDefaultHeaders(request, options);
+        request.Headers.Add(
+            "Accept",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        );
+        foreach (var item in this.RawHeaderData)
+        {
+            ParamsBase.AddHeaderElementToRequest(request, item.Key, item.Value);
+        }
+    }
+
+    public override int GetHashCode()
+    {
+        return 0;
+    }
+}

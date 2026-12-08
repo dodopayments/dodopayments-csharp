@@ -119,6 +119,10 @@ public interface IDodoPaymentsClient : IDisposable
     IModerationService Moderation { get; }
 
     IAppInstallationService AppInstallation { get; }
+
+    IAuditLogService AuditLogs { get; }
+
+    ISecurityHistoryService SecurityHistory { get; }
 }
 
 /// <summary>
@@ -211,6 +215,10 @@ public interface IDodoPaymentsClientWithRawResponse : IDisposable
     IModerationServiceWithRawResponse Moderation { get; }
 
     IAppInstallationServiceWithRawResponse AppInstallation { get; }
+
+    IAuditLogServiceWithRawResponse AuditLogs { get; }
+
+    ISecurityHistoryServiceWithRawResponse SecurityHistory { get; }
 
     /// <summary>
     /// Sends a request to the Dodo Payments REST API.

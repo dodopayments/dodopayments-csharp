@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Brands;
+using DodoPayments.Client.Services.Brands;
 
 namespace DodoPayments.Client.Services;
 
@@ -25,6 +26,8 @@ public interface IBrandService
     /// <para>The original service is not modified.</para>
     /// </summary>
     IBrandService WithOptions(Func<ClientOptions, ClientOptions> modifier);
+
+    IPolicyService Policies { get; }
 
     /// <summary>
     /// Sends a request to <c>post /brands</c>.
@@ -113,6 +116,8 @@ public interface IBrandServiceWithRawResponse
     /// <para>The original service is not modified.</para>
     /// </summary>
     IBrandServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
+
+    IPolicyServiceWithRawResponse Policies { get; }
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /brands</c>, but is otherwise the
