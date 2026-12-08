@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
+using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Discounts;
 using DodoPayments.Client.Models.Entitlements;
@@ -30,6 +31,16 @@ public class WebhookPayloadTest : TestBase
             BusinessID = "business_id",
             Data = new Payment()
             {
+                AcceptedPolicies =
+                [
+                    new()
+                    {
+                        BrandID = "brand_id",
+                        TermsOfService = "terms_of_service",
+                        PrivacyPolicy = "privacy_policy",
+                        RefundPolicy = "refund_policy",
+                    },
+                ],
                 Billing = new()
                 {
                     Country = CountryCode.Af,
@@ -63,6 +74,7 @@ public class WebhookPayloadTest : TestBase
                         DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                         DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
+                        RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -80,6 +92,7 @@ public class WebhookPayloadTest : TestBase
                         BusinessID = "business_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsPartial = true,
+                        IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
                         Status = Refunds::RefundStatus.Succeeded,
@@ -108,6 +121,7 @@ public class WebhookPayloadTest : TestBase
                 SettlementAmount = 0,
                 SettlementCurrency = Currency.Aed,
                 SubscriptionIds = ["string"],
+                TermsAccepted = true,
                 TotalAmount = 0,
                 CardExpMonth = "card_exp_month",
                 CardExpYear = "card_exp_year",
@@ -150,12 +164,21 @@ public class WebhookPayloadTest : TestBase
                 PaymentMethod = "payment_method",
                 PaymentMethodID = "payment_method_id",
                 PaymentMethodType = "payment_method_type",
-                ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+                ProductCart =
+                [
+                    new()
+                    {
+                        ProductID = "product_id",
+                        Quantity = 0,
+                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    },
+                ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
                 Tax = 0,
+                TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
@@ -168,6 +191,16 @@ public class WebhookPayloadTest : TestBase
         string expectedBusinessID = "business_id";
         Data expectedData = new Payment()
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -201,6 +234,7 @@ public class WebhookPayloadTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -218,6 +252,7 @@ public class WebhookPayloadTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -244,6 +279,7 @@ public class WebhookPayloadTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -286,12 +322,21 @@ public class WebhookPayloadTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
@@ -314,6 +359,16 @@ public class WebhookPayloadTest : TestBase
             BusinessID = "business_id",
             Data = new Payment()
             {
+                AcceptedPolicies =
+                [
+                    new()
+                    {
+                        BrandID = "brand_id",
+                        TermsOfService = "terms_of_service",
+                        PrivacyPolicy = "privacy_policy",
+                        RefundPolicy = "refund_policy",
+                    },
+                ],
                 Billing = new()
                 {
                     Country = CountryCode.Af,
@@ -347,6 +402,7 @@ public class WebhookPayloadTest : TestBase
                         DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                         DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
+                        RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -364,6 +420,7 @@ public class WebhookPayloadTest : TestBase
                         BusinessID = "business_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsPartial = true,
+                        IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
                         Status = Refunds::RefundStatus.Succeeded,
@@ -392,6 +449,7 @@ public class WebhookPayloadTest : TestBase
                 SettlementAmount = 0,
                 SettlementCurrency = Currency.Aed,
                 SubscriptionIds = ["string"],
+                TermsAccepted = true,
                 TotalAmount = 0,
                 CardExpMonth = "card_exp_month",
                 CardExpYear = "card_exp_year",
@@ -434,12 +492,21 @@ public class WebhookPayloadTest : TestBase
                 PaymentMethod = "payment_method",
                 PaymentMethodID = "payment_method_id",
                 PaymentMethodType = "payment_method_type",
-                ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+                ProductCart =
+                [
+                    new()
+                    {
+                        ProductID = "product_id",
+                        Quantity = 0,
+                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    },
+                ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
                 Tax = 0,
+                TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
@@ -466,6 +533,16 @@ public class WebhookPayloadTest : TestBase
             BusinessID = "business_id",
             Data = new Payment()
             {
+                AcceptedPolicies =
+                [
+                    new()
+                    {
+                        BrandID = "brand_id",
+                        TermsOfService = "terms_of_service",
+                        PrivacyPolicy = "privacy_policy",
+                        RefundPolicy = "refund_policy",
+                    },
+                ],
                 Billing = new()
                 {
                     Country = CountryCode.Af,
@@ -499,6 +576,7 @@ public class WebhookPayloadTest : TestBase
                         DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                         DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
+                        RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -516,6 +594,7 @@ public class WebhookPayloadTest : TestBase
                         BusinessID = "business_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsPartial = true,
+                        IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
                         Status = Refunds::RefundStatus.Succeeded,
@@ -544,6 +623,7 @@ public class WebhookPayloadTest : TestBase
                 SettlementAmount = 0,
                 SettlementCurrency = Currency.Aed,
                 SubscriptionIds = ["string"],
+                TermsAccepted = true,
                 TotalAmount = 0,
                 CardExpMonth = "card_exp_month",
                 CardExpYear = "card_exp_year",
@@ -586,12 +666,21 @@ public class WebhookPayloadTest : TestBase
                 PaymentMethod = "payment_method",
                 PaymentMethodID = "payment_method_id",
                 PaymentMethodType = "payment_method_type",
-                ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+                ProductCart =
+                [
+                    new()
+                    {
+                        ProductID = "product_id",
+                        Quantity = 0,
+                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    },
+                ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
                 Tax = 0,
+                TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
@@ -611,6 +700,16 @@ public class WebhookPayloadTest : TestBase
         string expectedBusinessID = "business_id";
         Data expectedData = new Payment()
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -644,6 +743,7 @@ public class WebhookPayloadTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -661,6 +761,7 @@ public class WebhookPayloadTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -687,6 +788,7 @@ public class WebhookPayloadTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -729,12 +831,21 @@ public class WebhookPayloadTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
@@ -757,6 +868,16 @@ public class WebhookPayloadTest : TestBase
             BusinessID = "business_id",
             Data = new Payment()
             {
+                AcceptedPolicies =
+                [
+                    new()
+                    {
+                        BrandID = "brand_id",
+                        TermsOfService = "terms_of_service",
+                        PrivacyPolicy = "privacy_policy",
+                        RefundPolicy = "refund_policy",
+                    },
+                ],
                 Billing = new()
                 {
                     Country = CountryCode.Af,
@@ -790,6 +911,7 @@ public class WebhookPayloadTest : TestBase
                         DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                         DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
+                        RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -807,6 +929,7 @@ public class WebhookPayloadTest : TestBase
                         BusinessID = "business_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsPartial = true,
+                        IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
                         Status = Refunds::RefundStatus.Succeeded,
@@ -835,6 +958,7 @@ public class WebhookPayloadTest : TestBase
                 SettlementAmount = 0,
                 SettlementCurrency = Currency.Aed,
                 SubscriptionIds = ["string"],
+                TermsAccepted = true,
                 TotalAmount = 0,
                 CardExpMonth = "card_exp_month",
                 CardExpYear = "card_exp_year",
@@ -877,12 +1001,21 @@ public class WebhookPayloadTest : TestBase
                 PaymentMethod = "payment_method",
                 PaymentMethodID = "payment_method_id",
                 PaymentMethodType = "payment_method_type",
-                ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+                ProductCart =
+                [
+                    new()
+                    {
+                        ProductID = "product_id",
+                        Quantity = 0,
+                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    },
+                ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
                 Tax = 0,
+                TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
@@ -903,6 +1036,16 @@ public class WebhookPayloadTest : TestBase
             BusinessID = "business_id",
             Data = new Payment()
             {
+                AcceptedPolicies =
+                [
+                    new()
+                    {
+                        BrandID = "brand_id",
+                        TermsOfService = "terms_of_service",
+                        PrivacyPolicy = "privacy_policy",
+                        RefundPolicy = "refund_policy",
+                    },
+                ],
                 Billing = new()
                 {
                     Country = CountryCode.Af,
@@ -936,6 +1079,7 @@ public class WebhookPayloadTest : TestBase
                         DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                         DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
+                        RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -953,6 +1097,7 @@ public class WebhookPayloadTest : TestBase
                         BusinessID = "business_id",
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         IsPartial = true,
+                        IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
                         Status = Refunds::RefundStatus.Succeeded,
@@ -981,6 +1126,7 @@ public class WebhookPayloadTest : TestBase
                 SettlementAmount = 0,
                 SettlementCurrency = Currency.Aed,
                 SubscriptionIds = ["string"],
+                TermsAccepted = true,
                 TotalAmount = 0,
                 CardExpMonth = "card_exp_month",
                 CardExpYear = "card_exp_year",
@@ -1023,12 +1169,21 @@ public class WebhookPayloadTest : TestBase
                 PaymentMethod = "payment_method",
                 PaymentMethodID = "payment_method_id",
                 PaymentMethodType = "payment_method_type",
-                ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+                ProductCart =
+                [
+                    new()
+                    {
+                        ProductID = "product_id",
+                        Quantity = 0,
+                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                    },
+                ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
                 Tax = 0,
+                TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
@@ -1051,6 +1206,16 @@ public class DataTest : TestBase
     {
         Data value = new Payment()
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -1084,6 +1249,7 @@ public class DataTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -1101,6 +1267,7 @@ public class DataTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -1127,6 +1294,7 @@ public class DataTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -1169,12 +1337,21 @@ public class DataTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
@@ -1357,6 +1534,7 @@ public class DataTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -1376,6 +1554,16 @@ public class DataTest : TestBase
     {
         Data value = new Dispute()
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -1394,9 +1582,11 @@ public class DataTest : TestBase
             DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
         value.Validate();
     }
@@ -1643,6 +1833,8 @@ public class DataTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -1682,6 +1874,16 @@ public class DataTest : TestBase
     {
         Data value = new Payment()
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -1715,6 +1917,7 @@ public class DataTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -1732,6 +1935,7 @@ public class DataTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -1758,6 +1962,7 @@ public class DataTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -1800,12 +2005,21 @@ public class DataTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
@@ -1994,6 +2208,7 @@ public class DataTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -2016,6 +2231,16 @@ public class DataTest : TestBase
     {
         Data value = new Dispute()
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -2034,9 +2259,11 @@ public class DataTest : TestBase
             DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
@@ -2307,6 +2534,8 @@ public class DataTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -2352,6 +2581,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -2385,6 +2624,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -2402,6 +2642,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -2428,6 +2669,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -2470,18 +2712,37 @@ public class PaymentTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
+        List<Payments::AcceptedPolicy> expectedAcceptedPolicies =
+        [
+            new()
+            {
+                BrandID = "brand_id",
+                TermsOfService = "terms_of_service",
+                PrivacyPolicy = "privacy_policy",
+                RefundPolicy = "refund_policy",
+            },
+        ];
         Payments::BillingAddress expectedBilling = new()
         {
             Country = CountryCode.Af,
@@ -2515,6 +2776,7 @@ public class PaymentTest : TestBase
                 DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                 DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                 PaymentID = "payment_id",
+                RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 IsResolvedByRdr = true,
                 Remarks = "remarks",
             },
@@ -2533,6 +2795,7 @@ public class PaymentTest : TestBase
                 BusinessID = "business_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 IsPartial = true,
+                IsRefundedByEthoca = true,
                 PaymentID = "payment_id",
                 RefundID = "refund_id",
                 Status = Refunds::RefundStatus.Succeeded,
@@ -2558,6 +2821,7 @@ public class PaymentTest : TestBase
         int expectedSettlementAmount = 0;
         ApiEnum<string, Currency> expectedSettlementCurrency = Currency.Aed;
         List<string> expectedSubscriptionIds = ["string"];
+        bool expectedTermsAccepted = true;
         int expectedTotalAmount = 0;
         string expectedCardExpMonth = "card_exp_month";
         string expectedCardExpYear = "card_exp_year";
@@ -2605,7 +2869,12 @@ public class PaymentTest : TestBase
         string expectedPaymentMethodType = "payment_method_type";
         List<Payments::ProductCart> expectedProductCart =
         [
-            new() { ProductID = "product_id", Quantity = 0 },
+            new()
+            {
+                ProductID = "product_id",
+                Quantity = 0,
+                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            },
         ];
         ApiEnum<string, Payments::PaymentRefundStatus> expectedRefundStatus =
             Payments::PaymentRefundStatus.Partial;
@@ -2613,6 +2882,7 @@ public class PaymentTest : TestBase
         ApiEnum<string, Payments::IntentStatus> expectedStatus = Payments::IntentStatus.Succeeded;
         string expectedSubscriptionID = "subscription_id";
         int expectedTax = 0;
+        DateTimeOffset expectedTermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, Payments::ThreeDSFlow> expectedThreeDSFlow =
             Payments::ThreeDSFlow.Challenge;
         ApiEnum<string, Payments::ThreeDSStatus> expectedThreeDSStatus =
@@ -2621,6 +2891,11 @@ public class PaymentTest : TestBase
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Payment");
 
+        Assert.Equal(expectedAcceptedPolicies.Count, model.AcceptedPolicies.Count);
+        for (int i = 0; i < expectedAcceptedPolicies.Count; i++)
+        {
+            Assert.Equal(expectedAcceptedPolicies[i], model.AcceptedPolicies[i]);
+        }
         Assert.Equal(expectedBilling, model.Billing);
         Assert.Equal(expectedBrandID, model.BrandID);
         Assert.Equal(expectedBusinessID, model.BusinessID);
@@ -2663,6 +2938,7 @@ public class PaymentTest : TestBase
         {
             Assert.Equal(expectedSubscriptionIds[i], model.SubscriptionIds[i]);
         }
+        Assert.Equal(expectedTermsAccepted, model.TermsAccepted);
         Assert.Equal(expectedTotalAmount, model.TotalAmount);
         Assert.Equal(expectedCardExpMonth, model.CardExpMonth);
         Assert.Equal(expectedCardExpYear, model.CardExpYear);
@@ -2705,6 +2981,7 @@ public class PaymentTest : TestBase
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedSubscriptionID, model.SubscriptionID);
         Assert.Equal(expectedTax, model.Tax);
+        Assert.Equal(expectedTermsAcceptedAt, model.TermsAcceptedAt);
         Assert.Equal(expectedThreeDSFlow, model.ThreeDSFlow);
         Assert.Equal(expectedThreeDSStatus, model.ThreeDSStatus);
         Assert.Equal(expectedThreeDSVersion, model.ThreeDSVersion);
@@ -2717,6 +2994,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -2750,6 +3037,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -2767,6 +3055,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -2793,6 +3082,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -2835,12 +3125,21 @@ public class PaymentTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
@@ -2858,6 +3157,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -2891,6 +3200,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -2908,6 +3218,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -2934,6 +3245,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -2976,12 +3288,21 @@ public class PaymentTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
@@ -2995,6 +3316,16 @@ public class PaymentTest : TestBase
         );
         Assert.NotNull(deserialized);
 
+        List<Payments::AcceptedPolicy> expectedAcceptedPolicies =
+        [
+            new()
+            {
+                BrandID = "brand_id",
+                TermsOfService = "terms_of_service",
+                PrivacyPolicy = "privacy_policy",
+                RefundPolicy = "refund_policy",
+            },
+        ];
         Payments::BillingAddress expectedBilling = new()
         {
             Country = CountryCode.Af,
@@ -3028,6 +3359,7 @@ public class PaymentTest : TestBase
                 DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                 DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                 PaymentID = "payment_id",
+                RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 IsResolvedByRdr = true,
                 Remarks = "remarks",
             },
@@ -3046,6 +3378,7 @@ public class PaymentTest : TestBase
                 BusinessID = "business_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 IsPartial = true,
+                IsRefundedByEthoca = true,
                 PaymentID = "payment_id",
                 RefundID = "refund_id",
                 Status = Refunds::RefundStatus.Succeeded,
@@ -3071,6 +3404,7 @@ public class PaymentTest : TestBase
         int expectedSettlementAmount = 0;
         ApiEnum<string, Currency> expectedSettlementCurrency = Currency.Aed;
         List<string> expectedSubscriptionIds = ["string"];
+        bool expectedTermsAccepted = true;
         int expectedTotalAmount = 0;
         string expectedCardExpMonth = "card_exp_month";
         string expectedCardExpYear = "card_exp_year";
@@ -3118,7 +3452,12 @@ public class PaymentTest : TestBase
         string expectedPaymentMethodType = "payment_method_type";
         List<Payments::ProductCart> expectedProductCart =
         [
-            new() { ProductID = "product_id", Quantity = 0 },
+            new()
+            {
+                ProductID = "product_id",
+                Quantity = 0,
+                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            },
         ];
         ApiEnum<string, Payments::PaymentRefundStatus> expectedRefundStatus =
             Payments::PaymentRefundStatus.Partial;
@@ -3126,6 +3465,7 @@ public class PaymentTest : TestBase
         ApiEnum<string, Payments::IntentStatus> expectedStatus = Payments::IntentStatus.Succeeded;
         string expectedSubscriptionID = "subscription_id";
         int expectedTax = 0;
+        DateTimeOffset expectedTermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, Payments::ThreeDSFlow> expectedThreeDSFlow =
             Payments::ThreeDSFlow.Challenge;
         ApiEnum<string, Payments::ThreeDSStatus> expectedThreeDSStatus =
@@ -3134,6 +3474,11 @@ public class PaymentTest : TestBase
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Payment");
 
+        Assert.Equal(expectedAcceptedPolicies.Count, deserialized.AcceptedPolicies.Count);
+        for (int i = 0; i < expectedAcceptedPolicies.Count; i++)
+        {
+            Assert.Equal(expectedAcceptedPolicies[i], deserialized.AcceptedPolicies[i]);
+        }
         Assert.Equal(expectedBilling, deserialized.Billing);
         Assert.Equal(expectedBrandID, deserialized.BrandID);
         Assert.Equal(expectedBusinessID, deserialized.BusinessID);
@@ -3176,6 +3521,7 @@ public class PaymentTest : TestBase
         {
             Assert.Equal(expectedSubscriptionIds[i], deserialized.SubscriptionIds[i]);
         }
+        Assert.Equal(expectedTermsAccepted, deserialized.TermsAccepted);
         Assert.Equal(expectedTotalAmount, deserialized.TotalAmount);
         Assert.Equal(expectedCardExpMonth, deserialized.CardExpMonth);
         Assert.Equal(expectedCardExpYear, deserialized.CardExpYear);
@@ -3218,6 +3564,7 @@ public class PaymentTest : TestBase
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedSubscriptionID, deserialized.SubscriptionID);
         Assert.Equal(expectedTax, deserialized.Tax);
+        Assert.Equal(expectedTermsAcceptedAt, deserialized.TermsAcceptedAt);
         Assert.Equal(expectedThreeDSFlow, deserialized.ThreeDSFlow);
         Assert.Equal(expectedThreeDSStatus, deserialized.ThreeDSStatus);
         Assert.Equal(expectedThreeDSVersion, deserialized.ThreeDSVersion);
@@ -3230,6 +3577,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -3263,6 +3620,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -3280,6 +3638,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -3306,6 +3665,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -3348,12 +3708,21 @@ public class PaymentTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
@@ -3368,6 +3737,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -3401,6 +3780,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -3418,6 +3798,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -3444,6 +3825,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -3484,10 +3866,19 @@ public class PaymentTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             SettlementTax = 0,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -3511,6 +3902,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -3544,6 +3945,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -3561,6 +3963,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -3587,6 +3990,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -3627,10 +4031,19 @@ public class PaymentTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             SettlementTax = 0,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -3643,6 +4056,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -3676,6 +4099,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -3693,6 +4117,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -3719,6 +4144,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -3759,10 +4185,19 @@ public class PaymentTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             SettlementTax = 0,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
@@ -3794,6 +4229,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -3827,6 +4272,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -3844,6 +4290,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -3870,6 +4317,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -3910,10 +4358,19 @@ public class PaymentTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             SettlementTax = 0,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
@@ -3934,6 +4391,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -3967,6 +4434,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -3984,6 +4452,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -4010,6 +4479,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardIssuingCountry = CountryCode.Af,
             ChargeType = Payments::ChargeType.New,
@@ -4063,6 +4533,8 @@ public class PaymentTest : TestBase
         Assert.False(model.RawData.ContainsKey("subscription_id"));
         Assert.Null(model.Tax);
         Assert.False(model.RawData.ContainsKey("tax"));
+        Assert.Null(model.TermsAcceptedAt);
+        Assert.False(model.RawData.ContainsKey("terms_accepted_at"));
         Assert.Null(model.ThreeDSVersion);
         Assert.False(model.RawData.ContainsKey("three_ds_version"));
         Assert.Null(model.UpdatedAt);
@@ -4074,6 +4546,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -4107,6 +4589,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -4124,6 +4607,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -4150,6 +4634,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardIssuingCountry = CountryCode.Af,
             ChargeType = Payments::ChargeType.New,
@@ -4167,6 +4652,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -4200,6 +4695,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -4217,6 +4713,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -4243,6 +4740,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardIssuingCountry = CountryCode.Af,
             ChargeType = Payments::ChargeType.New,
@@ -4273,6 +4771,7 @@ public class PaymentTest : TestBase
             SettlementTax = null,
             SubscriptionID = null,
             Tax = null,
+            TermsAcceptedAt = null,
             ThreeDSVersion = null,
             UpdatedAt = null,
         };
@@ -4321,6 +4820,8 @@ public class PaymentTest : TestBase
         Assert.True(model.RawData.ContainsKey("subscription_id"));
         Assert.Null(model.Tax);
         Assert.True(model.RawData.ContainsKey("tax"));
+        Assert.Null(model.TermsAcceptedAt);
+        Assert.True(model.RawData.ContainsKey("terms_accepted_at"));
         Assert.Null(model.ThreeDSVersion);
         Assert.True(model.RawData.ContainsKey("three_ds_version"));
         Assert.Null(model.UpdatedAt);
@@ -4332,6 +4833,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -4365,6 +4876,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -4382,6 +4894,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -4408,6 +4921,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardIssuingCountry = CountryCode.Af,
             ChargeType = Payments::ChargeType.New,
@@ -4438,6 +4952,7 @@ public class PaymentTest : TestBase
             SettlementTax = null,
             SubscriptionID = null,
             Tax = null,
+            TermsAcceptedAt = null,
             ThreeDSVersion = null,
             UpdatedAt = null,
         };
@@ -4450,6 +4965,16 @@ public class PaymentTest : TestBase
     {
         var model = new Payment
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Billing = new()
             {
                 Country = CountryCode.Af,
@@ -4483,6 +5008,7 @@ public class PaymentTest : TestBase
                     DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
+                    RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -4500,6 +5026,7 @@ public class PaymentTest : TestBase
                     BusinessID = "business_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     IsPartial = true,
+                    IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
                     Status = Refunds::RefundStatus.Succeeded,
@@ -4526,6 +5053,7 @@ public class PaymentTest : TestBase
             SettlementAmount = 0,
             SettlementCurrency = Currency.Aed,
             SubscriptionIds = ["string"],
+            TermsAccepted = true,
             TotalAmount = 0,
             CardExpMonth = "card_exp_month",
             CardExpYear = "card_exp_year",
@@ -4568,12 +5096,21 @@ public class PaymentTest : TestBase
             PaymentMethod = "payment_method",
             PaymentMethodID = "payment_method_id",
             PaymentMethodType = "payment_method_type",
-            ProductCart = [new() { ProductID = "product_id", Quantity = 0 }],
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                },
+            ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
             Tax = 0,
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
@@ -7165,6 +7702,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7189,6 +7727,7 @@ public class RefundTest : TestBase
             PhoneNumber = "phone_number",
         };
         bool expectedIsPartial = true;
+        bool expectedIsRefundedByEthoca = true;
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         string expectedPaymentID = "payment_id";
         string expectedRefundID = "refund_id";
@@ -7209,6 +7748,7 @@ public class RefundTest : TestBase
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCustomer, model.Customer);
         Assert.Equal(expectedIsPartial, model.IsPartial);
+        Assert.Equal(expectedIsRefundedByEthoca, model.IsRefundedByEthoca);
         Assert.Equal(expectedMetadata.Count, model.Metadata.Count);
         foreach (var item in expectedMetadata)
         {
@@ -7245,6 +7785,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7280,6 +7821,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7308,6 +7850,7 @@ public class RefundTest : TestBase
             PhoneNumber = "phone_number",
         };
         bool expectedIsPartial = true;
+        bool expectedIsRefundedByEthoca = true;
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         string expectedPaymentID = "payment_id";
         string expectedRefundID = "refund_id";
@@ -7328,6 +7871,7 @@ public class RefundTest : TestBase
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCustomer, deserialized.Customer);
         Assert.Equal(expectedIsPartial, deserialized.IsPartial);
+        Assert.Equal(expectedIsRefundedByEthoca, deserialized.IsRefundedByEthoca);
         Assert.Equal(expectedMetadata.Count, deserialized.Metadata.Count);
         foreach (var item in expectedMetadata)
         {
@@ -7364,6 +7908,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7396,6 +7941,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7429,6 +7975,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7459,6 +8006,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7496,6 +8044,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7530,6 +8079,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7565,6 +8115,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7593,6 +8144,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7633,6 +8185,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7666,6 +8219,7 @@ public class RefundTest : TestBase
                 PhoneNumber = "phone_number",
             },
             IsPartial = true,
+            IsRefundedByEthoca = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
@@ -7691,6 +8245,16 @@ public class DisputeTest : TestBase
     {
         var model = new Dispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -7709,11 +8273,23 @@ public class DisputeTest : TestBase
             DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
+        List<Payments::AcceptedPolicy> expectedAcceptedPolicies =
+        [
+            new()
+            {
+                BrandID = "brand_id",
+                TermsOfService = "terms_of_service",
+                PrivacyPolicy = "privacy_policy",
+                RefundPolicy = "refund_policy",
+            },
+        ];
         string expectedAmount = "amount";
         string expectedBrandID = "brand_id";
         string expectedBusinessID = "business_id";
@@ -7735,11 +8311,18 @@ public class DisputeTest : TestBase
         string expectedPaymentID = "payment_id";
         ApiEnum<string, Disputes::PaymentProvider> expectedPaymentProvider =
             Disputes::PaymentProvider.Stripe;
+        DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsResolvedByRdr = true;
         string expectedReason = "reason";
         string expectedRemarks = "remarks";
+        DateTimeOffset expectedTermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Dispute");
 
+        Assert.Equal(expectedAcceptedPolicies.Count, model.AcceptedPolicies.Count);
+        for (int i = 0; i < expectedAcceptedPolicies.Count; i++)
+        {
+            Assert.Equal(expectedAcceptedPolicies[i], model.AcceptedPolicies[i]);
+        }
         Assert.Equal(expectedAmount, model.Amount);
         Assert.Equal(expectedBrandID, model.BrandID);
         Assert.Equal(expectedBusinessID, model.BusinessID);
@@ -7751,9 +8334,11 @@ public class DisputeTest : TestBase
         Assert.Equal(expectedDisputeStatus, model.DisputeStatus);
         Assert.Equal(expectedPaymentID, model.PaymentID);
         Assert.Equal(expectedPaymentProvider, model.PaymentProvider);
+        Assert.Equal(expectedRespondBy, model.RespondBy);
         Assert.Equal(expectedIsResolvedByRdr, model.IsResolvedByRdr);
         Assert.Equal(expectedReason, model.Reason);
         Assert.Equal(expectedRemarks, model.Remarks);
+        Assert.Equal(expectedTermsAcceptedAt, model.TermsAcceptedAt);
         Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
     }
 
@@ -7762,6 +8347,16 @@ public class DisputeTest : TestBase
     {
         var model = new Dispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -7780,9 +8375,11 @@ public class DisputeTest : TestBase
             DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -7796,6 +8393,16 @@ public class DisputeTest : TestBase
     {
         var model = new Dispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -7814,9 +8421,11 @@ public class DisputeTest : TestBase
             DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -7826,6 +8435,16 @@ public class DisputeTest : TestBase
         );
         Assert.NotNull(deserialized);
 
+        List<Payments::AcceptedPolicy> expectedAcceptedPolicies =
+        [
+            new()
+            {
+                BrandID = "brand_id",
+                TermsOfService = "terms_of_service",
+                PrivacyPolicy = "privacy_policy",
+                RefundPolicy = "refund_policy",
+            },
+        ];
         string expectedAmount = "amount";
         string expectedBrandID = "brand_id";
         string expectedBusinessID = "business_id";
@@ -7847,11 +8466,18 @@ public class DisputeTest : TestBase
         string expectedPaymentID = "payment_id";
         ApiEnum<string, Disputes::PaymentProvider> expectedPaymentProvider =
             Disputes::PaymentProvider.Stripe;
+        DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsResolvedByRdr = true;
         string expectedReason = "reason";
         string expectedRemarks = "remarks";
+        DateTimeOffset expectedTermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Dispute");
 
+        Assert.Equal(expectedAcceptedPolicies.Count, deserialized.AcceptedPolicies.Count);
+        for (int i = 0; i < expectedAcceptedPolicies.Count; i++)
+        {
+            Assert.Equal(expectedAcceptedPolicies[i], deserialized.AcceptedPolicies[i]);
+        }
         Assert.Equal(expectedAmount, deserialized.Amount);
         Assert.Equal(expectedBrandID, deserialized.BrandID);
         Assert.Equal(expectedBusinessID, deserialized.BusinessID);
@@ -7863,9 +8489,11 @@ public class DisputeTest : TestBase
         Assert.Equal(expectedDisputeStatus, deserialized.DisputeStatus);
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
         Assert.Equal(expectedPaymentProvider, deserialized.PaymentProvider);
+        Assert.Equal(expectedRespondBy, deserialized.RespondBy);
         Assert.Equal(expectedIsResolvedByRdr, deserialized.IsResolvedByRdr);
         Assert.Equal(expectedReason, deserialized.Reason);
         Assert.Equal(expectedRemarks, deserialized.Remarks);
+        Assert.Equal(expectedTermsAcceptedAt, deserialized.TermsAcceptedAt);
         Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
     }
 
@@ -7874,6 +8502,16 @@ public class DisputeTest : TestBase
     {
         var model = new Dispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -7892,9 +8530,11 @@ public class DisputeTest : TestBase
             DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -7905,6 +8545,16 @@ public class DisputeTest : TestBase
     {
         var model = new Dispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -7923,6 +8573,7 @@ public class DisputeTest : TestBase
             DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Assert.Null(model.IsResolvedByRdr);
@@ -7931,6 +8582,8 @@ public class DisputeTest : TestBase
         Assert.False(model.RawData.ContainsKey("reason"));
         Assert.Null(model.Remarks);
         Assert.False(model.RawData.ContainsKey("remarks"));
+        Assert.Null(model.TermsAcceptedAt);
+        Assert.False(model.RawData.ContainsKey("terms_accepted_at"));
     }
 
     [Fact]
@@ -7938,6 +8591,16 @@ public class DisputeTest : TestBase
     {
         var model = new Dispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -7956,6 +8619,7 @@ public class DisputeTest : TestBase
             DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -7966,6 +8630,16 @@ public class DisputeTest : TestBase
     {
         var model = new Dispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -7984,10 +8658,12 @@ public class DisputeTest : TestBase
             DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             IsResolvedByRdr = null,
             Reason = null,
             Remarks = null,
+            TermsAcceptedAt = null,
         };
 
         Assert.Null(model.IsResolvedByRdr);
@@ -7996,6 +8672,8 @@ public class DisputeTest : TestBase
         Assert.True(model.RawData.ContainsKey("reason"));
         Assert.Null(model.Remarks);
         Assert.True(model.RawData.ContainsKey("remarks"));
+        Assert.Null(model.TermsAcceptedAt);
+        Assert.True(model.RawData.ContainsKey("terms_accepted_at"));
     }
 
     [Fact]
@@ -8003,6 +8681,16 @@ public class DisputeTest : TestBase
     {
         var model = new Dispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -8021,10 +8709,12 @@ public class DisputeTest : TestBase
             DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             IsResolvedByRdr = null,
             Reason = null,
             Remarks = null,
+            TermsAcceptedAt = null,
         };
 
         model.Validate();
@@ -8035,6 +8725,16 @@ public class DisputeTest : TestBase
     {
         var model = new Dispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -8053,9 +8753,11 @@ public class DisputeTest : TestBase
             DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Dispute copied = new(model);
@@ -10821,6 +11523,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -10919,6 +11623,8 @@ public class InvoiceTest : TestBase
                 Name = "name",
                 PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PricingCaption = "pricing_caption",
+                PricingModel = AddonPricingModel.Flat,
                 ProductID = "product_id",
                 SubscriptionID = "subscription_id",
                 TaxRate = 0,
@@ -11091,6 +11797,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -11192,6 +11900,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -11297,6 +12007,8 @@ public class InvoiceTest : TestBase
                 Name = "name",
                 PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PricingCaption = "pricing_caption",
+                PricingModel = AddonPricingModel.Flat,
                 ProductID = "product_id",
                 SubscriptionID = "subscription_id",
                 TaxRate = 0,
@@ -11469,6 +12181,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -11565,6 +12279,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -11664,6 +12380,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -11760,6 +12478,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -11863,6 +12583,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,
@@ -12249,6 +12971,8 @@ public class InvoiceTest : TestBase
                     Name = "name",
                     PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PricingCaption = "pricing_caption",
+                    PricingModel = AddonPricingModel.Flat,
                     ProductID = "product_id",
                     SubscriptionID = "subscription_id",
                     TaxRate = 0,

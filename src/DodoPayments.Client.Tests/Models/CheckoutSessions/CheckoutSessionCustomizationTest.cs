@@ -12,8 +12,11 @@ public class CheckoutSessionCustomizationTest : TestBase
     {
         var model = new CheckoutSessionCustomization
         {
+            CheckoutVariant = CheckoutVariant.Standard,
             ForceLanguage = "force_language",
             PaymentMethodLayout = PaymentMethodLayout.Accordion,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
             Theme = Theme.Dark,
@@ -66,9 +69,12 @@ public class CheckoutSessionCustomizationTest : TestBase
             },
         };
 
+        ApiEnum<string, CheckoutVariant> expectedCheckoutVariant = CheckoutVariant.Standard;
         string expectedForceLanguage = "force_language";
         ApiEnum<string, PaymentMethodLayout> expectedPaymentMethodLayout =
             PaymentMethodLayout.Accordion;
+        bool expectedShowInlineDiscountInput = true;
+        bool expectedShowNonExpressPaymentMethods = true;
         bool expectedShowOnDemandTag = true;
         bool expectedShowOrderDetails = true;
         ApiEnum<string, Theme> expectedTheme = Theme.Dark;
@@ -120,8 +126,11 @@ public class CheckoutSessionCustomizationTest : TestBase
             Radius = "radius",
         };
 
+        Assert.Equal(expectedCheckoutVariant, model.CheckoutVariant);
         Assert.Equal(expectedForceLanguage, model.ForceLanguage);
         Assert.Equal(expectedPaymentMethodLayout, model.PaymentMethodLayout);
+        Assert.Equal(expectedShowInlineDiscountInput, model.ShowInlineDiscountInput);
+        Assert.Equal(expectedShowNonExpressPaymentMethods, model.ShowNonExpressPaymentMethods);
         Assert.Equal(expectedShowOnDemandTag, model.ShowOnDemandTag);
         Assert.Equal(expectedShowOrderDetails, model.ShowOrderDetails);
         Assert.Equal(expectedTheme, model.Theme);
@@ -133,8 +142,11 @@ public class CheckoutSessionCustomizationTest : TestBase
     {
         var model = new CheckoutSessionCustomization
         {
+            CheckoutVariant = CheckoutVariant.Standard,
             ForceLanguage = "force_language",
             PaymentMethodLayout = PaymentMethodLayout.Accordion,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
             Theme = Theme.Dark,
@@ -201,8 +213,11 @@ public class CheckoutSessionCustomizationTest : TestBase
     {
         var model = new CheckoutSessionCustomization
         {
+            CheckoutVariant = CheckoutVariant.Standard,
             ForceLanguage = "force_language",
             PaymentMethodLayout = PaymentMethodLayout.Accordion,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
             Theme = Theme.Dark,
@@ -262,9 +277,12 @@ public class CheckoutSessionCustomizationTest : TestBase
         );
         Assert.NotNull(deserialized);
 
+        ApiEnum<string, CheckoutVariant> expectedCheckoutVariant = CheckoutVariant.Standard;
         string expectedForceLanguage = "force_language";
         ApiEnum<string, PaymentMethodLayout> expectedPaymentMethodLayout =
             PaymentMethodLayout.Accordion;
+        bool expectedShowInlineDiscountInput = true;
+        bool expectedShowNonExpressPaymentMethods = true;
         bool expectedShowOnDemandTag = true;
         bool expectedShowOrderDetails = true;
         ApiEnum<string, Theme> expectedTheme = Theme.Dark;
@@ -316,8 +334,14 @@ public class CheckoutSessionCustomizationTest : TestBase
             Radius = "radius",
         };
 
+        Assert.Equal(expectedCheckoutVariant, deserialized.CheckoutVariant);
         Assert.Equal(expectedForceLanguage, deserialized.ForceLanguage);
         Assert.Equal(expectedPaymentMethodLayout, deserialized.PaymentMethodLayout);
+        Assert.Equal(expectedShowInlineDiscountInput, deserialized.ShowInlineDiscountInput);
+        Assert.Equal(
+            expectedShowNonExpressPaymentMethods,
+            deserialized.ShowNonExpressPaymentMethods
+        );
         Assert.Equal(expectedShowOnDemandTag, deserialized.ShowOnDemandTag);
         Assert.Equal(expectedShowOrderDetails, deserialized.ShowOrderDetails);
         Assert.Equal(expectedTheme, deserialized.Theme);
@@ -329,8 +353,11 @@ public class CheckoutSessionCustomizationTest : TestBase
     {
         var model = new CheckoutSessionCustomization
         {
+            CheckoutVariant = CheckoutVariant.Standard,
             ForceLanguage = "force_language",
             PaymentMethodLayout = PaymentMethodLayout.Accordion,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
             Theme = Theme.Dark,
@@ -443,6 +470,12 @@ public class CheckoutSessionCustomizationTest : TestBase
             },
         };
 
+        Assert.Null(model.CheckoutVariant);
+        Assert.False(model.RawData.ContainsKey("checkout_variant"));
+        Assert.Null(model.ShowInlineDiscountInput);
+        Assert.False(model.RawData.ContainsKey("show_inline_discount_input"));
+        Assert.Null(model.ShowNonExpressPaymentMethods);
+        Assert.False(model.RawData.ContainsKey("show_non_express_payment_methods"));
         Assert.Null(model.ShowOnDemandTag);
         Assert.False(model.RawData.ContainsKey("show_on_demand_tag"));
         Assert.Null(model.ShowOrderDetails);
@@ -566,10 +599,19 @@ public class CheckoutSessionCustomizationTest : TestBase
             },
 
             // Null should be interpreted as omitted for these properties
+            CheckoutVariant = null,
+            ShowInlineDiscountInput = null,
+            ShowNonExpressPaymentMethods = null,
             ShowOnDemandTag = null,
             ShowOrderDetails = null,
         };
 
+        Assert.Null(model.CheckoutVariant);
+        Assert.False(model.RawData.ContainsKey("checkout_variant"));
+        Assert.Null(model.ShowInlineDiscountInput);
+        Assert.False(model.RawData.ContainsKey("show_inline_discount_input"));
+        Assert.Null(model.ShowNonExpressPaymentMethods);
+        Assert.False(model.RawData.ContainsKey("show_non_express_payment_methods"));
         Assert.Null(model.ShowOnDemandTag);
         Assert.False(model.RawData.ContainsKey("show_on_demand_tag"));
         Assert.Null(model.ShowOrderDetails);
@@ -633,6 +675,9 @@ public class CheckoutSessionCustomizationTest : TestBase
             },
 
             // Null should be interpreted as omitted for these properties
+            CheckoutVariant = null,
+            ShowInlineDiscountInput = null,
+            ShowNonExpressPaymentMethods = null,
             ShowOnDemandTag = null,
             ShowOrderDetails = null,
         };
@@ -645,6 +690,9 @@ public class CheckoutSessionCustomizationTest : TestBase
     {
         var model = new CheckoutSessionCustomization
         {
+            CheckoutVariant = CheckoutVariant.Standard,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
         };
@@ -664,6 +712,9 @@ public class CheckoutSessionCustomizationTest : TestBase
     {
         var model = new CheckoutSessionCustomization
         {
+            CheckoutVariant = CheckoutVariant.Standard,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
         };
@@ -676,6 +727,9 @@ public class CheckoutSessionCustomizationTest : TestBase
     {
         var model = new CheckoutSessionCustomization
         {
+            CheckoutVariant = CheckoutVariant.Standard,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
 
@@ -700,6 +754,9 @@ public class CheckoutSessionCustomizationTest : TestBase
     {
         var model = new CheckoutSessionCustomization
         {
+            CheckoutVariant = CheckoutVariant.Standard,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
 
@@ -717,8 +774,11 @@ public class CheckoutSessionCustomizationTest : TestBase
     {
         var model = new CheckoutSessionCustomization
         {
+            CheckoutVariant = CheckoutVariant.Standard,
             ForceLanguage = "force_language",
             PaymentMethodLayout = PaymentMethodLayout.Accordion,
+            ShowInlineDiscountInput = true,
+            ShowNonExpressPaymentMethods = true,
             ShowOnDemandTag = true,
             ShowOrderDetails = true,
             Theme = Theme.Dark,
@@ -774,6 +834,64 @@ public class CheckoutSessionCustomizationTest : TestBase
         CheckoutSessionCustomization copied = new(model);
 
         Assert.Equal(model, copied);
+    }
+}
+
+public class CheckoutVariantTest : TestBase
+{
+    [Theory]
+    [InlineData(CheckoutVariant.Standard)]
+    [InlineData(CheckoutVariant.Express)]
+    public void Validation_Works(CheckoutVariant rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CheckoutVariant> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, CheckoutVariant>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<DodoPaymentsInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(CheckoutVariant.Standard)]
+    [InlineData(CheckoutVariant.Express)]
+    public void SerializationRoundtrip_Works(CheckoutVariant rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CheckoutVariant> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, CheckoutVariant>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, CheckoutVariant>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, CheckoutVariant>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
     }
 }
 

@@ -17,6 +17,7 @@ public class RefundListItemTest : TestBase
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPartial = true,
+            IsRefundedByEthoca = true,
             PaymentID = "payment_id",
             RefundID = "refund_id",
             Status = RefundStatus.Succeeded,
@@ -31,6 +32,7 @@ public class RefundListItemTest : TestBase
         string expectedBusinessID = "business_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsPartial = true;
+        bool expectedIsRefundedByEthoca = true;
         string expectedPaymentID = "payment_id";
         string expectedRefundID = "refund_id";
         ApiEnum<string, RefundStatus> expectedStatus = RefundStatus.Succeeded;
@@ -47,6 +49,7 @@ public class RefundListItemTest : TestBase
         Assert.Equal(expectedBusinessID, model.BusinessID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedIsPartial, model.IsPartial);
+        Assert.Equal(expectedIsRefundedByEthoca, model.IsRefundedByEthoca);
         Assert.Equal(expectedPaymentID, model.PaymentID);
         Assert.Equal(expectedRefundID, model.RefundID);
         Assert.Equal(expectedStatus, model.Status);
@@ -66,6 +69,7 @@ public class RefundListItemTest : TestBase
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPartial = true,
+            IsRefundedByEthoca = true,
             PaymentID = "payment_id",
             RefundID = "refund_id",
             Status = RefundStatus.Succeeded,
@@ -94,6 +98,7 @@ public class RefundListItemTest : TestBase
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPartial = true,
+            IsRefundedByEthoca = true,
             PaymentID = "payment_id",
             RefundID = "refund_id",
             Status = RefundStatus.Succeeded,
@@ -115,6 +120,7 @@ public class RefundListItemTest : TestBase
         string expectedBusinessID = "business_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsPartial = true;
+        bool expectedIsRefundedByEthoca = true;
         string expectedPaymentID = "payment_id";
         string expectedRefundID = "refund_id";
         ApiEnum<string, RefundStatus> expectedStatus = RefundStatus.Succeeded;
@@ -131,6 +137,7 @@ public class RefundListItemTest : TestBase
         Assert.Equal(expectedBusinessID, deserialized.BusinessID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedIsPartial, deserialized.IsPartial);
+        Assert.Equal(expectedIsRefundedByEthoca, deserialized.IsRefundedByEthoca);
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
         Assert.Equal(expectedRefundID, deserialized.RefundID);
         Assert.Equal(expectedStatus, deserialized.Status);
@@ -150,6 +157,7 @@ public class RefundListItemTest : TestBase
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPartial = true,
+            IsRefundedByEthoca = true,
             PaymentID = "payment_id",
             RefundID = "refund_id",
             Status = RefundStatus.Succeeded,
@@ -172,6 +180,7 @@ public class RefundListItemTest : TestBase
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPartial = true,
+            IsRefundedByEthoca = true,
             PaymentID = "payment_id",
             RefundID = "refund_id",
             Status = RefundStatus.Succeeded,
@@ -199,6 +208,7 @@ public class RefundListItemTest : TestBase
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPartial = true,
+            IsRefundedByEthoca = true,
             PaymentID = "payment_id",
             RefundID = "refund_id",
             Status = RefundStatus.Succeeded,
@@ -215,6 +225,7 @@ public class RefundListItemTest : TestBase
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPartial = true,
+            IsRefundedByEthoca = true,
             PaymentID = "payment_id",
             RefundID = "refund_id",
             Status = RefundStatus.Succeeded,
@@ -249,6 +260,7 @@ public class RefundListItemTest : TestBase
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPartial = true,
+            IsRefundedByEthoca = true,
             PaymentID = "payment_id",
             RefundID = "refund_id",
             Status = RefundStatus.Succeeded,
@@ -272,6 +284,7 @@ public class RefundListItemTest : TestBase
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsPartial = true,
+            IsRefundedByEthoca = true,
             PaymentID = "payment_id",
             RefundID = "refund_id",
             Status = RefundStatus.Succeeded,

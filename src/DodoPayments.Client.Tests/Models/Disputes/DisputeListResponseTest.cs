@@ -22,6 +22,7 @@ public class DisputeListResponseTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
         };
 
@@ -36,6 +37,7 @@ public class DisputeListResponseTest : TestBase
         string expectedPaymentID = "payment_id";
         ApiEnum<string, DisputeListResponsePaymentProvider> expectedPaymentProvider =
             DisputeListResponsePaymentProvider.Stripe;
+        DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsResolvedByRdr = true;
 
         Assert.Equal(expectedAmount, model.Amount);
@@ -47,6 +49,7 @@ public class DisputeListResponseTest : TestBase
         Assert.Equal(expectedDisputeStatus, model.DisputeStatus);
         Assert.Equal(expectedPaymentID, model.PaymentID);
         Assert.Equal(expectedPaymentProvider, model.PaymentProvider);
+        Assert.Equal(expectedRespondBy, model.RespondBy);
         Assert.Equal(expectedIsResolvedByRdr, model.IsResolvedByRdr);
     }
 
@@ -64,6 +67,7 @@ public class DisputeListResponseTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
         };
 
@@ -90,6 +94,7 @@ public class DisputeListResponseTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
         };
 
@@ -111,6 +116,7 @@ public class DisputeListResponseTest : TestBase
         string expectedPaymentID = "payment_id";
         ApiEnum<string, DisputeListResponsePaymentProvider> expectedPaymentProvider =
             DisputeListResponsePaymentProvider.Stripe;
+        DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsResolvedByRdr = true;
 
         Assert.Equal(expectedAmount, deserialized.Amount);
@@ -122,6 +128,7 @@ public class DisputeListResponseTest : TestBase
         Assert.Equal(expectedDisputeStatus, deserialized.DisputeStatus);
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
         Assert.Equal(expectedPaymentProvider, deserialized.PaymentProvider);
+        Assert.Equal(expectedRespondBy, deserialized.RespondBy);
         Assert.Equal(expectedIsResolvedByRdr, deserialized.IsResolvedByRdr);
     }
 
@@ -139,6 +146,7 @@ public class DisputeListResponseTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
         };
 
@@ -159,6 +167,7 @@ public class DisputeListResponseTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Assert.Null(model.IsResolvedByRdr);
@@ -179,6 +188,7 @@ public class DisputeListResponseTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -198,6 +208,7 @@ public class DisputeListResponseTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             IsResolvedByRdr = null,
         };
@@ -220,6 +231,7 @@ public class DisputeListResponseTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             IsResolvedByRdr = null,
         };
@@ -241,6 +253,7 @@ public class DisputeListResponseTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
         };
 

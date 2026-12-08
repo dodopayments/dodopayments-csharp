@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
+using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.CheckoutSessions;
 using DodoPayments.Client.Models.Misc;
 
@@ -72,6 +73,7 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             Name = "name",
                             OgCurrency = Currency.Aed,
                             OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
                             Quantity = 0,
                             SingleQuantityPrice = 0,
                             TaxCategory = TaxCategory.DigitalProducts,
@@ -79,6 +81,22 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             TaxRate = 0,
                             Description = "description",
                             DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
                             Tax = 0,
                         },
                     ],
@@ -178,6 +196,7 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                         Name = "name",
                         OgCurrency = Currency.Aed,
                         OgPrice = 0,
+                        PricingModel = AddonPricingModel.Flat,
                         Quantity = 0,
                         SingleQuantityPrice = 0,
                         TaxCategory = TaxCategory.DigitalProducts,
@@ -185,6 +204,22 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                         TaxRate = 0,
                         Description = "description",
                         DiscountAmount = 0,
+                        PriceBreakdown = new()
+                        {
+                            Currency = Currency.Aed,
+                            Model = AddonPricingModel.Flat,
+                            Tiers =
+                            [
+                                new()
+                                {
+                                    Amount = 0,
+                                    Min = 0,
+                                    Quantity = 0,
+                                    UnitPrice = 0,
+                                    Max = 0,
+                                },
+                            ],
+                        },
                         Tax = 0,
                     },
                 ],
@@ -315,6 +350,7 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             Name = "name",
                             OgCurrency = Currency.Aed,
                             OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
                             Quantity = 0,
                             SingleQuantityPrice = 0,
                             TaxCategory = TaxCategory.DigitalProducts,
@@ -322,6 +358,22 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             TaxRate = 0,
                             Description = "description",
                             DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
                             Tax = 0,
                         },
                     ],
@@ -435,6 +487,7 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             Name = "name",
                             OgCurrency = Currency.Aed,
                             OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
                             Quantity = 0,
                             SingleQuantityPrice = 0,
                             TaxCategory = TaxCategory.DigitalProducts,
@@ -442,6 +495,22 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             TaxRate = 0,
                             Description = "description",
                             DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
                             Tax = 0,
                         },
                     ],
@@ -548,6 +617,7 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                         Name = "name",
                         OgCurrency = Currency.Aed,
                         OgPrice = 0,
+                        PricingModel = AddonPricingModel.Flat,
                         Quantity = 0,
                         SingleQuantityPrice = 0,
                         TaxCategory = TaxCategory.DigitalProducts,
@@ -555,6 +625,22 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                         TaxRate = 0,
                         Description = "description",
                         DiscountAmount = 0,
+                        PriceBreakdown = new()
+                        {
+                            Currency = Currency.Aed,
+                            Model = AddonPricingModel.Flat,
+                            Tiers =
+                            [
+                                new()
+                                {
+                                    Amount = 0,
+                                    Min = 0,
+                                    Quantity = 0,
+                                    UnitPrice = 0,
+                                    Max = 0,
+                                },
+                            ],
+                        },
                         Tax = 0,
                     },
                 ],
@@ -685,6 +771,7 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             Name = "name",
                             OgCurrency = Currency.Aed,
                             OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
                             Quantity = 0,
                             SingleQuantityPrice = 0,
                             TaxCategory = TaxCategory.DigitalProducts,
@@ -692,6 +779,22 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             TaxRate = 0,
                             Description = "description",
                             DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
                             Tax = 0,
                         },
                     ],
@@ -799,6 +902,7 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             Name = "name",
                             OgCurrency = Currency.Aed,
                             OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
                             Quantity = 0,
                             SingleQuantityPrice = 0,
                             TaxCategory = TaxCategory.DigitalProducts,
@@ -806,6 +910,22 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             TaxRate = 0,
                             Description = "description",
                             DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
                             Tax = 0,
                         },
                     ],
@@ -903,6 +1023,7 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             Name = "name",
                             OgCurrency = Currency.Aed,
                             OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
                             Quantity = 0,
                             SingleQuantityPrice = 0,
                             TaxCategory = TaxCategory.DigitalProducts,
@@ -910,6 +1031,22 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             TaxRate = 0,
                             Description = "description",
                             DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
                             Tax = 0,
                         },
                     ],
@@ -990,6 +1127,7 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             Name = "name",
                             OgCurrency = Currency.Aed,
                             OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
                             Quantity = 0,
                             SingleQuantityPrice = 0,
                             TaxCategory = TaxCategory.DigitalProducts,
@@ -997,6 +1135,22 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             TaxRate = 0,
                             Description = "description",
                             DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
                             Tax = 0,
                         },
                     ],
@@ -1104,6 +1258,7 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             Name = "name",
                             OgCurrency = Currency.Aed,
                             OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
                             Quantity = 0,
                             SingleQuantityPrice = 0,
                             TaxCategory = TaxCategory.DigitalProducts,
@@ -1111,6 +1266,22 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             TaxRate = 0,
                             Description = "description",
                             DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
                             Tax = 0,
                         },
                     ],
@@ -1201,6 +1372,7 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             Name = "name",
                             OgCurrency = Currency.Aed,
                             OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
                             Quantity = 0,
                             SingleQuantityPrice = 0,
                             TaxCategory = TaxCategory.DigitalProducts,
@@ -1208,6 +1380,22 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                             TaxRate = 0,
                             Description = "description",
                             DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
                             Tax = 0,
                         },
                     ],
@@ -1467,6 +1655,7 @@ public class ProductCartTest : TestBase
                     Name = "name",
                     OgCurrency = Currency.Aed,
                     OgPrice = 0,
+                    PricingModel = AddonPricingModel.Flat,
                     Quantity = 0,
                     SingleQuantityPrice = 0,
                     TaxCategory = TaxCategory.DigitalProducts,
@@ -1474,6 +1663,22 @@ public class ProductCartTest : TestBase
                     TaxRate = 0,
                     Description = "description",
                     DiscountAmount = 0,
+                    PriceBreakdown = new()
+                    {
+                        Currency = Currency.Aed,
+                        Model = AddonPricingModel.Flat,
+                        Tiers =
+                        [
+                            new()
+                            {
+                                Amount = 0,
+                                Min = 0,
+                                Quantity = 0,
+                                UnitPrice = 0,
+                                Max = 0,
+                            },
+                        ],
+                    },
                     Tax = 0,
                 },
             ],
@@ -1528,6 +1733,7 @@ public class ProductCartTest : TestBase
                 Name = "name",
                 OgCurrency = Currency.Aed,
                 OgPrice = 0,
+                PricingModel = AddonPricingModel.Flat,
                 Quantity = 0,
                 SingleQuantityPrice = 0,
                 TaxCategory = TaxCategory.DigitalProducts,
@@ -1535,6 +1741,22 @@ public class ProductCartTest : TestBase
                 TaxRate = 0,
                 Description = "description",
                 DiscountAmount = 0,
+                PriceBreakdown = new()
+                {
+                    Currency = Currency.Aed,
+                    Model = AddonPricingModel.Flat,
+                    Tiers =
+                    [
+                        new()
+                        {
+                            Amount = 0,
+                            Min = 0,
+                            Quantity = 0,
+                            UnitPrice = 0,
+                            Max = 0,
+                        },
+                    ],
+                },
                 Tax = 0,
             },
         ];
@@ -1628,6 +1850,7 @@ public class ProductCartTest : TestBase
                     Name = "name",
                     OgCurrency = Currency.Aed,
                     OgPrice = 0,
+                    PricingModel = AddonPricingModel.Flat,
                     Quantity = 0,
                     SingleQuantityPrice = 0,
                     TaxCategory = TaxCategory.DigitalProducts,
@@ -1635,6 +1858,22 @@ public class ProductCartTest : TestBase
                     TaxRate = 0,
                     Description = "description",
                     DiscountAmount = 0,
+                    PriceBreakdown = new()
+                    {
+                        Currency = Currency.Aed,
+                        Model = AddonPricingModel.Flat,
+                        Tiers =
+                        [
+                            new()
+                            {
+                                Amount = 0,
+                                Min = 0,
+                                Quantity = 0,
+                                UnitPrice = 0,
+                                Max = 0,
+                            },
+                        ],
+                    },
                     Tax = 0,
                 },
             ],
@@ -1703,6 +1942,7 @@ public class ProductCartTest : TestBase
                     Name = "name",
                     OgCurrency = Currency.Aed,
                     OgPrice = 0,
+                    PricingModel = AddonPricingModel.Flat,
                     Quantity = 0,
                     SingleQuantityPrice = 0,
                     TaxCategory = TaxCategory.DigitalProducts,
@@ -1710,6 +1950,22 @@ public class ProductCartTest : TestBase
                     TaxRate = 0,
                     Description = "description",
                     DiscountAmount = 0,
+                    PriceBreakdown = new()
+                    {
+                        Currency = Currency.Aed,
+                        Model = AddonPricingModel.Flat,
+                        Tiers =
+                        [
+                            new()
+                            {
+                                Amount = 0,
+                                Min = 0,
+                                Quantity = 0,
+                                UnitPrice = 0,
+                                Max = 0,
+                            },
+                        ],
+                    },
                     Tax = 0,
                 },
             ],
@@ -1771,6 +2027,7 @@ public class ProductCartTest : TestBase
                 Name = "name",
                 OgCurrency = Currency.Aed,
                 OgPrice = 0,
+                PricingModel = AddonPricingModel.Flat,
                 Quantity = 0,
                 SingleQuantityPrice = 0,
                 TaxCategory = TaxCategory.DigitalProducts,
@@ -1778,6 +2035,22 @@ public class ProductCartTest : TestBase
                 TaxRate = 0,
                 Description = "description",
                 DiscountAmount = 0,
+                PriceBreakdown = new()
+                {
+                    Currency = Currency.Aed,
+                    Model = AddonPricingModel.Flat,
+                    Tiers =
+                    [
+                        new()
+                        {
+                            Amount = 0,
+                            Min = 0,
+                            Quantity = 0,
+                            UnitPrice = 0,
+                            Max = 0,
+                        },
+                    ],
+                },
                 Tax = 0,
             },
         ];
@@ -1871,6 +2144,7 @@ public class ProductCartTest : TestBase
                     Name = "name",
                     OgCurrency = Currency.Aed,
                     OgPrice = 0,
+                    PricingModel = AddonPricingModel.Flat,
                     Quantity = 0,
                     SingleQuantityPrice = 0,
                     TaxCategory = TaxCategory.DigitalProducts,
@@ -1878,6 +2152,22 @@ public class ProductCartTest : TestBase
                     TaxRate = 0,
                     Description = "description",
                     DiscountAmount = 0,
+                    PriceBreakdown = new()
+                    {
+                        Currency = Currency.Aed,
+                        Model = AddonPricingModel.Flat,
+                        Tiers =
+                        [
+                            new()
+                            {
+                                Amount = 0,
+                                Min = 0,
+                                Quantity = 0,
+                                UnitPrice = 0,
+                                Max = 0,
+                            },
+                        ],
+                    },
                     Tax = 0,
                 },
             ],
@@ -2150,6 +2440,7 @@ public class ProductCartTest : TestBase
                     Name = "name",
                     OgCurrency = Currency.Aed,
                     OgPrice = 0,
+                    PricingModel = AddonPricingModel.Flat,
                     Quantity = 0,
                     SingleQuantityPrice = 0,
                     TaxCategory = TaxCategory.DigitalProducts,
@@ -2157,6 +2448,22 @@ public class ProductCartTest : TestBase
                     TaxRate = 0,
                     Description = "description",
                     DiscountAmount = 0,
+                    PriceBreakdown = new()
+                    {
+                        Currency = Currency.Aed,
+                        Model = AddonPricingModel.Flat,
+                        Tiers =
+                        [
+                            new()
+                            {
+                                Amount = 0,
+                                Min = 0,
+                                Quantity = 0,
+                                UnitPrice = 0,
+                                Max = 0,
+                            },
+                        ],
+                    },
                     Tax = 0,
                 },
             ],
@@ -2463,6 +2770,7 @@ public class AddonTest : TestBase
             Name = "name",
             OgCurrency = Currency.Aed,
             OgPrice = 0,
+            PricingModel = AddonPricingModel.Flat,
             Quantity = 0,
             SingleQuantityPrice = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2470,6 +2778,22 @@ public class AddonTest : TestBase
             TaxRate = 0,
             Description = "description",
             DiscountAmount = 0,
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
 
@@ -2480,6 +2804,7 @@ public class AddonTest : TestBase
         string expectedName = "name";
         ApiEnum<string, Currency> expectedOgCurrency = Currency.Aed;
         int expectedOgPrice = 0;
+        ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
         int expectedQuantity = 0;
         int expectedSingleQuantityPrice = 0;
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
@@ -2487,6 +2812,22 @@ public class AddonTest : TestBase
         int expectedTaxRate = 0;
         string expectedDescription = "description";
         int expectedDiscountAmount = 0;
+        PriceBreakdown expectedPriceBreakdown = new()
+        {
+            Currency = Currency.Aed,
+            Model = AddonPricingModel.Flat,
+            Tiers =
+            [
+                new()
+                {
+                    Amount = 0,
+                    Min = 0,
+                    Quantity = 0,
+                    UnitPrice = 0,
+                    Max = 0,
+                },
+            ],
+        };
         int expectedTax = 0;
 
         Assert.Equal(expectedAddonID, model.AddonID);
@@ -2496,6 +2837,7 @@ public class AddonTest : TestBase
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedOgCurrency, model.OgCurrency);
         Assert.Equal(expectedOgPrice, model.OgPrice);
+        Assert.Equal(expectedPricingModel, model.PricingModel);
         Assert.Equal(expectedQuantity, model.Quantity);
         Assert.Equal(expectedSingleQuantityPrice, model.SingleQuantityPrice);
         Assert.Equal(expectedTaxCategory, model.TaxCategory);
@@ -2503,6 +2845,7 @@ public class AddonTest : TestBase
         Assert.Equal(expectedTaxRate, model.TaxRate);
         Assert.Equal(expectedDescription, model.Description);
         Assert.Equal(expectedDiscountAmount, model.DiscountAmount);
+        Assert.Equal(expectedPriceBreakdown, model.PriceBreakdown);
         Assert.Equal(expectedTax, model.Tax);
     }
 
@@ -2518,6 +2861,7 @@ public class AddonTest : TestBase
             Name = "name",
             OgCurrency = Currency.Aed,
             OgPrice = 0,
+            PricingModel = AddonPricingModel.Flat,
             Quantity = 0,
             SingleQuantityPrice = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2525,6 +2869,22 @@ public class AddonTest : TestBase
             TaxRate = 0,
             Description = "description",
             DiscountAmount = 0,
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
 
@@ -2546,6 +2906,7 @@ public class AddonTest : TestBase
             Name = "name",
             OgCurrency = Currency.Aed,
             OgPrice = 0,
+            PricingModel = AddonPricingModel.Flat,
             Quantity = 0,
             SingleQuantityPrice = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2553,6 +2914,22 @@ public class AddonTest : TestBase
             TaxRate = 0,
             Description = "description",
             DiscountAmount = 0,
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
 
@@ -2567,6 +2944,7 @@ public class AddonTest : TestBase
         string expectedName = "name";
         ApiEnum<string, Currency> expectedOgCurrency = Currency.Aed;
         int expectedOgPrice = 0;
+        ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
         int expectedQuantity = 0;
         int expectedSingleQuantityPrice = 0;
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
@@ -2574,6 +2952,22 @@ public class AddonTest : TestBase
         int expectedTaxRate = 0;
         string expectedDescription = "description";
         int expectedDiscountAmount = 0;
+        PriceBreakdown expectedPriceBreakdown = new()
+        {
+            Currency = Currency.Aed,
+            Model = AddonPricingModel.Flat,
+            Tiers =
+            [
+                new()
+                {
+                    Amount = 0,
+                    Min = 0,
+                    Quantity = 0,
+                    UnitPrice = 0,
+                    Max = 0,
+                },
+            ],
+        };
         int expectedTax = 0;
 
         Assert.Equal(expectedAddonID, deserialized.AddonID);
@@ -2583,6 +2977,7 @@ public class AddonTest : TestBase
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedOgCurrency, deserialized.OgCurrency);
         Assert.Equal(expectedOgPrice, deserialized.OgPrice);
+        Assert.Equal(expectedPricingModel, deserialized.PricingModel);
         Assert.Equal(expectedQuantity, deserialized.Quantity);
         Assert.Equal(expectedSingleQuantityPrice, deserialized.SingleQuantityPrice);
         Assert.Equal(expectedTaxCategory, deserialized.TaxCategory);
@@ -2590,6 +2985,7 @@ public class AddonTest : TestBase
         Assert.Equal(expectedTaxRate, deserialized.TaxRate);
         Assert.Equal(expectedDescription, deserialized.Description);
         Assert.Equal(expectedDiscountAmount, deserialized.DiscountAmount);
+        Assert.Equal(expectedPriceBreakdown, deserialized.PriceBreakdown);
         Assert.Equal(expectedTax, deserialized.Tax);
     }
 
@@ -2605,6 +3001,7 @@ public class AddonTest : TestBase
             Name = "name",
             OgCurrency = Currency.Aed,
             OgPrice = 0,
+            PricingModel = AddonPricingModel.Flat,
             Quantity = 0,
             SingleQuantityPrice = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2612,6 +3009,22 @@ public class AddonTest : TestBase
             TaxRate = 0,
             Description = "description",
             DiscountAmount = 0,
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
 
@@ -2630,6 +3043,7 @@ public class AddonTest : TestBase
             Name = "name",
             OgCurrency = Currency.Aed,
             OgPrice = 0,
+            PricingModel = AddonPricingModel.Flat,
             Quantity = 0,
             SingleQuantityPrice = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2641,6 +3055,8 @@ public class AddonTest : TestBase
         Assert.False(model.RawData.ContainsKey("description"));
         Assert.Null(model.DiscountAmount);
         Assert.False(model.RawData.ContainsKey("discount_amount"));
+        Assert.Null(model.PriceBreakdown);
+        Assert.False(model.RawData.ContainsKey("price_breakdown"));
         Assert.Null(model.Tax);
         Assert.False(model.RawData.ContainsKey("tax"));
     }
@@ -2657,6 +3073,7 @@ public class AddonTest : TestBase
             Name = "name",
             OgCurrency = Currency.Aed,
             OgPrice = 0,
+            PricingModel = AddonPricingModel.Flat,
             Quantity = 0,
             SingleQuantityPrice = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2679,6 +3096,7 @@ public class AddonTest : TestBase
             Name = "name",
             OgCurrency = Currency.Aed,
             OgPrice = 0,
+            PricingModel = AddonPricingModel.Flat,
             Quantity = 0,
             SingleQuantityPrice = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2687,6 +3105,7 @@ public class AddonTest : TestBase
 
             Description = null,
             DiscountAmount = null,
+            PriceBreakdown = null,
             Tax = null,
         };
 
@@ -2694,6 +3113,8 @@ public class AddonTest : TestBase
         Assert.True(model.RawData.ContainsKey("description"));
         Assert.Null(model.DiscountAmount);
         Assert.True(model.RawData.ContainsKey("discount_amount"));
+        Assert.Null(model.PriceBreakdown);
+        Assert.True(model.RawData.ContainsKey("price_breakdown"));
         Assert.Null(model.Tax);
         Assert.True(model.RawData.ContainsKey("tax"));
     }
@@ -2710,6 +3131,7 @@ public class AddonTest : TestBase
             Name = "name",
             OgCurrency = Currency.Aed,
             OgPrice = 0,
+            PricingModel = AddonPricingModel.Flat,
             Quantity = 0,
             SingleQuantityPrice = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2718,6 +3140,7 @@ public class AddonTest : TestBase
 
             Description = null,
             DiscountAmount = null,
+            PriceBreakdown = null,
             Tax = null,
         };
 
@@ -2736,6 +3159,7 @@ public class AddonTest : TestBase
             Name = "name",
             OgCurrency = Currency.Aed,
             OgPrice = 0,
+            PricingModel = AddonPricingModel.Flat,
             Quantity = 0,
             SingleQuantityPrice = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2743,6 +3167,22 @@ public class AddonTest : TestBase
             TaxRate = 0,
             Description = "description",
             DiscountAmount = 0,
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
 
