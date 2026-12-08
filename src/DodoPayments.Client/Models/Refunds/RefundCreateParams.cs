@@ -237,7 +237,9 @@ public sealed record class Item : JsonModel
     }
 
     /// <summary>
-    /// The amount to refund. if None the whole item is refunded
+    /// The amount to refund, in the smallest unit of the request `currency`. Without
+    /// `currency`, the amount is in the settlement currency. If null, the whole item
+    /// is refunded.
     /// </summary>
     public int? Amount
     {

@@ -14,8 +14,10 @@ using Invoices = DodoPayments.Client.Models.Invoices;
 namespace DodoPayments.Client.Models.Subscriptions;
 
 /// <summary>
-/// Creates an invoice-led subscription and a paid $0 invoice for the trial. The first
-/// invoice after the trial bills at `trial_ends_at`.
+/// Creates an invoice-led subscription and a first invoice for the trial. A free
+/// trial gets a paid $0 invoice. A paid trial gets an open invoice for the trial
+/// fee, and the subscription starts when the customer pays it. The first invoice
+/// after the trial bills the full price at `trial_ends_at`.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -101,7 +103,7 @@ public record class SubscriptionStartTrialParams : ParamsBase
     }
 
     /// <summary>
-    /// The terms of the invoices after the trial.
+    /// The terms of the trial fee invoice and of the invoices after the trial.
     /// </summary>
     public SubscriptionStartTrialParamsPaymentTerms? PaymentTerms
     {
@@ -418,7 +420,7 @@ class BillingAddressFromRaw : IFromRawJson<BillingAddress>
 }
 
 /// <summary>
-/// The terms of the invoices after the trial.
+/// The terms of the trial fee invoice and of the invoices after the trial.
 /// </summary>
 [JsonConverter(typeof(SubscriptionStartTrialParamsPaymentTermsConverter))]
 public record class SubscriptionStartTrialParamsPaymentTerms : ModelBase

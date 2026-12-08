@@ -48,6 +48,7 @@ public class SubscriptionCreateParamsTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
                     Amount = 0,
                 },
             ],
@@ -101,6 +102,7 @@ public class SubscriptionCreateParamsTest : TestBase
             {
                 ProductID = "product_id",
                 Quantity = 0,
+                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
                 Amount = 0,
             },
         ];
@@ -211,6 +213,7 @@ public class SubscriptionCreateParamsTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
                     Amount = 0,
                 },
             ],
@@ -270,6 +273,7 @@ public class SubscriptionCreateParamsTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
                     Amount = 0,
                 },
             ],
@@ -490,6 +494,7 @@ public class SubscriptionCreateParamsTest : TestBase
                 {
                     ProductID = "product_id",
                     Quantity = 0,
+                    Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
                     Amount = 0,
                 },
             ],

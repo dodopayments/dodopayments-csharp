@@ -16,7 +16,16 @@ public class CheckoutSessionServiceTest : TestBase
                     {
                         ProductID = "product_id",
                         Quantity = 0,
-                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                        Addons =
+                        [
+                            new()
+                            {
+                                AddonID = "addon_id",
+                                Quantity = 0,
+                                MaxQuantity = 1,
+                                MinQuantity = 0,
+                            },
+                        ],
                         Amount = 0,
                         CreditEntitlements =
                         [
@@ -57,7 +66,16 @@ public class CheckoutSessionServiceTest : TestBase
                     {
                         ProductID = "product_id",
                         Quantity = 0,
-                        Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                        Addons =
+                        [
+                            new()
+                            {
+                                AddonID = "addon_id",
+                                Quantity = 0,
+                                MaxQuantity = 1,
+                                MinQuantity = 0,
+                            },
+                        ],
                         Amount = 0,
                         CreditEntitlements =
                         [
