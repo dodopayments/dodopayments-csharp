@@ -20,6 +20,7 @@ public class DisputeTest : TestBase
             DisputeStage = DisputeDisputeStage.PreDispute,
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -33,6 +34,7 @@ public class DisputeTest : TestBase
         ApiEnum<string, DisputeDisputeStatus> expectedDisputeStatus =
             DisputeDisputeStatus.DisputeOpened;
         string expectedPaymentID = "payment_id";
+        DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsResolvedByRdr = true;
         string expectedRemarks = "remarks";
 
@@ -44,6 +46,7 @@ public class DisputeTest : TestBase
         Assert.Equal(expectedDisputeStage, model.DisputeStage);
         Assert.Equal(expectedDisputeStatus, model.DisputeStatus);
         Assert.Equal(expectedPaymentID, model.PaymentID);
+        Assert.Equal(expectedRespondBy, model.RespondBy);
         Assert.Equal(expectedIsResolvedByRdr, model.IsResolvedByRdr);
         Assert.Equal(expectedRemarks, model.Remarks);
     }
@@ -61,6 +64,7 @@ public class DisputeTest : TestBase
             DisputeStage = DisputeDisputeStage.PreDispute,
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -84,6 +88,7 @@ public class DisputeTest : TestBase
             DisputeStage = DisputeDisputeStage.PreDispute,
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -104,6 +109,7 @@ public class DisputeTest : TestBase
         ApiEnum<string, DisputeDisputeStatus> expectedDisputeStatus =
             DisputeDisputeStatus.DisputeOpened;
         string expectedPaymentID = "payment_id";
+        DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsResolvedByRdr = true;
         string expectedRemarks = "remarks";
 
@@ -115,6 +121,7 @@ public class DisputeTest : TestBase
         Assert.Equal(expectedDisputeStage, deserialized.DisputeStage);
         Assert.Equal(expectedDisputeStatus, deserialized.DisputeStatus);
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
+        Assert.Equal(expectedRespondBy, deserialized.RespondBy);
         Assert.Equal(expectedIsResolvedByRdr, deserialized.IsResolvedByRdr);
         Assert.Equal(expectedRemarks, deserialized.Remarks);
     }
@@ -132,6 +139,7 @@ public class DisputeTest : TestBase
             DisputeStage = DisputeDisputeStage.PreDispute,
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -152,6 +160,7 @@ public class DisputeTest : TestBase
             DisputeStage = DisputeDisputeStage.PreDispute,
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Assert.Null(model.IsResolvedByRdr);
@@ -173,6 +182,7 @@ public class DisputeTest : TestBase
             DisputeStage = DisputeDisputeStage.PreDispute,
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -191,6 +201,7 @@ public class DisputeTest : TestBase
             DisputeStage = DisputeDisputeStage.PreDispute,
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             IsResolvedByRdr = null,
             Remarks = null,
@@ -215,6 +226,7 @@ public class DisputeTest : TestBase
             DisputeStage = DisputeDisputeStage.PreDispute,
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             IsResolvedByRdr = null,
             Remarks = null,
@@ -236,6 +248,7 @@ public class DisputeTest : TestBase
             DisputeStage = DisputeDisputeStage.PreDispute,
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };

@@ -1,9 +1,11 @@
 using System.Collections.Frozen;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
+using DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Models.Payments;
 
@@ -31,6 +33,25 @@ public sealed record class OneTimeProductCartItem : JsonModel
     }
 
     /// <summary>
+    /// The add-ons of this product line. The payment charges each add-on one time.
+    /// </summary>
+    public IReadOnlyList<AttachAddon>? Addons
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<AttachAddon>>("addons");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<AttachAddon>?>(
+                "addons",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
     /// Amount the customer pays if pay_what_you_want is enabled. If disabled then
     /// amount will be ignored Represented in the lowest denomination of the currency
     /// (e.g., cents for USD). For example, to charge $1.00, pass `100`.
@@ -50,6 +71,10 @@ public sealed record class OneTimeProductCartItem : JsonModel
     {
         _ = this.ProductID;
         _ = this.Quantity;
+        foreach (var item in this.Addons ?? [])
+        {
+            item.Validate();
+        }
         _ = this.Amount;
     }
 
