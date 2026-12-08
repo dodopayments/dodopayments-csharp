@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
+using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Models.Subscriptions;
@@ -853,6 +854,21 @@ public sealed record class LineItemAddon : JsonModel
         init { this._rawData.Set("name", value); }
     }
 
+    /// <summary>
+    /// The pricing model of the addon line.
+    /// </summary>
+    public required ApiEnum<string, AddonPricingModel> PricingModel
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, AddonPricingModel>>(
+                "pricing_model"
+            );
+        }
+        init { this._rawData.Set("pricing_model", value); }
+    }
+
     public required double ProrationFactor
     {
         get
@@ -937,6 +953,20 @@ public sealed record class LineItemAddon : JsonModel
         init { this._rawData.Set("description", value); }
     }
 
+    /// <summary>
+    /// The tiers that set the line price, in the addon currency. Absent for a flat
+    /// addon. `unit_price` of a graduated addon is an average.
+    /// </summary>
+    public PriceBreakdown? PriceBreakdown
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<PriceBreakdown>("price_breakdown");
+        }
+        init { this._rawData.Set("price_breakdown", value); }
+    }
+
     public int? Tax
     {
         get
@@ -953,6 +983,7 @@ public sealed record class LineItemAddon : JsonModel
         _ = this.ID;
         this.Currency.Validate();
         _ = this.Name;
+        this.PricingModel.Validate();
         _ = this.ProrationFactor;
         _ = this.Quantity;
         this.TaxCategory.Validate();
@@ -964,6 +995,7 @@ public sealed record class LineItemAddon : JsonModel
         }
         _ = this.UnitPrice;
         _ = this.Description;
+        this.PriceBreakdown?.Validate();
         _ = this.Tax;
     }
 

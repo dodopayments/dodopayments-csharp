@@ -2,6 +2,7 @@ using System;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
+using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.Invoices;
 
 namespace DodoPayments.Client.Tests.Models.Invoices;
@@ -24,6 +25,8 @@ public class InvoiceLineTest : TestBase
             Name = "name",
             PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PricingCaption = "pricing_caption",
+            PricingModel = AddonPricingModel.Flat,
             ProductID = "product_id",
             SubscriptionID = "subscription_id",
             TaxRate = 0,
@@ -40,6 +43,8 @@ public class InvoiceLineTest : TestBase
         string expectedName = "name";
         DateTimeOffset expectedPeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedPeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedPricingCaption = "pricing_caption";
+        ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
         string expectedProductID = "product_id";
         string expectedSubscriptionID = "subscription_id";
         int expectedTaxRate = 0;
@@ -55,6 +60,8 @@ public class InvoiceLineTest : TestBase
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedPeriodEnd, model.PeriodEnd);
         Assert.Equal(expectedPeriodStart, model.PeriodStart);
+        Assert.Equal(expectedPricingCaption, model.PricingCaption);
+        Assert.Equal(expectedPricingModel, model.PricingModel);
         Assert.Equal(expectedProductID, model.ProductID);
         Assert.Equal(expectedSubscriptionID, model.SubscriptionID);
         Assert.Equal(expectedTaxRate, model.TaxRate);
@@ -76,6 +83,8 @@ public class InvoiceLineTest : TestBase
             Name = "name",
             PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PricingCaption = "pricing_caption",
+            PricingModel = AddonPricingModel.Flat,
             ProductID = "product_id",
             SubscriptionID = "subscription_id",
             TaxRate = 0,
@@ -106,6 +115,8 @@ public class InvoiceLineTest : TestBase
             Name = "name",
             PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PricingCaption = "pricing_caption",
+            PricingModel = AddonPricingModel.Flat,
             ProductID = "product_id",
             SubscriptionID = "subscription_id",
             TaxRate = 0,
@@ -129,6 +140,8 @@ public class InvoiceLineTest : TestBase
         string expectedName = "name";
         DateTimeOffset expectedPeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedPeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedPricingCaption = "pricing_caption";
+        ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
         string expectedProductID = "product_id";
         string expectedSubscriptionID = "subscription_id";
         int expectedTaxRate = 0;
@@ -144,6 +157,8 @@ public class InvoiceLineTest : TestBase
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedPeriodEnd, deserialized.PeriodEnd);
         Assert.Equal(expectedPeriodStart, deserialized.PeriodStart);
+        Assert.Equal(expectedPricingCaption, deserialized.PricingCaption);
+        Assert.Equal(expectedPricingModel, deserialized.PricingModel);
         Assert.Equal(expectedProductID, deserialized.ProductID);
         Assert.Equal(expectedSubscriptionID, deserialized.SubscriptionID);
         Assert.Equal(expectedTaxRate, deserialized.TaxRate);
@@ -165,6 +180,8 @@ public class InvoiceLineTest : TestBase
             Name = "name",
             PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PricingCaption = "pricing_caption",
+            PricingModel = AddonPricingModel.Flat,
             ProductID = "product_id",
             SubscriptionID = "subscription_id",
             TaxRate = 0,
@@ -196,6 +213,10 @@ public class InvoiceLineTest : TestBase
         Assert.False(model.RawData.ContainsKey("period_end"));
         Assert.Null(model.PeriodStart);
         Assert.False(model.RawData.ContainsKey("period_start"));
+        Assert.Null(model.PricingCaption);
+        Assert.False(model.RawData.ContainsKey("pricing_caption"));
+        Assert.Null(model.PricingModel);
+        Assert.False(model.RawData.ContainsKey("pricing_model"));
         Assert.Null(model.ProductID);
         Assert.False(model.RawData.ContainsKey("product_id"));
         Assert.Null(model.SubscriptionID);
@@ -237,6 +258,8 @@ public class InvoiceLineTest : TestBase
             Name = null,
             PeriodEnd = null,
             PeriodStart = null,
+            PricingCaption = null,
+            PricingModel = null,
             ProductID = null,
             SubscriptionID = null,
             TaxRate = null,
@@ -252,6 +275,10 @@ public class InvoiceLineTest : TestBase
         Assert.True(model.RawData.ContainsKey("period_end"));
         Assert.Null(model.PeriodStart);
         Assert.True(model.RawData.ContainsKey("period_start"));
+        Assert.Null(model.PricingCaption);
+        Assert.True(model.RawData.ContainsKey("pricing_caption"));
+        Assert.Null(model.PricingModel);
+        Assert.True(model.RawData.ContainsKey("pricing_model"));
         Assert.Null(model.ProductID);
         Assert.True(model.RawData.ContainsKey("product_id"));
         Assert.Null(model.SubscriptionID);
@@ -277,6 +304,8 @@ public class InvoiceLineTest : TestBase
             Name = null,
             PeriodEnd = null,
             PeriodStart = null,
+            PricingCaption = null,
+            PricingModel = null,
             ProductID = null,
             SubscriptionID = null,
             TaxRate = null,
@@ -301,6 +330,8 @@ public class InvoiceLineTest : TestBase
             Name = "name",
             PeriodEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PeriodStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PricingCaption = "pricing_caption",
+            PricingModel = AddonPricingModel.Flat,
             ProductID = "product_id",
             SubscriptionID = "subscription_id",
             TaxRate = 0,

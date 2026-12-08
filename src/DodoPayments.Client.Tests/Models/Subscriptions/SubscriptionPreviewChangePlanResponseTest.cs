@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
+using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Discounts;
 using DodoPayments.Client.Models.Misc;
@@ -1664,6 +1665,7 @@ public class LineItemTest : TestBase
             ID = "id",
             Currency = Currency.Aed,
             Name = "name",
+            PricingModel = AddonPricingModel.Flat,
             ProrationFactor = 0,
             Quantity = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -1671,6 +1673,22 @@ public class LineItemTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
         value.Validate();
@@ -1731,6 +1749,7 @@ public class LineItemTest : TestBase
             ID = "id",
             Currency = Currency.Aed,
             Name = "name",
+            PricingModel = AddonPricingModel.Flat,
             ProrationFactor = 0,
             Quantity = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -1738,6 +1757,22 @@ public class LineItemTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
@@ -2050,6 +2085,7 @@ public class LineItemAddonTest : TestBase
             ID = "id",
             Currency = Currency.Aed,
             Name = "name",
+            PricingModel = AddonPricingModel.Flat,
             ProrationFactor = 0,
             Quantity = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2057,12 +2093,29 @@ public class LineItemAddonTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
 
         string expectedID = "id";
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         string expectedName = "name";
+        ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
         double expectedProrationFactor = 0;
         int expectedQuantity = 0;
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
@@ -2071,11 +2124,28 @@ public class LineItemAddonTest : TestBase
         JsonElement expectedType = JsonSerializer.SerializeToElement("addon");
         int expectedUnitPrice = 0;
         string expectedDescription = "description";
+        PriceBreakdown expectedPriceBreakdown = new()
+        {
+            Currency = Currency.Aed,
+            Model = AddonPricingModel.Flat,
+            Tiers =
+            [
+                new()
+                {
+                    Amount = 0,
+                    Min = 0,
+                    Quantity = 0,
+                    UnitPrice = 0,
+                    Max = 0,
+                },
+            ],
+        };
         int expectedTax = 0;
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedPricingModel, model.PricingModel);
         Assert.Equal(expectedProrationFactor, model.ProrationFactor);
         Assert.Equal(expectedQuantity, model.Quantity);
         Assert.Equal(expectedTaxCategory, model.TaxCategory);
@@ -2084,6 +2154,7 @@ public class LineItemAddonTest : TestBase
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedUnitPrice, model.UnitPrice);
         Assert.Equal(expectedDescription, model.Description);
+        Assert.Equal(expectedPriceBreakdown, model.PriceBreakdown);
         Assert.Equal(expectedTax, model.Tax);
     }
 
@@ -2095,6 +2166,7 @@ public class LineItemAddonTest : TestBase
             ID = "id",
             Currency = Currency.Aed,
             Name = "name",
+            PricingModel = AddonPricingModel.Flat,
             ProrationFactor = 0,
             Quantity = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2102,6 +2174,22 @@ public class LineItemAddonTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
 
@@ -2122,6 +2210,7 @@ public class LineItemAddonTest : TestBase
             ID = "id",
             Currency = Currency.Aed,
             Name = "name",
+            PricingModel = AddonPricingModel.Flat,
             ProrationFactor = 0,
             Quantity = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2129,6 +2218,22 @@ public class LineItemAddonTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
 
@@ -2142,6 +2247,7 @@ public class LineItemAddonTest : TestBase
         string expectedID = "id";
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         string expectedName = "name";
+        ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
         double expectedProrationFactor = 0;
         int expectedQuantity = 0;
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
@@ -2150,11 +2256,28 @@ public class LineItemAddonTest : TestBase
         JsonElement expectedType = JsonSerializer.SerializeToElement("addon");
         int expectedUnitPrice = 0;
         string expectedDescription = "description";
+        PriceBreakdown expectedPriceBreakdown = new()
+        {
+            Currency = Currency.Aed,
+            Model = AddonPricingModel.Flat,
+            Tiers =
+            [
+                new()
+                {
+                    Amount = 0,
+                    Min = 0,
+                    Quantity = 0,
+                    UnitPrice = 0,
+                    Max = 0,
+                },
+            ],
+        };
         int expectedTax = 0;
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedPricingModel, deserialized.PricingModel);
         Assert.Equal(expectedProrationFactor, deserialized.ProrationFactor);
         Assert.Equal(expectedQuantity, deserialized.Quantity);
         Assert.Equal(expectedTaxCategory, deserialized.TaxCategory);
@@ -2163,6 +2286,7 @@ public class LineItemAddonTest : TestBase
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedUnitPrice, deserialized.UnitPrice);
         Assert.Equal(expectedDescription, deserialized.Description);
+        Assert.Equal(expectedPriceBreakdown, deserialized.PriceBreakdown);
         Assert.Equal(expectedTax, deserialized.Tax);
     }
 
@@ -2174,6 +2298,7 @@ public class LineItemAddonTest : TestBase
             ID = "id",
             Currency = Currency.Aed,
             Name = "name",
+            PricingModel = AddonPricingModel.Flat,
             ProrationFactor = 0,
             Quantity = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2181,6 +2306,22 @@ public class LineItemAddonTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
 
@@ -2195,6 +2336,7 @@ public class LineItemAddonTest : TestBase
             ID = "id",
             Currency = Currency.Aed,
             Name = "name",
+            PricingModel = AddonPricingModel.Flat,
             ProrationFactor = 0,
             Quantity = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2205,6 +2347,8 @@ public class LineItemAddonTest : TestBase
 
         Assert.Null(model.Description);
         Assert.False(model.RawData.ContainsKey("description"));
+        Assert.Null(model.PriceBreakdown);
+        Assert.False(model.RawData.ContainsKey("price_breakdown"));
         Assert.Null(model.Tax);
         Assert.False(model.RawData.ContainsKey("tax"));
     }
@@ -2217,6 +2361,7 @@ public class LineItemAddonTest : TestBase
             ID = "id",
             Currency = Currency.Aed,
             Name = "name",
+            PricingModel = AddonPricingModel.Flat,
             ProrationFactor = 0,
             Quantity = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2236,6 +2381,7 @@ public class LineItemAddonTest : TestBase
             ID = "id",
             Currency = Currency.Aed,
             Name = "name",
+            PricingModel = AddonPricingModel.Flat,
             ProrationFactor = 0,
             Quantity = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2244,11 +2390,14 @@ public class LineItemAddonTest : TestBase
             UnitPrice = 0,
 
             Description = null,
+            PriceBreakdown = null,
             Tax = null,
         };
 
         Assert.Null(model.Description);
         Assert.True(model.RawData.ContainsKey("description"));
+        Assert.Null(model.PriceBreakdown);
+        Assert.True(model.RawData.ContainsKey("price_breakdown"));
         Assert.Null(model.Tax);
         Assert.True(model.RawData.ContainsKey("tax"));
     }
@@ -2261,6 +2410,7 @@ public class LineItemAddonTest : TestBase
             ID = "id",
             Currency = Currency.Aed,
             Name = "name",
+            PricingModel = AddonPricingModel.Flat,
             ProrationFactor = 0,
             Quantity = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2269,6 +2419,7 @@ public class LineItemAddonTest : TestBase
             UnitPrice = 0,
 
             Description = null,
+            PriceBreakdown = null,
             Tax = null,
         };
 
@@ -2283,6 +2434,7 @@ public class LineItemAddonTest : TestBase
             ID = "id",
             Currency = Currency.Aed,
             Name = "name",
+            PricingModel = AddonPricingModel.Flat,
             ProrationFactor = 0,
             Quantity = 0,
             TaxCategory = TaxCategory.DigitalProducts,
@@ -2290,6 +2442,22 @@ public class LineItemAddonTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            PriceBreakdown = new()
+            {
+                Currency = Currency.Aed,
+                Model = AddonPricingModel.Flat,
+                Tiers =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        Min = 0,
+                        Quantity = 0,
+                        UnitPrice = 0,
+                        Max = 0,
+                    },
+                ],
+            },
             Tax = 0,
         };
 

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using DodoPayments.Client.Exceptions;
+using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.Blocklist.Customers;
 using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Customers.Emails;
@@ -12,6 +13,7 @@ using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Moderation;
 using DodoPayments.Client.Models.Products;
 using DodoPayments.Client.Models.Products.LocalizedPrices;
+using DodoPayments.Client.Models.SecurityHistory;
 using DodoPayments.Client.Models.Subscriptions;
 using Balances = DodoPayments.Client.Models.Balances;
 using CreditEntitlementsBalances = DodoPayments.Client.Models.CreditEntitlements.Balances;
@@ -75,6 +77,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, LicenseKeys::LicenseKeyStatus>(),
             new ApiEnumConverter<string, LicenseKeys::Source>(),
             new ApiEnumConverter<string, LicenseKeys::Status>(),
+            new ApiEnumConverter<string, Locale>(),
             new ApiEnumConverter<string, Customers::IntegrationType>(),
             new ApiEnumConverter<string, Customers::Status>(),
             new ApiEnumConverter<string, CountryCode>(),
@@ -95,6 +98,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, DiscountType>(),
             new ApiEnumConverter<string, CustomerEligibility>(),
             new ApiEnumConverter<string, DiscountUpdateParamsCustomerEligibility>(),
+            new ApiEnumConverter<string, AddonPricingModel>(),
             new ApiEnumConverter<string, WebhookEvents::WebhookEventType>(),
             new ApiEnumConverter<string, Conjunction>(),
             new ApiEnumConverter<string, FilterOperator>(),
@@ -136,6 +140,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, ModerationCategory>(),
             new ApiEnumConverter<string, ModerationDecision>(),
             new ApiEnumConverter<string, ModerationProvenance>(),
+            new ApiEnumConverter<string, Mode>(),
         },
     };
 

@@ -327,12 +327,14 @@ public class BalanceLedgerEntryEventTypeTest : TestBase
     [InlineData(BalanceLedgerEntryEventType.DisputeFeesReversal)]
     [InlineData(BalanceLedgerEntryEventType.DeflectionFees)]
     [InlineData(BalanceLedgerEntryEventType.DeflectionFeesReversal)]
-    [InlineData(BalanceLedgerEntryEventType.ModerationFees)]
     [InlineData(BalanceLedgerEntryEventType.ReserveHold)]
     [InlineData(BalanceLedgerEntryEventType.ReserveRelease)]
+    [InlineData(BalanceLedgerEntryEventType.ModerationFees)]
     [InlineData(BalanceLedgerEntryEventType.DodoFixedFee)]
     [InlineData(BalanceLedgerEntryEventType.InterchangeFee)]
     [InlineData(BalanceLedgerEntryEventType.SchemeFee)]
+    [InlineData(BalanceLedgerEntryEventType.OpeningBalance)]
+    [InlineData(BalanceLedgerEntryEventType.FeeCredit)]
     public void Validation_Works(BalanceLedgerEntryEventType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -381,12 +383,14 @@ public class BalanceLedgerEntryEventTypeTest : TestBase
     [InlineData(BalanceLedgerEntryEventType.DisputeFeesReversal)]
     [InlineData(BalanceLedgerEntryEventType.DeflectionFees)]
     [InlineData(BalanceLedgerEntryEventType.DeflectionFeesReversal)]
-    [InlineData(BalanceLedgerEntryEventType.ModerationFees)]
     [InlineData(BalanceLedgerEntryEventType.ReserveHold)]
     [InlineData(BalanceLedgerEntryEventType.ReserveRelease)]
+    [InlineData(BalanceLedgerEntryEventType.ModerationFees)]
     [InlineData(BalanceLedgerEntryEventType.DodoFixedFee)]
     [InlineData(BalanceLedgerEntryEventType.InterchangeFee)]
     [InlineData(BalanceLedgerEntryEventType.SchemeFee)]
+    [InlineData(BalanceLedgerEntryEventType.OpeningBalance)]
+    [InlineData(BalanceLedgerEntryEventType.FeeCredit)]
     public void SerializationRoundtrip_Works(BalanceLedgerEntryEventType rawValue)
     {
         // force implicit conversion because Theory can't do that for us

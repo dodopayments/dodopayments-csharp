@@ -10,12 +10,35 @@ using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Discounts;
 using DodoPayments.Client.Models.Disputes;
 using Misc = DodoPayments.Client.Models.Misc;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Models.Payments;
 
 [JsonConverter(typeof(JsonModelConverter<Payment, PaymentFromRaw>))]
 public sealed record class Payment : JsonModel
 {
+    /// <summary>
+    /// The policy links that the customer accepted, one item for each brand. Empty
+    /// when `terms_accepted` is false.
+    /// </summary>
+    public required IReadOnlyList<AcceptedPolicy> AcceptedPolicies
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<AcceptedPolicy>>(
+                "accepted_policies"
+            );
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<AcceptedPolicy>>(
+                "accepted_policies",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <summary>
     /// Billing address details for payments
     /// </summary>
@@ -337,6 +360,21 @@ public sealed record class Payment : JsonModel
                 ImmutableArray.ToImmutableArray(value)
             );
         }
+    }
+
+    /// <summary>
+    /// True when the customer accepted the policy links of the merchant at checkout.
+    /// A later payment of the same subscription (a renewal, a retry or a plan change)
+    /// shows the acceptance of the first payment of the subscription.
+    /// </summary>
+    public required bool TermsAccepted
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("terms_accepted");
+        }
+        init { this._rawData.Set("terms_accepted", value); }
     }
 
     /// <summary>
@@ -737,6 +775,20 @@ public sealed record class Payment : JsonModel
     }
 
     /// <summary>
+    /// The time when the customer accepted the policy links. Null when `terms_accepted`
+    /// is false.
+    /// </summary>
+    public DateTimeOffset? TermsAcceptedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("terms_accepted_at");
+        }
+        init { this._rawData.Set("terms_accepted_at", value); }
+    }
+
+    /// <summary>
     /// How the cardholder completed the 3DS authentication. The value is null when
     /// the processor does not report it.
     /// </summary>
@@ -797,6 +849,10 @@ public sealed record class Payment : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        foreach (var item in this.AcceptedPolicies)
+        {
+            item.Validate();
+        }
         this.Billing.Validate();
         _ = this.BrandID;
         _ = this.BusinessID;
@@ -829,6 +885,7 @@ public sealed record class Payment : JsonModel
         _ = this.SettlementAmount;
         this.SettlementCurrency.Validate();
         _ = this.SubscriptionIds;
+        _ = this.TermsAccepted;
         _ = this.TotalAmount;
         _ = this.CardExpMonth;
         _ = this.CardExpYear;
@@ -865,6 +922,7 @@ public sealed record class Payment : JsonModel
         this.Status?.Validate();
         _ = this.SubscriptionID;
         _ = this.Tax;
+        _ = this.TermsAcceptedAt;
         this.ThreeDSFlow?.Validate();
         this.ThreeDSStatus?.Validate();
         _ = this.ThreeDSVersion;
@@ -981,11 +1039,41 @@ public sealed record class ProductCart : JsonModel
         init { this._rawData.Set("quantity", value); }
     }
 
+    /// <summary>
+    /// The add-ons of this product line. Empty when the line has no add-ons.
+    /// </summary>
+    public IReadOnlyList<Subscriptions::AddonCartResponseItem>? Addons
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<
+                ImmutableArray<Subscriptions::AddonCartResponseItem>
+            >("addons");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<Subscriptions::AddonCartResponseItem>?>(
+                "addons",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
         _ = this.ProductID;
         _ = this.Quantity;
+        foreach (var item in this.Addons ?? [])
+        {
+            item.Validate();
+        }
     }
 
     public ProductCart() { }

@@ -16,6 +16,16 @@ public class GetDisputeTest : TestBase
     {
         var model = new GetDispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -34,11 +44,23 @@ public class GetDisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
+        List<Payments::AcceptedPolicy> expectedAcceptedPolicies =
+        [
+            new()
+            {
+                BrandID = "brand_id",
+                TermsOfService = "terms_of_service",
+                PrivacyPolicy = "privacy_policy",
+                RefundPolicy = "refund_policy",
+            },
+        ];
         string expectedAmount = "amount";
         string expectedBrandID = "brand_id";
         string expectedBusinessID = "business_id";
@@ -58,10 +80,17 @@ public class GetDisputeTest : TestBase
             DisputeDisputeStatus.DisputeOpened;
         string expectedPaymentID = "payment_id";
         ApiEnum<string, PaymentProvider> expectedPaymentProvider = PaymentProvider.Stripe;
+        DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsResolvedByRdr = true;
         string expectedReason = "reason";
         string expectedRemarks = "remarks";
+        DateTimeOffset expectedTermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
 
+        Assert.Equal(expectedAcceptedPolicies.Count, model.AcceptedPolicies.Count);
+        for (int i = 0; i < expectedAcceptedPolicies.Count; i++)
+        {
+            Assert.Equal(expectedAcceptedPolicies[i], model.AcceptedPolicies[i]);
+        }
         Assert.Equal(expectedAmount, model.Amount);
         Assert.Equal(expectedBrandID, model.BrandID);
         Assert.Equal(expectedBusinessID, model.BusinessID);
@@ -73,9 +102,11 @@ public class GetDisputeTest : TestBase
         Assert.Equal(expectedDisputeStatus, model.DisputeStatus);
         Assert.Equal(expectedPaymentID, model.PaymentID);
         Assert.Equal(expectedPaymentProvider, model.PaymentProvider);
+        Assert.Equal(expectedRespondBy, model.RespondBy);
         Assert.Equal(expectedIsResolvedByRdr, model.IsResolvedByRdr);
         Assert.Equal(expectedReason, model.Reason);
         Assert.Equal(expectedRemarks, model.Remarks);
+        Assert.Equal(expectedTermsAcceptedAt, model.TermsAcceptedAt);
     }
 
     [Fact]
@@ -83,6 +114,16 @@ public class GetDisputeTest : TestBase
     {
         var model = new GetDispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -101,9 +142,11 @@ public class GetDisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -120,6 +163,16 @@ public class GetDisputeTest : TestBase
     {
         var model = new GetDispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -138,9 +191,11 @@ public class GetDisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -150,6 +205,16 @@ public class GetDisputeTest : TestBase
         );
         Assert.NotNull(deserialized);
 
+        List<Payments::AcceptedPolicy> expectedAcceptedPolicies =
+        [
+            new()
+            {
+                BrandID = "brand_id",
+                TermsOfService = "terms_of_service",
+                PrivacyPolicy = "privacy_policy",
+                RefundPolicy = "refund_policy",
+            },
+        ];
         string expectedAmount = "amount";
         string expectedBrandID = "brand_id";
         string expectedBusinessID = "business_id";
@@ -169,10 +234,17 @@ public class GetDisputeTest : TestBase
             DisputeDisputeStatus.DisputeOpened;
         string expectedPaymentID = "payment_id";
         ApiEnum<string, PaymentProvider> expectedPaymentProvider = PaymentProvider.Stripe;
+        DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsResolvedByRdr = true;
         string expectedReason = "reason";
         string expectedRemarks = "remarks";
+        DateTimeOffset expectedTermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
 
+        Assert.Equal(expectedAcceptedPolicies.Count, deserialized.AcceptedPolicies.Count);
+        for (int i = 0; i < expectedAcceptedPolicies.Count; i++)
+        {
+            Assert.Equal(expectedAcceptedPolicies[i], deserialized.AcceptedPolicies[i]);
+        }
         Assert.Equal(expectedAmount, deserialized.Amount);
         Assert.Equal(expectedBrandID, deserialized.BrandID);
         Assert.Equal(expectedBusinessID, deserialized.BusinessID);
@@ -184,9 +256,11 @@ public class GetDisputeTest : TestBase
         Assert.Equal(expectedDisputeStatus, deserialized.DisputeStatus);
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
         Assert.Equal(expectedPaymentProvider, deserialized.PaymentProvider);
+        Assert.Equal(expectedRespondBy, deserialized.RespondBy);
         Assert.Equal(expectedIsResolvedByRdr, deserialized.IsResolvedByRdr);
         Assert.Equal(expectedReason, deserialized.Reason);
         Assert.Equal(expectedRemarks, deserialized.Remarks);
+        Assert.Equal(expectedTermsAcceptedAt, deserialized.TermsAcceptedAt);
     }
 
     [Fact]
@@ -194,6 +268,16 @@ public class GetDisputeTest : TestBase
     {
         var model = new GetDispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -212,9 +296,11 @@ public class GetDisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -225,6 +311,16 @@ public class GetDisputeTest : TestBase
     {
         var model = new GetDispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -243,6 +339,7 @@ public class GetDisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Assert.Null(model.IsResolvedByRdr);
@@ -251,6 +348,8 @@ public class GetDisputeTest : TestBase
         Assert.False(model.RawData.ContainsKey("reason"));
         Assert.Null(model.Remarks);
         Assert.False(model.RawData.ContainsKey("remarks"));
+        Assert.Null(model.TermsAcceptedAt);
+        Assert.False(model.RawData.ContainsKey("terms_accepted_at"));
     }
 
     [Fact]
@@ -258,6 +357,16 @@ public class GetDisputeTest : TestBase
     {
         var model = new GetDispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -276,6 +385,7 @@ public class GetDisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -286,6 +396,16 @@ public class GetDisputeTest : TestBase
     {
         var model = new GetDispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -304,10 +424,12 @@ public class GetDisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             IsResolvedByRdr = null,
             Reason = null,
             Remarks = null,
+            TermsAcceptedAt = null,
         };
 
         Assert.Null(model.IsResolvedByRdr);
@@ -316,6 +438,8 @@ public class GetDisputeTest : TestBase
         Assert.True(model.RawData.ContainsKey("reason"));
         Assert.Null(model.Remarks);
         Assert.True(model.RawData.ContainsKey("remarks"));
+        Assert.Null(model.TermsAcceptedAt);
+        Assert.True(model.RawData.ContainsKey("terms_accepted_at"));
     }
 
     [Fact]
@@ -323,6 +447,16 @@ public class GetDisputeTest : TestBase
     {
         var model = new GetDispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -341,10 +475,12 @@ public class GetDisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             IsResolvedByRdr = null,
             Reason = null,
             Remarks = null,
+            TermsAcceptedAt = null,
         };
 
         model.Validate();
@@ -355,6 +491,16 @@ public class GetDisputeTest : TestBase
     {
         var model = new GetDispute
         {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
             Amount = "amount",
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -373,9 +519,11 @@ public class GetDisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         GetDispute copied = new(model);
