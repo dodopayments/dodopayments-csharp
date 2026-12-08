@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -13,6 +14,27 @@ namespace DodoPayments.Client.Models.Disputes;
 [JsonConverter(typeof(JsonModelConverter<GetDispute, GetDisputeFromRaw>))]
 public sealed record class GetDispute : JsonModel
 {
+    /// <summary>
+    /// The policy links that the customer accepted, one item for each brand.
+    /// </summary>
+    public required IReadOnlyList<AcceptedPolicy> AcceptedPolicies
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<AcceptedPolicy>>(
+                "accepted_policies"
+            );
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<AcceptedPolicy>>(
+                "accepted_policies",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <summary>
     /// The amount involved in the dispute, represented as a string to accommodate precision.
     /// </summary>
@@ -149,8 +171,8 @@ public sealed record class GetDispute : JsonModel
 
     /// <summary>
     /// Which processor handled the underlying payment. `stripe` / `adyen` for BYOP
-    /// routes (the merchant's own Hyperswitch connector); `dodo` for everything
-    /// Dodo processed itself.
+    /// routes (the merchant's own payment connector); `dodo` for everything Dodo
+    /// processed itself.
     /// </summary>
     public required ApiEnum<
         string,
@@ -165,6 +187,20 @@ public sealed record class GetDispute : JsonModel
             >("payment_provider");
         }
         init { this._rawData.Set("payment_provider", value); }
+    }
+
+    /// <summary>
+    /// The time by which the merchant must respond to the dispute, in UTC. An open
+    /// dispute that has no response by this time is accepted.
+    /// </summary>
+    public required DateTimeOffset RespondBy
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("respond_by");
+        }
+        init { this._rawData.Set("respond_by", value); }
     }
 
     /// <summary>
@@ -206,9 +242,28 @@ public sealed record class GetDispute : JsonModel
         init { this._rawData.Set("remarks", value); }
     }
 
+    /// <summary>
+    /// The time when the customer accepted the policy links of the merchant at checkout.
+    /// For a payment of a subscription, this is the acceptance of the first payment.
+    /// Null when the customer accepted no policy links.
+    /// </summary>
+    public DateTimeOffset? TermsAcceptedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("terms_accepted_at");
+        }
+        init { this._rawData.Set("terms_accepted_at", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
+        foreach (var item in this.AcceptedPolicies)
+        {
+            item.Validate();
+        }
         _ = this.Amount;
         _ = this.BrandID;
         _ = this.BusinessID;
@@ -220,9 +275,11 @@ public sealed record class GetDispute : JsonModel
         this.DisputeStatus.Validate();
         _ = this.PaymentID;
         this.PaymentProvider.Validate();
+        _ = this.RespondBy;
         _ = this.IsResolvedByRdr;
         _ = this.Reason;
         _ = this.Remarks;
+        _ = this.TermsAcceptedAt;
     }
 
     public GetDispute() { }
@@ -262,7 +319,7 @@ class GetDisputeFromRaw : IFromRawJson<GetDispute>
 
 /// <summary>
 /// Which processor handled the underlying payment. `stripe` / `adyen` for BYOP routes
-/// (the merchant's own Hyperswitch connector); `dodo` for everything Dodo processed itself.
+/// (the merchant's own payment connector); `dodo` for everything Dodo processed itself.
 /// </summary>
 [JsonConverter(typeof(global::DodoPayments.Client.Models.Disputes.PaymentProviderConverter))]
 public enum PaymentProvider
