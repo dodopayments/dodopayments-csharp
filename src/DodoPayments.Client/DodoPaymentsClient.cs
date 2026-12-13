@@ -260,6 +260,12 @@ public sealed class DodoPaymentsClient : IDodoPaymentsClient
         get { return _securityHistory.Value; }
     }
 
+    readonly Lazy<IMeService> _me;
+    public IMeService Me
+    {
+        get { return _me.Value; }
+    }
+
     /// <inheritdoc/>
     public Task RevokeWorkloadIdentityToken(CancellationToken cancellationToken = default)
     {
@@ -304,6 +310,7 @@ public sealed class DodoPaymentsClient : IDodoPaymentsClient
         _appInstallation = new(() => new AppInstallationService(this));
         _auditLogs = new(() => new AuditLogService(this));
         _securityHistory = new(() => new SecurityHistoryService(this));
+        _me = new(() => new MeService(this));
     }
 
     public DodoPaymentsClient(ClientOptions options)
@@ -567,6 +574,12 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
     public ISecurityHistoryServiceWithRawResponse SecurityHistory
     {
         get { return _securityHistory.Value; }
+    }
+
+    readonly Lazy<IMeServiceWithRawResponse> _me;
+    public IMeServiceWithRawResponse Me
+    {
+        get { return _me.Value; }
     }
 
     /// <inheritdoc/>
@@ -885,6 +898,7 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         _appInstallation = new(() => new AppInstallationServiceWithRawResponse(this));
         _auditLogs = new(() => new AuditLogServiceWithRawResponse(this));
         _securityHistory = new(() => new SecurityHistoryServiceWithRawResponse(this));
+        _me = new(() => new MeServiceWithRawResponse(this));
     }
 
     public DodoPaymentsClientWithRawResponse(ClientOptions options)
