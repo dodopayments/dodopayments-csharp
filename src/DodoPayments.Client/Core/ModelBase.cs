@@ -8,6 +8,7 @@ using DodoPayments.Client.Models.Customers.Wallets.LedgerEntries;
 using DodoPayments.Client.Models.Discounts;
 using DodoPayments.Client.Models.Disputes;
 using DodoPayments.Client.Models.Entitlements;
+using DodoPayments.Client.Models.Me;
 using DodoPayments.Client.Models.Meters;
 using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Moderation;
@@ -142,6 +143,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, ModerationDecision>(),
             new ApiEnumConverter<string, ModerationProvenance>(),
             new ApiEnumConverter<string, Mode>(),
+            new ApiEnumConverter<string, CredentialKind>(),
         },
     };
 
