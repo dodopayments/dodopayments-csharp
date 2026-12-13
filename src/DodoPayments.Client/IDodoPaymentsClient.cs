@@ -123,6 +123,8 @@ public interface IDodoPaymentsClient : IDisposable
     IAuditLogService AuditLogs { get; }
 
     ISecurityHistoryService SecurityHistory { get; }
+
+    IMeService Me { get; }
 }
 
 /// <summary>
@@ -219,6 +221,8 @@ public interface IDodoPaymentsClientWithRawResponse : IDisposable
     IAuditLogServiceWithRawResponse AuditLogs { get; }
 
     ISecurityHistoryServiceWithRawResponse SecurityHistory { get; }
+
+    IMeServiceWithRawResponse Me { get; }
 
     /// <summary>
     /// Sends a request to the Dodo Payments REST API.
