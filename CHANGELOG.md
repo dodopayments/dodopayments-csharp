@@ -1,18 +1,5 @@
 # Changelog
 
-## [6.48.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.47.0...v6.48.0) (2026-12-13)
-
-
-### Features
-
-* expose GET /me as client.me.retrieve() ([6be147c](https://github.com/dodopayments/dodopayments-csharp/commit/6be147cf2650b9ab3c35daf088e6d7d698e4191b))
-* expose GET /me as client.me.retrieve() ([eaa32be](https://github.com/dodopayments/dodopayments-csharp/commit/eaa32beaad51e7fa1cfd7a7f9aef35fae7dc4b36))
-
-
-### Bug Fixes
-
-* **deps:** bump System.Text.Json to 10.0.16 (NU1903 high severity advisory) ([c11acaa](https://github.com/dodopayments/dodopayments-csharp/commit/c11acaac19b6ca0aceec61b30a4cc30bbfec207a))
-
 ## [6.47.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.46.0...v6.47.0) (2026-12-08)
 
 
