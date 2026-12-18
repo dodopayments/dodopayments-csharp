@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.49.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.48.0...v6.49.0) (2026-12-18)
+
+
+### Features
+
+* **api:** credit auto top-up, manual entitlement grants and usage thresholds; sync spec to prod 1.128.8 ([#156](https://github.com/dodopayments/dodopayments-csharp/issues/156)) ([ef7801b](https://github.com/dodopayments/dodopayments-csharp/commit/ef7801b510ac90ee685d0cd155d8f9d0a24f227c))
+
 ## [6.48.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.47.0...v6.48.0) (2026-12-13)
 
 
