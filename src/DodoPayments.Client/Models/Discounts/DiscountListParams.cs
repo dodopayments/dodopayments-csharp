@@ -127,7 +127,7 @@ public record class DiscountListParams : ParamsBase
     }
 
     /// <summary>
-    /// Filter by product restriction (only discounts that apply to this product)
+    /// Filter by restriction: only the discounts that list this product ID or add-on ID
     /// </summary>
     public string? ProductID
     {

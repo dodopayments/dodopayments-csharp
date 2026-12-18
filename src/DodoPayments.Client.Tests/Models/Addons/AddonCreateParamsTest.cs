@@ -30,6 +30,7 @@ public class AddonCreateParamsTest : TestBase
                 },
             ],
             PricingModel = AddonPricingModel.Flat,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
         };
 
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
@@ -49,6 +50,7 @@ public class AddonCreateParamsTest : TestBase
             },
         ];
         ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
+        ApiEnum<string, AddonTrialBilling> expectedTrialBilling = AddonTrialBilling.AtTrialEnd;
 
         Assert.Equal(expectedCurrency, parameters.Currency);
         Assert.Equal(expectedName, parameters.Name);
@@ -64,6 +66,7 @@ public class AddonCreateParamsTest : TestBase
             Assert.Equal(expectedPriceTiers[i], parameters.PriceTiers[i]);
         }
         Assert.Equal(expectedPricingModel, parameters.PricingModel);
+        Assert.Equal(expectedTrialBilling, parameters.TrialBilling);
     }
 
     [Fact]
@@ -92,6 +95,8 @@ public class AddonCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("min_quantity"));
         Assert.Null(parameters.PricingModel);
         Assert.False(parameters.RawBodyData.ContainsKey("pricing_model"));
+        Assert.Null(parameters.TrialBilling);
+        Assert.False(parameters.RawBodyData.ContainsKey("trial_billing"));
     }
 
     [Fact]
@@ -118,12 +123,15 @@ public class AddonCreateParamsTest : TestBase
             // Null should be interpreted as omitted for these properties
             MinQuantity = null,
             PricingModel = null,
+            TrialBilling = null,
         };
 
         Assert.Null(parameters.MinQuantity);
         Assert.False(parameters.RawBodyData.ContainsKey("min_quantity"));
         Assert.Null(parameters.PricingModel);
         Assert.False(parameters.RawBodyData.ContainsKey("pricing_model"));
+        Assert.Null(parameters.TrialBilling);
+        Assert.False(parameters.RawBodyData.ContainsKey("trial_billing"));
     }
 
     [Fact]
@@ -136,6 +144,7 @@ public class AddonCreateParamsTest : TestBase
             TaxCategory = TaxCategory.DigitalProducts,
             MinQuantity = 0,
             PricingModel = AddonPricingModel.Flat,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
         };
 
         Assert.Null(parameters.Description);
@@ -158,6 +167,7 @@ public class AddonCreateParamsTest : TestBase
             TaxCategory = TaxCategory.DigitalProducts,
             MinQuantity = 0,
             PricingModel = AddonPricingModel.Flat,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
 
             Description = null,
             MaxQuantity = null,
@@ -212,6 +222,7 @@ public class AddonCreateParamsTest : TestBase
                 },
             ],
             PricingModel = AddonPricingModel.Flat,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
         };
 
         AddonCreateParams copied = new(parameters);

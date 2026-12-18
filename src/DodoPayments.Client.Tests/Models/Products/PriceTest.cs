@@ -79,6 +79,8 @@ public class PriceTest : TestBase
             ],
             PurchasingPowerParity = true,
             TaxInclusive = true,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
         value.Validate();
     }
@@ -159,6 +161,8 @@ public class PriceTest : TestBase
             ],
             PurchasingPowerParity = true,
             TaxInclusive = true,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
@@ -933,6 +937,8 @@ public class UsageBasedPriceTest : TestBase
             ],
             PurchasingPowerParity = true,
             TaxInclusive = true,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
 
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
@@ -960,6 +966,9 @@ public class UsageBasedPriceTest : TestBase
         ];
         bool expectedPurchasingPowerParity = true;
         bool expectedTaxInclusive = true;
+        long expectedUsageThresholdAmount = 0;
+        ApiEnum<string, UsageThresholdFailureAction> expectedUsageThresholdFailureAction =
+            UsageThresholdFailureAction.Hold;
 
         Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedFixedPrice, model.FixedPrice);
@@ -978,6 +987,8 @@ public class UsageBasedPriceTest : TestBase
         }
         Assert.Equal(expectedPurchasingPowerParity, model.PurchasingPowerParity);
         Assert.Equal(expectedTaxInclusive, model.TaxInclusive);
+        Assert.Equal(expectedUsageThresholdAmount, model.UsageThresholdAmount);
+        Assert.Equal(expectedUsageThresholdFailureAction, model.UsageThresholdFailureAction);
     }
 
     [Fact]
@@ -1009,6 +1020,8 @@ public class UsageBasedPriceTest : TestBase
             ],
             PurchasingPowerParity = true,
             TaxInclusive = true,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -1049,6 +1062,8 @@ public class UsageBasedPriceTest : TestBase
             ],
             PurchasingPowerParity = true,
             TaxInclusive = true,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -1083,6 +1098,9 @@ public class UsageBasedPriceTest : TestBase
         ];
         bool expectedPurchasingPowerParity = true;
         bool expectedTaxInclusive = true;
+        long expectedUsageThresholdAmount = 0;
+        ApiEnum<string, UsageThresholdFailureAction> expectedUsageThresholdFailureAction =
+            UsageThresholdFailureAction.Hold;
 
         Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedFixedPrice, deserialized.FixedPrice);
@@ -1101,6 +1119,8 @@ public class UsageBasedPriceTest : TestBase
         }
         Assert.Equal(expectedPurchasingPowerParity, deserialized.PurchasingPowerParity);
         Assert.Equal(expectedTaxInclusive, deserialized.TaxInclusive);
+        Assert.Equal(expectedUsageThresholdAmount, deserialized.UsageThresholdAmount);
+        Assert.Equal(expectedUsageThresholdFailureAction, deserialized.UsageThresholdFailureAction);
     }
 
     [Fact]
@@ -1132,6 +1152,8 @@ public class UsageBasedPriceTest : TestBase
             ],
             PurchasingPowerParity = true,
             TaxInclusive = true,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
 
         model.Validate();
@@ -1164,6 +1186,8 @@ public class UsageBasedPriceTest : TestBase
                 },
             ],
             TaxInclusive = true,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
 
         Assert.Null(model.Discount);
@@ -1199,6 +1223,8 @@ public class UsageBasedPriceTest : TestBase
                 },
             ],
             TaxInclusive = true,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
 
         model.Validate();
@@ -1231,6 +1257,8 @@ public class UsageBasedPriceTest : TestBase
                 },
             ],
             TaxInclusive = true,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
 
             // Null should be interpreted as omitted for these properties
             Discount = null,
@@ -1270,6 +1298,8 @@ public class UsageBasedPriceTest : TestBase
                 },
             ],
             TaxInclusive = true,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
 
             // Null should be interpreted as omitted for these properties
             Discount = null,
@@ -1300,6 +1330,10 @@ public class UsageBasedPriceTest : TestBase
         Assert.False(model.RawData.ContainsKey("meters"));
         Assert.Null(model.TaxInclusive);
         Assert.False(model.RawData.ContainsKey("tax_inclusive"));
+        Assert.Null(model.UsageThresholdAmount);
+        Assert.False(model.RawData.ContainsKey("usage_threshold_amount"));
+        Assert.Null(model.UsageThresholdFailureAction);
+        Assert.False(model.RawData.ContainsKey("usage_threshold_failure_action"));
     }
 
     [Fact]
@@ -1337,6 +1371,8 @@ public class UsageBasedPriceTest : TestBase
             DiscountBps = null,
             Meters = null,
             TaxInclusive = null,
+            UsageThresholdAmount = null,
+            UsageThresholdFailureAction = null,
         };
 
         Assert.Null(model.DiscountBps);
@@ -1345,6 +1381,10 @@ public class UsageBasedPriceTest : TestBase
         Assert.True(model.RawData.ContainsKey("meters"));
         Assert.Null(model.TaxInclusive);
         Assert.True(model.RawData.ContainsKey("tax_inclusive"));
+        Assert.Null(model.UsageThresholdAmount);
+        Assert.True(model.RawData.ContainsKey("usage_threshold_amount"));
+        Assert.Null(model.UsageThresholdFailureAction);
+        Assert.True(model.RawData.ContainsKey("usage_threshold_failure_action"));
     }
 
     [Fact]
@@ -1364,6 +1404,8 @@ public class UsageBasedPriceTest : TestBase
             DiscountBps = null,
             Meters = null,
             TaxInclusive = null,
+            UsageThresholdAmount = null,
+            UsageThresholdFailureAction = null,
         };
 
         model.Validate();
@@ -1398,6 +1440,8 @@ public class UsageBasedPriceTest : TestBase
             ],
             PurchasingPowerParity = true,
             TaxInclusive = true,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
 
         UsageBasedPrice copied = new(model);

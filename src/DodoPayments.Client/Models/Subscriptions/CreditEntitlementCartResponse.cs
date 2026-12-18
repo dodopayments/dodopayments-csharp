@@ -16,6 +16,19 @@ namespace DodoPayments.Client.Models.Subscriptions;
 )]
 public sealed record class CreditEntitlementCartResponse : JsonModel
 {
+    /// <summary>
+    /// Auto top-up settings of this credit entitlement on the subscription.
+    /// </summary>
+    public required AutoTopUpResponse AutoTopUp
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<AutoTopUpResponse>("auto_top_up");
+        }
+        init { this._rawData.Set("auto_top_up", value); }
+    }
+
     public required string CreditEntitlementID
     {
         get
@@ -139,6 +152,34 @@ public sealed record class CreditEntitlementCartResponse : JsonModel
         init { this._rawData.Set("unit", value); }
     }
 
+    /// <summary>
+    /// True after 3 failed auto top-up refills in sequence. A new payment method
+    /// or a turn on ends the pause. Only `GET /subscriptions/{subscription_id}` returns it.
+    /// </summary>
+    public bool? AutoTopUpPaused
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("auto_top_up_paused");
+        }
+        init { this._rawData.Set("auto_top_up_paused", value); }
+    }
+
+    /// <summary>
+    /// The auto top-up refills of the current billing period that count toward the
+    /// cap. Only `GET /subscriptions/{subscription_id}` returns it.
+    /// </summary>
+    public long? AutoTopUpRefillsThisPeriod
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("auto_top_up_refills_this_period");
+        }
+        init { this._rawData.Set("auto_top_up_refills_this_period", value); }
+    }
+
     public int? ExpiresAfterDays
     {
         get
@@ -217,6 +258,7 @@ public sealed record class CreditEntitlementCartResponse : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        this.AutoTopUp.Validate();
         _ = this.CreditEntitlementID;
         _ = this.CreditEntitlementName;
         _ = this.CreditsAmount;
@@ -227,6 +269,8 @@ public sealed record class CreditEntitlementCartResponse : JsonModel
         _ = this.RemainingBalance;
         _ = this.RolloverEnabled;
         _ = this.Unit;
+        _ = this.AutoTopUpPaused;
+        _ = this.AutoTopUpRefillsThisPeriod;
         _ = this.ExpiresAfterDays;
         _ = this.LowBalanceThresholdPercent;
         _ = this.MaxRolloverCount;

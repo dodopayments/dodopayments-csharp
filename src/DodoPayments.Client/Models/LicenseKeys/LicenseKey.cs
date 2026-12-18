@@ -170,6 +170,20 @@ public sealed record class LicenseKey : JsonModel
     }
 
     /// <summary>
+    /// The ID of the license key on the platform that you used before Dodo, if you
+    /// gave one.
+    /// </summary>
+    public string? ExternalLicenseID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("external_license_id");
+        }
+        init { this._rawData.Set("external_license_id", value); }
+    }
+
+    /// <summary>
     /// The unique identifier of the payment associated with the license key, if any.
     /// </summary>
     public string? PaymentID
@@ -211,6 +225,7 @@ public sealed record class LicenseKey : JsonModel
         this.Status.Validate();
         _ = this.ActivationsLimit;
         _ = this.ExpiresAt;
+        _ = this.ExternalLicenseID;
         _ = this.PaymentID;
         _ = this.SubscriptionID;
     }

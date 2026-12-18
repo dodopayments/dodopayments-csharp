@@ -19,6 +19,7 @@ public class LicenseKeyGrantTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 0,
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalLicenseID = "external_license_id",
         };
 
         string expectedID = "id";
@@ -27,6 +28,7 @@ public class LicenseKeyGrantTest : TestBase
         ApiEnum<string, LicenseKeyStatus> expectedStatus = LicenseKeyStatus.Active;
         int expectedActivationsLimit = 0;
         DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedExternalLicenseID = "external_license_id";
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedActivationsUsed, model.ActivationsUsed);
@@ -34,6 +36,7 @@ public class LicenseKeyGrantTest : TestBase
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedActivationsLimit, model.ActivationsLimit);
         Assert.Equal(expectedExpiresAt, model.ExpiresAt);
+        Assert.Equal(expectedExternalLicenseID, model.ExternalLicenseID);
     }
 
     [Fact]
@@ -47,6 +50,7 @@ public class LicenseKeyGrantTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 0,
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalLicenseID = "external_license_id",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -69,6 +73,7 @@ public class LicenseKeyGrantTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 0,
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalLicenseID = "external_license_id",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -84,6 +89,7 @@ public class LicenseKeyGrantTest : TestBase
         ApiEnum<string, LicenseKeyStatus> expectedStatus = LicenseKeyStatus.Active;
         int expectedActivationsLimit = 0;
         DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedExternalLicenseID = "external_license_id";
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedActivationsUsed, deserialized.ActivationsUsed);
@@ -91,6 +97,7 @@ public class LicenseKeyGrantTest : TestBase
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedActivationsLimit, deserialized.ActivationsLimit);
         Assert.Equal(expectedExpiresAt, deserialized.ExpiresAt);
+        Assert.Equal(expectedExternalLicenseID, deserialized.ExternalLicenseID);
     }
 
     [Fact]
@@ -104,6 +111,7 @@ public class LicenseKeyGrantTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 0,
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalLicenseID = "external_license_id",
         };
 
         model.Validate();
@@ -124,6 +132,8 @@ public class LicenseKeyGrantTest : TestBase
         Assert.False(model.RawData.ContainsKey("activations_limit"));
         Assert.Null(model.ExpiresAt);
         Assert.False(model.RawData.ContainsKey("expires_at"));
+        Assert.Null(model.ExternalLicenseID);
+        Assert.False(model.RawData.ContainsKey("external_license_id"));
     }
 
     [Fact]
@@ -152,12 +162,15 @@ public class LicenseKeyGrantTest : TestBase
 
             ActivationsLimit = null,
             ExpiresAt = null,
+            ExternalLicenseID = null,
         };
 
         Assert.Null(model.ActivationsLimit);
         Assert.True(model.RawData.ContainsKey("activations_limit"));
         Assert.Null(model.ExpiresAt);
         Assert.True(model.RawData.ContainsKey("expires_at"));
+        Assert.Null(model.ExternalLicenseID);
+        Assert.True(model.RawData.ContainsKey("external_license_id"));
     }
 
     [Fact]
@@ -172,6 +185,7 @@ public class LicenseKeyGrantTest : TestBase
 
             ActivationsLimit = null,
             ExpiresAt = null,
+            ExternalLicenseID = null,
         };
 
         model.Validate();
@@ -188,6 +202,7 @@ public class LicenseKeyGrantTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 0,
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalLicenseID = "external_license_id",
         };
 
         LicenseKeyGrant copied = new(model);

@@ -153,10 +153,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -174,10 +176,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (x) => x.BrandID,
                 creditBalanceLow: (x) => x.BrandID,
+                creditAutoTopUp: (x) => x.BrandID,
                 abandonedCheckout: (x) => x.BrandID,
                 dunningAttempt: (x) => x.BrandID,
                 entitlementGrant: (x) => x.BrandID,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -195,10 +199,12 @@ public record class Data : ModelBase
                 payout: (x) => x.BusinessID,
                 creditLedgerEntry: (x) => x.BusinessID,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (x) => x.BusinessID,
-                invoice: (x) => x.BusinessID
+                invoice: (x) => x.BusinessID,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -216,10 +222,12 @@ public record class Data : ModelBase
                 payout: (x) => x.CreatedAt,
                 creditLedgerEntry: (x) => x.CreatedAt,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (x) => x.CreatedAt,
                 entitlementGrant: (x) => x.CreatedAt,
-                invoice: (x) => x.CreatedAt
+                invoice: (x) => x.CreatedAt,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -237,10 +245,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (x) => x.PaymentID,
                 abandonedCheckout: (x) => x.PaymentID,
                 dunningAttempt: (x) => x.PaymentID,
                 entitlementGrant: (x) => x.PaymentID,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -258,10 +268,35 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (x) => x.TotalAmount
+                invoice: (x) => x.TotalAmount,
+                checkoutSessionBlocked: (_) => null
+            );
+        }
+    }
+
+    public string? CheckoutSessionID
+    {
+        get
+        {
+            return Match<string?>(
+                payment: (x) => x.CheckoutSessionID,
+                subscription: (_) => null,
+                refund: (_) => null,
+                dispute: (_) => null,
+                licenseKey: (_) => null,
+                payout: (_) => null,
+                creditLedgerEntry: (_) => null,
+                creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
+                abandonedCheckout: (_) => null,
+                dunningAttempt: (_) => null,
+                entitlementGrant: (_) => null,
+                invoice: (_) => null,
+                checkoutSessionBlocked: (x) => x.CheckoutSessionID
             );
         }
     }
@@ -279,10 +314,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -300,10 +337,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (x) => x.ErrorCode,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -321,10 +360,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (x) => x.ErrorMessage,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -342,10 +383,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (x) => x.InvoiceID,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (x) => x.InvoiceID
+                invoice: (x) => x.InvoiceID,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -363,10 +406,12 @@ public record class Data : ModelBase
                 payout: (x) => x.PaymentMethod,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -384,10 +429,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (x) => x.PaymentMethodID
+                invoice: (x) => x.PaymentMethodID,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -405,10 +452,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (x) => x.SubscriptionID,
+                creditAutoTopUp: (x) => x.SubscriptionID,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (x) => x.SubscriptionID,
                 entitlementGrant: (x) => x.SubscriptionID,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -426,10 +475,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -447,10 +498,12 @@ public record class Data : ModelBase
                 payout: (x) => x.UpdatedAt,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (x) => x.UpdatedAt,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -468,10 +521,12 @@ public record class Data : ModelBase
                 payout: (x) => x.PayloadType,
                 creditLedgerEntry: (x) => x.PayloadType,
                 creditBalanceLow: (x) => x.PayloadType,
+                creditAutoTopUp: (x) => x.PayloadType,
                 abandonedCheckout: (x) => x.PayloadType,
                 dunningAttempt: (x) => x.PayloadType,
                 entitlementGrant: (x) => x.PayloadType,
-                invoice: (x) => x.PayloadType
+                invoice: (x) => x.PayloadType,
+                checkoutSessionBlocked: (x) => x.PayloadType
             );
         }
     }
@@ -489,10 +544,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -510,10 +567,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (x) => x.CollectionMethod
+                invoice: (x) => x.CollectionMethod,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -531,10 +590,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -552,10 +613,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (x) => x.PaymentTermsDays
+                invoice: (x) => x.PaymentTermsDays,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -573,10 +636,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -594,10 +659,12 @@ public record class Data : ModelBase
                 payout: (x) => x.Remarks,
                 creditLedgerEntry: (_) => null,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -615,10 +682,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (x) => x.ID,
                 creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (x) => x.ID,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -636,10 +705,12 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (x) => x.CustomerID,
                 creditBalanceLow: (x) => x.CustomerID,
+                creditAutoTopUp: (x) => x.CustomerID,
                 abandonedCheckout: (x) => x.CustomerID,
                 dunningAttempt: (x) => x.CustomerID,
                 entitlementGrant: (x) => x.CustomerID,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -657,10 +728,35 @@ public record class Data : ModelBase
                 payout: (_) => null,
                 creditLedgerEntry: (x) => x.CreditEntitlementID,
                 creditBalanceLow: (x) => x.CreditEntitlementID,
+                creditAutoTopUp: (x) => x.CreditEntitlementID,
                 abandonedCheckout: (_) => null,
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
-                invoice: (_) => null
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
+            );
+        }
+    }
+
+    public string? CreditEntitlementName
+    {
+        get
+        {
+            return Match<string?>(
+                payment: (_) => null,
+                subscription: (_) => null,
+                refund: (_) => null,
+                dispute: (_) => null,
+                licenseKey: (_) => null,
+                payout: (_) => null,
+                creditLedgerEntry: (_) => null,
+                creditBalanceLow: (x) => x.CreditEntitlementName,
+                creditAutoTopUp: (x) => x.CreditEntitlementName,
+                abandonedCheckout: (_) => null,
+                dunningAttempt: (_) => null,
+                entitlementGrant: (_) => null,
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null
             );
         }
     }
@@ -713,6 +809,12 @@ public record class Data : ModelBase
         this._element = element;
     }
 
+    public Data(CreditAutoTopUp value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
     public Data(AbandonedCheckout value, JsonElement? element = null)
     {
         this.Value = value;
@@ -732,6 +834,12 @@ public record class Data : ModelBase
     }
 
     public Data(Invoice value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Data(CheckoutSessionBlocked value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -912,6 +1020,27 @@ public record class Data : ModelBase
 
     /// <summary>
     /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="CreditAutoTopUp"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickCreditAutoTopUp(out var value)) {
+    ///     // `value` is of type `CreditAutoTopUp`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickCreditAutoTopUp([NotNullWhen(true)] out CreditAutoTopUp? value)
+    {
+        value = this.Value as CreditAutoTopUp;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
     /// type <see cref="AbandonedCheckout"/>.
     ///
     /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
@@ -995,6 +1124,27 @@ public record class Data : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="CheckoutSessionBlocked"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickCheckoutSessionBlocked(out var value)) {
+    ///     // `value` is of type `CheckoutSessionBlocked`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickCheckoutSessionBlocked([NotNullWhen(true)] out CheckoutSessionBlocked? value)
+    {
+        value = this.Value as CheckoutSessionBlocked;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -1016,10 +1166,12 @@ public record class Data : ModelBase
     ///     (Payout value) =&gt; {...},
     ///     (CreditLedgerEntry value) =&gt; {...},
     ///     (CreditBalanceLow value) =&gt; {...},
+    ///     (CreditAutoTopUp value) =&gt; {...},
     ///     (AbandonedCheckout value) =&gt; {...},
     ///     (DunningAttempt value) =&gt; {...},
     ///     (EntitlementGrant value) =&gt; {...},
-    ///     (Invoice value) =&gt; {...}
+    ///     (Invoice value) =&gt; {...},
+    ///     (CheckoutSessionBlocked value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1033,10 +1185,12 @@ public record class Data : ModelBase
         Action<Payout> payout,
         Action<CreditLedgerEntry> creditLedgerEntry,
         Action<CreditBalanceLow> creditBalanceLow,
+        Action<CreditAutoTopUp> creditAutoTopUp,
         Action<AbandonedCheckout> abandonedCheckout,
         Action<DunningAttempt> dunningAttempt,
         Action<EntitlementGrant> entitlementGrant,
-        Action<Invoice> invoice
+        Action<Invoice> invoice,
+        Action<CheckoutSessionBlocked> checkoutSessionBlocked
     )
     {
         switch (this.Value)
@@ -1065,6 +1219,9 @@ public record class Data : ModelBase
             case CreditBalanceLow value:
                 creditBalanceLow(value);
                 break;
+            case CreditAutoTopUp value:
+                creditAutoTopUp(value);
+                break;
             case AbandonedCheckout value:
                 abandonedCheckout(value);
                 break;
@@ -1076,6 +1233,9 @@ public record class Data : ModelBase
                 break;
             case Invoice value:
                 invoice(value);
+                break;
+            case CheckoutSessionBlocked value:
+                checkoutSessionBlocked(value);
                 break;
             default:
                 throw new DodoPaymentsInvalidDataException(
@@ -1107,10 +1267,12 @@ public record class Data : ModelBase
     ///     (Payout value) =&gt; {...},
     ///     (CreditLedgerEntry value) =&gt; {...},
     ///     (CreditBalanceLow value) =&gt; {...},
+    ///     (CreditAutoTopUp value) =&gt; {...},
     ///     (AbandonedCheckout value) =&gt; {...},
     ///     (DunningAttempt value) =&gt; {...},
     ///     (EntitlementGrant value) =&gt; {...},
-    ///     (Invoice value) =&gt; {...}
+    ///     (Invoice value) =&gt; {...},
+    ///     (CheckoutSessionBlocked value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1124,10 +1286,12 @@ public record class Data : ModelBase
         Func<Payout, T> payout,
         Func<CreditLedgerEntry, T> creditLedgerEntry,
         Func<CreditBalanceLow, T> creditBalanceLow,
+        Func<CreditAutoTopUp, T> creditAutoTopUp,
         Func<AbandonedCheckout, T> abandonedCheckout,
         Func<DunningAttempt, T> dunningAttempt,
         Func<EntitlementGrant, T> entitlementGrant,
-        Func<Invoice, T> invoice
+        Func<Invoice, T> invoice,
+        Func<CheckoutSessionBlocked, T> checkoutSessionBlocked
     )
     {
         return this.Value switch
@@ -1140,10 +1304,12 @@ public record class Data : ModelBase
             Payout value => payout(value),
             CreditLedgerEntry value => creditLedgerEntry(value),
             CreditBalanceLow value => creditBalanceLow(value),
+            CreditAutoTopUp value => creditAutoTopUp(value),
             AbandonedCheckout value => abandonedCheckout(value),
             DunningAttempt value => dunningAttempt(value),
             EntitlementGrant value => entitlementGrant(value),
             Invoice value => invoice(value),
+            CheckoutSessionBlocked value => checkoutSessionBlocked(value),
             _ => throw new DodoPaymentsInvalidDataException(
                 "Data did not match any variant of Data"
             ),
@@ -1166,6 +1332,8 @@ public record class Data : ModelBase
 
     public static implicit operator Data(CreditBalanceLow value) => new(value);
 
+    public static implicit operator Data(CreditAutoTopUp value) => new(value);
+
     public static implicit operator Data(AbandonedCheckout value) => new(value);
 
     public static implicit operator Data(DunningAttempt value) => new(value);
@@ -1173,6 +1341,8 @@ public record class Data : ModelBase
     public static implicit operator Data(EntitlementGrant value) => new(value);
 
     public static implicit operator Data(Invoice value) => new(value);
+
+    public static implicit operator Data(CheckoutSessionBlocked value) => new(value);
 
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
@@ -1199,10 +1369,12 @@ public record class Data : ModelBase
             (payout) => payout.Validate(),
             (creditLedgerEntry) => creditLedgerEntry.Validate(),
             (creditBalanceLow) => creditBalanceLow.Validate(),
+            (creditAutoTopUp) => creditAutoTopUp.Validate(),
             (abandonedCheckout) => abandonedCheckout.Validate(),
             (dunningAttempt) => dunningAttempt.Validate(),
             (entitlementGrant) => entitlementGrant.Validate(),
-            (invoice) => invoice.Validate()
+            (invoice) => invoice.Validate(),
+            (checkoutSessionBlocked) => checkoutSessionBlocked.Validate()
         );
     }
 
@@ -1234,10 +1406,12 @@ public record class Data : ModelBase
             Payout _ => 5,
             CreditLedgerEntry _ => 6,
             CreditBalanceLow _ => 7,
-            AbandonedCheckout _ => 8,
-            DunningAttempt _ => 9,
-            EntitlementGrant _ => 10,
-            Invoice _ => 11,
+            CreditAutoTopUp _ => 8,
+            AbandonedCheckout _ => 9,
+            DunningAttempt _ => 10,
+            EntitlementGrant _ => 11,
+            Invoice _ => 12,
+            CheckoutSessionBlocked _ => 13,
             _ => -1,
         };
     }
@@ -1406,6 +1580,26 @@ sealed class DataConverter : JsonConverter<Data>
 
                 return new(element);
             }
+            case "CreditAutoTopUp":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<CreditAutoTopUp>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
             case "AbandonedCheckout":
             {
                 try
@@ -1468,6 +1662,26 @@ sealed class DataConverter : JsonConverter<Data>
                 try
                 {
                     var deserialized = JsonSerializer.Deserialize<Invoice>(element, options);
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "CheckoutSessionBlocked":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<CheckoutSessionBlocked>(
+                        element,
+                        options
+                    );
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -3228,6 +3442,45 @@ public sealed record class Subscription : JsonModel
         init { this._rawData.Set("trial_amount", value); }
     }
 
+    /// <summary>
+    /// When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+    /// usage at once. Represented in the lowest denomination of the subscription
+    /// currency. `null` when the subscription has no usage threshold.
+    /// </summary>
+    public long? UsageThresholdAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("usage_threshold_amount");
+        }
+        init { this._rawData.Set("usage_threshold_amount", value); }
+    }
+
+    /// <summary>
+    /// The subscription status after a failed threshold payment. Both values use
+    /// the current retries and dunning.
+    /// </summary>
+    public ApiEnum<string, Subscriptions::UsageThresholdFailureAction>? UsageThresholdFailureAction
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<
+                ApiEnum<string, Subscriptions::UsageThresholdFailureAction>
+            >("usage_threshold_failure_action");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("usage_threshold_failure_action", value);
+        }
+    }
+
     public JsonElement PayloadType
     {
         get
@@ -3318,6 +3571,8 @@ public sealed record class Subscription : JsonModel
             ScheduledChange = subscription.ScheduledChange,
             TaxID = subscription.TaxID,
             TrialAmount = subscription.TrialAmount,
+            UsageThresholdAmount = subscription.UsageThresholdAmount,
+            UsageThresholdFailureAction = subscription.UsageThresholdFailureAction,
         };
 
     /// <inheritdoc/>
@@ -3388,6 +3643,8 @@ public sealed record class Subscription : JsonModel
         this.ScheduledChange?.Validate();
         _ = this.TaxID;
         _ = this.TrialAmount;
+        _ = this.UsageThresholdAmount;
+        this.UsageThresholdFailureAction?.Validate();
         if (
             !JsonElement.DeepEquals(
                 this.PayloadType,
@@ -4373,6 +4630,20 @@ public sealed record class LicenseKey : JsonModel
     }
 
     /// <summary>
+    /// The ID of the license key on the platform that you used before Dodo, if you
+    /// gave one.
+    /// </summary>
+    public string? ExternalLicenseID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("external_license_id");
+        }
+        init { this._rawData.Set("external_license_id", value); }
+    }
+
+    /// <summary>
     /// The unique identifier of the payment associated with the license key, if any.
     /// </summary>
     public string? PaymentID
@@ -4424,6 +4695,7 @@ public sealed record class LicenseKey : JsonModel
             Status = licenseKey.Status,
             ActivationsLimit = licenseKey.ActivationsLimit,
             ExpiresAt = licenseKey.ExpiresAt,
+            ExternalLicenseID = licenseKey.ExternalLicenseID,
             PaymentID = licenseKey.PaymentID,
             SubscriptionID = licenseKey.SubscriptionID,
         };
@@ -4443,6 +4715,7 @@ public sealed record class LicenseKey : JsonModel
         this.Status.Validate();
         _ = this.ActivationsLimit;
         _ = this.ExpiresAt;
+        _ = this.ExternalLicenseID;
         _ = this.PaymentID;
         _ = this.SubscriptionID;
         if (
@@ -5310,6 +5583,206 @@ class CreditBalanceLowFromRaw : IFromRawJson<CreditBalanceLow>
     /// <inheritdoc/>
     public CreditBalanceLow FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         CreditBalanceLow.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(JsonModelConverter<CreditAutoTopUp, CreditAutoTopUpFromRaw>))]
+public sealed record class CreditAutoTopUp : JsonModel
+{
+    /// <summary>
+    /// Brand id of the subscription
+    /// </summary>
+    public required string BrandID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("brand_id");
+        }
+        init { this._rawData.Set("brand_id", value); }
+    }
+
+    public required string CreditEntitlementID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("credit_entitlement_id");
+        }
+        init { this._rawData.Set("credit_entitlement_id", value); }
+    }
+
+    public required string CreditEntitlementName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("credit_entitlement_name");
+        }
+        init { this._rawData.Set("credit_entitlement_name", value); }
+    }
+
+    public required string CustomerID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("customer_id");
+        }
+        init { this._rawData.Set("customer_id", value); }
+    }
+
+    public JsonElement PayloadType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("payload_type");
+        }
+        init { this._rawData.Set("payload_type", value); }
+    }
+
+    public required string SubscriptionID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("subscription_id");
+        }
+        init { this._rawData.Set("subscription_id", value); }
+    }
+
+    /// <summary>
+    /// The charged amount in minor units of `currency`.
+    /// </summary>
+    public int? Amount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("amount");
+        }
+        init { this._rawData.Set("amount", value); }
+    }
+
+    /// <summary>
+    /// The credits of the refill. Null when no charge was written.
+    /// </summary>
+    public string? Credits
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("credits");
+        }
+        init { this._rawData.Set("credits", value); }
+    }
+
+    public ApiEnum<string, Currency>? Currency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, Currency>>("currency");
+        }
+        init { this._rawData.Set("currency", value); }
+    }
+
+    /// <summary>
+    /// The reason of the processor for a failed charge.
+    /// </summary>
+    public string? FailureReason
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("failure_reason");
+        }
+        init { this._rawData.Set("failure_reason", value); }
+    }
+
+    public string? InvoiceID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("invoice_id");
+        }
+        init { this._rawData.Set("invoice_id", value); }
+    }
+
+    public string? PaymentID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("payment_id");
+        }
+        init { this._rawData.Set("payment_id", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.BrandID;
+        _ = this.CreditEntitlementID;
+        _ = this.CreditEntitlementName;
+        _ = this.CustomerID;
+        if (
+            !JsonElement.DeepEquals(
+                this.PayloadType,
+                JsonSerializer.SerializeToElement("CreditAutoTopUp")
+            )
+        )
+        {
+            throw new DodoPaymentsInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.SubscriptionID;
+        _ = this.Amount;
+        _ = this.Credits;
+        this.Currency?.Validate();
+        _ = this.FailureReason;
+        _ = this.InvoiceID;
+        _ = this.PaymentID;
+    }
+
+    public CreditAutoTopUp()
+    {
+        this.PayloadType = JsonSerializer.SerializeToElement("CreditAutoTopUp");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public CreditAutoTopUp(CreditAutoTopUp creditAutoTopUp)
+        : base(creditAutoTopUp) { }
+#pragma warning restore CS8618
+
+    public CreditAutoTopUp(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.PayloadType = JsonSerializer.SerializeToElement("CreditAutoTopUp");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    CreditAutoTopUp(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="CreditAutoTopUpFromRaw.FromRawUnchecked"/>
+    public static CreditAutoTopUp FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class CreditAutoTopUpFromRaw : IFromRawJson<CreditAutoTopUp>
+{
+    /// <inheritdoc/>
+    public CreditAutoTopUp FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        CreditAutoTopUp.FromRawUnchecked(rawData);
 }
 
 [JsonConverter(typeof(JsonModelConverter<AbandonedCheckout, AbandonedCheckoutFromRaw>))]
@@ -6969,4 +7442,118 @@ class InvoiceFromRaw : IFromRawJson<Invoice>
     /// <inheritdoc/>
     public Invoice FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Invoice.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(JsonModelConverter<CheckoutSessionBlocked, CheckoutSessionBlockedFromRaw>))]
+public sealed record class CheckoutSessionBlocked : JsonModel
+{
+    public required string CheckoutSessionID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("checkout_session_id");
+        }
+        init { this._rawData.Set("checkout_session_id", value); }
+    }
+
+    /// <summary>
+    /// The reason that the checkout cannot start a live payment.
+    /// </summary>
+    public required string Message
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("message");
+        }
+        init { this._rawData.Set("message", value); }
+    }
+
+    public JsonElement PayloadType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("payload_type");
+        }
+        init { this._rawData.Set("payload_type", value); }
+    }
+
+    /// <summary>
+    /// The origin host that the session has when Dodo Payments sends the webhook.
+    /// When the host of `return_url` is the reason, it is that host, and `message`
+    /// tells this. Null when the checkout has no host, or has a host of Dodo Payments,
+    /// a host of a site for links (for example `l.instagram.com`) or a private address.
+    /// After the refusal, a page load from a different site can set the host, if
+    /// the session had no host or a host of Dodo Payments.
+    /// </summary>
+    public string? Domain
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("domain");
+        }
+        init { this._rawData.Set("domain", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.CheckoutSessionID;
+        _ = this.Message;
+        if (
+            !JsonElement.DeepEquals(
+                this.PayloadType,
+                JsonSerializer.SerializeToElement("CheckoutSessionBlocked")
+            )
+        )
+        {
+            throw new DodoPaymentsInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.Domain;
+    }
+
+    public CheckoutSessionBlocked()
+    {
+        this.PayloadType = JsonSerializer.SerializeToElement("CheckoutSessionBlocked");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public CheckoutSessionBlocked(CheckoutSessionBlocked checkoutSessionBlocked)
+        : base(checkoutSessionBlocked) { }
+#pragma warning restore CS8618
+
+    public CheckoutSessionBlocked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.PayloadType = JsonSerializer.SerializeToElement("CheckoutSessionBlocked");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    CheckoutSessionBlocked(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="CheckoutSessionBlockedFromRaw.FromRawUnchecked"/>
+    public static CheckoutSessionBlocked FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class CheckoutSessionBlockedFromRaw : IFromRawJson<CheckoutSessionBlocked>
+{
+    /// <inheritdoc/>
+    public CheckoutSessionBlocked FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => CheckoutSessionBlocked.FromRawUnchecked(rawData);
 }

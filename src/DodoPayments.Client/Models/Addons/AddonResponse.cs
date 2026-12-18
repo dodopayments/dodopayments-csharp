@@ -135,6 +135,21 @@ public sealed record class AddonResponse : JsonModel
     }
 
     /// <summary>
+    /// When the addon bills in a trial of its subscription.
+    /// </summary>
+    public required ApiEnum<string, AddonTrialBilling> TrialBilling
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, AddonTrialBilling>>(
+                "trial_billing"
+            );
+        }
+        init { this._rawData.Set("trial_billing", value); }
+    }
+
+    /// <summary>
     /// Updated time
     /// </summary>
     public required DateTimeOffset UpdatedAt
@@ -218,6 +233,7 @@ public sealed record class AddonResponse : JsonModel
         _ = this.Price;
         this.PricingModel.Validate();
         this.TaxCategory.Validate();
+        this.TrialBilling.Validate();
         _ = this.UpdatedAt;
         _ = this.Description;
         _ = this.Image;
