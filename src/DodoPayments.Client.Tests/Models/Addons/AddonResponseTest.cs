@@ -23,6 +23,7 @@ public class AddonResponseTest : TestBase
             Price = 0,
             PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Description = "description",
             Image = "image",
@@ -47,6 +48,7 @@ public class AddonResponseTest : TestBase
         int expectedPrice = 0;
         ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
+        ApiEnum<string, AddonTrialBilling> expectedTrialBilling = AddonTrialBilling.AtTrialEnd;
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedDescription = "description";
         string expectedImage = "image";
@@ -70,6 +72,7 @@ public class AddonResponseTest : TestBase
         Assert.Equal(expectedPrice, model.Price);
         Assert.Equal(expectedPricingModel, model.PricingModel);
         Assert.Equal(expectedTaxCategory, model.TaxCategory);
+        Assert.Equal(expectedTrialBilling, model.TrialBilling);
         Assert.Equal(expectedUpdatedAt, model.UpdatedAt);
         Assert.Equal(expectedDescription, model.Description);
         Assert.Equal(expectedImage, model.Image);
@@ -96,6 +99,7 @@ public class AddonResponseTest : TestBase
             Price = 0,
             PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Description = "description",
             Image = "image",
@@ -134,6 +138,7 @@ public class AddonResponseTest : TestBase
             Price = 0,
             PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Description = "description",
             Image = "image",
@@ -165,6 +170,7 @@ public class AddonResponseTest : TestBase
         int expectedPrice = 0;
         ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
+        ApiEnum<string, AddonTrialBilling> expectedTrialBilling = AddonTrialBilling.AtTrialEnd;
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedDescription = "description";
         string expectedImage = "image";
@@ -188,6 +194,7 @@ public class AddonResponseTest : TestBase
         Assert.Equal(expectedPrice, deserialized.Price);
         Assert.Equal(expectedPricingModel, deserialized.PricingModel);
         Assert.Equal(expectedTaxCategory, deserialized.TaxCategory);
+        Assert.Equal(expectedTrialBilling, deserialized.TrialBilling);
         Assert.Equal(expectedUpdatedAt, deserialized.UpdatedAt);
         Assert.Equal(expectedDescription, deserialized.Description);
         Assert.Equal(expectedImage, deserialized.Image);
@@ -214,6 +221,7 @@ public class AddonResponseTest : TestBase
             Price = 0,
             PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Description = "description",
             Image = "image",
@@ -246,6 +254,7 @@ public class AddonResponseTest : TestBase
             Price = 0,
             PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
@@ -273,6 +282,7 @@ public class AddonResponseTest : TestBase
             Price = 0,
             PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
@@ -293,6 +303,7 @@ public class AddonResponseTest : TestBase
             Price = 0,
             PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             Description = null,
@@ -325,6 +336,7 @@ public class AddonResponseTest : TestBase
             Price = 0,
             PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             Description = null,
@@ -350,6 +362,7 @@ public class AddonResponseTest : TestBase
             Price = 0,
             PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Description = "description",
             Image = "image",

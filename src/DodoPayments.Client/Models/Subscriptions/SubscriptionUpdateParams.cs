@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
+using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Misc;
 using Payments = DodoPayments.Client.Models.Payments;
 
@@ -262,6 +263,37 @@ public record class SubscriptionUpdateParams : ParamsBase
         init { this._rawBodyData.Set("tax_id", value); }
     }
 
+    /// <summary>
+    /// When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+    /// usage at once. Represented in the lowest denomination of the subscription
+    /// currency. `null` removes the usage threshold. No field keeps the current value.
+    /// </summary>
+    public long? UsageThresholdAmount
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<long>("usage_threshold_amount");
+        }
+        init { this._rawBodyData.Set("usage_threshold_amount", value); }
+    }
+
+    /// <summary>
+    /// The subscription status after a failed threshold payment. The subscription
+    /// must have a usage threshold. No field keeps the current value.
+    /// </summary>
+    public ApiEnum<string, UsageThresholdFailureAction>? UsageThresholdFailureAction
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, UsageThresholdFailureAction>>(
+                "usage_threshold_failure_action"
+            );
+        }
+        init { this._rawBodyData.Set("usage_threshold_failure_action", value); }
+    }
+
     public SubscriptionUpdateParams() { }
 
 #pragma warning disable CS8618
@@ -451,6 +483,20 @@ public sealed record class CreditEntitlementCart : JsonModel
         init { this._rawData.Set("credit_entitlement_id", value); }
     }
 
+    /// <summary>
+    /// Auto top-up settings of this credit entitlement on the subscription. The object
+    /// replaces all 4 settings.
+    /// </summary>
+    public AutoTopUpRequest? AutoTopUp
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<AutoTopUpRequest>("auto_top_up");
+        }
+        init { this._rawData.Set("auto_top_up", value); }
+    }
+
     public string? CreditsAmount
     {
         get
@@ -560,6 +606,7 @@ public sealed record class CreditEntitlementCart : JsonModel
     public override void Validate()
     {
         _ = this.CreditEntitlementID;
+        this.AutoTopUp?.Validate();
         _ = this.CreditsAmount;
         _ = this.ExpiresAfterDays;
         _ = this.LowBalanceThresholdPercent;

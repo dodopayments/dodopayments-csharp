@@ -12,6 +12,13 @@ public class CreditEntitlementCartResponseTest : TestBase
     {
         var model = new CreditEntitlementCartResponse
         {
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
@@ -22,6 +29,8 @@ public class CreditEntitlementCartResponseTest : TestBase
             RemainingBalance = "remaining_balance",
             RolloverEnabled = true,
             Unit = "unit",
+            AutoTopUpPaused = true,
+            AutoTopUpRefillsThisPeriod = 0,
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
             MaxRolloverCount = 0,
@@ -31,6 +40,13 @@ public class CreditEntitlementCartResponseTest : TestBase
             RolloverTimeframeInterval = TimeInterval.Day,
         };
 
+        AutoTopUpResponse expectedAutoTopUp = new()
+        {
+            Enabled = true,
+            Credits = "credits",
+            MaxRefillsPerPeriod = 0,
+            Threshold = "threshold",
+        };
         string expectedCreditEntitlementID = "credit_entitlement_id";
         string expectedCreditEntitlementName = "credit_entitlement_name";
         string expectedCreditsAmount = "credits_amount";
@@ -42,6 +58,8 @@ public class CreditEntitlementCartResponseTest : TestBase
         string expectedRemainingBalance = "remaining_balance";
         bool expectedRolloverEnabled = true;
         string expectedUnit = "unit";
+        bool expectedAutoTopUpPaused = true;
+        long expectedAutoTopUpRefillsThisPeriod = 0;
         int expectedExpiresAfterDays = 0;
         int expectedLowBalanceThresholdPercent = 0;
         int expectedMaxRolloverCount = 0;
@@ -50,6 +68,7 @@ public class CreditEntitlementCartResponseTest : TestBase
         int expectedRolloverTimeframeCount = 0;
         ApiEnum<string, TimeInterval> expectedRolloverTimeframeInterval = TimeInterval.Day;
 
+        Assert.Equal(expectedAutoTopUp, model.AutoTopUp);
         Assert.Equal(expectedCreditEntitlementID, model.CreditEntitlementID);
         Assert.Equal(expectedCreditEntitlementName, model.CreditEntitlementName);
         Assert.Equal(expectedCreditsAmount, model.CreditsAmount);
@@ -60,6 +79,8 @@ public class CreditEntitlementCartResponseTest : TestBase
         Assert.Equal(expectedRemainingBalance, model.RemainingBalance);
         Assert.Equal(expectedRolloverEnabled, model.RolloverEnabled);
         Assert.Equal(expectedUnit, model.Unit);
+        Assert.Equal(expectedAutoTopUpPaused, model.AutoTopUpPaused);
+        Assert.Equal(expectedAutoTopUpRefillsThisPeriod, model.AutoTopUpRefillsThisPeriod);
         Assert.Equal(expectedExpiresAfterDays, model.ExpiresAfterDays);
         Assert.Equal(expectedLowBalanceThresholdPercent, model.LowBalanceThresholdPercent);
         Assert.Equal(expectedMaxRolloverCount, model.MaxRolloverCount);
@@ -74,6 +95,13 @@ public class CreditEntitlementCartResponseTest : TestBase
     {
         var model = new CreditEntitlementCartResponse
         {
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
@@ -84,6 +112,8 @@ public class CreditEntitlementCartResponseTest : TestBase
             RemainingBalance = "remaining_balance",
             RolloverEnabled = true,
             Unit = "unit",
+            AutoTopUpPaused = true,
+            AutoTopUpRefillsThisPeriod = 0,
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
             MaxRolloverCount = 0,
@@ -107,6 +137,13 @@ public class CreditEntitlementCartResponseTest : TestBase
     {
         var model = new CreditEntitlementCartResponse
         {
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
@@ -117,6 +154,8 @@ public class CreditEntitlementCartResponseTest : TestBase
             RemainingBalance = "remaining_balance",
             RolloverEnabled = true,
             Unit = "unit",
+            AutoTopUpPaused = true,
+            AutoTopUpRefillsThisPeriod = 0,
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
             MaxRolloverCount = 0,
@@ -133,6 +172,13 @@ public class CreditEntitlementCartResponseTest : TestBase
         );
         Assert.NotNull(deserialized);
 
+        AutoTopUpResponse expectedAutoTopUp = new()
+        {
+            Enabled = true,
+            Credits = "credits",
+            MaxRefillsPerPeriod = 0,
+            Threshold = "threshold",
+        };
         string expectedCreditEntitlementID = "credit_entitlement_id";
         string expectedCreditEntitlementName = "credit_entitlement_name";
         string expectedCreditsAmount = "credits_amount";
@@ -144,6 +190,8 @@ public class CreditEntitlementCartResponseTest : TestBase
         string expectedRemainingBalance = "remaining_balance";
         bool expectedRolloverEnabled = true;
         string expectedUnit = "unit";
+        bool expectedAutoTopUpPaused = true;
+        long expectedAutoTopUpRefillsThisPeriod = 0;
         int expectedExpiresAfterDays = 0;
         int expectedLowBalanceThresholdPercent = 0;
         int expectedMaxRolloverCount = 0;
@@ -152,6 +200,7 @@ public class CreditEntitlementCartResponseTest : TestBase
         int expectedRolloverTimeframeCount = 0;
         ApiEnum<string, TimeInterval> expectedRolloverTimeframeInterval = TimeInterval.Day;
 
+        Assert.Equal(expectedAutoTopUp, deserialized.AutoTopUp);
         Assert.Equal(expectedCreditEntitlementID, deserialized.CreditEntitlementID);
         Assert.Equal(expectedCreditEntitlementName, deserialized.CreditEntitlementName);
         Assert.Equal(expectedCreditsAmount, deserialized.CreditsAmount);
@@ -162,6 +211,8 @@ public class CreditEntitlementCartResponseTest : TestBase
         Assert.Equal(expectedRemainingBalance, deserialized.RemainingBalance);
         Assert.Equal(expectedRolloverEnabled, deserialized.RolloverEnabled);
         Assert.Equal(expectedUnit, deserialized.Unit);
+        Assert.Equal(expectedAutoTopUpPaused, deserialized.AutoTopUpPaused);
+        Assert.Equal(expectedAutoTopUpRefillsThisPeriod, deserialized.AutoTopUpRefillsThisPeriod);
         Assert.Equal(expectedExpiresAfterDays, deserialized.ExpiresAfterDays);
         Assert.Equal(expectedLowBalanceThresholdPercent, deserialized.LowBalanceThresholdPercent);
         Assert.Equal(expectedMaxRolloverCount, deserialized.MaxRolloverCount);
@@ -176,6 +227,13 @@ public class CreditEntitlementCartResponseTest : TestBase
     {
         var model = new CreditEntitlementCartResponse
         {
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
@@ -186,6 +244,8 @@ public class CreditEntitlementCartResponseTest : TestBase
             RemainingBalance = "remaining_balance",
             RolloverEnabled = true,
             Unit = "unit",
+            AutoTopUpPaused = true,
+            AutoTopUpRefillsThisPeriod = 0,
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
             MaxRolloverCount = 0,
@@ -203,6 +263,13 @@ public class CreditEntitlementCartResponseTest : TestBase
     {
         var model = new CreditEntitlementCartResponse
         {
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
@@ -215,6 +282,10 @@ public class CreditEntitlementCartResponseTest : TestBase
             Unit = "unit",
         };
 
+        Assert.Null(model.AutoTopUpPaused);
+        Assert.False(model.RawData.ContainsKey("auto_top_up_paused"));
+        Assert.Null(model.AutoTopUpRefillsThisPeriod);
+        Assert.False(model.RawData.ContainsKey("auto_top_up_refills_this_period"));
         Assert.Null(model.ExpiresAfterDays);
         Assert.False(model.RawData.ContainsKey("expires_after_days"));
         Assert.Null(model.LowBalanceThresholdPercent);
@@ -236,6 +307,13 @@ public class CreditEntitlementCartResponseTest : TestBase
     {
         var model = new CreditEntitlementCartResponse
         {
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
@@ -256,6 +334,13 @@ public class CreditEntitlementCartResponseTest : TestBase
     {
         var model = new CreditEntitlementCartResponse
         {
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
@@ -267,6 +352,8 @@ public class CreditEntitlementCartResponseTest : TestBase
             RolloverEnabled = true,
             Unit = "unit",
 
+            AutoTopUpPaused = null,
+            AutoTopUpRefillsThisPeriod = null,
             ExpiresAfterDays = null,
             LowBalanceThresholdPercent = null,
             MaxRolloverCount = null,
@@ -276,6 +363,10 @@ public class CreditEntitlementCartResponseTest : TestBase
             RolloverTimeframeInterval = null,
         };
 
+        Assert.Null(model.AutoTopUpPaused);
+        Assert.True(model.RawData.ContainsKey("auto_top_up_paused"));
+        Assert.Null(model.AutoTopUpRefillsThisPeriod);
+        Assert.True(model.RawData.ContainsKey("auto_top_up_refills_this_period"));
         Assert.Null(model.ExpiresAfterDays);
         Assert.True(model.RawData.ContainsKey("expires_after_days"));
         Assert.Null(model.LowBalanceThresholdPercent);
@@ -297,6 +388,13 @@ public class CreditEntitlementCartResponseTest : TestBase
     {
         var model = new CreditEntitlementCartResponse
         {
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
@@ -308,6 +406,8 @@ public class CreditEntitlementCartResponseTest : TestBase
             RolloverEnabled = true,
             Unit = "unit",
 
+            AutoTopUpPaused = null,
+            AutoTopUpRefillsThisPeriod = null,
             ExpiresAfterDays = null,
             LowBalanceThresholdPercent = null,
             MaxRolloverCount = null,
@@ -325,6 +425,13 @@ public class CreditEntitlementCartResponseTest : TestBase
     {
         var model = new CreditEntitlementCartResponse
         {
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
@@ -335,6 +442,8 @@ public class CreditEntitlementCartResponseTest : TestBase
             RemainingBalance = "remaining_balance",
             RolloverEnabled = true,
             Unit = "unit",
+            AutoTopUpPaused = true,
+            AutoTopUpRefillsThisPeriod = 0,
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
             MaxRolloverCount = 0,

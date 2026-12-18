@@ -87,6 +87,35 @@ public record class LicenseKeyCreateParams : ParamsBase
         init { this._rawBodyData.Set("expires_at", value); }
     }
 
+    /// <summary>
+    /// The ID of the license key on the platform that you used before Dodo. It must
+    /// be unique in your business. The product must have a license key entitlement.
+    /// </summary>
+    public string? ExternalLicenseID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("external_license_id");
+        }
+        init { this._rawBodyData.Set("external_license_id", value); }
+    }
+
+    /// <summary>
+    /// Links the key to a subscription of the same customer. The key then gets the
+    /// status of the subscription, and Dodo makes no second key for it. You cannot
+    /// send `expires_at` together with this field.
+    /// </summary>
+    public string? SubscriptionID
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("subscription_id");
+        }
+        init { this._rawBodyData.Set("subscription_id", value); }
+    }
+
     public LicenseKeyCreateParams() { }
 
 #pragma warning disable CS8618
