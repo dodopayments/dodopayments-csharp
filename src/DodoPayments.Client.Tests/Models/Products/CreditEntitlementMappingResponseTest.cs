@@ -15,6 +15,13 @@ public class CreditEntitlementMappingResponseTest : TestBase
         var model = new CreditEntitlementMappingResponse
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
@@ -37,6 +44,13 @@ public class CreditEntitlementMappingResponseTest : TestBase
         };
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+        AutoTopUpResponse expectedAutoTopUp = new()
+        {
+            Enabled = true,
+            Credits = "credits",
+            MaxRefillsPerPeriod = 0,
+            Threshold = "threshold",
+        };
         string expectedCreditEntitlementID = "credit_entitlement_id";
         string expectedCreditEntitlementName = "credit_entitlement_name";
         string expectedCreditEntitlementUnit = "credit_entitlement_unit";
@@ -60,6 +74,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
         string expectedTrialCredits = "trial_credits";
 
         Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedAutoTopUp, model.AutoTopUp);
         Assert.Equal(expectedCreditEntitlementID, model.CreditEntitlementID);
         Assert.Equal(expectedCreditEntitlementName, model.CreditEntitlementName);
         Assert.Equal(expectedCreditEntitlementUnit, model.CreditEntitlementUnit);
@@ -87,6 +102,13 @@ public class CreditEntitlementMappingResponseTest : TestBase
         var model = new CreditEntitlementMappingResponse
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
@@ -123,6 +145,13 @@ public class CreditEntitlementMappingResponseTest : TestBase
         var model = new CreditEntitlementMappingResponse
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
@@ -152,6 +181,13 @@ public class CreditEntitlementMappingResponseTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e";
+        AutoTopUpResponse expectedAutoTopUp = new()
+        {
+            Enabled = true,
+            Credits = "credits",
+            MaxRefillsPerPeriod = 0,
+            Threshold = "threshold",
+        };
         string expectedCreditEntitlementID = "credit_entitlement_id";
         string expectedCreditEntitlementName = "credit_entitlement_name";
         string expectedCreditEntitlementUnit = "credit_entitlement_unit";
@@ -175,6 +211,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
         string expectedTrialCredits = "trial_credits";
 
         Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedAutoTopUp, deserialized.AutoTopUp);
         Assert.Equal(expectedCreditEntitlementID, deserialized.CreditEntitlementID);
         Assert.Equal(expectedCreditEntitlementName, deserialized.CreditEntitlementName);
         Assert.Equal(expectedCreditEntitlementUnit, deserialized.CreditEntitlementUnit);
@@ -205,6 +242,13 @@ public class CreditEntitlementMappingResponseTest : TestBase
         var model = new CreditEntitlementMappingResponse
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
@@ -235,6 +279,13 @@ public class CreditEntitlementMappingResponseTest : TestBase
         var model = new CreditEntitlementMappingResponse
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
@@ -274,6 +325,13 @@ public class CreditEntitlementMappingResponseTest : TestBase
         var model = new CreditEntitlementMappingResponse
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
@@ -294,6 +352,13 @@ public class CreditEntitlementMappingResponseTest : TestBase
         var model = new CreditEntitlementMappingResponse
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
@@ -344,6 +409,13 @@ public class CreditEntitlementMappingResponseTest : TestBase
         var model = new CreditEntitlementMappingResponse
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
@@ -375,6 +447,13 @@ public class CreditEntitlementMappingResponseTest : TestBase
         var model = new CreditEntitlementMappingResponse
         {
             ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",

@@ -96,6 +96,20 @@ public sealed record class LicenseKeyGrant : JsonModel
         init { this._rawData.Set("expires_at", value); }
     }
 
+    /// <summary>
+    /// The ID of the license key on the platform that the business used before Dodo,
+    /// if it gave one. The customer portal always sends null.
+    /// </summary>
+    public string? ExternalLicenseID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("external_license_id");
+        }
+        init { this._rawData.Set("external_license_id", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -105,6 +119,7 @@ public sealed record class LicenseKeyGrant : JsonModel
         this.Status.Validate();
         _ = this.ActivationsLimit;
         _ = this.ExpiresAt;
+        _ = this.ExternalLicenseID;
     }
 
     public LicenseKeyGrant() { }

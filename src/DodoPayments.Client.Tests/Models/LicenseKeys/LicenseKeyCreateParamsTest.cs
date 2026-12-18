@@ -15,6 +15,8 @@ public class LicenseKeyCreateParamsTest : TestBase
             ProductID = "product_id",
             ActivationsLimit = 0,
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalLicenseID = "external_license_id",
+            SubscriptionID = "subscription_id",
         };
 
         string expectedCustomerID = "customer_id";
@@ -22,12 +24,16 @@ public class LicenseKeyCreateParamsTest : TestBase
         string expectedProductID = "product_id";
         int expectedActivationsLimit = 0;
         DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedExternalLicenseID = "external_license_id";
+        string expectedSubscriptionID = "subscription_id";
 
         Assert.Equal(expectedCustomerID, parameters.CustomerID);
         Assert.Equal(expectedKey, parameters.Key);
         Assert.Equal(expectedProductID, parameters.ProductID);
         Assert.Equal(expectedActivationsLimit, parameters.ActivationsLimit);
         Assert.Equal(expectedExpiresAt, parameters.ExpiresAt);
+        Assert.Equal(expectedExternalLicenseID, parameters.ExternalLicenseID);
+        Assert.Equal(expectedSubscriptionID, parameters.SubscriptionID);
     }
 
     [Fact]
@@ -44,6 +50,10 @@ public class LicenseKeyCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("activations_limit"));
         Assert.Null(parameters.ExpiresAt);
         Assert.False(parameters.RawBodyData.ContainsKey("expires_at"));
+        Assert.Null(parameters.ExternalLicenseID);
+        Assert.False(parameters.RawBodyData.ContainsKey("external_license_id"));
+        Assert.Null(parameters.SubscriptionID);
+        Assert.False(parameters.RawBodyData.ContainsKey("subscription_id"));
     }
 
     [Fact]
@@ -57,12 +67,18 @@ public class LicenseKeyCreateParamsTest : TestBase
 
             ActivationsLimit = null,
             ExpiresAt = null,
+            ExternalLicenseID = null,
+            SubscriptionID = null,
         };
 
         Assert.Null(parameters.ActivationsLimit);
         Assert.True(parameters.RawBodyData.ContainsKey("activations_limit"));
         Assert.Null(parameters.ExpiresAt);
         Assert.True(parameters.RawBodyData.ContainsKey("expires_at"));
+        Assert.Null(parameters.ExternalLicenseID);
+        Assert.True(parameters.RawBodyData.ContainsKey("external_license_id"));
+        Assert.Null(parameters.SubscriptionID);
+        Assert.True(parameters.RawBodyData.ContainsKey("subscription_id"));
     }
 
     [Fact]
@@ -90,6 +106,8 @@ public class LicenseKeyCreateParamsTest : TestBase
             ProductID = "product_id",
             ActivationsLimit = 0,
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalLicenseID = "external_license_id",
+            SubscriptionID = "subscription_id",
         };
 
         LicenseKeyCreateParams copied = new(parameters);
