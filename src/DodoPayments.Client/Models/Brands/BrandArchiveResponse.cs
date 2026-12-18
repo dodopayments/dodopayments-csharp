@@ -77,6 +77,19 @@ public sealed record class BrandArchiveResponse : JsonModel
     }
 
     /// <summary>
+    /// The number of active website domains that moved to the target brand.
+    /// </summary>
+    public required long WebsiteDomainsMoved
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<long>("website_domains_moved");
+        }
+        init { this._rawData.Set("website_domains_moved", value); }
+    }
+
+    /// <summary>
     /// Brand that received the moved records. Null when no target was given.
     /// </summary>
     public string? MovedToBrandID
@@ -97,6 +110,7 @@ public sealed record class BrandArchiveResponse : JsonModel
         _ = this.CollectionsMoved;
         _ = this.ProductsMoved;
         _ = this.SubscriptionsMoved;
+        _ = this.WebsiteDomainsMoved;
         _ = this.MovedToBrandID;
     }
 

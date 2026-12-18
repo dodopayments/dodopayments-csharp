@@ -16,6 +16,13 @@ public class AttachCreditEntitlementTest : TestBase
         {
             CreditEntitlementID = "credit_entitlement_id",
             CreditsAmount = "credits_amount",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             Currency = Currency.Aed,
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
@@ -35,6 +42,13 @@ public class AttachCreditEntitlementTest : TestBase
 
         string expectedCreditEntitlementID = "credit_entitlement_id";
         string expectedCreditsAmount = "credits_amount";
+        AutoTopUpRequest expectedAutoTopUp = new()
+        {
+            Enabled = true,
+            Credits = "credits",
+            MaxRefillsPerPeriod = 0,
+            Threshold = "threshold",
+        };
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         int expectedExpiresAfterDays = 0;
         int expectedLowBalanceThresholdPercent = 0;
@@ -55,6 +69,7 @@ public class AttachCreditEntitlementTest : TestBase
 
         Assert.Equal(expectedCreditEntitlementID, model.CreditEntitlementID);
         Assert.Equal(expectedCreditsAmount, model.CreditsAmount);
+        Assert.Equal(expectedAutoTopUp, model.AutoTopUp);
         Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedExpiresAfterDays, model.ExpiresAfterDays);
         Assert.Equal(expectedLowBalanceThresholdPercent, model.LowBalanceThresholdPercent);
@@ -79,6 +94,13 @@ public class AttachCreditEntitlementTest : TestBase
         {
             CreditEntitlementID = "credit_entitlement_id",
             CreditsAmount = "credits_amount",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             Currency = Currency.Aed,
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
@@ -112,6 +134,13 @@ public class AttachCreditEntitlementTest : TestBase
         {
             CreditEntitlementID = "credit_entitlement_id",
             CreditsAmount = "credits_amount",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             Currency = Currency.Aed,
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
@@ -138,6 +167,13 @@ public class AttachCreditEntitlementTest : TestBase
 
         string expectedCreditEntitlementID = "credit_entitlement_id";
         string expectedCreditsAmount = "credits_amount";
+        AutoTopUpRequest expectedAutoTopUp = new()
+        {
+            Enabled = true,
+            Credits = "credits",
+            MaxRefillsPerPeriod = 0,
+            Threshold = "threshold",
+        };
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         int expectedExpiresAfterDays = 0;
         int expectedLowBalanceThresholdPercent = 0;
@@ -158,6 +194,7 @@ public class AttachCreditEntitlementTest : TestBase
 
         Assert.Equal(expectedCreditEntitlementID, deserialized.CreditEntitlementID);
         Assert.Equal(expectedCreditsAmount, deserialized.CreditsAmount);
+        Assert.Equal(expectedAutoTopUp, deserialized.AutoTopUp);
         Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedExpiresAfterDays, deserialized.ExpiresAfterDays);
         Assert.Equal(expectedLowBalanceThresholdPercent, deserialized.LowBalanceThresholdPercent);
@@ -185,6 +222,13 @@ public class AttachCreditEntitlementTest : TestBase
         {
             CreditEntitlementID = "credit_entitlement_id",
             CreditsAmount = "credits_amount",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             Currency = Currency.Aed,
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
@@ -214,6 +258,8 @@ public class AttachCreditEntitlementTest : TestBase
             CreditsAmount = "credits_amount",
         };
 
+        Assert.Null(model.AutoTopUp);
+        Assert.False(model.RawData.ContainsKey("auto_top_up"));
         Assert.Null(model.Currency);
         Assert.False(model.RawData.ContainsKey("currency"));
         Assert.Null(model.ExpiresAfterDays);
@@ -266,6 +312,7 @@ public class AttachCreditEntitlementTest : TestBase
             CreditEntitlementID = "credit_entitlement_id",
             CreditsAmount = "credits_amount",
 
+            AutoTopUp = null,
             Currency = null,
             ExpiresAfterDays = null,
             LowBalanceThresholdPercent = null,
@@ -283,6 +330,8 @@ public class AttachCreditEntitlementTest : TestBase
             TrialCreditsExpireAfterTrial = null,
         };
 
+        Assert.Null(model.AutoTopUp);
+        Assert.True(model.RawData.ContainsKey("auto_top_up"));
         Assert.Null(model.Currency);
         Assert.True(model.RawData.ContainsKey("currency"));
         Assert.Null(model.ExpiresAfterDays);
@@ -323,6 +372,7 @@ public class AttachCreditEntitlementTest : TestBase
             CreditEntitlementID = "credit_entitlement_id",
             CreditsAmount = "credits_amount",
 
+            AutoTopUp = null,
             Currency = null,
             ExpiresAfterDays = null,
             LowBalanceThresholdPercent = null,
@@ -350,6 +400,13 @@ public class AttachCreditEntitlementTest : TestBase
         {
             CreditEntitlementID = "credit_entitlement_id",
             CreditsAmount = "credits_amount",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             Currency = Currency.Aed,
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,

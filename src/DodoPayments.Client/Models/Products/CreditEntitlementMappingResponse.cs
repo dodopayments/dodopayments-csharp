@@ -35,6 +35,19 @@ public sealed record class CreditEntitlementMappingResponse : JsonModel
     }
 
     /// <summary>
+    /// Auto top-up defaults of the credit entitlement.
+    /// </summary>
+    public required AutoTopUpResponse AutoTopUp
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<AutoTopUpResponse>("auto_top_up");
+        }
+        init { this._rawData.Set("auto_top_up", value); }
+    }
+
+    /// <summary>
     /// ID of the credit entitlement
     /// </summary>
     public required string CreditEntitlementID
@@ -291,6 +304,7 @@ public sealed record class CreditEntitlementMappingResponse : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        this.AutoTopUp.Validate();
         _ = this.CreditEntitlementID;
         _ = this.CreditEntitlementName;
         _ = this.CreditEntitlementUnit;

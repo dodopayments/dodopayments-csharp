@@ -174,6 +174,22 @@ public record class AddonUpdateParams : ParamsBase
         init { this._rawBodyData.Set("tax_category", value); }
     }
 
+    /// <summary>
+    /// When the addon bills in a trial of its subscription. Omit it to keep the current
+    /// value. A change applies to new signups and later changes, not to complete charges.
+    /// </summary>
+    public ApiEnum<string, AddonTrialBilling>? TrialBilling
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, AddonTrialBilling>>(
+                "trial_billing"
+            );
+        }
+        init { this._rawBodyData.Set("trial_billing", value); }
+    }
+
     public AddonUpdateParams() { }
 
 #pragma warning disable CS8618

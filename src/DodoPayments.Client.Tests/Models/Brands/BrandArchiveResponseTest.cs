@@ -17,6 +17,7 @@ public class BrandArchiveResponseTest : TestBase
             CollectionsMoved = 0,
             ProductsMoved = 0,
             SubscriptionsMoved = 0,
+            WebsiteDomainsMoved = 0,
             MovedToBrandID = "moved_to_brand_id",
         };
 
@@ -25,6 +26,7 @@ public class BrandArchiveResponseTest : TestBase
         long expectedCollectionsMoved = 0;
         long expectedProductsMoved = 0;
         long expectedSubscriptionsMoved = 0;
+        long expectedWebsiteDomainsMoved = 0;
         string expectedMovedToBrandID = "moved_to_brand_id";
 
         Assert.Equal(expectedArchivedAt, model.ArchivedAt);
@@ -32,6 +34,7 @@ public class BrandArchiveResponseTest : TestBase
         Assert.Equal(expectedCollectionsMoved, model.CollectionsMoved);
         Assert.Equal(expectedProductsMoved, model.ProductsMoved);
         Assert.Equal(expectedSubscriptionsMoved, model.SubscriptionsMoved);
+        Assert.Equal(expectedWebsiteDomainsMoved, model.WebsiteDomainsMoved);
         Assert.Equal(expectedMovedToBrandID, model.MovedToBrandID);
     }
 
@@ -45,6 +48,7 @@ public class BrandArchiveResponseTest : TestBase
             CollectionsMoved = 0,
             ProductsMoved = 0,
             SubscriptionsMoved = 0,
+            WebsiteDomainsMoved = 0,
             MovedToBrandID = "moved_to_brand_id",
         };
 
@@ -67,6 +71,7 @@ public class BrandArchiveResponseTest : TestBase
             CollectionsMoved = 0,
             ProductsMoved = 0,
             SubscriptionsMoved = 0,
+            WebsiteDomainsMoved = 0,
             MovedToBrandID = "moved_to_brand_id",
         };
 
@@ -82,6 +87,7 @@ public class BrandArchiveResponseTest : TestBase
         long expectedCollectionsMoved = 0;
         long expectedProductsMoved = 0;
         long expectedSubscriptionsMoved = 0;
+        long expectedWebsiteDomainsMoved = 0;
         string expectedMovedToBrandID = "moved_to_brand_id";
 
         Assert.Equal(expectedArchivedAt, deserialized.ArchivedAt);
@@ -89,6 +95,7 @@ public class BrandArchiveResponseTest : TestBase
         Assert.Equal(expectedCollectionsMoved, deserialized.CollectionsMoved);
         Assert.Equal(expectedProductsMoved, deserialized.ProductsMoved);
         Assert.Equal(expectedSubscriptionsMoved, deserialized.SubscriptionsMoved);
+        Assert.Equal(expectedWebsiteDomainsMoved, deserialized.WebsiteDomainsMoved);
         Assert.Equal(expectedMovedToBrandID, deserialized.MovedToBrandID);
     }
 
@@ -102,6 +109,7 @@ public class BrandArchiveResponseTest : TestBase
             CollectionsMoved = 0,
             ProductsMoved = 0,
             SubscriptionsMoved = 0,
+            WebsiteDomainsMoved = 0,
             MovedToBrandID = "moved_to_brand_id",
         };
 
@@ -118,6 +126,7 @@ public class BrandArchiveResponseTest : TestBase
             CollectionsMoved = 0,
             ProductsMoved = 0,
             SubscriptionsMoved = 0,
+            WebsiteDomainsMoved = 0,
         };
 
         Assert.Null(model.MovedToBrandID);
@@ -134,6 +143,7 @@ public class BrandArchiveResponseTest : TestBase
             CollectionsMoved = 0,
             ProductsMoved = 0,
             SubscriptionsMoved = 0,
+            WebsiteDomainsMoved = 0,
         };
 
         model.Validate();
@@ -149,6 +159,7 @@ public class BrandArchiveResponseTest : TestBase
             CollectionsMoved = 0,
             ProductsMoved = 0,
             SubscriptionsMoved = 0,
+            WebsiteDomainsMoved = 0,
 
             MovedToBrandID = null,
         };
@@ -167,6 +178,7 @@ public class BrandArchiveResponseTest : TestBase
             CollectionsMoved = 0,
             ProductsMoved = 0,
             SubscriptionsMoved = 0,
+            WebsiteDomainsMoved = 0,
 
             MovedToBrandID = null,
         };
@@ -184,6 +196,7 @@ public class BrandArchiveResponseTest : TestBase
             CollectionsMoved = 0,
             ProductsMoved = 0,
             SubscriptionsMoved = 0,
+            WebsiteDomainsMoved = 0,
             MovedToBrandID = "moved_to_brand_id",
         };
 
