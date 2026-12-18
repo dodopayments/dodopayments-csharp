@@ -187,6 +187,55 @@ public record class PaymentListParams : ParamsBase
     }
 
     /// <summary>
+    /// The field that sets the order of the list. The default is `created_at`. With
+    /// no `currency` filter, `amount` compares the stored USD equivalent of each
+    /// payment, at the exchange rate on the payment date. Thus two payments in one
+    /// currency can be in a different order than their `total_amount`, because the
+    /// rates on their dates are different. For some adaptive pricing payments, the
+    /// stored value does not include the adaptive pricing fee. With a `currency`
+    /// filter, `amount` compares `total_amount`. Payments with the same value are
+    /// in `created_at` order, then in `payment_id` order. These orders also follow `sort_order`.
+    /// </summary>
+    public ApiEnum<string, SortBy>? SortBy
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<ApiEnum<string, SortBy>>("sort_by");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawQueryData.Set("sort_by", value);
+        }
+    }
+
+    /// <summary>
+    /// The direction of the sort. The default is `desc`.
+    /// </summary>
+    public ApiEnum<string, SortOrder>? SortOrder
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<ApiEnum<string, SortOrder>>("sort_order");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawQueryData.Set("sort_order", value);
+        }
+    }
+
+    /// <summary>
     /// Filter by status
     /// </summary>
     public ApiEnum<string, Status>? Status
@@ -781,6 +830,103 @@ sealed class CurrencyConverter : JsonConverter<Currency>
                 Currency.Yer => "YER",
                 Currency.Zar => "ZAR",
                 Currency.Zmw => "ZMW",
+                _ => throw new DodoPaymentsInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// The field that sets the order of the list. The default is `created_at`. With
+/// no `currency` filter, `amount` compares the stored USD equivalent of each payment,
+/// at the exchange rate on the payment date. Thus two payments in one currency can
+/// be in a different order than their `total_amount`, because the rates on their
+/// dates are different. For some adaptive pricing payments, the stored value does
+/// not include the adaptive pricing fee. With a `currency` filter, `amount` compares
+/// `total_amount`. Payments with the same value are in `created_at` order, then in
+/// `payment_id` order. These orders also follow `sort_order`.
+/// </summary>
+[JsonConverter(typeof(SortByConverter))]
+public enum SortBy
+{
+    CreatedAt,
+    Amount,
+}
+
+sealed class SortByConverter : JsonConverter<SortBy>
+{
+    public override SortBy Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "created_at" => SortBy.CreatedAt,
+            "amount" => SortBy.Amount,
+            _ => (SortBy)(-1),
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, SortBy value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                SortBy.CreatedAt => "created_at",
+                SortBy.Amount => "amount",
+                _ => throw new DodoPaymentsInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// The direction of the sort. The default is `desc`.
+/// </summary>
+[JsonConverter(typeof(SortOrderConverter))]
+public enum SortOrder
+{
+    Asc,
+    Desc,
+}
+
+sealed class SortOrderConverter : JsonConverter<SortOrder>
+{
+    public override SortOrder Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "asc" => SortOrder.Asc,
+            "desc" => SortOrder.Desc,
+            _ => (SortOrder)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        SortOrder value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                SortOrder.Asc => "asc",
+                SortOrder.Desc => "desc",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

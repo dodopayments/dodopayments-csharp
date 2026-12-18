@@ -21,6 +21,8 @@ public class PaymentListParamsTest : TestBase
             PageNumber = 0,
             PageSize = 0,
             ProductID = "product_id",
+            SortBy = SortBy.CreatedAt,
+            SortOrder = SortOrder.Asc,
             Status = Status.Succeeded,
             SubscriptionID = "subscription_id",
         };
@@ -33,6 +35,8 @@ public class PaymentListParamsTest : TestBase
         int expectedPageNumber = 0;
         int expectedPageSize = 0;
         string expectedProductID = "product_id";
+        ApiEnum<string, SortBy> expectedSortBy = SortBy.CreatedAt;
+        ApiEnum<string, SortOrder> expectedSortOrder = SortOrder.Asc;
         ApiEnum<string, Status> expectedStatus = Status.Succeeded;
         string expectedSubscriptionID = "subscription_id";
 
@@ -44,6 +48,8 @@ public class PaymentListParamsTest : TestBase
         Assert.Equal(expectedPageNumber, parameters.PageNumber);
         Assert.Equal(expectedPageSize, parameters.PageSize);
         Assert.Equal(expectedProductID, parameters.ProductID);
+        Assert.Equal(expectedSortBy, parameters.SortBy);
+        Assert.Equal(expectedSortOrder, parameters.SortOrder);
         Assert.Equal(expectedStatus, parameters.Status);
         Assert.Equal(expectedSubscriptionID, parameters.SubscriptionID);
     }
@@ -69,6 +75,10 @@ public class PaymentListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("page_size"));
         Assert.Null(parameters.ProductID);
         Assert.False(parameters.RawQueryData.ContainsKey("product_id"));
+        Assert.Null(parameters.SortBy);
+        Assert.False(parameters.RawQueryData.ContainsKey("sort_by"));
+        Assert.Null(parameters.SortOrder);
+        Assert.False(parameters.RawQueryData.ContainsKey("sort_order"));
         Assert.Null(parameters.Status);
         Assert.False(parameters.RawQueryData.ContainsKey("status"));
         Assert.Null(parameters.SubscriptionID);
@@ -89,6 +99,8 @@ public class PaymentListParamsTest : TestBase
             PageNumber = null,
             PageSize = null,
             ProductID = null,
+            SortBy = null,
+            SortOrder = null,
             Status = null,
             SubscriptionID = null,
         };
@@ -109,6 +121,10 @@ public class PaymentListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("page_size"));
         Assert.Null(parameters.ProductID);
         Assert.False(parameters.RawQueryData.ContainsKey("product_id"));
+        Assert.Null(parameters.SortBy);
+        Assert.False(parameters.RawQueryData.ContainsKey("sort_by"));
+        Assert.Null(parameters.SortOrder);
+        Assert.False(parameters.RawQueryData.ContainsKey("sort_order"));
         Assert.Null(parameters.Status);
         Assert.False(parameters.RawQueryData.ContainsKey("status"));
         Assert.Null(parameters.SubscriptionID);
@@ -128,6 +144,8 @@ public class PaymentListParamsTest : TestBase
             PageNumber = 0,
             PageSize = 0,
             ProductID = "product_id",
+            SortBy = SortBy.CreatedAt,
+            SortOrder = SortOrder.Asc,
             Status = Status.Succeeded,
             SubscriptionID = "subscription_id",
         };
@@ -137,7 +155,7 @@ public class PaymentListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://live.dodopayments.com/payments?brand_id=brand_id&created_at_gte=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at_lte=2019-12-27T18%3a11%3a19.117%2b00%3a00&currency=AED&customer_id=customer_id&page_number=0&page_size=0&product_id=product_id&status=succeeded&subscription_id=subscription_id"
+                    "https://live.dodopayments.com/payments?brand_id=brand_id&created_at_gte=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at_lte=2019-12-27T18%3a11%3a19.117%2b00%3a00&currency=AED&customer_id=customer_id&page_number=0&page_size=0&product_id=product_id&sort_by=created_at&sort_order=asc&status=succeeded&subscription_id=subscription_id"
                 ),
                 url
             )
@@ -157,6 +175,8 @@ public class PaymentListParamsTest : TestBase
             PageNumber = 0,
             PageSize = 0,
             ProductID = "product_id",
+            SortBy = SortBy.CreatedAt,
+            SortOrder = SortOrder.Asc,
             Status = Status.Succeeded,
             SubscriptionID = "subscription_id",
         };
@@ -503,6 +523,122 @@ public class CurrencyTest : TestBase
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Currency>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class SortByTest : TestBase
+{
+    [Theory]
+    [InlineData(SortBy.CreatedAt)]
+    [InlineData(SortBy.Amount)]
+    public void Validation_Works(SortBy rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SortBy> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, SortBy>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<DodoPaymentsInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(SortBy.CreatedAt)]
+    [InlineData(SortBy.Amount)]
+    public void SerializationRoundtrip_Works(SortBy rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SortBy> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, SortBy>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, SortBy>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, SortBy>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class SortOrderTest : TestBase
+{
+    [Theory]
+    [InlineData(SortOrder.Asc)]
+    [InlineData(SortOrder.Desc)]
+    public void Validation_Works(SortOrder rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SortOrder> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, SortOrder>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<DodoPaymentsInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(SortOrder.Asc)]
+    [InlineData(SortOrder.Desc)]
+    public void SerializationRoundtrip_Works(SortOrder rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SortOrder> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, SortOrder>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, SortOrder>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, SortOrder>>(
             json,
             ModelBase.SerializerOptions
         );

@@ -1261,6 +1261,39 @@ public sealed record class UsageBasedPrice : JsonModel
         init { this._rawData.Set("tax_inclusive", value); }
     }
 
+    /// <summary>
+    /// When the unbilled usage of a subscription reaches this amount, Dodo Payments
+    /// charges the unbilled usage at once. Represented in the lowest denomination
+    /// of the currency. A new subscription copies this value. Null turns it off.
+    /// In a `PATCH`, no field keeps the current value.
+    /// </summary>
+    public long? UsageThresholdAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("usage_threshold_amount");
+        }
+        init { this._rawData.Set("usage_threshold_amount", value); }
+    }
+
+    /// <summary>
+    /// The subscription status after a failed threshold payment. A new subscription
+    /// copies this value. Defaults to `continue`. In a `PATCH`, no field keeps the
+    /// current value.
+    /// </summary>
+    public ApiEnum<string, UsageThresholdFailureAction>? UsageThresholdFailureAction
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, UsageThresholdFailureAction>>(
+                "usage_threshold_failure_action"
+            );
+        }
+        init { this._rawData.Set("usage_threshold_failure_action", value); }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
@@ -1287,6 +1320,8 @@ public sealed record class UsageBasedPrice : JsonModel
         }
         _ = this.PurchasingPowerParity;
         _ = this.TaxInclusive;
+        _ = this.UsageThresholdAmount;
+        this.UsageThresholdFailureAction?.Validate();
     }
 
     public UsageBasedPrice()

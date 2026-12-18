@@ -57,6 +57,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",
@@ -110,6 +111,7 @@ public class EntitlementGrantTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 0,
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalLicenseID = "external_license_id",
         };
         DateTimeOffset expectedOAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedOAuthUrl = "oauth_url";
@@ -192,6 +194,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",
@@ -254,6 +257,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",
@@ -314,6 +318,7 @@ public class EntitlementGrantTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 0,
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalLicenseID = "external_license_id",
         };
         DateTimeOffset expectedOAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedOAuthUrl = "oauth_url";
@@ -396,6 +401,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",
@@ -604,6 +610,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",

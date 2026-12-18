@@ -130,7 +130,8 @@ public sealed record class Discount : JsonModel
     }
 
     /// <summary>
-    /// List of product IDs to which this discount is restricted.
+    /// The product IDs and the add-on IDs that this discount covers. Empty covers
+    /// all items.
     /// </summary>
     public required IReadOnlyList<string> RestrictedTo
     {

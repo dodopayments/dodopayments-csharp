@@ -25,8 +25,12 @@ public class ScheduledPlanChangeTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
             ProductDescription = "product_description",
             ProductName = "product_name",
         };
@@ -43,8 +47,12 @@ public class ScheduledPlanChangeTest : TestBase
         ];
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedEffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        int expectedPaymentFrequencyCount = 1;
+        ApiEnum<string, TimeInterval> expectedPaymentFrequencyInterval = TimeInterval.Day;
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
+        int expectedRecurringPreTaxAmount = 70797;
+        bool expectedTaxInclusive = false;
         string expectedProductDescription = "product_description";
         string expectedProductName = "product_name";
 
@@ -56,8 +64,12 @@ public class ScheduledPlanChangeTest : TestBase
         }
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedEffectiveAt, model.EffectiveAt);
+        Assert.Equal(expectedPaymentFrequencyCount, model.PaymentFrequencyCount);
+        Assert.Equal(expectedPaymentFrequencyInterval, model.PaymentFrequencyInterval);
         Assert.Equal(expectedProductID, model.ProductID);
         Assert.Equal(expectedQuantity, model.Quantity);
+        Assert.Equal(expectedRecurringPreTaxAmount, model.RecurringPreTaxAmount);
+        Assert.Equal(expectedTaxInclusive, model.TaxInclusive);
         Assert.Equal(expectedProductDescription, model.ProductDescription);
         Assert.Equal(expectedProductName, model.ProductName);
     }
@@ -79,8 +91,12 @@ public class ScheduledPlanChangeTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
             ProductDescription = "product_description",
             ProductName = "product_name",
         };
@@ -111,8 +127,12 @@ public class ScheduledPlanChangeTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
             ProductDescription = "product_description",
             ProductName = "product_name",
         };
@@ -136,8 +156,12 @@ public class ScheduledPlanChangeTest : TestBase
         ];
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedEffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        int expectedPaymentFrequencyCount = 1;
+        ApiEnum<string, TimeInterval> expectedPaymentFrequencyInterval = TimeInterval.Day;
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
+        int expectedRecurringPreTaxAmount = 70797;
+        bool expectedTaxInclusive = false;
         string expectedProductDescription = "product_description";
         string expectedProductName = "product_name";
 
@@ -149,8 +173,12 @@ public class ScheduledPlanChangeTest : TestBase
         }
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedEffectiveAt, deserialized.EffectiveAt);
+        Assert.Equal(expectedPaymentFrequencyCount, deserialized.PaymentFrequencyCount);
+        Assert.Equal(expectedPaymentFrequencyInterval, deserialized.PaymentFrequencyInterval);
         Assert.Equal(expectedProductID, deserialized.ProductID);
         Assert.Equal(expectedQuantity, deserialized.Quantity);
+        Assert.Equal(expectedRecurringPreTaxAmount, deserialized.RecurringPreTaxAmount);
+        Assert.Equal(expectedTaxInclusive, deserialized.TaxInclusive);
         Assert.Equal(expectedProductDescription, deserialized.ProductDescription);
         Assert.Equal(expectedProductName, deserialized.ProductName);
     }
@@ -172,8 +200,12 @@ public class ScheduledPlanChangeTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
             ProductDescription = "product_description",
             ProductName = "product_name",
         };
@@ -198,8 +230,12 @@ public class ScheduledPlanChangeTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
         };
 
         Assert.Null(model.ProductDescription);
@@ -225,8 +261,12 @@ public class ScheduledPlanChangeTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
         };
 
         model.Validate();
@@ -249,8 +289,12 @@ public class ScheduledPlanChangeTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
 
             ProductDescription = null,
             ProductName = null,
@@ -279,8 +323,12 @@ public class ScheduledPlanChangeTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
 
             ProductDescription = null,
             ProductName = null,
@@ -306,8 +354,12 @@ public class ScheduledPlanChangeTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
             ProductDescription = "product_description",
             ProductName = "product_name",
         };
