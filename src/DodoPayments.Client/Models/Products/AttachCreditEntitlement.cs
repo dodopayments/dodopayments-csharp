@@ -43,6 +43,19 @@ public sealed record class AttachCreditEntitlement : JsonModel
     }
 
     /// <summary>
+    /// Auto top-up defaults. A new subscription copies them. Null turns auto top-up off.
+    /// </summary>
+    public AutoTopUpRequest? AutoTopUp
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<AutoTopUpRequest>("auto_top_up");
+        }
+        init { this._rawData.Set("auto_top_up", value); }
+    }
+
+    /// <summary>
     /// Currency for credit-related pricing
     /// </summary>
     public ApiEnum<string, Currency>? Currency
@@ -248,6 +261,7 @@ public sealed record class AttachCreditEntitlement : JsonModel
     {
         _ = this.CreditEntitlementID;
         _ = this.CreditsAmount;
+        this.AutoTopUp?.Validate();
         this.Currency?.Validate();
         _ = this.ExpiresAfterDays;
         _ = this.LowBalanceThresholdPercent;

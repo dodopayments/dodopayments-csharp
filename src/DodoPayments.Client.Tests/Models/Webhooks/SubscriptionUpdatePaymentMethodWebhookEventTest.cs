@@ -39,6 +39,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
@@ -49,6 +56,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         RemainingBalance = "remaining_balance",
                         RolloverEnabled = true,
                         Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
                         ExpiresAfterDays = 0,
                         LowBalanceThresholdPercent = 0,
                         MaxRolloverCount = 0,
@@ -161,13 +170,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     ],
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
                     ProductDescription = "product_description",
                     ProductName = "product_name",
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
                 PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentID = "payment_id",
             },
@@ -194,6 +209,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -204,6 +226,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -316,13 +340,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -362,6 +392,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
@@ -372,6 +409,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         RemainingBalance = "remaining_balance",
                         RolloverEnabled = true,
                         Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
                         ExpiresAfterDays = 0,
                         LowBalanceThresholdPercent = 0,
                         MaxRolloverCount = 0,
@@ -484,13 +523,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     ],
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
                     ProductDescription = "product_description",
                     ProductName = "product_name",
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
                 PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentID = "payment_id",
             },
@@ -531,6 +576,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
@@ -541,6 +593,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         RemainingBalance = "remaining_balance",
                         RolloverEnabled = true,
                         Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
                         ExpiresAfterDays = 0,
                         LowBalanceThresholdPercent = 0,
                         MaxRolloverCount = 0,
@@ -653,13 +707,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     ],
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
                     ProductDescription = "product_description",
                     ProductName = "product_name",
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
                 PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentID = "payment_id",
             },
@@ -693,6 +753,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -703,6 +770,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -815,13 +884,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -861,6 +936,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
@@ -871,6 +953,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         RemainingBalance = "remaining_balance",
                         RolloverEnabled = true,
                         Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
                         ExpiresAfterDays = 0,
                         LowBalanceThresholdPercent = 0,
                         MaxRolloverCount = 0,
@@ -983,13 +1067,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     ],
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
                     ProductDescription = "product_description",
                     ProductName = "product_name",
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
                 PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentID = "payment_id",
             },
@@ -1024,6 +1114,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 [
                     new()
                     {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
@@ -1034,6 +1131,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         RemainingBalance = "remaining_balance",
                         RolloverEnabled = true,
                         Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
                         ExpiresAfterDays = 0,
                         LowBalanceThresholdPercent = 0,
                         MaxRolloverCount = 0,
@@ -1146,13 +1245,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     ],
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
                     ProductDescription = "product_description",
                     ProductName = "product_name",
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
                 PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentID = "payment_id",
             },
@@ -1189,6 +1294,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -1199,6 +1311,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -1311,13 +1425,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -1339,6 +1459,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         [
             new()
             {
+                AutoTopUp = new()
+                {
+                    Enabled = true,
+                    Credits = "credits",
+                    MaxRefillsPerPeriod = 0,
+                    Threshold = "threshold",
+                },
                 CreditEntitlementID = "credit_entitlement_id",
                 CreditEntitlementName = "credit_entitlement_name",
                 CreditsAmount = "credits_amount",
@@ -1349,6 +1476,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 RemainingBalance = "remaining_balance",
                 RolloverEnabled = true,
                 Unit = "unit",
+                AutoTopUpPaused = true,
+                AutoTopUpRefillsThisPeriod = 0,
                 ExpiresAfterDays = 0,
                 LowBalanceThresholdPercent = 0,
                 MaxRolloverCount = 0,
@@ -1468,13 +1597,20 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
             ProductDescription = "product_description",
             ProductName = "product_name",
         };
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
+        long expectedUsageThresholdAmount = 0;
+        ApiEnum<string, UsageThresholdFailureAction> expectedUsageThresholdFailureAction =
+            UsageThresholdFailureAction.Hold;
         DateTimeOffset expectedPastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentID = "payment_id";
 
@@ -1560,6 +1696,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         Assert.Equal(expectedScheduledChange, model.ScheduledChange);
         Assert.Equal(expectedTaxID, model.TaxID);
         Assert.Equal(expectedTrialAmount, model.TrialAmount);
+        Assert.Equal(expectedUsageThresholdAmount, model.UsageThresholdAmount);
+        Assert.Equal(expectedUsageThresholdFailureAction, model.UsageThresholdFailureAction);
         Assert.Equal(expectedPastDueEndsAt, model.PastDueEndsAt);
         Assert.Equal(expectedPaymentID, model.PaymentID);
     }
@@ -1586,6 +1724,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -1596,6 +1741,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -1708,13 +1855,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -1751,6 +1904,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -1761,6 +1921,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -1873,13 +2035,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -1909,6 +2077,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         [
             new()
             {
+                AutoTopUp = new()
+                {
+                    Enabled = true,
+                    Credits = "credits",
+                    MaxRefillsPerPeriod = 0,
+                    Threshold = "threshold",
+                },
                 CreditEntitlementID = "credit_entitlement_id",
                 CreditEntitlementName = "credit_entitlement_name",
                 CreditsAmount = "credits_amount",
@@ -1919,6 +2094,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 RemainingBalance = "remaining_balance",
                 RolloverEnabled = true,
                 Unit = "unit",
+                AutoTopUpPaused = true,
+                AutoTopUpRefillsThisPeriod = 0,
                 ExpiresAfterDays = 0,
                 LowBalanceThresholdPercent = 0,
                 MaxRolloverCount = 0,
@@ -2038,13 +2215,20 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
             ProductDescription = "product_description",
             ProductName = "product_name",
         };
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
+        long expectedUsageThresholdAmount = 0;
+        ApiEnum<string, UsageThresholdFailureAction> expectedUsageThresholdFailureAction =
+            UsageThresholdFailureAction.Hold;
         DateTimeOffset expectedPastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentID = "payment_id";
 
@@ -2130,6 +2314,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         Assert.Equal(expectedScheduledChange, deserialized.ScheduledChange);
         Assert.Equal(expectedTaxID, deserialized.TaxID);
         Assert.Equal(expectedTrialAmount, deserialized.TrialAmount);
+        Assert.Equal(expectedUsageThresholdAmount, deserialized.UsageThresholdAmount);
+        Assert.Equal(expectedUsageThresholdFailureAction, deserialized.UsageThresholdFailureAction);
         Assert.Equal(expectedPastDueEndsAt, deserialized.PastDueEndsAt);
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
     }
@@ -2156,6 +2342,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -2166,6 +2359,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -2278,13 +2473,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -2314,6 +2515,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -2324,6 +2532,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -2416,6 +2626,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             PaymentTermsDays = 0,
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -2428,6 +2639,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         Assert.False(model.RawData.ContainsKey("collection_method"));
         Assert.Null(model.ScheduledChange);
         Assert.False(model.RawData.ContainsKey("scheduled_change"));
+        Assert.Null(model.UsageThresholdFailureAction);
+        Assert.False(model.RawData.ContainsKey("usage_threshold_failure_action"));
     }
 
     [Fact]
@@ -2452,6 +2665,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -2462,6 +2682,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -2554,6 +2776,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             PaymentTermsDays = 0,
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -2583,6 +2806,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -2593,6 +2823,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -2685,6 +2917,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             PaymentTermsDays = 0,
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
 
@@ -2693,6 +2926,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             CancelledBy = null,
             CollectionMethod = null,
             ScheduledChange = null,
+            UsageThresholdFailureAction = null,
         };
 
         Assert.Null(model.CancellationFeedback);
@@ -2703,6 +2937,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         Assert.False(model.RawData.ContainsKey("collection_method"));
         Assert.Null(model.ScheduledChange);
         Assert.False(model.RawData.ContainsKey("scheduled_change"));
+        Assert.Null(model.UsageThresholdFailureAction);
+        Assert.False(model.RawData.ContainsKey("usage_threshold_failure_action"));
     }
 
     [Fact]
@@ -2727,6 +2963,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -2737,6 +2980,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -2829,6 +3074,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             PaymentTermsDays = 0,
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
 
@@ -2837,6 +3083,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             CancelledBy = null,
             CollectionMethod = null,
             ScheduledChange = null,
+            UsageThresholdFailureAction = null,
         };
 
         model.Validate();
@@ -2864,6 +3111,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -2874,6 +3128,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -2954,11 +3210,16 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
 
         Assert.Null(model.CancellationComment);
@@ -2987,6 +3248,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         Assert.False(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
         Assert.False(model.RawData.ContainsKey("trial_amount"));
+        Assert.Null(model.UsageThresholdAmount);
+        Assert.False(model.RawData.ContainsKey("usage_threshold_amount"));
         Assert.Null(model.PastDueEndsAt);
         Assert.False(model.RawData.ContainsKey("past_due_ends_at"));
         Assert.Null(model.PaymentID);
@@ -3015,6 +3278,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -3025,6 +3295,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -3105,11 +3377,16 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
 
         model.Validate();
@@ -3137,6 +3414,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -3147,6 +3431,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -3227,11 +3513,16 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
 
             CancellationComment = null,
             CancelledAt = null,
@@ -3246,6 +3537,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             PaymentTermsDays = null,
             TaxID = null,
             TrialAmount = null,
+            UsageThresholdAmount = null,
             PastDueEndsAt = null,
             PaymentID = null,
         };
@@ -3276,6 +3568,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         Assert.True(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
         Assert.True(model.RawData.ContainsKey("trial_amount"));
+        Assert.Null(model.UsageThresholdAmount);
+        Assert.True(model.RawData.ContainsKey("usage_threshold_amount"));
         Assert.Null(model.PastDueEndsAt);
         Assert.True(model.RawData.ContainsKey("past_due_ends_at"));
         Assert.Null(model.PaymentID);
@@ -3304,6 +3598,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -3314,6 +3615,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -3394,11 +3697,16 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
 
             CancellationComment = null,
             CancelledAt = null,
@@ -3413,6 +3721,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             PaymentTermsDays = null,
             TaxID = null,
             TrialAmount = null,
+            UsageThresholdAmount = null,
             PastDueEndsAt = null,
             PaymentID = null,
         };
@@ -3442,6 +3751,13 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -3452,6 +3768,8 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -3564,13 +3882,19 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };

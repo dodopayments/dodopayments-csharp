@@ -169,8 +169,11 @@ public record class DiscountUpdateParams : ParamsBase
     }
 
     /// <summary>
-    /// If present, replaces all restricted product IDs with this new set. To remove
-    /// all restrictions, send empty array
+    /// If present, replaces the full list with these product IDs and add-on IDs.
+    /// Omit it to keep the list. Send an empty array to remove all restrictions.
+    /// A code made before add-on discounts covers the add-ons of its listed products
+    /// while the list holds no add-on ID. A running subscription keeps its coverage
+    /// until its next plan change.
     /// </summary>
     public IReadOnlyList<string>? RestrictedTo
     {

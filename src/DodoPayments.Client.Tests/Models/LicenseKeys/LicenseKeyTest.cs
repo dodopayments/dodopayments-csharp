@@ -25,6 +25,7 @@ public class LicenseKeyTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };
@@ -41,6 +42,7 @@ public class LicenseKeyTest : TestBase
         ApiEnum<string, LicenseKeyStatus> expectedStatus = LicenseKeyStatus.Active;
         int expectedActivationsLimit = 5;
         DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z");
+        string expectedExternalLicenseID = "external_license_id";
         string expectedPaymentID = "payment_id";
         string expectedSubscriptionID = "subscription_id";
 
@@ -56,6 +58,7 @@ public class LicenseKeyTest : TestBase
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedActivationsLimit, model.ActivationsLimit);
         Assert.Equal(expectedExpiresAt, model.ExpiresAt);
+        Assert.Equal(expectedExternalLicenseID, model.ExternalLicenseID);
         Assert.Equal(expectedPaymentID, model.PaymentID);
         Assert.Equal(expectedSubscriptionID, model.SubscriptionID);
     }
@@ -77,6 +80,7 @@ public class LicenseKeyTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };
@@ -107,6 +111,7 @@ public class LicenseKeyTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };
@@ -130,6 +135,7 @@ public class LicenseKeyTest : TestBase
         ApiEnum<string, LicenseKeyStatus> expectedStatus = LicenseKeyStatus.Active;
         int expectedActivationsLimit = 5;
         DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z");
+        string expectedExternalLicenseID = "external_license_id";
         string expectedPaymentID = "payment_id";
         string expectedSubscriptionID = "subscription_id";
 
@@ -145,6 +151,7 @@ public class LicenseKeyTest : TestBase
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedActivationsLimit, deserialized.ActivationsLimit);
         Assert.Equal(expectedExpiresAt, deserialized.ExpiresAt);
+        Assert.Equal(expectedExternalLicenseID, deserialized.ExternalLicenseID);
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
         Assert.Equal(expectedSubscriptionID, deserialized.SubscriptionID);
     }
@@ -166,6 +173,7 @@ public class LicenseKeyTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };
@@ -194,6 +202,8 @@ public class LicenseKeyTest : TestBase
         Assert.False(model.RawData.ContainsKey("activations_limit"));
         Assert.Null(model.ExpiresAt);
         Assert.False(model.RawData.ContainsKey("expires_at"));
+        Assert.Null(model.ExternalLicenseID);
+        Assert.False(model.RawData.ContainsKey("external_license_id"));
         Assert.Null(model.PaymentID);
         Assert.False(model.RawData.ContainsKey("payment_id"));
         Assert.Null(model.SubscriptionID);
@@ -238,6 +248,7 @@ public class LicenseKeyTest : TestBase
 
             ActivationsLimit = null,
             ExpiresAt = null,
+            ExternalLicenseID = null,
             PaymentID = null,
             SubscriptionID = null,
         };
@@ -246,6 +257,8 @@ public class LicenseKeyTest : TestBase
         Assert.True(model.RawData.ContainsKey("activations_limit"));
         Assert.Null(model.ExpiresAt);
         Assert.True(model.RawData.ContainsKey("expires_at"));
+        Assert.Null(model.ExternalLicenseID);
+        Assert.True(model.RawData.ContainsKey("external_license_id"));
         Assert.Null(model.PaymentID);
         Assert.True(model.RawData.ContainsKey("payment_id"));
         Assert.Null(model.SubscriptionID);
@@ -270,6 +283,7 @@ public class LicenseKeyTest : TestBase
 
             ActivationsLimit = null,
             ExpiresAt = null,
+            ExternalLicenseID = null,
             PaymentID = null,
             SubscriptionID = null,
         };
@@ -294,6 +308,7 @@ public class LicenseKeyTest : TestBase
             Status = LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };

@@ -73,8 +73,9 @@ public interface IBrandService
     );
 
     /// <summary>
-    /// Archive a brand. Its products, live subscriptions, and product collections move
-    /// to the `move_products_to` brand. Archive is permanent.
+    /// Archive a brand. Its products, live subscriptions, product collections, and
+    /// active website domains move to the `move_products_to` brand. Archive is
+    /// permanent.
     /// </summary>
     Task<BrandArchiveResponse> Archive(
         BrandArchiveParams parameters,

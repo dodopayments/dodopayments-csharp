@@ -43,11 +43,37 @@ public sealed record class SubscriptionPreviewChangePlanResponse : JsonModel
         init { this._rawData.Set("new_plan", value); }
     }
 
+    /// <summary>
+    /// The renewals of the new plan, one item each time a code ends. Absent when
+    /// the add-on discounts are off.
+    /// </summary>
+    public IReadOnlyList<FuturePayment>? FuturePayments
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<FuturePayment>>(
+                "future_payments"
+            );
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<FuturePayment>?>(
+                "future_payments",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public override void Validate()
     {
         this.ImmediateCharge.Validate();
         this.NewPlan.Validate();
+        foreach (var item in this.FuturePayments ?? [])
+        {
+            item.Validate();
+        }
     }
 
     public SubscriptionPreviewChangePlanResponse() { }
@@ -954,6 +980,22 @@ public sealed record class LineItemAddon : JsonModel
     }
 
     /// <summary>
+    /// The amount of the line in `currency` minor units, before `proration_factor`.
+    /// Like `unit_price`, it includes the tax when `tax_inclusive` is true. `tax`
+    /// holds the tax of the line. `unit_price` is rounded, so `unit_price` times
+    /// `quantity` can differ from this value.
+    /// </summary>
+    public int? LineTotal
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("line_total");
+        }
+        init { this._rawData.Set("line_total", value); }
+    }
+
+    /// <summary>
     /// The tiers that set the line price, in the addon currency. Absent for a flat
     /// addon. `unit_price` of a graduated addon is an average.
     /// </summary>
@@ -995,6 +1037,7 @@ public sealed record class LineItemAddon : JsonModel
         }
         _ = this.UnitPrice;
         _ = this.Description;
+        _ = this.LineTotal;
         this.PriceBreakdown?.Validate();
         _ = this.Tax;
     }

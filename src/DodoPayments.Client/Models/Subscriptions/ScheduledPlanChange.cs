@@ -71,6 +71,35 @@ public sealed record class ScheduledPlanChange : JsonModel
     }
 
     /// <summary>
+    /// The number of `payment_frequency_interval` units in one billing period of
+    /// the new plan.
+    /// </summary>
+    public required int PaymentFrequencyCount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("payment_frequency_count");
+        }
+        init { this._rawData.Set("payment_frequency_count", value); }
+    }
+
+    /// <summary>
+    /// The time unit of one billing period of the new plan.
+    /// </summary>
+    public required ApiEnum<string, TimeInterval> PaymentFrequencyInterval
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, TimeInterval>>(
+                "payment_frequency_interval"
+            );
+        }
+        init { this._rawData.Set("payment_frequency_interval", value); }
+    }
+
+    /// <summary>
     /// The product ID the subscription will change to
     /// </summary>
     public required string ProductID
@@ -94,6 +123,37 @@ public sealed record class ScheduledPlanChange : JsonModel
             return this._rawData.GetNotNullStruct<int>("quantity");
         }
         init { this._rawData.Set("quantity", value); }
+    }
+
+    /// <summary>
+    /// The recurring amount of the new plan for one billing period, in the lowest
+    /// denomination of the subscription `currency`. It includes the quantity, the
+    /// addons and the discounts at the time of the schedule. It does not include
+    /// usage charges. When `tax_inclusive` is true, this amount includes the tax.
+    /// Dodo Payments converts the amount again at the exchange rate on `effective_at`.
+    /// Thus the charged amount can be different.
+    /// </summary>
+    public required int RecurringPreTaxAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("recurring_pre_tax_amount");
+        }
+        init { this._rawData.Set("recurring_pre_tax_amount", value); }
+    }
+
+    /// <summary>
+    /// True when `recurring_pre_tax_amount` includes the tax.
+    /// </summary>
+    public required bool TaxInclusive
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("tax_inclusive");
+        }
+        init { this._rawData.Set("tax_inclusive", value); }
     }
 
     /// <summary>
@@ -132,8 +192,12 @@ public sealed record class ScheduledPlanChange : JsonModel
         }
         _ = this.CreatedAt;
         _ = this.EffectiveAt;
+        _ = this.PaymentFrequencyCount;
+        this.PaymentFrequencyInterval.Validate();
         _ = this.ProductID;
         _ = this.Quantity;
+        _ = this.RecurringPreTaxAmount;
+        _ = this.TaxInclusive;
         _ = this.ProductDescription;
         _ = this.ProductName;
     }

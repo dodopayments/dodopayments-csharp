@@ -38,6 +38,13 @@ public class ProductCreateParamsTest : TestBase
                 {
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditsAmount = "credits_amount",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     Currency = Currency.Aed,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
@@ -92,6 +99,13 @@ public class ProductCreateParamsTest : TestBase
             {
                 CreditEntitlementID = "credit_entitlement_id",
                 CreditsAmount = "credits_amount",
+                AutoTopUp = new()
+                {
+                    Enabled = true,
+                    Credits = "credits",
+                    MaxRefillsPerPeriod = 0,
+                    Threshold = "threshold",
+                },
                 Currency = Currency.Aed,
                 ExpiresAfterDays = 0,
                 LowBalanceThresholdPercent = 0,
@@ -194,6 +208,13 @@ public class ProductCreateParamsTest : TestBase
                 {
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditsAmount = "credits_amount",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     Currency = Currency.Aed,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
@@ -256,6 +277,13 @@ public class ProductCreateParamsTest : TestBase
                 {
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditsAmount = "credits_amount",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     Currency = Currency.Aed,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
@@ -453,6 +481,13 @@ public class ProductCreateParamsTest : TestBase
                 {
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditsAmount = "credits_amount",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     Currency = Currency.Aed,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,

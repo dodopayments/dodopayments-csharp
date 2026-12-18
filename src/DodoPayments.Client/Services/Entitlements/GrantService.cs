@@ -35,6 +35,50 @@ public sealed class GrantService : IGrantService
     }
 
     /// <inheritdoc/>
+    public async Task<EntitlementGrant> Create(
+        GrantCreateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Create(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<EntitlementGrant> Create(
+        string id,
+        GrantCreateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.Create(parameters with { ID = id }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<EntitlementGrant> Update(
+        GrantUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Update(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<EntitlementGrant> Update(
+        string grantID,
+        GrantUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.Update(parameters with { GrantID = grantID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public async Task<GrantListPage> List(
         GrantListParams parameters,
         CancellationToken cancellationToken = default
@@ -81,6 +125,18 @@ public sealed class GrantService : IGrantService
     }
 
     /// <inheritdoc/>
+    public async Task<GrantListAllPage> ListAll(
+        GrantListAllParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.ListAll(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
     public async Task<EntitlementGrant> Revoke(
         GrantRevokeParams parameters,
         CancellationToken cancellationToken = default
@@ -117,6 +173,92 @@ public sealed class GrantServiceWithRawResponse : IGrantServiceWithRawResponse
     public GrantServiceWithRawResponse(IDodoPaymentsClientWithRawResponse client)
     {
         _client = client;
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<EntitlementGrant>> Create(
+        GrantCreateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.ID == null)
+        {
+            throw new DodoPaymentsInvalidDataException("'parameters.ID' cannot be null");
+        }
+
+        HttpRequest<GrantCreateParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var entitlementGrant = await response
+                    .Deserialize<EntitlementGrant>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    entitlementGrant.Validate();
+                }
+                return entitlementGrant;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<EntitlementGrant>> Create(
+        string id,
+        GrantCreateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.Create(parameters with { ID = id }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<EntitlementGrant>> Update(
+        GrantUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.GrantID == null)
+        {
+            throw new DodoPaymentsInvalidDataException("'parameters.GrantID' cannot be null");
+        }
+
+        HttpRequest<GrantUpdateParams> request = new()
+        {
+            Method = DodoPaymentsClientWithRawResponse.PatchMethod,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var entitlementGrant = await response
+                    .Deserialize<EntitlementGrant>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    entitlementGrant.Validate();
+                }
+                return entitlementGrant;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<EntitlementGrant>> Update(
+        string grantID,
+        GrantUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return this.Update(parameters with { GrantID = grantID }, cancellationToken);
     }
 
     /// <inheritdoc/>
@@ -205,6 +347,36 @@ public sealed class GrantServiceWithRawResponse : IGrantServiceWithRawResponse
     )
     {
         return this.FulfillLicenseKey(parameters with { GrantID = grantID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<GrantListAllPage>> ListAll(
+        GrantListAllParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        HttpRequest<GrantListAllParams> request = new()
+        {
+            Method = HttpMethod.Get,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var page = await response
+                    .Deserialize<GrantListAllPageResponse>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    page.Validate();
+                }
+                return new GrantListAllPage(this, parameters, page);
+            }
+        );
     }
 
     /// <inheritdoc/>
