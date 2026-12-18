@@ -15,6 +15,7 @@ public class GrantListParamsTest : TestBase
         {
             ID = "ent_jt7jcvI79Xh8eehqgWdcm",
             CustomerID = "customer_id",
+            ExternalLicenseID = "external_license_id",
             PageNumber = 0,
             PageSize = 0,
             Status = Status.Pending,
@@ -22,12 +23,14 @@ public class GrantListParamsTest : TestBase
 
         string expectedID = "ent_jt7jcvI79Xh8eehqgWdcm";
         string expectedCustomerID = "customer_id";
+        string expectedExternalLicenseID = "external_license_id";
         int expectedPageNumber = 0;
         int expectedPageSize = 0;
         ApiEnum<string, Status> expectedStatus = Status.Pending;
 
         Assert.Equal(expectedID, parameters.ID);
         Assert.Equal(expectedCustomerID, parameters.CustomerID);
+        Assert.Equal(expectedExternalLicenseID, parameters.ExternalLicenseID);
         Assert.Equal(expectedPageNumber, parameters.PageNumber);
         Assert.Equal(expectedPageSize, parameters.PageSize);
         Assert.Equal(expectedStatus, parameters.Status);
@@ -40,6 +43,8 @@ public class GrantListParamsTest : TestBase
 
         Assert.Null(parameters.CustomerID);
         Assert.False(parameters.RawQueryData.ContainsKey("customer_id"));
+        Assert.Null(parameters.ExternalLicenseID);
+        Assert.False(parameters.RawQueryData.ContainsKey("external_license_id"));
         Assert.Null(parameters.PageNumber);
         Assert.False(parameters.RawQueryData.ContainsKey("page_number"));
         Assert.Null(parameters.PageSize);
@@ -57,6 +62,7 @@ public class GrantListParamsTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             CustomerID = null,
+            ExternalLicenseID = null,
             PageNumber = null,
             PageSize = null,
             Status = null,
@@ -64,6 +70,8 @@ public class GrantListParamsTest : TestBase
 
         Assert.Null(parameters.CustomerID);
         Assert.False(parameters.RawQueryData.ContainsKey("customer_id"));
+        Assert.Null(parameters.ExternalLicenseID);
+        Assert.False(parameters.RawQueryData.ContainsKey("external_license_id"));
         Assert.Null(parameters.PageNumber);
         Assert.False(parameters.RawQueryData.ContainsKey("page_number"));
         Assert.Null(parameters.PageSize);
@@ -79,6 +87,7 @@ public class GrantListParamsTest : TestBase
         {
             ID = "ent_jt7jcvI79Xh8eehqgWdcm",
             CustomerID = "customer_id",
+            ExternalLicenseID = "external_license_id",
             PageNumber = 0,
             PageSize = 0,
             Status = Status.Pending,
@@ -89,7 +98,7 @@ public class GrantListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://live.dodopayments.com/entitlements/ent_jt7jcvI79Xh8eehqgWdcm/grants?customer_id=customer_id&page_number=0&page_size=0&status=Pending"
+                    "https://live.dodopayments.com/entitlements/ent_jt7jcvI79Xh8eehqgWdcm/grants?customer_id=customer_id&external_license_id=external_license_id&page_number=0&page_size=0&status=Pending"
                 ),
                 url
             )
@@ -103,6 +112,7 @@ public class GrantListParamsTest : TestBase
         {
             ID = "ent_jt7jcvI79Xh8eehqgWdcm",
             CustomerID = "customer_id",
+            ExternalLicenseID = "external_license_id",
             PageNumber = 0,
             PageSize = 0,
             Status = Status.Pending,

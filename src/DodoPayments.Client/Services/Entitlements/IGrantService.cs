@@ -27,6 +27,39 @@ public interface IGrantService
     IGrantService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
+    /// POST /entitlements/{id}/grants (public API). Gives a digital files or feature
+    /// flag entitlement to a customer with no payment, for example to a customer that
+    /// you imported.
+    /// </summary>
+    Task<EntitlementGrant> Create(
+        GrantCreateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Create(GrantCreateParams, CancellationToken)"/>
+    Task<EntitlementGrant> Create(
+        string id,
+        GrantCreateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// PATCH /entitlements/{id}/grants/{grant_id} (public API). Only a license key
+    /// grant that has a key accepts it.
+    /// </summary>
+    Task<EntitlementGrant> Update(
+        GrantUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Update(GrantUpdateParams, CancellationToken)"/>
+    Task<EntitlementGrant> Update(
+        string grantID,
+        GrantUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// GET /entitlements/{id}/grants (public API)
     /// </summary>
     Task<GrantListPage> List(
@@ -56,6 +89,14 @@ public interface IGrantService
     Task<EntitlementGrant> FulfillLicenseKey(
         string grantID,
         GrantFulfillLicenseKeyParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// GET /entitlements/grants (public API)
+    /// </summary>
+    Task<GrantListAllPage> ListAll(
+        GrantListAllParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
@@ -90,6 +131,38 @@ public interface IGrantServiceWithRawResponse
     IGrantServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
+    /// Returns a raw HTTP response for <c>post /entitlements/{id}/grants</c>, but is otherwise the
+    /// same as <see cref="IGrantService.Create(GrantCreateParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<EntitlementGrant>> Create(
+        GrantCreateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Create(GrantCreateParams, CancellationToken)"/>
+    Task<HttpResponse<EntitlementGrant>> Create(
+        string id,
+        GrantCreateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>patch /entitlements/{id}/grants/{grant_id}</c>, but is otherwise the
+    /// same as <see cref="IGrantService.Update(GrantUpdateParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<EntitlementGrant>> Update(
+        GrantUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Update(GrantUpdateParams, CancellationToken)"/>
+    Task<HttpResponse<EntitlementGrant>> Update(
+        string grantID,
+        GrantUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Returns a raw HTTP response for <c>get /entitlements/{id}/grants</c>, but is otherwise the
     /// same as <see cref="IGrantService.List(GrantListParams, CancellationToken)"/>.
     /// </summary>
@@ -118,6 +191,15 @@ public interface IGrantServiceWithRawResponse
     Task<HttpResponse<EntitlementGrant>> FulfillLicenseKey(
         string grantID,
         GrantFulfillLicenseKeyParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>get /entitlements/grants</c>, but is otherwise the
+    /// same as <see cref="IGrantService.ListAll(GrantListAllParams?, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<GrantListAllPage>> ListAll(
+        GrantListAllParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 

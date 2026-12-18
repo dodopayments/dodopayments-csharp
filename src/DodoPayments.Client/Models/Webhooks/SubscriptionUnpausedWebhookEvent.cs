@@ -798,6 +798,45 @@ public sealed record class SubscriptionUnpausedWebhookEventData : JsonModel
     }
 
     /// <summary>
+    /// When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
+    /// usage at once. Represented in the lowest denomination of the subscription
+    /// currency. `null` when the subscription has no usage threshold.
+    /// </summary>
+    public long? UsageThresholdAmount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("usage_threshold_amount");
+        }
+        init { this._rawData.Set("usage_threshold_amount", value); }
+    }
+
+    /// <summary>
+    /// The subscription status after a failed threshold payment. Both values use
+    /// the current retries and dunning.
+    /// </summary>
+    public ApiEnum<string, UsageThresholdFailureAction>? UsageThresholdFailureAction
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, UsageThresholdFailureAction>>(
+                "usage_threshold_failure_action"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("usage_threshold_failure_action", value);
+        }
+    }
+
+    /// <summary>
     /// Time when the grace period ends. The subscription moves to `on_hold` or to
     /// `cancelled` at this time.
     ///
@@ -882,6 +921,9 @@ public sealed record class SubscriptionUnpausedWebhookEventData : JsonModel
             ScheduledChange = subscriptionUnpausedWebhookEventData.ScheduledChange,
             TaxID = subscriptionUnpausedWebhookEventData.TaxID,
             TrialAmount = subscriptionUnpausedWebhookEventData.TrialAmount,
+            UsageThresholdAmount = subscriptionUnpausedWebhookEventData.UsageThresholdAmount,
+            UsageThresholdFailureAction =
+                subscriptionUnpausedWebhookEventData.UsageThresholdFailureAction,
         };
 
     /// <inheritdoc/>
@@ -952,6 +994,8 @@ public sealed record class SubscriptionUnpausedWebhookEventData : JsonModel
         this.ScheduledChange?.Validate();
         _ = this.TaxID;
         _ = this.TrialAmount;
+        _ = this.UsageThresholdAmount;
+        this.UsageThresholdFailureAction?.Validate();
         _ = this.PastDueEndsAt;
         _ = this.PaymentID;
     }

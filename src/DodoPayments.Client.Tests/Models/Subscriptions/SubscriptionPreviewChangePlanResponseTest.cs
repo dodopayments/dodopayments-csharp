@@ -69,6 +69,13 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 [
                     new()
                     {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
@@ -79,6 +86,8 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         RemainingBalance = "remaining_balance",
                         RolloverEnabled = true,
                         Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
                         ExpiresAfterDays = 0,
                         LowBalanceThresholdPercent = 0,
                         MaxRolloverCount = 0,
@@ -191,14 +200,30 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     ],
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
                     ProductDescription = "product_description",
                     ProductName = "product_name",
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             },
+            FuturePayments =
+            [
+                new()
+                {
+                    Amount = 0,
+                    StartsAt = "2026-11-22",
+                    Tax = 0,
+                    Cycles = 0,
+                },
+            ],
         };
 
         ImmediateCharge expectedImmediateCharge = new()
@@ -252,6 +277,13 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -262,6 +294,8 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -374,17 +408,39 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
+        List<FuturePayment> expectedFuturePayments =
+        [
+            new()
+            {
+                Amount = 0,
+                StartsAt = "2026-11-22",
+                Tax = 0,
+                Cycles = 0,
+            },
+        ];
 
         Assert.Equal(expectedImmediateCharge, model.ImmediateCharge);
         Assert.Equal(expectedNewPlan, model.NewPlan);
+        Assert.NotNull(model.FuturePayments);
+        Assert.Equal(expectedFuturePayments.Count, model.FuturePayments.Count);
+        for (int i = 0; i < expectedFuturePayments.Count; i++)
+        {
+            Assert.Equal(expectedFuturePayments[i], model.FuturePayments[i]);
+        }
     }
 
     [Fact]
@@ -443,6 +499,13 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 [
                     new()
                     {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
@@ -453,6 +516,8 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         RemainingBalance = "remaining_balance",
                         RolloverEnabled = true,
                         Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
                         ExpiresAfterDays = 0,
                         LowBalanceThresholdPercent = 0,
                         MaxRolloverCount = 0,
@@ -565,14 +630,30 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     ],
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
                     ProductDescription = "product_description",
                     ProductName = "product_name",
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             },
+            FuturePayments =
+            [
+                new()
+                {
+                    Amount = 0,
+                    StartsAt = "2026-11-22",
+                    Tax = 0,
+                    Cycles = 0,
+                },
+            ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -640,6 +721,13 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 [
                     new()
                     {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
@@ -650,6 +738,8 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         RemainingBalance = "remaining_balance",
                         RolloverEnabled = true,
                         Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
                         ExpiresAfterDays = 0,
                         LowBalanceThresholdPercent = 0,
                         MaxRolloverCount = 0,
@@ -762,14 +852,30 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     ],
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
                     ProductDescription = "product_description",
                     ProductName = "product_name",
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             },
+            FuturePayments =
+            [
+                new()
+                {
+                    Amount = 0,
+                    StartsAt = "2026-11-22",
+                    Tax = 0,
+                    Cycles = 0,
+                },
+            ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -830,6 +936,13 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -840,6 +953,8 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -952,17 +1067,39 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
+        List<FuturePayment> expectedFuturePayments =
+        [
+            new()
+            {
+                Amount = 0,
+                StartsAt = "2026-11-22",
+                Tax = 0,
+                Cycles = 0,
+            },
+        ];
 
         Assert.Equal(expectedImmediateCharge, deserialized.ImmediateCharge);
         Assert.Equal(expectedNewPlan, deserialized.NewPlan);
+        Assert.NotNull(deserialized.FuturePayments);
+        Assert.Equal(expectedFuturePayments.Count, deserialized.FuturePayments.Count);
+        for (int i = 0; i < expectedFuturePayments.Count; i++)
+        {
+            Assert.Equal(expectedFuturePayments[i], deserialized.FuturePayments[i]);
+        }
     }
 
     [Fact]
@@ -1021,6 +1158,13 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 [
                     new()
                     {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
@@ -1031,6 +1175,8 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         RemainingBalance = "remaining_balance",
                         RolloverEnabled = true,
                         Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
                         ExpiresAfterDays = 0,
                         LowBalanceThresholdPercent = 0,
                         MaxRolloverCount = 0,
@@ -1143,14 +1289,860 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     ],
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
                     ProductDescription = "product_description",
                     ProductName = "product_name",
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             },
+            FuturePayments =
+            [
+                new()
+                {
+                    Amount = 0,
+                    StartsAt = "2026-11-22",
+                    Tax = 0,
+                    Cycles = 0,
+                },
+            ],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new SubscriptionPreviewChangePlanResponse
+        {
+            ImmediateCharge = new()
+            {
+                EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                LineItems =
+                [
+                    new LineItemSubscription()
+                    {
+                        ID = "id",
+                        Currency = Currency.Aed,
+                        ProductID = "product_id",
+                        ProrationFactor = 0,
+                        Quantity = 0,
+                        TaxInclusive = true,
+                        UnitPrice = 0,
+                        Description = "description",
+                        Name = "name",
+                        Tax = 0,
+                        TaxRate = 0,
+                    },
+                ],
+                Summary = new()
+                {
+                    Currency = Currency.Aed,
+                    CustomerCredits = 0,
+                    CustomerCreditsCurrency = Currency.Aed,
+                    SettlementAmount = 0,
+                    SettlementCurrency = Currency.Aed,
+                    TotalAmount = 0,
+                    SettlementTax = 0,
+                    Tax = 0,
+                },
+            },
+            NewPlan = new()
+            {
+                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                Billing = new()
+                {
+                    Country = CountryCode.Af,
+                    City = "city",
+                    State = "state",
+                    Street = "street",
+                    Zipcode = "zipcode",
+                },
+                BillingMode = BillingMode.Normal,
+                BrandID = "brand_id",
+                CancelAtNextBillingDate = true,
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreditEntitlementCart =
+                [
+                    new()
+                    {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
+                        CreditEntitlementID = "credit_entitlement_id",
+                        CreditEntitlementName = "credit_entitlement_name",
+                        CreditsAmount = "credits_amount",
+                        OverageBalance = "overage_balance",
+                        OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                        OverageEnabled = true,
+                        ProductID = "product_id",
+                        RemainingBalance = "remaining_balance",
+                        RolloverEnabled = true,
+                        Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
+                        ExpiresAfterDays = 0,
+                        LowBalanceThresholdPercent = 0,
+                        MaxRolloverCount = 0,
+                        OverageLimit = "overage_limit",
+                        RolloverPercentage = 0,
+                        RolloverTimeframeCount = 0,
+                        RolloverTimeframeInterval = TimeInterval.Day,
+                    },
+                ],
+                Currency = Currency.Aed,
+                Customer = new()
+                {
+                    CustomerID = "customer_id",
+                    Email = "email",
+                    Name = "name",
+                    Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                    PhoneNumber = "phone_number",
+                },
+                HasPaymentMethod = true,
+                Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                MeterCreditEntitlementCart =
+                [
+                    new()
+                    {
+                        CreditEntitlementID = "credit_entitlement_id",
+                        MeterID = "meter_id",
+                        MeterName = "meter_name",
+                        MeterUnitsPerCredit = "meter_units_per_credit",
+                        ProductID = "product_id",
+                    },
+                ],
+                Meters =
+                [
+                    new()
+                    {
+                        Currency = Currency.Aed,
+                        FreeThreshold = 0,
+                        MeasurementUnit = "measurement_unit",
+                        MeterID = "meter_id",
+                        Name = "name",
+                        Description = "description",
+                        PricePerUnit = "10.50",
+                    },
+                ],
+                NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                OnDemand = true,
+                PaymentFrequencyCount = 0,
+                PaymentFrequencyInterval = TimeInterval.Day,
+                PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ProductID = "product_id",
+                Quantity = 0,
+                RecurringPreTaxAmount = 0,
+                Status = SubscriptionStatus.Pending,
+                SubscriptionID = "subscription_id",
+                SubscriptionPeriodCount = 0,
+                SubscriptionPeriodInterval = TimeInterval.Day,
+                TaxInclusive = true,
+                TrialPeriodDays = 0,
+                CancellationComment = "cancellation_comment",
+                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CancelledBy = new()
+                {
+                    ActorType = ActorType.Customer,
+                    Email = "email",
+                    Name = "name",
+                },
+                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CustomFieldResponses = [new() { Key = "key", Value = "value" }],
+                CustomerBusinessName = "customer_business_name",
+                DiscountCyclesRemaining = 0,
+                DiscountID = "discount_id",
+                Discounts =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        BusinessID = "business_id",
+                        Code = "code",
+                        CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        DiscountID = "discount_id",
+                        Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                        Position = 0,
+                        PreserveOnPlanChange = true,
+                        RestrictedTo = ["string"],
+                        TimesUsed = 0,
+                        Type = DiscountType.Flat,
+                        CyclesRemaining = 0,
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Name = "name",
+                        SubscriptionCycles = 0,
+                        UsageLimit = 0,
+                    },
+                ],
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentMethodID = "payment_method_id",
+                PaymentTermsDays = 0,
+                ScheduledChange = new()
+                {
+                    ID = "id",
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Name = "name",
+                            Quantity = 0,
+                        },
+                    ],
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
+                    ProductDescription = "product_description",
+                    ProductName = "product_name",
+                },
+                TaxID = "tax_id",
+                TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            },
+        };
+
+        Assert.Null(model.FuturePayments);
+        Assert.False(model.RawData.ContainsKey("future_payments"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new SubscriptionPreviewChangePlanResponse
+        {
+            ImmediateCharge = new()
+            {
+                EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                LineItems =
+                [
+                    new LineItemSubscription()
+                    {
+                        ID = "id",
+                        Currency = Currency.Aed,
+                        ProductID = "product_id",
+                        ProrationFactor = 0,
+                        Quantity = 0,
+                        TaxInclusive = true,
+                        UnitPrice = 0,
+                        Description = "description",
+                        Name = "name",
+                        Tax = 0,
+                        TaxRate = 0,
+                    },
+                ],
+                Summary = new()
+                {
+                    Currency = Currency.Aed,
+                    CustomerCredits = 0,
+                    CustomerCreditsCurrency = Currency.Aed,
+                    SettlementAmount = 0,
+                    SettlementCurrency = Currency.Aed,
+                    TotalAmount = 0,
+                    SettlementTax = 0,
+                    Tax = 0,
+                },
+            },
+            NewPlan = new()
+            {
+                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                Billing = new()
+                {
+                    Country = CountryCode.Af,
+                    City = "city",
+                    State = "state",
+                    Street = "street",
+                    Zipcode = "zipcode",
+                },
+                BillingMode = BillingMode.Normal,
+                BrandID = "brand_id",
+                CancelAtNextBillingDate = true,
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreditEntitlementCart =
+                [
+                    new()
+                    {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
+                        CreditEntitlementID = "credit_entitlement_id",
+                        CreditEntitlementName = "credit_entitlement_name",
+                        CreditsAmount = "credits_amount",
+                        OverageBalance = "overage_balance",
+                        OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                        OverageEnabled = true,
+                        ProductID = "product_id",
+                        RemainingBalance = "remaining_balance",
+                        RolloverEnabled = true,
+                        Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
+                        ExpiresAfterDays = 0,
+                        LowBalanceThresholdPercent = 0,
+                        MaxRolloverCount = 0,
+                        OverageLimit = "overage_limit",
+                        RolloverPercentage = 0,
+                        RolloverTimeframeCount = 0,
+                        RolloverTimeframeInterval = TimeInterval.Day,
+                    },
+                ],
+                Currency = Currency.Aed,
+                Customer = new()
+                {
+                    CustomerID = "customer_id",
+                    Email = "email",
+                    Name = "name",
+                    Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                    PhoneNumber = "phone_number",
+                },
+                HasPaymentMethod = true,
+                Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                MeterCreditEntitlementCart =
+                [
+                    new()
+                    {
+                        CreditEntitlementID = "credit_entitlement_id",
+                        MeterID = "meter_id",
+                        MeterName = "meter_name",
+                        MeterUnitsPerCredit = "meter_units_per_credit",
+                        ProductID = "product_id",
+                    },
+                ],
+                Meters =
+                [
+                    new()
+                    {
+                        Currency = Currency.Aed,
+                        FreeThreshold = 0,
+                        MeasurementUnit = "measurement_unit",
+                        MeterID = "meter_id",
+                        Name = "name",
+                        Description = "description",
+                        PricePerUnit = "10.50",
+                    },
+                ],
+                NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                OnDemand = true,
+                PaymentFrequencyCount = 0,
+                PaymentFrequencyInterval = TimeInterval.Day,
+                PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ProductID = "product_id",
+                Quantity = 0,
+                RecurringPreTaxAmount = 0,
+                Status = SubscriptionStatus.Pending,
+                SubscriptionID = "subscription_id",
+                SubscriptionPeriodCount = 0,
+                SubscriptionPeriodInterval = TimeInterval.Day,
+                TaxInclusive = true,
+                TrialPeriodDays = 0,
+                CancellationComment = "cancellation_comment",
+                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CancelledBy = new()
+                {
+                    ActorType = ActorType.Customer,
+                    Email = "email",
+                    Name = "name",
+                },
+                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CustomFieldResponses = [new() { Key = "key", Value = "value" }],
+                CustomerBusinessName = "customer_business_name",
+                DiscountCyclesRemaining = 0,
+                DiscountID = "discount_id",
+                Discounts =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        BusinessID = "business_id",
+                        Code = "code",
+                        CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        DiscountID = "discount_id",
+                        Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                        Position = 0,
+                        PreserveOnPlanChange = true,
+                        RestrictedTo = ["string"],
+                        TimesUsed = 0,
+                        Type = DiscountType.Flat,
+                        CyclesRemaining = 0,
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Name = "name",
+                        SubscriptionCycles = 0,
+                        UsageLimit = 0,
+                    },
+                ],
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentMethodID = "payment_method_id",
+                PaymentTermsDays = 0,
+                ScheduledChange = new()
+                {
+                    ID = "id",
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Name = "name",
+                            Quantity = 0,
+                        },
+                    ],
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
+                    ProductDescription = "product_description",
+                    ProductName = "product_name",
+                },
+                TaxID = "tax_id",
+                TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            },
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new SubscriptionPreviewChangePlanResponse
+        {
+            ImmediateCharge = new()
+            {
+                EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                LineItems =
+                [
+                    new LineItemSubscription()
+                    {
+                        ID = "id",
+                        Currency = Currency.Aed,
+                        ProductID = "product_id",
+                        ProrationFactor = 0,
+                        Quantity = 0,
+                        TaxInclusive = true,
+                        UnitPrice = 0,
+                        Description = "description",
+                        Name = "name",
+                        Tax = 0,
+                        TaxRate = 0,
+                    },
+                ],
+                Summary = new()
+                {
+                    Currency = Currency.Aed,
+                    CustomerCredits = 0,
+                    CustomerCreditsCurrency = Currency.Aed,
+                    SettlementAmount = 0,
+                    SettlementCurrency = Currency.Aed,
+                    TotalAmount = 0,
+                    SettlementTax = 0,
+                    Tax = 0,
+                },
+            },
+            NewPlan = new()
+            {
+                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                Billing = new()
+                {
+                    Country = CountryCode.Af,
+                    City = "city",
+                    State = "state",
+                    Street = "street",
+                    Zipcode = "zipcode",
+                },
+                BillingMode = BillingMode.Normal,
+                BrandID = "brand_id",
+                CancelAtNextBillingDate = true,
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreditEntitlementCart =
+                [
+                    new()
+                    {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
+                        CreditEntitlementID = "credit_entitlement_id",
+                        CreditEntitlementName = "credit_entitlement_name",
+                        CreditsAmount = "credits_amount",
+                        OverageBalance = "overage_balance",
+                        OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                        OverageEnabled = true,
+                        ProductID = "product_id",
+                        RemainingBalance = "remaining_balance",
+                        RolloverEnabled = true,
+                        Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
+                        ExpiresAfterDays = 0,
+                        LowBalanceThresholdPercent = 0,
+                        MaxRolloverCount = 0,
+                        OverageLimit = "overage_limit",
+                        RolloverPercentage = 0,
+                        RolloverTimeframeCount = 0,
+                        RolloverTimeframeInterval = TimeInterval.Day,
+                    },
+                ],
+                Currency = Currency.Aed,
+                Customer = new()
+                {
+                    CustomerID = "customer_id",
+                    Email = "email",
+                    Name = "name",
+                    Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                    PhoneNumber = "phone_number",
+                },
+                HasPaymentMethod = true,
+                Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                MeterCreditEntitlementCart =
+                [
+                    new()
+                    {
+                        CreditEntitlementID = "credit_entitlement_id",
+                        MeterID = "meter_id",
+                        MeterName = "meter_name",
+                        MeterUnitsPerCredit = "meter_units_per_credit",
+                        ProductID = "product_id",
+                    },
+                ],
+                Meters =
+                [
+                    new()
+                    {
+                        Currency = Currency.Aed,
+                        FreeThreshold = 0,
+                        MeasurementUnit = "measurement_unit",
+                        MeterID = "meter_id",
+                        Name = "name",
+                        Description = "description",
+                        PricePerUnit = "10.50",
+                    },
+                ],
+                NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                OnDemand = true,
+                PaymentFrequencyCount = 0,
+                PaymentFrequencyInterval = TimeInterval.Day,
+                PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ProductID = "product_id",
+                Quantity = 0,
+                RecurringPreTaxAmount = 0,
+                Status = SubscriptionStatus.Pending,
+                SubscriptionID = "subscription_id",
+                SubscriptionPeriodCount = 0,
+                SubscriptionPeriodInterval = TimeInterval.Day,
+                TaxInclusive = true,
+                TrialPeriodDays = 0,
+                CancellationComment = "cancellation_comment",
+                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CancelledBy = new()
+                {
+                    ActorType = ActorType.Customer,
+                    Email = "email",
+                    Name = "name",
+                },
+                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CustomFieldResponses = [new() { Key = "key", Value = "value" }],
+                CustomerBusinessName = "customer_business_name",
+                DiscountCyclesRemaining = 0,
+                DiscountID = "discount_id",
+                Discounts =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        BusinessID = "business_id",
+                        Code = "code",
+                        CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        DiscountID = "discount_id",
+                        Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                        Position = 0,
+                        PreserveOnPlanChange = true,
+                        RestrictedTo = ["string"],
+                        TimesUsed = 0,
+                        Type = DiscountType.Flat,
+                        CyclesRemaining = 0,
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Name = "name",
+                        SubscriptionCycles = 0,
+                        UsageLimit = 0,
+                    },
+                ],
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentMethodID = "payment_method_id",
+                PaymentTermsDays = 0,
+                ScheduledChange = new()
+                {
+                    ID = "id",
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Name = "name",
+                            Quantity = 0,
+                        },
+                    ],
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
+                    ProductDescription = "product_description",
+                    ProductName = "product_name",
+                },
+                TaxID = "tax_id",
+                TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            },
+
+            FuturePayments = null,
+        };
+
+        Assert.Null(model.FuturePayments);
+        Assert.True(model.RawData.ContainsKey("future_payments"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new SubscriptionPreviewChangePlanResponse
+        {
+            ImmediateCharge = new()
+            {
+                EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                LineItems =
+                [
+                    new LineItemSubscription()
+                    {
+                        ID = "id",
+                        Currency = Currency.Aed,
+                        ProductID = "product_id",
+                        ProrationFactor = 0,
+                        Quantity = 0,
+                        TaxInclusive = true,
+                        UnitPrice = 0,
+                        Description = "description",
+                        Name = "name",
+                        Tax = 0,
+                        TaxRate = 0,
+                    },
+                ],
+                Summary = new()
+                {
+                    Currency = Currency.Aed,
+                    CustomerCredits = 0,
+                    CustomerCreditsCurrency = Currency.Aed,
+                    SettlementAmount = 0,
+                    SettlementCurrency = Currency.Aed,
+                    TotalAmount = 0,
+                    SettlementTax = 0,
+                    Tax = 0,
+                },
+            },
+            NewPlan = new()
+            {
+                Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+                Billing = new()
+                {
+                    Country = CountryCode.Af,
+                    City = "city",
+                    State = "state",
+                    Street = "street",
+                    Zipcode = "zipcode",
+                },
+                BillingMode = BillingMode.Normal,
+                BrandID = "brand_id",
+                CancelAtNextBillingDate = true,
+                CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CreditEntitlementCart =
+                [
+                    new()
+                    {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
+                        CreditEntitlementID = "credit_entitlement_id",
+                        CreditEntitlementName = "credit_entitlement_name",
+                        CreditsAmount = "credits_amount",
+                        OverageBalance = "overage_balance",
+                        OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                        OverageEnabled = true,
+                        ProductID = "product_id",
+                        RemainingBalance = "remaining_balance",
+                        RolloverEnabled = true,
+                        Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
+                        ExpiresAfterDays = 0,
+                        LowBalanceThresholdPercent = 0,
+                        MaxRolloverCount = 0,
+                        OverageLimit = "overage_limit",
+                        RolloverPercentage = 0,
+                        RolloverTimeframeCount = 0,
+                        RolloverTimeframeInterval = TimeInterval.Day,
+                    },
+                ],
+                Currency = Currency.Aed,
+                Customer = new()
+                {
+                    CustomerID = "customer_id",
+                    Email = "email",
+                    Name = "name",
+                    Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                    PhoneNumber = "phone_number",
+                },
+                HasPaymentMethod = true,
+                Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                MeterCreditEntitlementCart =
+                [
+                    new()
+                    {
+                        CreditEntitlementID = "credit_entitlement_id",
+                        MeterID = "meter_id",
+                        MeterName = "meter_name",
+                        MeterUnitsPerCredit = "meter_units_per_credit",
+                        ProductID = "product_id",
+                    },
+                ],
+                Meters =
+                [
+                    new()
+                    {
+                        Currency = Currency.Aed,
+                        FreeThreshold = 0,
+                        MeasurementUnit = "measurement_unit",
+                        MeterID = "meter_id",
+                        Name = "name",
+                        Description = "description",
+                        PricePerUnit = "10.50",
+                    },
+                ],
+                NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                OnDemand = true,
+                PaymentFrequencyCount = 0,
+                PaymentFrequencyInterval = TimeInterval.Day,
+                PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ProductID = "product_id",
+                Quantity = 0,
+                RecurringPreTaxAmount = 0,
+                Status = SubscriptionStatus.Pending,
+                SubscriptionID = "subscription_id",
+                SubscriptionPeriodCount = 0,
+                SubscriptionPeriodInterval = TimeInterval.Day,
+                TaxInclusive = true,
+                TrialPeriodDays = 0,
+                CancellationComment = "cancellation_comment",
+                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                CancelledBy = new()
+                {
+                    ActorType = ActorType.Customer,
+                    Email = "email",
+                    Name = "name",
+                },
+                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CustomFieldResponses = [new() { Key = "key", Value = "value" }],
+                CustomerBusinessName = "customer_business_name",
+                DiscountCyclesRemaining = 0,
+                DiscountID = "discount_id",
+                Discounts =
+                [
+                    new()
+                    {
+                        Amount = 0,
+                        BusinessID = "business_id",
+                        Code = "code",
+                        CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        DiscountID = "discount_id",
+                        Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                        Position = 0,
+                        PreserveOnPlanChange = true,
+                        RestrictedTo = ["string"],
+                        TimesUsed = 0,
+                        Type = DiscountType.Flat,
+                        CyclesRemaining = 0,
+                        ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Name = "name",
+                        SubscriptionCycles = 0,
+                        UsageLimit = 0,
+                    },
+                ],
+                ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentMethodID = "payment_method_id",
+                PaymentTermsDays = 0,
+                ScheduledChange = new()
+                {
+                    ID = "id",
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Name = "name",
+                            Quantity = 0,
+                        },
+                    ],
+                    CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
+                    ProductDescription = "product_description",
+                    ProductName = "product_name",
+                },
+                TaxID = "tax_id",
+                TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            },
+
+            FuturePayments = null,
         };
 
         model.Validate();
@@ -1212,6 +2204,13 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 [
                     new()
                     {
+                        AutoTopUp = new()
+                        {
+                            Enabled = true,
+                            Credits = "credits",
+                            MaxRefillsPerPeriod = 0,
+                            Threshold = "threshold",
+                        },
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
@@ -1222,6 +2221,8 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         RemainingBalance = "remaining_balance",
                         RolloverEnabled = true,
                         Unit = "unit",
+                        AutoTopUpPaused = true,
+                        AutoTopUpRefillsThisPeriod = 0,
                         ExpiresAfterDays = 0,
                         LowBalanceThresholdPercent = 0,
                         MaxRolloverCount = 0,
@@ -1334,14 +2335,30 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     ],
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    PaymentFrequencyCount = 1,
+                    PaymentFrequencyInterval = TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
+                    RecurringPreTaxAmount = 70797,
+                    TaxInclusive = false,
                     ProductDescription = "product_description",
                     ProductName = "product_name",
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                UsageThresholdAmount = 0,
+                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
             },
+            FuturePayments =
+            [
+                new()
+                {
+                    Amount = 0,
+                    StartsAt = "2026-11-22",
+                    Tax = 0,
+                    Cycles = 0,
+                },
+            ],
         };
 
         SubscriptionPreviewChangePlanResponse copied = new(model);
@@ -1673,6 +2690,7 @@ public class LineItemTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            LineTotal = 0,
             PriceBreakdown = new()
             {
                 Currency = Currency.Aed,
@@ -1757,6 +2775,7 @@ public class LineItemTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            LineTotal = 0,
             PriceBreakdown = new()
             {
                 Currency = Currency.Aed,
@@ -2093,6 +3112,7 @@ public class LineItemAddonTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            LineTotal = 0,
             PriceBreakdown = new()
             {
                 Currency = Currency.Aed,
@@ -2124,6 +3144,7 @@ public class LineItemAddonTest : TestBase
         JsonElement expectedType = JsonSerializer.SerializeToElement("addon");
         int expectedUnitPrice = 0;
         string expectedDescription = "description";
+        int expectedLineTotal = 0;
         PriceBreakdown expectedPriceBreakdown = new()
         {
             Currency = Currency.Aed,
@@ -2154,6 +3175,7 @@ public class LineItemAddonTest : TestBase
         Assert.True(JsonElement.DeepEquals(expectedType, model.Type));
         Assert.Equal(expectedUnitPrice, model.UnitPrice);
         Assert.Equal(expectedDescription, model.Description);
+        Assert.Equal(expectedLineTotal, model.LineTotal);
         Assert.Equal(expectedPriceBreakdown, model.PriceBreakdown);
         Assert.Equal(expectedTax, model.Tax);
     }
@@ -2174,6 +3196,7 @@ public class LineItemAddonTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            LineTotal = 0,
             PriceBreakdown = new()
             {
                 Currency = Currency.Aed,
@@ -2218,6 +3241,7 @@ public class LineItemAddonTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            LineTotal = 0,
             PriceBreakdown = new()
             {
                 Currency = Currency.Aed,
@@ -2256,6 +3280,7 @@ public class LineItemAddonTest : TestBase
         JsonElement expectedType = JsonSerializer.SerializeToElement("addon");
         int expectedUnitPrice = 0;
         string expectedDescription = "description";
+        int expectedLineTotal = 0;
         PriceBreakdown expectedPriceBreakdown = new()
         {
             Currency = Currency.Aed,
@@ -2286,6 +3311,7 @@ public class LineItemAddonTest : TestBase
         Assert.True(JsonElement.DeepEquals(expectedType, deserialized.Type));
         Assert.Equal(expectedUnitPrice, deserialized.UnitPrice);
         Assert.Equal(expectedDescription, deserialized.Description);
+        Assert.Equal(expectedLineTotal, deserialized.LineTotal);
         Assert.Equal(expectedPriceBreakdown, deserialized.PriceBreakdown);
         Assert.Equal(expectedTax, deserialized.Tax);
     }
@@ -2306,6 +3332,7 @@ public class LineItemAddonTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            LineTotal = 0,
             PriceBreakdown = new()
             {
                 Currency = Currency.Aed,
@@ -2347,6 +3374,8 @@ public class LineItemAddonTest : TestBase
 
         Assert.Null(model.Description);
         Assert.False(model.RawData.ContainsKey("description"));
+        Assert.Null(model.LineTotal);
+        Assert.False(model.RawData.ContainsKey("line_total"));
         Assert.Null(model.PriceBreakdown);
         Assert.False(model.RawData.ContainsKey("price_breakdown"));
         Assert.Null(model.Tax);
@@ -2390,12 +3419,15 @@ public class LineItemAddonTest : TestBase
             UnitPrice = 0,
 
             Description = null,
+            LineTotal = null,
             PriceBreakdown = null,
             Tax = null,
         };
 
         Assert.Null(model.Description);
         Assert.True(model.RawData.ContainsKey("description"));
+        Assert.Null(model.LineTotal);
+        Assert.True(model.RawData.ContainsKey("line_total"));
         Assert.Null(model.PriceBreakdown);
         Assert.True(model.RawData.ContainsKey("price_breakdown"));
         Assert.Null(model.Tax);
@@ -2419,6 +3451,7 @@ public class LineItemAddonTest : TestBase
             UnitPrice = 0,
 
             Description = null,
+            LineTotal = null,
             PriceBreakdown = null,
             Tax = null,
         };
@@ -2442,6 +3475,7 @@ public class LineItemAddonTest : TestBase
             TaxRate = 0,
             UnitPrice = 0,
             Description = "description",
+            LineTotal = 0,
             PriceBreakdown = new()
             {
                 Currency = Currency.Aed,

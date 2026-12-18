@@ -1382,6 +1382,13 @@ public class DataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -1392,6 +1399,8 @@ public class DataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -1504,13 +1513,19 @@ public class DataTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -1608,6 +1623,7 @@ public class DataTest : TestBase
             Status = LicenseKeys::LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };
@@ -1679,6 +1695,26 @@ public class DataTest : TestBase
             SubscriptionID = "subscription_id",
             ThresholdAmount = "threshold_amount",
             ThresholdPercent = 0,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void CreditAutoTopUpValidationWorks()
+    {
+        Data value = new CreditAutoTopUp()
+        {
+            BrandID = "brand_id",
+            CreditEntitlementID = "credit_entitlement_id",
+            CreditEntitlementName = "credit_entitlement_name",
+            CustomerID = "customer_id",
+            SubscriptionID = "subscription_id",
+            Amount = 0,
+            Credits = "credits",
+            Currency = Currency.Aed,
+            FailureReason = "failure_reason",
+            InvoiceID = "invoice_id",
+            PaymentID = "payment_id",
         };
         value.Validate();
     }
@@ -1759,6 +1795,7 @@ public class DataTest : TestBase
                 Status = LicenseKeys::LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",
@@ -1865,6 +1902,18 @@ public class DataTest : TestBase
             },
             ReviewDeadline = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SentAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void CheckoutSessionBlockedValidationWorks()
+    {
+        Data value = new CheckoutSessionBlocked()
+        {
+            CheckoutSessionID = "checkout_session_id",
+            Message = "message",
+            Domain = "domain",
         };
         value.Validate();
     }
@@ -2053,6 +2102,13 @@ public class DataTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -2063,6 +2119,8 @@ public class DataTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -2175,13 +2233,19 @@ public class DataTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -2288,6 +2352,7 @@ public class DataTest : TestBase
             Status = LicenseKeys::LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };
@@ -2368,6 +2433,29 @@ public class DataTest : TestBase
             SubscriptionID = "subscription_id",
             ThresholdAmount = "threshold_amount",
             ThresholdPercent = 0,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void CreditAutoTopUpSerializationRoundtripWorks()
+    {
+        Data value = new CreditAutoTopUp()
+        {
+            BrandID = "brand_id",
+            CreditEntitlementID = "credit_entitlement_id",
+            CreditEntitlementName = "credit_entitlement_name",
+            CustomerID = "customer_id",
+            SubscriptionID = "subscription_id",
+            Amount = 0,
+            Credits = "credits",
+            Currency = Currency.Aed,
+            FailureReason = "failure_reason",
+            InvoiceID = "invoice_id",
+            PaymentID = "payment_id",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
@@ -2457,6 +2545,7 @@ public class DataTest : TestBase
                 Status = LicenseKeys::LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",
@@ -2566,6 +2655,21 @@ public class DataTest : TestBase
             },
             ReviewDeadline = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SentAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void CheckoutSessionBlockedSerializationRoundtripWorks()
+    {
+        Data value = new CheckoutSessionBlocked()
+        {
+            CheckoutSessionID = "checkout_session_id",
+            Message = "message",
+            Domain = "domain",
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
@@ -5147,6 +5251,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -5157,6 +5268,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -5269,13 +5382,19 @@ public class SubscriptionTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -5301,6 +5420,13 @@ public class SubscriptionTest : TestBase
         [
             new()
             {
+                AutoTopUp = new()
+                {
+                    Enabled = true,
+                    Credits = "credits",
+                    MaxRefillsPerPeriod = 0,
+                    Threshold = "threshold",
+                },
                 CreditEntitlementID = "credit_entitlement_id",
                 CreditEntitlementName = "credit_entitlement_name",
                 CreditsAmount = "credits_amount",
@@ -5311,6 +5437,8 @@ public class SubscriptionTest : TestBase
                 RemainingBalance = "remaining_balance",
                 RolloverEnabled = true,
                 Unit = "unit",
+                AutoTopUpPaused = true,
+                AutoTopUpRefillsThisPeriod = 0,
                 ExpiresAfterDays = 0,
                 LowBalanceThresholdPercent = 0,
                 MaxRolloverCount = 0,
@@ -5433,13 +5561,22 @@ public class SubscriptionTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
             ProductDescription = "product_description",
             ProductName = "product_name",
         };
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
+        long expectedUsageThresholdAmount = 0;
+        ApiEnum<
+            string,
+            Subscriptions::UsageThresholdFailureAction
+        > expectedUsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold;
         JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Subscription");
         DateTimeOffset expectedPastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentID = "payment_id";
@@ -5526,6 +5663,8 @@ public class SubscriptionTest : TestBase
         Assert.Equal(expectedScheduledChange, model.ScheduledChange);
         Assert.Equal(expectedTaxID, model.TaxID);
         Assert.Equal(expectedTrialAmount, model.TrialAmount);
+        Assert.Equal(expectedUsageThresholdAmount, model.UsageThresholdAmount);
+        Assert.Equal(expectedUsageThresholdFailureAction, model.UsageThresholdFailureAction);
         Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
         Assert.Equal(expectedPastDueEndsAt, model.PastDueEndsAt);
         Assert.Equal(expectedPaymentID, model.PaymentID);
@@ -5553,6 +5692,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -5563,6 +5709,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -5675,13 +5823,19 @@ public class SubscriptionTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -5717,6 +5871,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -5727,6 +5888,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -5839,13 +6002,19 @@ public class SubscriptionTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -5878,6 +6047,13 @@ public class SubscriptionTest : TestBase
         [
             new()
             {
+                AutoTopUp = new()
+                {
+                    Enabled = true,
+                    Credits = "credits",
+                    MaxRefillsPerPeriod = 0,
+                    Threshold = "threshold",
+                },
                 CreditEntitlementID = "credit_entitlement_id",
                 CreditEntitlementName = "credit_entitlement_name",
                 CreditsAmount = "credits_amount",
@@ -5888,6 +6064,8 @@ public class SubscriptionTest : TestBase
                 RemainingBalance = "remaining_balance",
                 RolloverEnabled = true,
                 Unit = "unit",
+                AutoTopUpPaused = true,
+                AutoTopUpRefillsThisPeriod = 0,
                 ExpiresAfterDays = 0,
                 LowBalanceThresholdPercent = 0,
                 MaxRolloverCount = 0,
@@ -6010,13 +6188,22 @@ public class SubscriptionTest : TestBase
             ],
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            PaymentFrequencyCount = 1,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
+            RecurringPreTaxAmount = 70797,
+            TaxInclusive = false,
             ProductDescription = "product_description",
             ProductName = "product_name",
         };
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
+        long expectedUsageThresholdAmount = 0;
+        ApiEnum<
+            string,
+            Subscriptions::UsageThresholdFailureAction
+        > expectedUsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold;
         JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Subscription");
         DateTimeOffset expectedPastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentID = "payment_id";
@@ -6103,6 +6290,8 @@ public class SubscriptionTest : TestBase
         Assert.Equal(expectedScheduledChange, deserialized.ScheduledChange);
         Assert.Equal(expectedTaxID, deserialized.TaxID);
         Assert.Equal(expectedTrialAmount, deserialized.TrialAmount);
+        Assert.Equal(expectedUsageThresholdAmount, deserialized.UsageThresholdAmount);
+        Assert.Equal(expectedUsageThresholdFailureAction, deserialized.UsageThresholdFailureAction);
         Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
         Assert.Equal(expectedPastDueEndsAt, deserialized.PastDueEndsAt);
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
@@ -6130,6 +6319,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -6140,6 +6336,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -6252,13 +6450,19 @@ public class SubscriptionTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -6288,6 +6492,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -6298,6 +6509,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -6390,6 +6603,7 @@ public class SubscriptionTest : TestBase
             PaymentTermsDays = 0,
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -6402,6 +6616,8 @@ public class SubscriptionTest : TestBase
         Assert.False(model.RawData.ContainsKey("collection_method"));
         Assert.Null(model.ScheduledChange);
         Assert.False(model.RawData.ContainsKey("scheduled_change"));
+        Assert.Null(model.UsageThresholdFailureAction);
+        Assert.False(model.RawData.ContainsKey("usage_threshold_failure_action"));
     }
 
     [Fact]
@@ -6426,6 +6642,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -6436,6 +6659,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -6528,6 +6753,7 @@ public class SubscriptionTest : TestBase
             PaymentTermsDays = 0,
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -6557,6 +6783,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -6567,6 +6800,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -6659,6 +6894,7 @@ public class SubscriptionTest : TestBase
             PaymentTermsDays = 0,
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
 
@@ -6667,6 +6903,7 @@ public class SubscriptionTest : TestBase
             CancelledBy = null,
             CollectionMethod = null,
             ScheduledChange = null,
+            UsageThresholdFailureAction = null,
         };
 
         Assert.Null(model.CancellationFeedback);
@@ -6677,6 +6914,8 @@ public class SubscriptionTest : TestBase
         Assert.False(model.RawData.ContainsKey("collection_method"));
         Assert.Null(model.ScheduledChange);
         Assert.False(model.RawData.ContainsKey("scheduled_change"));
+        Assert.Null(model.UsageThresholdFailureAction);
+        Assert.False(model.RawData.ContainsKey("usage_threshold_failure_action"));
     }
 
     [Fact]
@@ -6701,6 +6940,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -6711,6 +6957,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -6803,6 +7051,7 @@ public class SubscriptionTest : TestBase
             PaymentTermsDays = 0,
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
 
@@ -6811,6 +7060,7 @@ public class SubscriptionTest : TestBase
             CancelledBy = null,
             CollectionMethod = null,
             ScheduledChange = null,
+            UsageThresholdFailureAction = null,
         };
 
         model.Validate();
@@ -6838,6 +7088,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -6848,6 +7105,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -6928,11 +7187,16 @@ public class SubscriptionTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         Assert.Null(model.CancellationComment);
@@ -6961,6 +7225,8 @@ public class SubscriptionTest : TestBase
         Assert.False(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
         Assert.False(model.RawData.ContainsKey("trial_amount"));
+        Assert.Null(model.UsageThresholdAmount);
+        Assert.False(model.RawData.ContainsKey("usage_threshold_amount"));
         Assert.Null(model.PastDueEndsAt);
         Assert.False(model.RawData.ContainsKey("past_due_ends_at"));
         Assert.Null(model.PaymentID);
@@ -6989,6 +7255,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -6999,6 +7272,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -7079,11 +7354,16 @@ public class SubscriptionTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         model.Validate();
@@ -7111,6 +7391,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -7121,6 +7408,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -7201,11 +7490,16 @@ public class SubscriptionTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
 
             CancellationComment = null,
             CancelledAt = null,
@@ -7220,6 +7514,7 @@ public class SubscriptionTest : TestBase
             PaymentTermsDays = null,
             TaxID = null,
             TrialAmount = null,
+            UsageThresholdAmount = null,
             PastDueEndsAt = null,
             PaymentID = null,
         };
@@ -7250,6 +7545,8 @@ public class SubscriptionTest : TestBase
         Assert.True(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
         Assert.True(model.RawData.ContainsKey("trial_amount"));
+        Assert.Null(model.UsageThresholdAmount);
+        Assert.True(model.RawData.ContainsKey("usage_threshold_amount"));
         Assert.Null(model.PastDueEndsAt);
         Assert.True(model.RawData.ContainsKey("past_due_ends_at"));
         Assert.Null(model.PaymentID);
@@ -7278,6 +7575,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -7288,6 +7592,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -7368,11 +7674,16 @@ public class SubscriptionTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
 
             CancellationComment = null,
             CancelledAt = null,
@@ -7387,6 +7698,7 @@ public class SubscriptionTest : TestBase
             PaymentTermsDays = null,
             TaxID = null,
             TrialAmount = null,
+            UsageThresholdAmount = null,
             PastDueEndsAt = null,
             PaymentID = null,
         };
@@ -7416,6 +7728,13 @@ public class SubscriptionTest : TestBase
             [
                 new()
                 {
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
@@ -7426,6 +7745,8 @@ public class SubscriptionTest : TestBase
                     RemainingBalance = "remaining_balance",
                     RolloverEnabled = true,
                     Unit = "unit",
+                    AutoTopUpPaused = true,
+                    AutoTopUpRefillsThisPeriod = 0,
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
@@ -7538,13 +7859,19 @@ public class SubscriptionTest : TestBase
                 ],
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                PaymentFrequencyCount = 1,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
+                RecurringPreTaxAmount = 70797,
+                TaxInclusive = false,
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -8785,6 +9112,7 @@ public class LicenseKeyTest : TestBase
             Status = LicenseKeys::LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };
@@ -8803,6 +9131,7 @@ public class LicenseKeyTest : TestBase
             LicenseKeys::LicenseKeyStatus.Active;
         int expectedActivationsLimit = 5;
         DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z");
+        string expectedExternalLicenseID = "external_license_id";
         string expectedPaymentID = "payment_id";
         string expectedSubscriptionID = "subscription_id";
         JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("LicenseKey");
@@ -8819,6 +9148,7 @@ public class LicenseKeyTest : TestBase
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedActivationsLimit, model.ActivationsLimit);
         Assert.Equal(expectedExpiresAt, model.ExpiresAt);
+        Assert.Equal(expectedExternalLicenseID, model.ExternalLicenseID);
         Assert.Equal(expectedPaymentID, model.PaymentID);
         Assert.Equal(expectedSubscriptionID, model.SubscriptionID);
         Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
@@ -8841,6 +9171,7 @@ public class LicenseKeyTest : TestBase
             Status = LicenseKeys::LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };
@@ -8871,6 +9202,7 @@ public class LicenseKeyTest : TestBase
             Status = LicenseKeys::LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };
@@ -8896,6 +9228,7 @@ public class LicenseKeyTest : TestBase
             LicenseKeys::LicenseKeyStatus.Active;
         int expectedActivationsLimit = 5;
         DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z");
+        string expectedExternalLicenseID = "external_license_id";
         string expectedPaymentID = "payment_id";
         string expectedSubscriptionID = "subscription_id";
         JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("LicenseKey");
@@ -8912,6 +9245,7 @@ public class LicenseKeyTest : TestBase
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedActivationsLimit, deserialized.ActivationsLimit);
         Assert.Equal(expectedExpiresAt, deserialized.ExpiresAt);
+        Assert.Equal(expectedExternalLicenseID, deserialized.ExternalLicenseID);
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
         Assert.Equal(expectedSubscriptionID, deserialized.SubscriptionID);
         Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
@@ -8934,6 +9268,7 @@ public class LicenseKeyTest : TestBase
             Status = LicenseKeys::LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };
@@ -8962,6 +9297,8 @@ public class LicenseKeyTest : TestBase
         Assert.False(model.RawData.ContainsKey("activations_limit"));
         Assert.Null(model.ExpiresAt);
         Assert.False(model.RawData.ContainsKey("expires_at"));
+        Assert.Null(model.ExternalLicenseID);
+        Assert.False(model.RawData.ContainsKey("external_license_id"));
         Assert.Null(model.PaymentID);
         Assert.False(model.RawData.ContainsKey("payment_id"));
         Assert.Null(model.SubscriptionID);
@@ -9006,6 +9343,7 @@ public class LicenseKeyTest : TestBase
 
             ActivationsLimit = null,
             ExpiresAt = null,
+            ExternalLicenseID = null,
             PaymentID = null,
             SubscriptionID = null,
         };
@@ -9014,6 +9352,8 @@ public class LicenseKeyTest : TestBase
         Assert.True(model.RawData.ContainsKey("activations_limit"));
         Assert.Null(model.ExpiresAt);
         Assert.True(model.RawData.ContainsKey("expires_at"));
+        Assert.Null(model.ExternalLicenseID);
+        Assert.True(model.RawData.ContainsKey("external_license_id"));
         Assert.Null(model.PaymentID);
         Assert.True(model.RawData.ContainsKey("payment_id"));
         Assert.Null(model.SubscriptionID);
@@ -9038,6 +9378,7 @@ public class LicenseKeyTest : TestBase
 
             ActivationsLimit = null,
             ExpiresAt = null,
+            ExternalLicenseID = null,
             PaymentID = null,
             SubscriptionID = null,
         };
@@ -9062,6 +9403,7 @@ public class LicenseKeyTest : TestBase
             Status = LicenseKeys::LicenseKeyStatus.Active,
             ActivationsLimit = 5,
             ExpiresAt = DateTimeOffset.Parse("2024-12-31T23:59:59Z"),
+            ExternalLicenseID = "external_license_id",
             PaymentID = "payment_id",
             SubscriptionID = "subscription_id",
         };
@@ -9964,6 +10306,273 @@ public class CreditBalanceLowTest : TestBase
     }
 }
 
+public class CreditAutoTopUpTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new CreditAutoTopUp
+        {
+            BrandID = "brand_id",
+            CreditEntitlementID = "credit_entitlement_id",
+            CreditEntitlementName = "credit_entitlement_name",
+            CustomerID = "customer_id",
+            SubscriptionID = "subscription_id",
+            Amount = 0,
+            Credits = "credits",
+            Currency = Currency.Aed,
+            FailureReason = "failure_reason",
+            InvoiceID = "invoice_id",
+            PaymentID = "payment_id",
+        };
+
+        string expectedBrandID = "brand_id";
+        string expectedCreditEntitlementID = "credit_entitlement_id";
+        string expectedCreditEntitlementName = "credit_entitlement_name";
+        string expectedCustomerID = "customer_id";
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("CreditAutoTopUp");
+        string expectedSubscriptionID = "subscription_id";
+        int expectedAmount = 0;
+        string expectedCredits = "credits";
+        ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
+        string expectedFailureReason = "failure_reason";
+        string expectedInvoiceID = "invoice_id";
+        string expectedPaymentID = "payment_id";
+
+        Assert.Equal(expectedBrandID, model.BrandID);
+        Assert.Equal(expectedCreditEntitlementID, model.CreditEntitlementID);
+        Assert.Equal(expectedCreditEntitlementName, model.CreditEntitlementName);
+        Assert.Equal(expectedCustomerID, model.CustomerID);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
+        Assert.Equal(expectedSubscriptionID, model.SubscriptionID);
+        Assert.Equal(expectedAmount, model.Amount);
+        Assert.Equal(expectedCredits, model.Credits);
+        Assert.Equal(expectedCurrency, model.Currency);
+        Assert.Equal(expectedFailureReason, model.FailureReason);
+        Assert.Equal(expectedInvoiceID, model.InvoiceID);
+        Assert.Equal(expectedPaymentID, model.PaymentID);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new CreditAutoTopUp
+        {
+            BrandID = "brand_id",
+            CreditEntitlementID = "credit_entitlement_id",
+            CreditEntitlementName = "credit_entitlement_name",
+            CustomerID = "customer_id",
+            SubscriptionID = "subscription_id",
+            Amount = 0,
+            Credits = "credits",
+            Currency = Currency.Aed,
+            FailureReason = "failure_reason",
+            InvoiceID = "invoice_id",
+            PaymentID = "payment_id",
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CreditAutoTopUp>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new CreditAutoTopUp
+        {
+            BrandID = "brand_id",
+            CreditEntitlementID = "credit_entitlement_id",
+            CreditEntitlementName = "credit_entitlement_name",
+            CustomerID = "customer_id",
+            SubscriptionID = "subscription_id",
+            Amount = 0,
+            Credits = "credits",
+            Currency = Currency.Aed,
+            FailureReason = "failure_reason",
+            InvoiceID = "invoice_id",
+            PaymentID = "payment_id",
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CreditAutoTopUp>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedBrandID = "brand_id";
+        string expectedCreditEntitlementID = "credit_entitlement_id";
+        string expectedCreditEntitlementName = "credit_entitlement_name";
+        string expectedCustomerID = "customer_id";
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("CreditAutoTopUp");
+        string expectedSubscriptionID = "subscription_id";
+        int expectedAmount = 0;
+        string expectedCredits = "credits";
+        ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
+        string expectedFailureReason = "failure_reason";
+        string expectedInvoiceID = "invoice_id";
+        string expectedPaymentID = "payment_id";
+
+        Assert.Equal(expectedBrandID, deserialized.BrandID);
+        Assert.Equal(expectedCreditEntitlementID, deserialized.CreditEntitlementID);
+        Assert.Equal(expectedCreditEntitlementName, deserialized.CreditEntitlementName);
+        Assert.Equal(expectedCustomerID, deserialized.CustomerID);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
+        Assert.Equal(expectedSubscriptionID, deserialized.SubscriptionID);
+        Assert.Equal(expectedAmount, deserialized.Amount);
+        Assert.Equal(expectedCredits, deserialized.Credits);
+        Assert.Equal(expectedCurrency, deserialized.Currency);
+        Assert.Equal(expectedFailureReason, deserialized.FailureReason);
+        Assert.Equal(expectedInvoiceID, deserialized.InvoiceID);
+        Assert.Equal(expectedPaymentID, deserialized.PaymentID);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new CreditAutoTopUp
+        {
+            BrandID = "brand_id",
+            CreditEntitlementID = "credit_entitlement_id",
+            CreditEntitlementName = "credit_entitlement_name",
+            CustomerID = "customer_id",
+            SubscriptionID = "subscription_id",
+            Amount = 0,
+            Credits = "credits",
+            Currency = Currency.Aed,
+            FailureReason = "failure_reason",
+            InvoiceID = "invoice_id",
+            PaymentID = "payment_id",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new CreditAutoTopUp
+        {
+            BrandID = "brand_id",
+            CreditEntitlementID = "credit_entitlement_id",
+            CreditEntitlementName = "credit_entitlement_name",
+            CustomerID = "customer_id",
+            SubscriptionID = "subscription_id",
+        };
+
+        Assert.Null(model.Amount);
+        Assert.False(model.RawData.ContainsKey("amount"));
+        Assert.Null(model.Credits);
+        Assert.False(model.RawData.ContainsKey("credits"));
+        Assert.Null(model.Currency);
+        Assert.False(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.FailureReason);
+        Assert.False(model.RawData.ContainsKey("failure_reason"));
+        Assert.Null(model.InvoiceID);
+        Assert.False(model.RawData.ContainsKey("invoice_id"));
+        Assert.Null(model.PaymentID);
+        Assert.False(model.RawData.ContainsKey("payment_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new CreditAutoTopUp
+        {
+            BrandID = "brand_id",
+            CreditEntitlementID = "credit_entitlement_id",
+            CreditEntitlementName = "credit_entitlement_name",
+            CustomerID = "customer_id",
+            SubscriptionID = "subscription_id",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new CreditAutoTopUp
+        {
+            BrandID = "brand_id",
+            CreditEntitlementID = "credit_entitlement_id",
+            CreditEntitlementName = "credit_entitlement_name",
+            CustomerID = "customer_id",
+            SubscriptionID = "subscription_id",
+
+            Amount = null,
+            Credits = null,
+            Currency = null,
+            FailureReason = null,
+            InvoiceID = null,
+            PaymentID = null,
+        };
+
+        Assert.Null(model.Amount);
+        Assert.True(model.RawData.ContainsKey("amount"));
+        Assert.Null(model.Credits);
+        Assert.True(model.RawData.ContainsKey("credits"));
+        Assert.Null(model.Currency);
+        Assert.True(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.FailureReason);
+        Assert.True(model.RawData.ContainsKey("failure_reason"));
+        Assert.Null(model.InvoiceID);
+        Assert.True(model.RawData.ContainsKey("invoice_id"));
+        Assert.Null(model.PaymentID);
+        Assert.True(model.RawData.ContainsKey("payment_id"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new CreditAutoTopUp
+        {
+            BrandID = "brand_id",
+            CreditEntitlementID = "credit_entitlement_id",
+            CreditEntitlementName = "credit_entitlement_name",
+            CustomerID = "customer_id",
+            SubscriptionID = "subscription_id",
+
+            Amount = null,
+            Credits = null,
+            Currency = null,
+            FailureReason = null,
+            InvoiceID = null,
+            PaymentID = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new CreditAutoTopUp
+        {
+            BrandID = "brand_id",
+            CreditEntitlementID = "credit_entitlement_id",
+            CreditEntitlementName = "credit_entitlement_name",
+            CustomerID = "customer_id",
+            SubscriptionID = "subscription_id",
+            Amount = 0,
+            Credits = "credits",
+            Currency = Currency.Aed,
+            FailureReason = "failure_reason",
+            InvoiceID = "invoice_id",
+            PaymentID = "payment_id",
+        };
+
+        CreditAutoTopUp copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
 public class AbandonedCheckoutTest : TestBase
 {
     [Fact]
@@ -10664,6 +11273,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeys::LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",
@@ -10718,6 +11328,7 @@ public class EntitlementGrantTest : TestBase
             Status = LicenseKeys::LicenseKeyStatus.Active,
             ActivationsLimit = 0,
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalLicenseID = "external_license_id",
         };
         DateTimeOffset expectedOAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedOAuthUrl = "oauth_url";
@@ -10802,6 +11413,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeys::LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",
@@ -10864,6 +11476,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeys::LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",
@@ -10925,6 +11538,7 @@ public class EntitlementGrantTest : TestBase
             Status = LicenseKeys::LicenseKeyStatus.Active,
             ActivationsLimit = 0,
             ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExternalLicenseID = "external_license_id",
         };
         DateTimeOffset expectedOAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedOAuthUrl = "oauth_url";
@@ -11009,6 +11623,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeys::LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",
@@ -11198,6 +11813,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeys::LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
         };
 
@@ -11262,6 +11878,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeys::LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
         };
 
@@ -11309,6 +11926,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeys::LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
 
             DeliveredAt = null,
@@ -11383,6 +12001,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeys::LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
 
             DeliveredAt = null,
@@ -11443,6 +12062,7 @@ public class EntitlementGrantTest : TestBase
                 Status = LicenseKeys::LicenseKeyStatus.Active,
                 ActivationsLimit = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                ExternalLicenseID = "external_license_id",
             },
             OAuthExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OAuthUrl = "oauth_url",
@@ -13006,6 +13626,163 @@ public class InvoiceTest : TestBase
         };
 
         Invoice copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class CheckoutSessionBlockedTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new CheckoutSessionBlocked
+        {
+            CheckoutSessionID = "checkout_session_id",
+            Message = "message",
+            Domain = "domain",
+        };
+
+        string expectedCheckoutSessionID = "checkout_session_id";
+        string expectedMessage = "message";
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement(
+            "CheckoutSessionBlocked"
+        );
+        string expectedDomain = "domain";
+
+        Assert.Equal(expectedCheckoutSessionID, model.CheckoutSessionID);
+        Assert.Equal(expectedMessage, model.Message);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
+        Assert.Equal(expectedDomain, model.Domain);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new CheckoutSessionBlocked
+        {
+            CheckoutSessionID = "checkout_session_id",
+            Message = "message",
+            Domain = "domain",
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CheckoutSessionBlocked>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new CheckoutSessionBlocked
+        {
+            CheckoutSessionID = "checkout_session_id",
+            Message = "message",
+            Domain = "domain",
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CheckoutSessionBlocked>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedCheckoutSessionID = "checkout_session_id";
+        string expectedMessage = "message";
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement(
+            "CheckoutSessionBlocked"
+        );
+        string expectedDomain = "domain";
+
+        Assert.Equal(expectedCheckoutSessionID, deserialized.CheckoutSessionID);
+        Assert.Equal(expectedMessage, deserialized.Message);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
+        Assert.Equal(expectedDomain, deserialized.Domain);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new CheckoutSessionBlocked
+        {
+            CheckoutSessionID = "checkout_session_id",
+            Message = "message",
+            Domain = "domain",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new CheckoutSessionBlocked
+        {
+            CheckoutSessionID = "checkout_session_id",
+            Message = "message",
+        };
+
+        Assert.Null(model.Domain);
+        Assert.False(model.RawData.ContainsKey("domain"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new CheckoutSessionBlocked
+        {
+            CheckoutSessionID = "checkout_session_id",
+            Message = "message",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new CheckoutSessionBlocked
+        {
+            CheckoutSessionID = "checkout_session_id",
+            Message = "message",
+
+            Domain = null,
+        };
+
+        Assert.Null(model.Domain);
+        Assert.True(model.RawData.ContainsKey("domain"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new CheckoutSessionBlocked
+        {
+            CheckoutSessionID = "checkout_session_id",
+            Message = "message",
+
+            Domain = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new CheckoutSessionBlocked
+        {
+            CheckoutSessionID = "checkout_session_id",
+            Message = "message",
+            Domain = "domain",
+        };
+
+        CheckoutSessionBlocked copied = new(model);
 
         Assert.Equal(model, copied);
     }

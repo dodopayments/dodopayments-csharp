@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
+using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Subscriptions;
 using Payments = DodoPayments.Client.Models.Payments;
@@ -34,6 +35,13 @@ public class SubscriptionUpdateParamsTest : TestBase
                 new()
                 {
                     CreditEntitlementID = "credit_entitlement_id",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditsAmount = "credits_amount",
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
@@ -56,6 +64,8 @@ public class SubscriptionUpdateParamsTest : TestBase
             SubscriptionPeriodCount = 0,
             SubscriptionPeriodInterval = TimeInterval.Day,
             TaxID = "tax_id",
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
 
         string expectedSubscriptionID = "sub_Iuaq622bbmmfOGrVTqdXv";
@@ -77,6 +87,13 @@ public class SubscriptionUpdateParamsTest : TestBase
             new()
             {
                 CreditEntitlementID = "credit_entitlement_id",
+                AutoTopUp = new()
+                {
+                    Enabled = true,
+                    Credits = "credits",
+                    MaxRefillsPerPeriod = 0,
+                    Threshold = "threshold",
+                },
                 CreditsAmount = "credits_amount",
                 ExpiresAfterDays = 0,
                 LowBalanceThresholdPercent = 0,
@@ -101,6 +118,9 @@ public class SubscriptionUpdateParamsTest : TestBase
         int expectedSubscriptionPeriodCount = 0;
         ApiEnum<string, TimeInterval> expectedSubscriptionPeriodInterval = TimeInterval.Day;
         string expectedTaxID = "tax_id";
+        long expectedUsageThresholdAmount = 0;
+        ApiEnum<string, UsageThresholdFailureAction> expectedUsageThresholdFailureAction =
+            UsageThresholdFailureAction.Hold;
 
         Assert.Equal(expectedSubscriptionID, parameters.SubscriptionID);
         Assert.Equal(expectedBilling, parameters.Billing);
@@ -131,6 +151,8 @@ public class SubscriptionUpdateParamsTest : TestBase
         Assert.Equal(expectedSubscriptionPeriodCount, parameters.SubscriptionPeriodCount);
         Assert.Equal(expectedSubscriptionPeriodInterval, parameters.SubscriptionPeriodInterval);
         Assert.Equal(expectedTaxID, parameters.TaxID);
+        Assert.Equal(expectedUsageThresholdAmount, parameters.UsageThresholdAmount);
+        Assert.Equal(expectedUsageThresholdFailureAction, parameters.UsageThresholdFailureAction);
     }
 
     [Fact]
@@ -173,6 +195,10 @@ public class SubscriptionUpdateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("subscription_period_interval"));
         Assert.Null(parameters.TaxID);
         Assert.False(parameters.RawBodyData.ContainsKey("tax_id"));
+        Assert.Null(parameters.UsageThresholdAmount);
+        Assert.False(parameters.RawBodyData.ContainsKey("usage_threshold_amount"));
+        Assert.Null(parameters.UsageThresholdFailureAction);
+        Assert.False(parameters.RawBodyData.ContainsKey("usage_threshold_failure_action"));
     }
 
     [Fact]
@@ -198,6 +224,8 @@ public class SubscriptionUpdateParamsTest : TestBase
             SubscriptionPeriodCount = null,
             SubscriptionPeriodInterval = null,
             TaxID = null,
+            UsageThresholdAmount = null,
+            UsageThresholdFailureAction = null,
         };
 
         Assert.Null(parameters.Billing);
@@ -232,6 +260,10 @@ public class SubscriptionUpdateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("subscription_period_interval"));
         Assert.Null(parameters.TaxID);
         Assert.True(parameters.RawBodyData.ContainsKey("tax_id"));
+        Assert.Null(parameters.UsageThresholdAmount);
+        Assert.True(parameters.RawBodyData.ContainsKey("usage_threshold_amount"));
+        Assert.Null(parameters.UsageThresholdFailureAction);
+        Assert.True(parameters.RawBodyData.ContainsKey("usage_threshold_failure_action"));
     }
 
     [Fact]
@@ -275,6 +307,13 @@ public class SubscriptionUpdateParamsTest : TestBase
                 new()
                 {
                     CreditEntitlementID = "credit_entitlement_id",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditsAmount = "credits_amount",
                     ExpiresAfterDays = 0,
                     LowBalanceThresholdPercent = 0,
@@ -297,6 +336,8 @@ public class SubscriptionUpdateParamsTest : TestBase
             SubscriptionPeriodCount = 0,
             SubscriptionPeriodInterval = TimeInterval.Day,
             TaxID = "tax_id",
+            UsageThresholdAmount = 0,
+            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
         };
 
         SubscriptionUpdateParams copied = new(parameters);
@@ -377,6 +418,13 @@ public class CreditEntitlementCartTest : TestBase
         var model = new CreditEntitlementCart
         {
             CreditEntitlementID = "credit_entitlement_id",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditsAmount = "credits_amount",
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
@@ -390,6 +438,13 @@ public class CreditEntitlementCartTest : TestBase
         };
 
         string expectedCreditEntitlementID = "credit_entitlement_id";
+        AutoTopUpRequest expectedAutoTopUp = new()
+        {
+            Enabled = true,
+            Credits = "credits",
+            MaxRefillsPerPeriod = 0,
+            Threshold = "threshold",
+        };
         string expectedCreditsAmount = "credits_amount";
         int expectedExpiresAfterDays = 0;
         int expectedLowBalanceThresholdPercent = 0;
@@ -402,6 +457,7 @@ public class CreditEntitlementCartTest : TestBase
         ApiEnum<string, TimeInterval> expectedRolloverTimeframeInterval = TimeInterval.Day;
 
         Assert.Equal(expectedCreditEntitlementID, model.CreditEntitlementID);
+        Assert.Equal(expectedAutoTopUp, model.AutoTopUp);
         Assert.Equal(expectedCreditsAmount, model.CreditsAmount);
         Assert.Equal(expectedExpiresAfterDays, model.ExpiresAfterDays);
         Assert.Equal(expectedLowBalanceThresholdPercent, model.LowBalanceThresholdPercent);
@@ -420,6 +476,13 @@ public class CreditEntitlementCartTest : TestBase
         var model = new CreditEntitlementCart
         {
             CreditEntitlementID = "credit_entitlement_id",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditsAmount = "credits_amount",
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
@@ -447,6 +510,13 @@ public class CreditEntitlementCartTest : TestBase
         var model = new CreditEntitlementCart
         {
             CreditEntitlementID = "credit_entitlement_id",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditsAmount = "credits_amount",
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
@@ -467,6 +537,13 @@ public class CreditEntitlementCartTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedCreditEntitlementID = "credit_entitlement_id";
+        AutoTopUpRequest expectedAutoTopUp = new()
+        {
+            Enabled = true,
+            Credits = "credits",
+            MaxRefillsPerPeriod = 0,
+            Threshold = "threshold",
+        };
         string expectedCreditsAmount = "credits_amount";
         int expectedExpiresAfterDays = 0;
         int expectedLowBalanceThresholdPercent = 0;
@@ -479,6 +556,7 @@ public class CreditEntitlementCartTest : TestBase
         ApiEnum<string, TimeInterval> expectedRolloverTimeframeInterval = TimeInterval.Day;
 
         Assert.Equal(expectedCreditEntitlementID, deserialized.CreditEntitlementID);
+        Assert.Equal(expectedAutoTopUp, deserialized.AutoTopUp);
         Assert.Equal(expectedCreditsAmount, deserialized.CreditsAmount);
         Assert.Equal(expectedExpiresAfterDays, deserialized.ExpiresAfterDays);
         Assert.Equal(expectedLowBalanceThresholdPercent, deserialized.LowBalanceThresholdPercent);
@@ -497,6 +575,13 @@ public class CreditEntitlementCartTest : TestBase
         var model = new CreditEntitlementCart
         {
             CreditEntitlementID = "credit_entitlement_id",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditsAmount = "credits_amount",
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
@@ -517,6 +602,8 @@ public class CreditEntitlementCartTest : TestBase
     {
         var model = new CreditEntitlementCart { CreditEntitlementID = "credit_entitlement_id" };
 
+        Assert.Null(model.AutoTopUp);
+        Assert.False(model.RawData.ContainsKey("auto_top_up"));
         Assert.Null(model.CreditsAmount);
         Assert.False(model.RawData.ContainsKey("credits_amount"));
         Assert.Null(model.ExpiresAfterDays);
@@ -554,6 +641,7 @@ public class CreditEntitlementCartTest : TestBase
         {
             CreditEntitlementID = "credit_entitlement_id",
 
+            AutoTopUp = null,
             CreditsAmount = null,
             ExpiresAfterDays = null,
             LowBalanceThresholdPercent = null,
@@ -566,6 +654,8 @@ public class CreditEntitlementCartTest : TestBase
             RolloverTimeframeInterval = null,
         };
 
+        Assert.Null(model.AutoTopUp);
+        Assert.True(model.RawData.ContainsKey("auto_top_up"));
         Assert.Null(model.CreditsAmount);
         Assert.True(model.RawData.ContainsKey("credits_amount"));
         Assert.Null(model.ExpiresAfterDays);
@@ -595,6 +685,7 @@ public class CreditEntitlementCartTest : TestBase
         {
             CreditEntitlementID = "credit_entitlement_id",
 
+            AutoTopUp = null,
             CreditsAmount = null,
             ExpiresAfterDays = null,
             LowBalanceThresholdPercent = null,
@@ -616,6 +707,13 @@ public class CreditEntitlementCartTest : TestBase
         var model = new CreditEntitlementCart
         {
             CreditEntitlementID = "credit_entitlement_id",
+            AutoTopUp = new()
+            {
+                Enabled = true,
+                Credits = "credits",
+                MaxRefillsPerPeriod = 0,
+                Threshold = "threshold",
+            },
             CreditsAmount = "credits_amount",
             ExpiresAfterDays = 0,
             LowBalanceThresholdPercent = 0,
