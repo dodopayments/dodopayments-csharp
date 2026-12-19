@@ -32,6 +32,7 @@ public class AddonUpdateParamsTest : TestBase
             ],
             PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
         };
 
         string expectedID = "adn_NX1zdqW4Hbivsqz8vI9dc";
@@ -53,6 +54,7 @@ public class AddonUpdateParamsTest : TestBase
         ];
         ApiEnum<string, AddonPricingModel> expectedPricingModel = AddonPricingModel.Flat;
         ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
+        ApiEnum<string, AddonTrialBilling> expectedTrialBilling = AddonTrialBilling.AtTrialEnd;
 
         Assert.Equal(expectedID, parameters.ID);
         Assert.Equal(expectedCurrency, parameters.Currency);
@@ -70,6 +72,7 @@ public class AddonUpdateParamsTest : TestBase
         }
         Assert.Equal(expectedPricingModel, parameters.PricingModel);
         Assert.Equal(expectedTaxCategory, parameters.TaxCategory);
+        Assert.Equal(expectedTrialBilling, parameters.TrialBilling);
     }
 
     [Fact]
@@ -97,6 +100,8 @@ public class AddonUpdateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("pricing_model"));
         Assert.Null(parameters.TaxCategory);
         Assert.False(parameters.RawBodyData.ContainsKey("tax_category"));
+        Assert.Null(parameters.TrialBilling);
+        Assert.False(parameters.RawBodyData.ContainsKey("trial_billing"));
     }
 
     [Fact]
@@ -116,6 +121,7 @@ public class AddonUpdateParamsTest : TestBase
             PriceTiers = null,
             PricingModel = null,
             TaxCategory = null,
+            TrialBilling = null,
         };
 
         Assert.Null(parameters.Currency);
@@ -138,6 +144,8 @@ public class AddonUpdateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("pricing_model"));
         Assert.Null(parameters.TaxCategory);
         Assert.True(parameters.RawBodyData.ContainsKey("tax_category"));
+        Assert.Null(parameters.TrialBilling);
+        Assert.True(parameters.RawBodyData.ContainsKey("trial_billing"));
     }
 
     [Fact]
@@ -179,6 +187,7 @@ public class AddonUpdateParamsTest : TestBase
             ],
             PricingModel = AddonPricingModel.Flat,
             TaxCategory = TaxCategory.DigitalProducts,
+            TrialBilling = AddonTrialBilling.AtTrialEnd,
         };
 
         AddonUpdateParams copied = new(parameters);

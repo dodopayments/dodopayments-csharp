@@ -173,6 +173,31 @@ public record class AddonCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// When the addon bills in a trial of its subscription. `at_trial_end` (the
+    /// default) bills it with the plan at the trial end. `upfront` charges it at
+    /// signup and at each change in the trial, for the time until the trial end.
+    /// </summary>
+    public ApiEnum<string, AddonTrialBilling>? TrialBilling
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, AddonTrialBilling>>(
+                "trial_billing"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawBodyData.Set("trial_billing", value);
+        }
+    }
+
     public AddonCreateParams() { }
 
 #pragma warning disable CS8618

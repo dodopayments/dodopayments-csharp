@@ -43,6 +43,27 @@ public record class GrantListParams : ParamsBase
     }
 
     /// <summary>
+    /// Filter by the ID of the license key on the platform that you used before Dodo
+    /// </summary>
+    public string? ExternalLicenseID
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<string>("external_license_id");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawQueryData.Set("external_license_id", value);
+        }
+    }
+
+    /// <summary>
     /// Page number (default 0)
     /// </summary>
     public int? PageNumber

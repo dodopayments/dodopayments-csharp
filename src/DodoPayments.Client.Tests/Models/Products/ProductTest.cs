@@ -26,6 +26,13 @@ public class ProductTest : TestBase
                 new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditEntitlementUnit = "credit_entitlement_unit",
@@ -116,6 +123,13 @@ public class ProductTest : TestBase
             new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                AutoTopUp = new()
+                {
+                    Enabled = true,
+                    Credits = "credits",
+                    MaxRefillsPerPeriod = 0,
+                    Threshold = "threshold",
+                },
                 CreditEntitlementID = "credit_entitlement_id",
                 CreditEntitlementName = "credit_entitlement_name",
                 CreditEntitlementUnit = "credit_entitlement_unit",
@@ -258,6 +272,13 @@ public class ProductTest : TestBase
                 new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditEntitlementUnit = "credit_entitlement_unit",
@@ -359,6 +380,13 @@ public class ProductTest : TestBase
                 new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditEntitlementUnit = "credit_entitlement_unit",
@@ -456,6 +484,13 @@ public class ProductTest : TestBase
             new()
             {
                 ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                AutoTopUp = new()
+                {
+                    Enabled = true,
+                    Credits = "credits",
+                    MaxRefillsPerPeriod = 0,
+                    Threshold = "threshold",
+                },
                 CreditEntitlementID = "credit_entitlement_id",
                 CreditEntitlementName = "credit_entitlement_name",
                 CreditEntitlementUnit = "credit_entitlement_unit",
@@ -598,6 +633,13 @@ public class ProductTest : TestBase
                 new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditEntitlementUnit = "credit_entitlement_unit",
@@ -696,6 +738,13 @@ public class ProductTest : TestBase
                 new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditEntitlementUnit = "credit_entitlement_unit",
@@ -788,6 +837,13 @@ public class ProductTest : TestBase
                 new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditEntitlementUnit = "credit_entitlement_unit",
@@ -859,6 +915,13 @@ public class ProductTest : TestBase
                 new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditEntitlementUnit = "credit_entitlement_unit",
@@ -963,6 +1026,13 @@ public class ProductTest : TestBase
                 new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditEntitlementUnit = "credit_entitlement_unit",
@@ -1046,6 +1116,13 @@ public class ProductTest : TestBase
                 new()
                 {
                     ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditEntitlementUnit = "credit_entitlement_unit",
