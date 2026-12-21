@@ -8,7 +8,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Misc;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Models.Refunds;
 
@@ -42,12 +42,12 @@ public record class RefundCreateParams : ParamsBase
     /// The currency of every `items[].amount`. It must be the currency the customer
     /// paid in. Without it, the amounts are in the settlement currency.
     /// </summary>
-    public ApiEnum<string, Currency>? Currency
+    public ApiEnum<string, Misc::Currency>? Currency
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<ApiEnum<string, Currency>>("currency");
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, Misc::Currency>>("currency");
         }
         init { this._rawBodyData.Set("currency", value); }
     }
@@ -74,12 +74,12 @@ public record class RefundCreateParams : ParamsBase
     /// <summary>
     /// Additional metadata associated with the refund.
     /// </summary>
-    public IReadOnlyDictionary<string, MetadataItem>? Metadata
+    public IReadOnlyDictionary<string, Misc::MetadataItem>? Metadata
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<FrozenDictionary<string, MetadataItem>>(
+            return this._rawBodyData.GetNullableClass<FrozenDictionary<string, Misc::MetadataItem>>(
                 "metadata"
             );
         }
@@ -90,7 +90,7 @@ public record class RefundCreateParams : ParamsBase
                 return;
             }
 
-            this._rawBodyData.Set<FrozenDictionary<string, MetadataItem>?>(
+            this._rawBodyData.Set<FrozenDictionary<string, Misc::MetadataItem>?>(
                 "metadata",
                 value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
             );

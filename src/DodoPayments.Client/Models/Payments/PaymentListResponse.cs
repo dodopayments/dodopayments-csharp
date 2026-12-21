@@ -15,6 +15,21 @@ namespace DodoPayments.Client.Models.Payments;
 [JsonConverter(typeof(JsonModelConverter<PaymentListResponse, PaymentListResponseFromRaw>))]
 public sealed record class PaymentListResponse : JsonModel
 {
+    /// <summary>
+    /// The country of the billing address of the payment.
+    /// </summary>
+    public required ApiEnum<string, Misc::CountryCode> BillingCountry
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, Misc::CountryCode>>(
+                "billing_country"
+            );
+        }
+        init { this._rawData.Set("billing_country", value); }
+    }
+
     public required string BrandID
     {
         get
@@ -475,6 +490,7 @@ public sealed record class PaymentListResponse : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        this.BillingCountry.Validate();
         _ = this.BrandID;
         _ = this.CreatedAt;
         this.Currency.Validate();

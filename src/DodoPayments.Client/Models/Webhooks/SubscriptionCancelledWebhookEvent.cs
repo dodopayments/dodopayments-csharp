@@ -8,10 +8,10 @@ using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Discounts;
+using DodoPayments.Client.Models.Invoices;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
-using Invoices = DodoPayments.Client.Models.Invoices;
 using Payments = DodoPayments.Client.Models.Payments;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Models.Webhooks;
 
@@ -153,16 +153,18 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
     /// <summary>
     /// Addons associated with this subscription
     /// </summary>
-    public required IReadOnlyList<AddonCartResponseItem> Addons
+    public required IReadOnlyList<Subscriptions::AddonCartResponseItem> Addons
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<AddonCartResponseItem>>("addons");
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<Subscriptions::AddonCartResponseItem>
+            >("addons");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<AddonCartResponseItem>>(
+            this._rawData.Set<ImmutableArray<Subscriptions::AddonCartResponseItem>>(
                 "addons",
                 ImmutableArray.ToImmutableArray(value)
             );
@@ -182,12 +184,14 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
     /// <summary>
     /// `invoice_led` when invoices bill the subscription. `normal` otherwise.
     /// </summary>
-    public required ApiEnum<string, BillingMode> BillingMode
+    public required ApiEnum<string, Subscriptions::BillingMode> BillingMode
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, BillingMode>>("billing_mode");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Subscriptions::BillingMode>>(
+                "billing_mode"
+            );
         }
         init { this._rawData.Set("billing_mode", value); }
     }
@@ -234,18 +238,18 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
     /// <summary>
     /// Credit entitlement cart settings for this subscription
     /// </summary>
-    public required IReadOnlyList<CreditEntitlementCartResponse> CreditEntitlementCart
+    public required IReadOnlyList<Subscriptions::CreditEntitlementCartResponse> CreditEntitlementCart
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<CreditEntitlementCartResponse>>(
-                "credit_entitlement_cart"
-            );
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<Subscriptions::CreditEntitlementCartResponse>
+            >("credit_entitlement_cart");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<CreditEntitlementCartResponse>>(
+            this._rawData.Set<ImmutableArray<Subscriptions::CreditEntitlementCartResponse>>(
                 "credit_entitlement_cart",
                 ImmutableArray.ToImmutableArray(value)
             );
@@ -310,18 +314,18 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
     /// <summary>
     /// Meter credit entitlement cart settings for this subscription
     /// </summary>
-    public required IReadOnlyList<MeterCreditEntitlementCartResponse> MeterCreditEntitlementCart
+    public required IReadOnlyList<Subscriptions::MeterCreditEntitlementCartResponse> MeterCreditEntitlementCart
     {
         get
         {
             this._rawData.Freeze();
             return this._rawData.GetNotNullStruct<
-                ImmutableArray<MeterCreditEntitlementCartResponse>
+                ImmutableArray<Subscriptions::MeterCreditEntitlementCartResponse>
             >("meter_credit_entitlement_cart");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<MeterCreditEntitlementCartResponse>>(
+            this._rawData.Set<ImmutableArray<Subscriptions::MeterCreditEntitlementCartResponse>>(
                 "meter_credit_entitlement_cart",
                 ImmutableArray.ToImmutableArray(value)
             );
@@ -331,16 +335,18 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
     /// <summary>
     /// Meters associated with this subscription (for usage-based billing)
     /// </summary>
-    public required IReadOnlyList<MeterCartResponseItem> Meters
+    public required IReadOnlyList<Subscriptions::MeterCartResponseItem> Meters
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<ImmutableArray<MeterCartResponseItem>>("meters");
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<Subscriptions::MeterCartResponseItem>
+            >("meters");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<MeterCartResponseItem>>(
+            this._rawData.Set<ImmutableArray<Subscriptions::MeterCartResponseItem>>(
                 "meters",
                 ImmutableArray.ToImmutableArray(value)
             );
@@ -389,12 +395,12 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
     /// <summary>
     /// Unit of a duration count (e.g. license-key validity period).
     /// </summary>
-    public required ApiEnum<string, TimeInterval> PaymentFrequencyInterval
+    public required ApiEnum<string, Subscriptions::TimeInterval> PaymentFrequencyInterval
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, TimeInterval>>(
+            return this._rawData.GetNotNullClass<ApiEnum<string, Subscriptions::TimeInterval>>(
                 "payment_frequency_interval"
             );
         }
@@ -454,12 +460,14 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
         init { this._rawData.Set("recurring_pre_tax_amount", value); }
     }
 
-    public required ApiEnum<string, SubscriptionStatus> Status
+    public required ApiEnum<string, Subscriptions::SubscriptionStatus> Status
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, SubscriptionStatus>>("status");
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, Subscriptions::SubscriptionStatus>
+            >("status");
         }
         init { this._rawData.Set("status", value); }
     }
@@ -493,12 +501,12 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
     /// <summary>
     /// Unit of a duration count (e.g. license-key validity period).
     /// </summary>
-    public required ApiEnum<string, TimeInterval> SubscriptionPeriodInterval
+    public required ApiEnum<string, Subscriptions::TimeInterval> SubscriptionPeriodInterval
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, TimeInterval>>(
+            return this._rawData.GetNotNullClass<ApiEnum<string, Subscriptions::TimeInterval>>(
                 "subscription_period_interval"
             );
         }
@@ -544,14 +552,14 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
         init { this._rawData.Set("cancellation_comment", value); }
     }
 
-    public ApiEnum<string, CancellationFeedback>? CancellationFeedback
+    public ApiEnum<string, Subscriptions::CancellationFeedback>? CancellationFeedback
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, CancellationFeedback>>(
-                "cancellation_feedback"
-            );
+            return this._rawData.GetNullableClass<
+                ApiEnum<string, Subscriptions::CancellationFeedback>
+            >("cancellation_feedback");
         }
         init
         {
@@ -580,12 +588,14 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
     /// <summary>
     /// The caller that cancelled a subscription or scheduled its cancel.
     /// </summary>
-    public SubscriptionCancelledBy? CancelledBy
+    public Subscriptions::SubscriptionCancelledBy? CancelledBy
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<SubscriptionCancelledBy>("cancelled_by");
+            return this._rawData.GetNullableClass<Subscriptions::SubscriptionCancelledBy>(
+                "cancelled_by"
+            );
         }
         init
         {
@@ -598,14 +608,14 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
         }
     }
 
-    public ApiEnum<string, Invoices::InvoiceCollectionMethod>? CollectionMethod
+    public ApiEnum<string, InvoiceCollectionMethod>? CollectionMethod
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<
-                ApiEnum<string, Invoices::InvoiceCollectionMethod>
-            >("collection_method");
+            return this._rawData.GetNullableClass<ApiEnum<string, InvoiceCollectionMethod>>(
+                "collection_method"
+            );
         }
         init
         {
@@ -751,12 +761,14 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
         init { this._rawData.Set("payment_terms_days", value); }
     }
 
-    public ScheduledPlanChange? ScheduledChange
+    public Subscriptions::ScheduledPlanChange? ScheduledChange
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ScheduledPlanChange>("scheduled_change");
+            return this._rawData.GetNullableClass<Subscriptions::ScheduledPlanChange>(
+                "scheduled_change"
+            );
         }
         init
         {
@@ -816,14 +828,14 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
     /// The subscription status after a failed threshold payment. Both values use
     /// the current retries and dunning.
     /// </summary>
-    public ApiEnum<string, UsageThresholdFailureAction>? UsageThresholdFailureAction
+    public ApiEnum<string, Subscriptions::UsageThresholdFailureAction>? UsageThresholdFailureAction
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, UsageThresholdFailureAction>>(
-                "usage_threshold_failure_action"
-            );
+            return this._rawData.GetNullableClass<
+                ApiEnum<string, Subscriptions::UsageThresholdFailureAction>
+            >("usage_threshold_failure_action");
         }
         init
         {
@@ -869,7 +881,7 @@ public sealed record class SubscriptionCancelledWebhookEventData : JsonModel
         init { this._rawData.Set("payment_id", value); }
     }
 
-    public static implicit operator Subscription(
+    public static implicit operator Subscriptions::Subscription(
         SubscriptionCancelledWebhookEventData subscriptionCancelledWebhookEventData
     ) =>
         new()

@@ -5,9 +5,9 @@ using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Discounts;
+using DodoPayments.Client.Models.Invoices;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
-using Invoices = DodoPayments.Client.Models.Invoices;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.Subscriptions;
 
@@ -16,14 +16,14 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SubscriptionPreviewChangePlanResponse
+        var model = new Subscriptions::SubscriptionPreviewChangePlanResponse
         {
             ImmediateCharge = new()
             {
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LineItems =
                 [
-                    new LineItemSubscription()
+                    new Subscriptions::LineItemSubscription()
                     {
                         ID = "id",
                         Currency = Currency.Aed,
@@ -61,7 +61,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -79,6 +79,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -94,7 +95,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -135,27 +136,27 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -201,7 +202,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -212,7 +213,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
             FuturePayments =
             [
@@ -226,12 +227,12 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             ],
         };
 
-        ImmediateCharge expectedImmediateCharge = new()
+        Subscriptions::ImmediateCharge expectedImmediateCharge = new()
         {
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LineItems =
             [
-                new LineItemSubscription()
+                new Subscriptions::LineItemSubscription()
                 {
                     ID = "id",
                     Currency = Currency.Aed,
@@ -258,7 +259,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 Tax = 0,
             },
         };
-        Subscription expectedNewPlan = new()
+        Subscriptions::Subscription expectedNewPlan = new()
         {
             Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
             Billing = new()
@@ -269,7 +270,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -287,6 +288,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -302,7 +304,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -343,27 +345,27 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
             CustomerBusinessName = "customer_business_name",
             DiscountCyclesRemaining = 0,
@@ -409,7 +411,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -420,9 +422,9 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
-        List<FuturePayment> expectedFuturePayments =
+        List<Subscriptions::FuturePayment> expectedFuturePayments =
         [
             new()
             {
@@ -446,14 +448,14 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SubscriptionPreviewChangePlanResponse
+        var model = new Subscriptions::SubscriptionPreviewChangePlanResponse
         {
             ImmediateCharge = new()
             {
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LineItems =
                 [
-                    new LineItemSubscription()
+                    new Subscriptions::LineItemSubscription()
                     {
                         ID = "id",
                         Currency = Currency.Aed,
@@ -491,7 +493,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -509,6 +511,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -524,7 +527,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -565,27 +568,27 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -631,7 +634,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -642,7 +645,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
             FuturePayments =
             [
@@ -657,10 +660,11 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SubscriptionPreviewChangePlanResponse>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionPreviewChangePlanResponse>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -668,14 +672,14 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SubscriptionPreviewChangePlanResponse
+        var model = new Subscriptions::SubscriptionPreviewChangePlanResponse
         {
             ImmediateCharge = new()
             {
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LineItems =
                 [
-                    new LineItemSubscription()
+                    new Subscriptions::LineItemSubscription()
                     {
                         ID = "id",
                         Currency = Currency.Aed,
@@ -713,7 +717,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -731,6 +735,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -746,7 +751,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -787,27 +792,27 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -853,7 +858,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -864,7 +869,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
             FuturePayments =
             [
@@ -879,18 +884,19 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SubscriptionPreviewChangePlanResponse>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<Subscriptions::SubscriptionPreviewChangePlanResponse>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
-        ImmediateCharge expectedImmediateCharge = new()
+        Subscriptions::ImmediateCharge expectedImmediateCharge = new()
         {
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LineItems =
             [
-                new LineItemSubscription()
+                new Subscriptions::LineItemSubscription()
                 {
                     ID = "id",
                     Currency = Currency.Aed,
@@ -917,7 +923,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 Tax = 0,
             },
         };
-        Subscription expectedNewPlan = new()
+        Subscriptions::Subscription expectedNewPlan = new()
         {
             Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
             Billing = new()
@@ -928,7 +934,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -946,6 +952,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -961,7 +968,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -1002,27 +1009,27 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
             CustomerBusinessName = "customer_business_name",
             DiscountCyclesRemaining = 0,
@@ -1068,7 +1075,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -1079,9 +1086,9 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
-        List<FuturePayment> expectedFuturePayments =
+        List<Subscriptions::FuturePayment> expectedFuturePayments =
         [
             new()
             {
@@ -1105,14 +1112,14 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new SubscriptionPreviewChangePlanResponse
+        var model = new Subscriptions::SubscriptionPreviewChangePlanResponse
         {
             ImmediateCharge = new()
             {
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LineItems =
                 [
-                    new LineItemSubscription()
+                    new Subscriptions::LineItemSubscription()
                     {
                         ID = "id",
                         Currency = Currency.Aed,
@@ -1150,7 +1157,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1168,6 +1175,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -1183,7 +1191,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -1224,27 +1232,27 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -1290,7 +1298,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -1301,7 +1309,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
             FuturePayments =
             [
@@ -1321,14 +1329,14 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SubscriptionPreviewChangePlanResponse
+        var model = new Subscriptions::SubscriptionPreviewChangePlanResponse
         {
             ImmediateCharge = new()
             {
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LineItems =
                 [
-                    new LineItemSubscription()
+                    new Subscriptions::LineItemSubscription()
                     {
                         ID = "id",
                         Currency = Currency.Aed,
@@ -1366,7 +1374,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1384,6 +1392,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -1399,7 +1408,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -1440,27 +1449,27 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -1506,7 +1515,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -1517,7 +1526,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
         };
 
@@ -1528,14 +1537,14 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SubscriptionPreviewChangePlanResponse
+        var model = new Subscriptions::SubscriptionPreviewChangePlanResponse
         {
             ImmediateCharge = new()
             {
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LineItems =
                 [
-                    new LineItemSubscription()
+                    new Subscriptions::LineItemSubscription()
                     {
                         ID = "id",
                         Currency = Currency.Aed,
@@ -1573,7 +1582,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1591,6 +1600,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -1606,7 +1616,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -1647,27 +1657,27 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -1713,7 +1723,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -1724,7 +1734,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
         };
 
@@ -1734,14 +1744,14 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new SubscriptionPreviewChangePlanResponse
+        var model = new Subscriptions::SubscriptionPreviewChangePlanResponse
         {
             ImmediateCharge = new()
             {
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LineItems =
                 [
-                    new LineItemSubscription()
+                    new Subscriptions::LineItemSubscription()
                     {
                         ID = "id",
                         Currency = Currency.Aed,
@@ -1779,7 +1789,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1797,6 +1807,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -1812,7 +1823,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -1853,27 +1864,27 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -1919,7 +1930,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -1930,7 +1941,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
 
             FuturePayments = null,
@@ -1943,14 +1954,14 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SubscriptionPreviewChangePlanResponse
+        var model = new Subscriptions::SubscriptionPreviewChangePlanResponse
         {
             ImmediateCharge = new()
             {
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LineItems =
                 [
-                    new LineItemSubscription()
+                    new Subscriptions::LineItemSubscription()
                     {
                         ID = "id",
                         Currency = Currency.Aed,
@@ -1988,7 +1999,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2006,6 +2017,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -2021,7 +2033,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -2062,27 +2074,27 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -2128,7 +2140,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -2139,7 +2151,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
 
             FuturePayments = null,
@@ -2151,14 +2163,14 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SubscriptionPreviewChangePlanResponse
+        var model = new Subscriptions::SubscriptionPreviewChangePlanResponse
         {
             ImmediateCharge = new()
             {
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 LineItems =
                 [
-                    new LineItemSubscription()
+                    new Subscriptions::LineItemSubscription()
                     {
                         ID = "id",
                         Currency = Currency.Aed,
@@ -2196,7 +2208,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2214,6 +2226,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -2229,7 +2242,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -2270,27 +2283,27 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -2336,7 +2349,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -2347,7 +2360,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
             FuturePayments =
             [
@@ -2361,7 +2374,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             ],
         };
 
-        SubscriptionPreviewChangePlanResponse copied = new(model);
+        Subscriptions::SubscriptionPreviewChangePlanResponse copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -2372,12 +2385,12 @@ public class ImmediateChargeTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new ImmediateCharge
+        var model = new Subscriptions::ImmediateCharge
         {
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LineItems =
             [
-                new LineItemSubscription()
+                new Subscriptions::LineItemSubscription()
                 {
                     ID = "id",
                     Currency = Currency.Aed,
@@ -2406,9 +2419,9 @@ public class ImmediateChargeTest : TestBase
         };
 
         DateTimeOffset expectedEffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        List<LineItem> expectedLineItems =
+        List<Subscriptions::LineItem> expectedLineItems =
         [
-            new LineItemSubscription()
+            new Subscriptions::LineItemSubscription()
             {
                 ID = "id",
                 Currency = Currency.Aed,
@@ -2423,7 +2436,7 @@ public class ImmediateChargeTest : TestBase
                 TaxRate = 0,
             },
         ];
-        Summary expectedSummary = new()
+        Subscriptions::Summary expectedSummary = new()
         {
             Currency = Currency.Aed,
             CustomerCredits = 0,
@@ -2447,12 +2460,12 @@ public class ImmediateChargeTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new ImmediateCharge
+        var model = new Subscriptions::ImmediateCharge
         {
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LineItems =
             [
-                new LineItemSubscription()
+                new Subscriptions::LineItemSubscription()
                 {
                     ID = "id",
                     Currency = Currency.Aed,
@@ -2481,7 +2494,7 @@ public class ImmediateChargeTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ImmediateCharge>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::ImmediateCharge>(
             json,
             ModelBase.SerializerOptions
         );
@@ -2492,12 +2505,12 @@ public class ImmediateChargeTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new ImmediateCharge
+        var model = new Subscriptions::ImmediateCharge
         {
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LineItems =
             [
-                new LineItemSubscription()
+                new Subscriptions::LineItemSubscription()
                 {
                     ID = "id",
                     Currency = Currency.Aed,
@@ -2526,16 +2539,16 @@ public class ImmediateChargeTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ImmediateCharge>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::ImmediateCharge>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
         DateTimeOffset expectedEffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        List<LineItem> expectedLineItems =
+        List<Subscriptions::LineItem> expectedLineItems =
         [
-            new LineItemSubscription()
+            new Subscriptions::LineItemSubscription()
             {
                 ID = "id",
                 Currency = Currency.Aed,
@@ -2550,7 +2563,7 @@ public class ImmediateChargeTest : TestBase
                 TaxRate = 0,
             },
         ];
-        Summary expectedSummary = new()
+        Subscriptions::Summary expectedSummary = new()
         {
             Currency = Currency.Aed,
             CustomerCredits = 0,
@@ -2574,12 +2587,12 @@ public class ImmediateChargeTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new ImmediateCharge
+        var model = new Subscriptions::ImmediateCharge
         {
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LineItems =
             [
-                new LineItemSubscription()
+                new Subscriptions::LineItemSubscription()
                 {
                     ID = "id",
                     Currency = Currency.Aed,
@@ -2613,12 +2626,12 @@ public class ImmediateChargeTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new ImmediateCharge
+        var model = new Subscriptions::ImmediateCharge
         {
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             LineItems =
             [
-                new LineItemSubscription()
+                new Subscriptions::LineItemSubscription()
                 {
                     ID = "id",
                     Currency = Currency.Aed,
@@ -2646,7 +2659,7 @@ public class ImmediateChargeTest : TestBase
             },
         };
 
-        ImmediateCharge copied = new(model);
+        Subscriptions::ImmediateCharge copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -2657,7 +2670,7 @@ public class LineItemTest : TestBase
     [Fact]
     public void SubscriptionValidationWorks()
     {
-        LineItem value = new LineItemSubscription()
+        Subscriptions::LineItem value = new Subscriptions::LineItemSubscription()
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -2677,7 +2690,7 @@ public class LineItemTest : TestBase
     [Fact]
     public void AddonValidationWorks()
     {
-        LineItem value = new LineItemAddon()
+        Subscriptions::LineItem value = new Subscriptions::LineItemAddon()
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -2715,7 +2728,7 @@ public class LineItemTest : TestBase
     [Fact]
     public void MeterValidationWorks()
     {
-        LineItem value = new Meter()
+        Subscriptions::LineItem value = new Subscriptions::Meter()
         {
             ID = "id",
             ChargeableUnits = "chargeable_units",
@@ -2736,7 +2749,7 @@ public class LineItemTest : TestBase
     [Fact]
     public void SubscriptionSerializationRoundtripWorks()
     {
-        LineItem value = new LineItemSubscription()
+        Subscriptions::LineItem value = new Subscriptions::LineItemSubscription()
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -2751,7 +2764,7 @@ public class LineItemTest : TestBase
             TaxRate = 0,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LineItem>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::LineItem>(
             element,
             ModelBase.SerializerOptions
         );
@@ -2762,7 +2775,7 @@ public class LineItemTest : TestBase
     [Fact]
     public void AddonSerializationRoundtripWorks()
     {
-        LineItem value = new LineItemAddon()
+        Subscriptions::LineItem value = new Subscriptions::LineItemAddon()
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -2795,7 +2808,7 @@ public class LineItemTest : TestBase
             Tax = 0,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LineItem>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::LineItem>(
             element,
             ModelBase.SerializerOptions
         );
@@ -2806,7 +2819,7 @@ public class LineItemTest : TestBase
     [Fact]
     public void MeterSerializationRoundtripWorks()
     {
-        LineItem value = new Meter()
+        Subscriptions::LineItem value = new Subscriptions::Meter()
         {
             ID = "id",
             ChargeableUnits = "chargeable_units",
@@ -2822,7 +2835,7 @@ public class LineItemTest : TestBase
             Tax = 0,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LineItem>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::LineItem>(
             element,
             ModelBase.SerializerOptions
         );
@@ -2836,7 +2849,7 @@ public class LineItemSubscriptionTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new LineItemSubscription
+        var model = new Subscriptions::LineItemSubscription
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -2881,7 +2894,7 @@ public class LineItemSubscriptionTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new LineItemSubscription
+        var model = new Subscriptions::LineItemSubscription
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -2897,7 +2910,7 @@ public class LineItemSubscriptionTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LineItemSubscription>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::LineItemSubscription>(
             json,
             ModelBase.SerializerOptions
         );
@@ -2908,7 +2921,7 @@ public class LineItemSubscriptionTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new LineItemSubscription
+        var model = new Subscriptions::LineItemSubscription
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -2924,7 +2937,7 @@ public class LineItemSubscriptionTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LineItemSubscription>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::LineItemSubscription>(
             element,
             ModelBase.SerializerOptions
         );
@@ -2960,7 +2973,7 @@ public class LineItemSubscriptionTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new LineItemSubscription
+        var model = new Subscriptions::LineItemSubscription
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -2981,7 +2994,7 @@ public class LineItemSubscriptionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new LineItemSubscription
+        var model = new Subscriptions::LineItemSubscription
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3005,7 +3018,7 @@ public class LineItemSubscriptionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new LineItemSubscription
+        var model = new Subscriptions::LineItemSubscription
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3022,7 +3035,7 @@ public class LineItemSubscriptionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new LineItemSubscription
+        var model = new Subscriptions::LineItemSubscription
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3051,7 +3064,7 @@ public class LineItemSubscriptionTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new LineItemSubscription
+        var model = new Subscriptions::LineItemSubscription
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3073,7 +3086,7 @@ public class LineItemSubscriptionTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new LineItemSubscription
+        var model = new Subscriptions::LineItemSubscription
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3088,7 +3101,7 @@ public class LineItemSubscriptionTest : TestBase
             TaxRate = 0,
         };
 
-        LineItemSubscription copied = new(model);
+        Subscriptions::LineItemSubscription copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -3099,7 +3112,7 @@ public class LineItemAddonTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new LineItemAddon
+        var model = new Subscriptions::LineItemAddon
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3183,7 +3196,7 @@ public class LineItemAddonTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new LineItemAddon
+        var model = new Subscriptions::LineItemAddon
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3217,7 +3230,7 @@ public class LineItemAddonTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LineItemAddon>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::LineItemAddon>(
             json,
             ModelBase.SerializerOptions
         );
@@ -3228,7 +3241,7 @@ public class LineItemAddonTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new LineItemAddon
+        var model = new Subscriptions::LineItemAddon
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3262,7 +3275,7 @@ public class LineItemAddonTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<LineItemAddon>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::LineItemAddon>(
             element,
             ModelBase.SerializerOptions
         );
@@ -3319,7 +3332,7 @@ public class LineItemAddonTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new LineItemAddon
+        var model = new Subscriptions::LineItemAddon
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3358,7 +3371,7 @@ public class LineItemAddonTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new LineItemAddon
+        var model = new Subscriptions::LineItemAddon
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3385,7 +3398,7 @@ public class LineItemAddonTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new LineItemAddon
+        var model = new Subscriptions::LineItemAddon
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3405,7 +3418,7 @@ public class LineItemAddonTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new LineItemAddon
+        var model = new Subscriptions::LineItemAddon
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3437,7 +3450,7 @@ public class LineItemAddonTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new LineItemAddon
+        var model = new Subscriptions::LineItemAddon
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3462,7 +3475,7 @@ public class LineItemAddonTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new LineItemAddon
+        var model = new Subscriptions::LineItemAddon
         {
             ID = "id",
             Currency = Currency.Aed,
@@ -3495,7 +3508,7 @@ public class LineItemAddonTest : TestBase
             Tax = 0,
         };
 
-        LineItemAddon copied = new(model);
+        Subscriptions::LineItemAddon copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -3506,7 +3519,7 @@ public class MeterTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Meter
+        var model = new Subscriptions::Meter
         {
             ID = "id",
             ChargeableUnits = "chargeable_units",
@@ -3554,7 +3567,7 @@ public class MeterTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Meter
+        var model = new Subscriptions::Meter
         {
             ID = "id",
             ChargeableUnits = "chargeable_units",
@@ -3571,7 +3584,10 @@ public class MeterTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Meter>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::Meter>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -3579,7 +3595,7 @@ public class MeterTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Meter
+        var model = new Subscriptions::Meter
         {
             ID = "id",
             ChargeableUnits = "chargeable_units",
@@ -3596,7 +3612,10 @@ public class MeterTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Meter>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::Meter>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
@@ -3631,7 +3650,7 @@ public class MeterTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Meter
+        var model = new Subscriptions::Meter
         {
             ID = "id",
             ChargeableUnits = "chargeable_units",
@@ -3653,7 +3672,7 @@ public class MeterTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Meter
+        var model = new Subscriptions::Meter
         {
             ID = "id",
             ChargeableUnits = "chargeable_units",
@@ -3676,7 +3695,7 @@ public class MeterTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Meter
+        var model = new Subscriptions::Meter
         {
             ID = "id",
             ChargeableUnits = "chargeable_units",
@@ -3696,7 +3715,7 @@ public class MeterTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Meter
+        var model = new Subscriptions::Meter
         {
             ID = "id",
             ChargeableUnits = "chargeable_units",
@@ -3722,7 +3741,7 @@ public class MeterTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Meter
+        var model = new Subscriptions::Meter
         {
             ID = "id",
             ChargeableUnits = "chargeable_units",
@@ -3745,7 +3764,7 @@ public class MeterTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Meter
+        var model = new Subscriptions::Meter
         {
             ID = "id",
             ChargeableUnits = "chargeable_units",
@@ -3761,7 +3780,7 @@ public class MeterTest : TestBase
             Tax = 0,
         };
 
-        Meter copied = new(model);
+        Subscriptions::Meter copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -3772,7 +3791,7 @@ public class SummaryTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Summary
+        var model = new Subscriptions::Summary
         {
             Currency = Currency.Aed,
             CustomerCredits = 0,
@@ -3806,7 +3825,7 @@ public class SummaryTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Summary
+        var model = new Subscriptions::Summary
         {
             Currency = Currency.Aed,
             CustomerCredits = 0,
@@ -3819,7 +3838,10 @@ public class SummaryTest : TestBase
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Summary>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::Summary>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -3827,7 +3849,7 @@ public class SummaryTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Summary
+        var model = new Subscriptions::Summary
         {
             Currency = Currency.Aed,
             CustomerCredits = 0,
@@ -3840,7 +3862,7 @@ public class SummaryTest : TestBase
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Summary>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::Summary>(
             element,
             ModelBase.SerializerOptions
         );
@@ -3868,7 +3890,7 @@ public class SummaryTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Summary
+        var model = new Subscriptions::Summary
         {
             Currency = Currency.Aed,
             CustomerCredits = 0,
@@ -3886,7 +3908,7 @@ public class SummaryTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Summary
+        var model = new Subscriptions::Summary
         {
             Currency = Currency.Aed,
             CustomerCredits = 0,
@@ -3905,7 +3927,7 @@ public class SummaryTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Summary
+        var model = new Subscriptions::Summary
         {
             Currency = Currency.Aed,
             CustomerCredits = 0,
@@ -3921,7 +3943,7 @@ public class SummaryTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Summary
+        var model = new Subscriptions::Summary
         {
             Currency = Currency.Aed,
             CustomerCredits = 0,
@@ -3943,7 +3965,7 @@ public class SummaryTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Summary
+        var model = new Subscriptions::Summary
         {
             Currency = Currency.Aed,
             CustomerCredits = 0,
@@ -3962,7 +3984,7 @@ public class SummaryTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Summary
+        var model = new Subscriptions::Summary
         {
             Currency = Currency.Aed,
             CustomerCredits = 0,
@@ -3974,7 +3996,7 @@ public class SummaryTest : TestBase
             Tax = 0,
         };
 
-        Summary copied = new(model);
+        Subscriptions::Summary copied = new(model);
 
         Assert.Equal(model, copied);
     }

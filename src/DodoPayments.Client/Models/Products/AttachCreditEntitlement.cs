@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Models.Products;
 
@@ -79,6 +79,24 @@ public sealed record class AttachCreditEntitlement : JsonModel
             return this._rawData.GetNullableStruct<int>("expires_after_days");
         }
         init { this._rawData.Set("expires_after_days", value); }
+    }
+
+    /// <summary>
+    /// When true, the unused subscription credits expire at the next renewal or
+    /// plan change, in the same step that grants the new credits. Do not set it with
+    /// `expires_after_days`. Only for a subscription product. With `trial_credits`,
+    /// `trial_credits_expire_after_trial` must be true. A subscription copies this
+    /// value when it starts. When the subscription ends, the unused credits of its
+    /// last allocation stay.
+    /// </summary>
+    public bool? ExpiresAtRenewal
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("expires_at_renewal");
+        }
+        init { this._rawData.Set("expires_at_renewal", value); }
     }
 
     /// <summary>
@@ -218,12 +236,12 @@ public sealed record class AttachCreditEntitlement : JsonModel
     /// <summary>
     /// Time interval for rollover window (day, week, month, year)
     /// </summary>
-    public ApiEnum<string, TimeInterval>? RolloverTimeframeInterval
+    public ApiEnum<string, Subscriptions::TimeInterval>? RolloverTimeframeInterval
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, TimeInterval>>(
+            return this._rawData.GetNullableClass<ApiEnum<string, Subscriptions::TimeInterval>>(
                 "rollover_timeframe_interval"
             );
         }
@@ -264,6 +282,7 @@ public sealed record class AttachCreditEntitlement : JsonModel
         this.AutoTopUp?.Validate();
         this.Currency?.Validate();
         _ = this.ExpiresAfterDays;
+        _ = this.ExpiresAtRenewal;
         _ = this.LowBalanceThresholdPercent;
         _ = this.MaxRolloverCount;
         this.OverageBehavior?.Validate();
