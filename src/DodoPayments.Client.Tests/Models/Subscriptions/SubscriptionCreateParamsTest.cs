@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Subscriptions;
+using Misc = DodoPayments.Client.Models.Misc;
 using Payments = DodoPayments.Client.Models.Payments;
 
 namespace DodoPayments.Client.Tests.Models.Subscriptions;
@@ -16,7 +16,7 @@ public class SubscriptionCreateParamsTest : TestBase
         {
             Billing = new()
             {
-                Country = CountryCode.Af,
+                Country = Misc::CountryCode.Af,
                 City = "city",
                 State = "state",
                 Street = "street",
@@ -27,18 +27,18 @@ public class SubscriptionCreateParamsTest : TestBase
             Quantity = 0,
             Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
             AllowedPaymentMethodTypes = [Payments::PaymentMethodTypes.Ach],
-            BillingCurrency = Currency.Aed,
+            BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",
             DiscountCode = "discount_code",
             DiscountCodes = ["string"],
             Force3ds = true,
             MandateMinAmountInrPaise = 0,
-            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Metadata = new Dictionary<string, Misc::MetadataItem>() { { "foo", "string" } },
             OnDemand = new()
             {
                 MandateOnly = true,
                 AdaptiveCurrencyFeesInclusive = true,
-                ProductCurrency = Currency.Aed,
+                ProductCurrency = Misc::Currency.Aed,
                 ProductDescription = "product_description",
                 ProductPrice = 0,
             },
@@ -65,7 +65,7 @@ public class SubscriptionCreateParamsTest : TestBase
 
         Payments::BillingAddress expectedBilling = new()
         {
-            Country = CountryCode.Af,
+            Country = Misc::CountryCode.Af,
             City = "city",
             State = "state",
             Street = "street",
@@ -81,18 +81,18 @@ public class SubscriptionCreateParamsTest : TestBase
         [
             Payments::PaymentMethodTypes.Ach,
         ];
-        ApiEnum<string, Currency> expectedBillingCurrency = Currency.Aed;
+        ApiEnum<string, Misc::Currency> expectedBillingCurrency = Misc::Currency.Aed;
         string expectedCustomerBusinessName = "customer_business_name";
         string expectedDiscountCode = "discount_code";
         List<string> expectedDiscountCodes = ["string"];
         bool expectedForce3ds = true;
         int expectedMandateMinAmountInrPaise = 0;
-        Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
+        Dictionary<string, Misc::MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         OnDemandSubscription expectedOnDemand = new()
         {
             MandateOnly = true,
             AdaptiveCurrencyFeesInclusive = true,
-            ProductCurrency = Currency.Aed,
+            ProductCurrency = Misc::Currency.Aed,
             ProductDescription = "product_description",
             ProductPrice = 0,
         };
@@ -182,7 +182,7 @@ public class SubscriptionCreateParamsTest : TestBase
         {
             Billing = new()
             {
-                Country = CountryCode.Af,
+                Country = Misc::CountryCode.Af,
                 City = "city",
                 State = "state",
                 Street = "street",
@@ -193,7 +193,7 @@ public class SubscriptionCreateParamsTest : TestBase
             Quantity = 0,
             Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
             AllowedPaymentMethodTypes = [Payments::PaymentMethodTypes.Ach],
-            BillingCurrency = Currency.Aed,
+            BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",
             DiscountCode = "discount_code",
             DiscountCodes = ["string"],
@@ -203,7 +203,7 @@ public class SubscriptionCreateParamsTest : TestBase
             {
                 MandateOnly = true,
                 AdaptiveCurrencyFeesInclusive = true,
-                ProductCurrency = Currency.Aed,
+                ProductCurrency = Misc::Currency.Aed,
                 ProductDescription = "product_description",
                 ProductPrice = 0,
             },
@@ -242,7 +242,7 @@ public class SubscriptionCreateParamsTest : TestBase
         {
             Billing = new()
             {
-                Country = CountryCode.Af,
+                Country = Misc::CountryCode.Af,
                 City = "city",
                 State = "state",
                 Street = "street",
@@ -253,7 +253,7 @@ public class SubscriptionCreateParamsTest : TestBase
             Quantity = 0,
             Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
             AllowedPaymentMethodTypes = [Payments::PaymentMethodTypes.Ach],
-            BillingCurrency = Currency.Aed,
+            BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",
             DiscountCode = "discount_code",
             DiscountCodes = ["string"],
@@ -263,7 +263,7 @@ public class SubscriptionCreateParamsTest : TestBase
             {
                 MandateOnly = true,
                 AdaptiveCurrencyFeesInclusive = true,
-                ProductCurrency = Currency.Aed,
+                ProductCurrency = Misc::Currency.Aed,
                 ProductDescription = "product_description",
                 ProductPrice = 0,
             },
@@ -308,7 +308,7 @@ public class SubscriptionCreateParamsTest : TestBase
         {
             Billing = new()
             {
-                Country = CountryCode.Af,
+                Country = Misc::CountryCode.Af,
                 City = "city",
                 State = "state",
                 Street = "street",
@@ -317,7 +317,7 @@ public class SubscriptionCreateParamsTest : TestBase
             Customer = new Payments::AttachExistingCustomer("customer_id"),
             ProductID = "product_id",
             Quantity = 0,
-            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Metadata = new Dictionary<string, Misc::MetadataItem>() { { "foo", "string" } },
             RedirectImmediately = true,
             RequirePhoneNumber = true,
             ShowSavedPaymentMethods = true,
@@ -364,7 +364,7 @@ public class SubscriptionCreateParamsTest : TestBase
         {
             Billing = new()
             {
-                Country = CountryCode.Af,
+                Country = Misc::CountryCode.Af,
                 City = "city",
                 State = "state",
                 Street = "street",
@@ -373,7 +373,7 @@ public class SubscriptionCreateParamsTest : TestBase
             Customer = new Payments::AttachExistingCustomer("customer_id"),
             ProductID = "product_id",
             Quantity = 0,
-            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Metadata = new Dictionary<string, Misc::MetadataItem>() { { "foo", "string" } },
             RedirectImmediately = true,
             RequirePhoneNumber = true,
             ShowSavedPaymentMethods = true,
@@ -437,7 +437,7 @@ public class SubscriptionCreateParamsTest : TestBase
         {
             Billing = new()
             {
-                Country = CountryCode.Af,
+                Country = Misc::CountryCode.Af,
                 City = "city",
                 State = "state",
                 Street = "street",
@@ -462,7 +462,7 @@ public class SubscriptionCreateParamsTest : TestBase
         {
             Billing = new()
             {
-                Country = CountryCode.Af,
+                Country = Misc::CountryCode.Af,
                 City = "city",
                 State = "state",
                 Street = "street",
@@ -473,18 +473,18 @@ public class SubscriptionCreateParamsTest : TestBase
             Quantity = 0,
             Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
             AllowedPaymentMethodTypes = [Payments::PaymentMethodTypes.Ach],
-            BillingCurrency = Currency.Aed,
+            BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",
             DiscountCode = "discount_code",
             DiscountCodes = ["string"],
             Force3ds = true,
             MandateMinAmountInrPaise = 0,
-            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Metadata = new Dictionary<string, Misc::MetadataItem>() { { "foo", "string" } },
             OnDemand = new()
             {
                 MandateOnly = true,
                 AdaptiveCurrencyFeesInclusive = true,
-                ProductCurrency = Currency.Aed,
+                ProductCurrency = Misc::Currency.Aed,
                 ProductDescription = "product_description",
                 ProductPrice = 0,
             },

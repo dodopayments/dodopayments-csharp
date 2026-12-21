@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Subscriptions;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Tests.Models.Subscriptions;
 
@@ -22,8 +22,8 @@ public class SubscriptionChargeParamsTest : TestBase
                 AllowCustomerCreditsPurchase = true,
                 AllowCustomerCreditsUsage = true,
             },
-            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
-            ProductCurrency = Currency.Aed,
+            Metadata = new Dictionary<string, Misc::MetadataItem>() { { "foo", "string" } },
+            ProductCurrency = Misc::Currency.Aed,
             ProductDescription = "product_description",
         };
 
@@ -35,8 +35,8 @@ public class SubscriptionChargeParamsTest : TestBase
             AllowCustomerCreditsPurchase = true,
             AllowCustomerCreditsUsage = true,
         };
-        Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
-        ApiEnum<string, Currency> expectedProductCurrency = Currency.Aed;
+        Dictionary<string, Misc::MetadataItem> expectedMetadata = new() { { "foo", "string" } };
+        ApiEnum<string, Misc::Currency> expectedProductCurrency = Misc::Currency.Aed;
         string expectedProductDescription = "product_description";
 
         Assert.Equal(expectedSubscriptionID, parameters.SubscriptionID);
@@ -140,8 +140,8 @@ public class SubscriptionChargeParamsTest : TestBase
                 AllowCustomerCreditsPurchase = true,
                 AllowCustomerCreditsUsage = true,
             },
-            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
-            ProductCurrency = Currency.Aed,
+            Metadata = new Dictionary<string, Misc::MetadataItem>() { { "foo", "string" } },
+            ProductCurrency = Misc::Currency.Aed,
             ProductDescription = "product_description",
         };
 

@@ -6,9 +6,9 @@ using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Discounts;
 using DodoPayments.Client.Models.Disputes;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Refunds;
-using DodoPayments.Client.Models.Subscriptions;
 using Payments = DodoPayments.Client.Models.Payments;
+using Refunds = DodoPayments.Client.Models.Refunds;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.Payments;
 
@@ -63,6 +63,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -83,11 +84,12 @@ public class PaymentTest : TestBase
                     IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
-                    Status = RefundStatus.Succeeded,
+                    Status = Refunds::RefundStatus.Succeeded,
                     Amount = 0,
                     Currency = Currency.Aed,
                     NetworkReference = "network_reference",
-                    NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                    NetworkReferenceType =
+                        Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Reason = "reason",
                 },
@@ -159,6 +161,7 @@ public class PaymentTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -214,6 +217,7 @@ public class PaymentTest : TestBase
                 DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                 PaymentID = "payment_id",
                 RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Fee = new() { Amount = 0, Currency = Currency.Aed },
                 IsResolvedByRdr = true,
                 Remarks = "remarks",
             },
@@ -235,11 +239,11 @@ public class PaymentTest : TestBase
                 IsRefundedByEthoca = true,
                 PaymentID = "payment_id",
                 RefundID = "refund_id",
-                Status = RefundStatus.Succeeded,
+                Status = Refunds::RefundStatus.Succeeded,
                 Amount = 0,
                 Currency = Currency.Aed,
                 NetworkReference = "network_reference",
-                NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                 NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Reason = "reason",
             },
@@ -315,6 +319,7 @@ public class PaymentTest : TestBase
         ];
         ApiEnum<string, Payments::PaymentRefundStatus> expectedRefundStatus =
             Payments::PaymentRefundStatus.Partial;
+        long expectedSettlementFee = 0;
         int expectedSettlementTax = 0;
         ApiEnum<string, Payments::IntentStatus> expectedStatus = Payments::IntentStatus.Succeeded;
         string expectedSubscriptionID = "subscription_id";
@@ -413,6 +418,7 @@ public class PaymentTest : TestBase
             Assert.Equal(expectedProductCart[i], model.ProductCart[i]);
         }
         Assert.Equal(expectedRefundStatus, model.RefundStatus);
+        Assert.Equal(expectedSettlementFee, model.SettlementFee);
         Assert.Equal(expectedSettlementTax, model.SettlementTax);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedSubscriptionID, model.SubscriptionID);
@@ -473,6 +479,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -493,11 +500,12 @@ public class PaymentTest : TestBase
                     IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
-                    Status = RefundStatus.Succeeded,
+                    Status = Refunds::RefundStatus.Succeeded,
                     Amount = 0,
                     Currency = Currency.Aed,
                     NetworkReference = "network_reference",
-                    NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                    NetworkReferenceType =
+                        Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Reason = "reason",
                 },
@@ -569,6 +577,7 @@ public class PaymentTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -638,6 +647,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -658,11 +668,12 @@ public class PaymentTest : TestBase
                     IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
-                    Status = RefundStatus.Succeeded,
+                    Status = Refunds::RefundStatus.Succeeded,
                     Amount = 0,
                     Currency = Currency.Aed,
                     NetworkReference = "network_reference",
-                    NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                    NetworkReferenceType =
+                        Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Reason = "reason",
                 },
@@ -734,6 +745,7 @@ public class PaymentTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -796,6 +808,7 @@ public class PaymentTest : TestBase
                 DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                 PaymentID = "payment_id",
                 RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Fee = new() { Amount = 0, Currency = Currency.Aed },
                 IsResolvedByRdr = true,
                 Remarks = "remarks",
             },
@@ -817,11 +830,11 @@ public class PaymentTest : TestBase
                 IsRefundedByEthoca = true,
                 PaymentID = "payment_id",
                 RefundID = "refund_id",
-                Status = RefundStatus.Succeeded,
+                Status = Refunds::RefundStatus.Succeeded,
                 Amount = 0,
                 Currency = Currency.Aed,
                 NetworkReference = "network_reference",
-                NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                 NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Reason = "reason",
             },
@@ -897,6 +910,7 @@ public class PaymentTest : TestBase
         ];
         ApiEnum<string, Payments::PaymentRefundStatus> expectedRefundStatus =
             Payments::PaymentRefundStatus.Partial;
+        long expectedSettlementFee = 0;
         int expectedSettlementTax = 0;
         ApiEnum<string, Payments::IntentStatus> expectedStatus = Payments::IntentStatus.Succeeded;
         string expectedSubscriptionID = "subscription_id";
@@ -995,6 +1009,7 @@ public class PaymentTest : TestBase
             Assert.Equal(expectedProductCart[i], deserialized.ProductCart[i]);
         }
         Assert.Equal(expectedRefundStatus, deserialized.RefundStatus);
+        Assert.Equal(expectedSettlementFee, deserialized.SettlementFee);
         Assert.Equal(expectedSettlementTax, deserialized.SettlementTax);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedSubscriptionID, deserialized.SubscriptionID);
@@ -1055,6 +1070,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -1075,11 +1091,12 @@ public class PaymentTest : TestBase
                     IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
-                    Status = RefundStatus.Succeeded,
+                    Status = Refunds::RefundStatus.Succeeded,
                     Amount = 0,
                     Currency = Currency.Aed,
                     NetworkReference = "network_reference",
-                    NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                    NetworkReferenceType =
+                        Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Reason = "reason",
                 },
@@ -1151,6 +1168,7 @@ public class PaymentTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -1214,6 +1232,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -1234,11 +1253,12 @@ public class PaymentTest : TestBase
                     IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
-                    Status = RefundStatus.Succeeded,
+                    Status = Refunds::RefundStatus.Succeeded,
                     Amount = 0,
                     Currency = Currency.Aed,
                     NetworkReference = "network_reference",
-                    NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                    NetworkReferenceType =
+                        Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Reason = "reason",
                 },
@@ -1305,6 +1325,8 @@ public class PaymentTest : TestBase
         Assert.False(model.RawData.ContainsKey("product_cart"));
         Assert.Null(model.RefundStatus);
         Assert.False(model.RawData.ContainsKey("refund_status"));
+        Assert.Null(model.SettlementFee);
+        Assert.False(model.RawData.ContainsKey("settlement_fee"));
         Assert.Null(model.SettlementTax);
         Assert.False(model.RawData.ContainsKey("settlement_tax"));
         Assert.Null(model.Status);
@@ -1374,6 +1396,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -1394,11 +1417,12 @@ public class PaymentTest : TestBase
                     IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
-                    Status = RefundStatus.Succeeded,
+                    Status = Refunds::RefundStatus.Succeeded,
                     Amount = 0,
                     Currency = Currency.Aed,
                     NetworkReference = "network_reference",
-                    NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                    NetworkReferenceType =
+                        Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Reason = "reason",
                 },
@@ -1473,6 +1497,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -1493,11 +1518,12 @@ public class PaymentTest : TestBase
                     IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
-                    Status = RefundStatus.Succeeded,
+                    Status = Refunds::RefundStatus.Succeeded,
                     Amount = 0,
                     Currency = Currency.Aed,
                     NetworkReference = "network_reference",
-                    NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                    NetworkReferenceType =
+                        Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Reason = "reason",
                 },
@@ -1541,6 +1567,7 @@ public class PaymentTest : TestBase
             PaymentMethodType = null,
             ProductCart = null,
             RefundStatus = null,
+            SettlementFee = null,
             SettlementTax = null,
             Status = null,
             SubscriptionID = null,
@@ -1596,6 +1623,8 @@ public class PaymentTest : TestBase
         Assert.True(model.RawData.ContainsKey("product_cart"));
         Assert.Null(model.RefundStatus);
         Assert.True(model.RawData.ContainsKey("refund_status"));
+        Assert.Null(model.SettlementFee);
+        Assert.True(model.RawData.ContainsKey("settlement_fee"));
         Assert.Null(model.SettlementTax);
         Assert.True(model.RawData.ContainsKey("settlement_tax"));
         Assert.Null(model.Status);
@@ -1665,6 +1694,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -1685,11 +1715,12 @@ public class PaymentTest : TestBase
                     IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
-                    Status = RefundStatus.Succeeded,
+                    Status = Refunds::RefundStatus.Succeeded,
                     Amount = 0,
                     Currency = Currency.Aed,
                     NetworkReference = "network_reference",
-                    NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                    NetworkReferenceType =
+                        Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Reason = "reason",
                 },
@@ -1733,6 +1764,7 @@ public class PaymentTest : TestBase
             PaymentMethodType = null,
             ProductCart = null,
             RefundStatus = null,
+            SettlementFee = null,
             SettlementTax = null,
             Status = null,
             SubscriptionID = null,
@@ -1796,6 +1828,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -1816,11 +1849,12 @@ public class PaymentTest : TestBase
                     IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
-                    Status = RefundStatus.Succeeded,
+                    Status = Refunds::RefundStatus.Succeeded,
                     Amount = 0,
                     Currency = Currency.Aed,
                     NetworkReference = "network_reference",
-                    NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                    NetworkReferenceType =
+                        Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Reason = "reason",
                 },
@@ -1892,6 +1926,7 @@ public class PaymentTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -1983,7 +2018,10 @@ public class ProductCartTest : TestBase
 
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
-        List<AddonCartResponseItem> expectedAddons = [new() { AddonID = "addon_id", Quantity = 0 }];
+        List<Subscriptions::AddonCartResponseItem> expectedAddons =
+        [
+            new() { AddonID = "addon_id", Quantity = 0 },
+        ];
 
         Assert.Equal(expectedProductID, model.ProductID);
         Assert.Equal(expectedQuantity, model.Quantity);
@@ -2033,7 +2071,10 @@ public class ProductCartTest : TestBase
 
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
-        List<AddonCartResponseItem> expectedAddons = [new() { AddonID = "addon_id", Quantity = 0 }];
+        List<Subscriptions::AddonCartResponseItem> expectedAddons =
+        [
+            new() { AddonID = "addon_id", Quantity = 0 },
+        ];
 
         Assert.Equal(expectedProductID, deserialized.ProductID);
         Assert.Equal(expectedQuantity, deserialized.Quantity);

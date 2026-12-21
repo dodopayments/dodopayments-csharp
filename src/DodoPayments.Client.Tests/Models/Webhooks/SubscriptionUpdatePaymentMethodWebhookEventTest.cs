@@ -4,11 +4,11 @@ using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Discounts;
+using DodoPayments.Client.Models.Invoices;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
 using DodoPayments.Client.Models.Webhooks;
-using Invoices = DodoPayments.Client.Models.Invoices;
 using Payments = DodoPayments.Client.Models.Payments;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.Webhooks;
 
@@ -31,7 +31,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -49,6 +49,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -64,7 +65,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -105,27 +106,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -171,7 +172,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -182,7 +183,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentID = "payment_id",
             },
@@ -201,7 +202,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -219,6 +220,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -234,7 +236,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -275,27 +277,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
             CustomerBusinessName = "customer_business_name",
             DiscountCyclesRemaining = 0,
@@ -341,7 +343,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -352,7 +354,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -384,7 +386,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -402,6 +404,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -417,7 +420,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -458,27 +461,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -524,7 +527,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -535,7 +538,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentID = "payment_id",
             },
@@ -568,7 +571,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -586,6 +589,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -601,7 +605,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -642,27 +646,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -708,7 +712,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -719,7 +723,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentID = "payment_id",
             },
@@ -745,7 +749,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -763,6 +767,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -778,7 +783,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -819,27 +824,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
             CustomerBusinessName = "customer_business_name",
             DiscountCyclesRemaining = 0,
@@ -885,7 +890,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -896,7 +901,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -928,7 +933,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -946,6 +951,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -961,7 +967,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -1002,27 +1008,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -1068,7 +1074,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -1079,7 +1085,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentID = "payment_id",
             },
@@ -1106,7 +1112,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = BillingMode.Normal,
+                BillingMode = Subscriptions::BillingMode.Normal,
                 BrandID = "brand_id",
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1124,6 +1130,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         CreditEntitlementID = "credit_entitlement_id",
                         CreditEntitlementName = "credit_entitlement_name",
                         CreditsAmount = "credits_amount",
+                        ExpiresAtRenewal = true,
                         OverageBalance = "overage_balance",
                         OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                         OverageEnabled = true,
@@ -1139,7 +1146,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                         OverageLimit = "overage_limit",
                         RolloverPercentage = 0,
                         RolloverTimeframeCount = 0,
-                        RolloverTimeframeInterval = TimeInterval.Day,
+                        RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     },
                 ],
                 Currency = Currency.Aed,
@@ -1180,27 +1187,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancellationComment = "cancellation_comment",
-                CancellationFeedback = CancellationFeedback.TooExpensive,
+                CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
-                CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+                CollectionMethod = InvoiceCollectionMethod.AutoCharge,
                 CustomFieldResponses = [new() { Key = "key", Value = "value" }],
                 CustomerBusinessName = "customer_business_name",
                 DiscountCyclesRemaining = 0,
@@ -1246,7 +1253,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -1257,7 +1264,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentID = "payment_id",
             },
@@ -1286,7 +1293,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1304,6 +1311,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -1319,7 +1327,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -1360,27 +1368,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
             CustomerBusinessName = "customer_business_name",
             DiscountCyclesRemaining = 0,
@@ -1426,7 +1434,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -1437,12 +1445,15 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
 
-        List<AddonCartResponseItem> expectedAddons = [new() { AddonID = "addon_id", Quantity = 0 }];
+        List<Subscriptions::AddonCartResponseItem> expectedAddons =
+        [
+            new() { AddonID = "addon_id", Quantity = 0 },
+        ];
         Payments::BillingAddress expectedBilling = new()
         {
             Country = CountryCode.Af,
@@ -1451,11 +1462,12 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             Street = "street",
             Zipcode = "zipcode",
         };
-        ApiEnum<string, BillingMode> expectedBillingMode = BillingMode.Normal;
+        ApiEnum<string, Subscriptions::BillingMode> expectedBillingMode =
+            Subscriptions::BillingMode.Normal;
         string expectedBrandID = "brand_id";
         bool expectedCancelAtNextBillingDate = true;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        List<CreditEntitlementCartResponse> expectedCreditEntitlementCart =
+        List<Subscriptions::CreditEntitlementCartResponse> expectedCreditEntitlementCart =
         [
             new()
             {
@@ -1469,6 +1481,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 CreditEntitlementID = "credit_entitlement_id",
                 CreditEntitlementName = "credit_entitlement_name",
                 CreditsAmount = "credits_amount",
+                ExpiresAtRenewal = true,
                 OverageBalance = "overage_balance",
                 OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                 OverageEnabled = true,
@@ -1484,7 +1497,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 OverageLimit = "overage_limit",
                 RolloverPercentage = 0,
                 RolloverTimeframeCount = 0,
-                RolloverTimeframeInterval = TimeInterval.Day,
+                RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             },
         ];
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
@@ -1498,7 +1511,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         };
         bool expectedHasPaymentMethod = true;
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
-        List<MeterCreditEntitlementCartResponse> expectedMeterCreditEntitlementCart =
+        List<Subscriptions::MeterCreditEntitlementCartResponse> expectedMeterCreditEntitlementCart =
         [
             new()
             {
@@ -1509,7 +1522,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ProductID = "product_id",
             },
         ];
-        List<MeterCartResponseItem> expectedMeters =
+        List<Subscriptions::MeterCartResponseItem> expectedMeters =
         [
             new()
             {
@@ -1525,31 +1538,34 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         DateTimeOffset expectedNextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedOnDemand = true;
         int expectedPaymentFrequencyCount = 0;
-        ApiEnum<string, TimeInterval> expectedPaymentFrequencyInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
+            Subscriptions::TimeInterval.Day;
         DateTimeOffset expectedPreviousBillingDate = DateTimeOffset.Parse(
             "2019-12-27T18:11:19.117Z"
         );
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
         int expectedRecurringPreTaxAmount = 0;
-        ApiEnum<string, SubscriptionStatus> expectedStatus = SubscriptionStatus.Pending;
+        ApiEnum<string, Subscriptions::SubscriptionStatus> expectedStatus =
+            Subscriptions::SubscriptionStatus.Pending;
         string expectedSubscriptionID = "subscription_id";
         int expectedSubscriptionPeriodCount = 0;
-        ApiEnum<string, TimeInterval> expectedSubscriptionPeriodInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedSubscriptionPeriodInterval =
+            Subscriptions::TimeInterval.Day;
         bool expectedTaxInclusive = true;
         int expectedTrialPeriodDays = 0;
         string expectedCancellationComment = "cancellation_comment";
-        ApiEnum<string, CancellationFeedback> expectedCancellationFeedback =
-            CancellationFeedback.TooExpensive;
+        ApiEnum<string, Subscriptions::CancellationFeedback> expectedCancellationFeedback =
+            Subscriptions::CancellationFeedback.TooExpensive;
         DateTimeOffset expectedCancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        SubscriptionCancelledBy expectedCancelledBy = new()
+        Subscriptions::SubscriptionCancelledBy expectedCancelledBy = new()
         {
-            ActorType = ActorType.Customer,
+            ActorType = Subscriptions::ActorType.Customer,
             Email = "email",
             Name = "name",
         };
-        ApiEnum<string, Invoices::InvoiceCollectionMethod> expectedCollectionMethod =
-            Invoices::InvoiceCollectionMethod.AutoCharge;
+        ApiEnum<string, InvoiceCollectionMethod> expectedCollectionMethod =
+            InvoiceCollectionMethod.AutoCharge;
         List<Payments::CustomFieldResponse> expectedCustomFieldResponses =
         [
             new() { Key = "key", Value = "value" },
@@ -1583,7 +1599,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         DateTimeOffset expectedPausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentMethodID = "payment_method_id";
         int expectedPaymentTermsDays = 0;
-        ScheduledPlanChange expectedScheduledChange = new()
+        Subscriptions::ScheduledPlanChange expectedScheduledChange = new()
         {
             ID = "id",
             Addons =
@@ -1598,7 +1614,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentFrequencyCount = 1,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 70797,
@@ -1609,8 +1625,10 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
         long expectedUsageThresholdAmount = 0;
-        ApiEnum<string, UsageThresholdFailureAction> expectedUsageThresholdFailureAction =
-            UsageThresholdFailureAction.Hold;
+        ApiEnum<
+            string,
+            Subscriptions::UsageThresholdFailureAction
+        > expectedUsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold;
         DateTimeOffset expectedPastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentID = "payment_id";
 
@@ -1716,7 +1734,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1734,6 +1752,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -1749,7 +1768,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -1790,27 +1809,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
             CustomerBusinessName = "customer_business_name",
             DiscountCyclesRemaining = 0,
@@ -1856,7 +1875,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -1867,7 +1886,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -1896,7 +1915,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1914,6 +1933,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -1929,7 +1949,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -1970,27 +1990,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
             CustomerBusinessName = "customer_business_name",
             DiscountCyclesRemaining = 0,
@@ -2036,7 +2056,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -2047,7 +2067,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -2060,7 +2080,10 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             );
         Assert.NotNull(deserialized);
 
-        List<AddonCartResponseItem> expectedAddons = [new() { AddonID = "addon_id", Quantity = 0 }];
+        List<Subscriptions::AddonCartResponseItem> expectedAddons =
+        [
+            new() { AddonID = "addon_id", Quantity = 0 },
+        ];
         Payments::BillingAddress expectedBilling = new()
         {
             Country = CountryCode.Af,
@@ -2069,11 +2092,12 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             Street = "street",
             Zipcode = "zipcode",
         };
-        ApiEnum<string, BillingMode> expectedBillingMode = BillingMode.Normal;
+        ApiEnum<string, Subscriptions::BillingMode> expectedBillingMode =
+            Subscriptions::BillingMode.Normal;
         string expectedBrandID = "brand_id";
         bool expectedCancelAtNextBillingDate = true;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        List<CreditEntitlementCartResponse> expectedCreditEntitlementCart =
+        List<Subscriptions::CreditEntitlementCartResponse> expectedCreditEntitlementCart =
         [
             new()
             {
@@ -2087,6 +2111,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 CreditEntitlementID = "credit_entitlement_id",
                 CreditEntitlementName = "credit_entitlement_name",
                 CreditsAmount = "credits_amount",
+                ExpiresAtRenewal = true,
                 OverageBalance = "overage_balance",
                 OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                 OverageEnabled = true,
@@ -2102,7 +2127,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 OverageLimit = "overage_limit",
                 RolloverPercentage = 0,
                 RolloverTimeframeCount = 0,
-                RolloverTimeframeInterval = TimeInterval.Day,
+                RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             },
         ];
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
@@ -2116,7 +2141,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         };
         bool expectedHasPaymentMethod = true;
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
-        List<MeterCreditEntitlementCartResponse> expectedMeterCreditEntitlementCart =
+        List<Subscriptions::MeterCreditEntitlementCartResponse> expectedMeterCreditEntitlementCart =
         [
             new()
             {
@@ -2127,7 +2152,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ProductID = "product_id",
             },
         ];
-        List<MeterCartResponseItem> expectedMeters =
+        List<Subscriptions::MeterCartResponseItem> expectedMeters =
         [
             new()
             {
@@ -2143,31 +2168,34 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         DateTimeOffset expectedNextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedOnDemand = true;
         int expectedPaymentFrequencyCount = 0;
-        ApiEnum<string, TimeInterval> expectedPaymentFrequencyInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
+            Subscriptions::TimeInterval.Day;
         DateTimeOffset expectedPreviousBillingDate = DateTimeOffset.Parse(
             "2019-12-27T18:11:19.117Z"
         );
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
         int expectedRecurringPreTaxAmount = 0;
-        ApiEnum<string, SubscriptionStatus> expectedStatus = SubscriptionStatus.Pending;
+        ApiEnum<string, Subscriptions::SubscriptionStatus> expectedStatus =
+            Subscriptions::SubscriptionStatus.Pending;
         string expectedSubscriptionID = "subscription_id";
         int expectedSubscriptionPeriodCount = 0;
-        ApiEnum<string, TimeInterval> expectedSubscriptionPeriodInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedSubscriptionPeriodInterval =
+            Subscriptions::TimeInterval.Day;
         bool expectedTaxInclusive = true;
         int expectedTrialPeriodDays = 0;
         string expectedCancellationComment = "cancellation_comment";
-        ApiEnum<string, CancellationFeedback> expectedCancellationFeedback =
-            CancellationFeedback.TooExpensive;
+        ApiEnum<string, Subscriptions::CancellationFeedback> expectedCancellationFeedback =
+            Subscriptions::CancellationFeedback.TooExpensive;
         DateTimeOffset expectedCancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        SubscriptionCancelledBy expectedCancelledBy = new()
+        Subscriptions::SubscriptionCancelledBy expectedCancelledBy = new()
         {
-            ActorType = ActorType.Customer,
+            ActorType = Subscriptions::ActorType.Customer,
             Email = "email",
             Name = "name",
         };
-        ApiEnum<string, Invoices::InvoiceCollectionMethod> expectedCollectionMethod =
-            Invoices::InvoiceCollectionMethod.AutoCharge;
+        ApiEnum<string, InvoiceCollectionMethod> expectedCollectionMethod =
+            InvoiceCollectionMethod.AutoCharge;
         List<Payments::CustomFieldResponse> expectedCustomFieldResponses =
         [
             new() { Key = "key", Value = "value" },
@@ -2201,7 +2229,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         DateTimeOffset expectedPausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentMethodID = "payment_method_id";
         int expectedPaymentTermsDays = 0;
-        ScheduledPlanChange expectedScheduledChange = new()
+        Subscriptions::ScheduledPlanChange expectedScheduledChange = new()
         {
             ID = "id",
             Addons =
@@ -2216,7 +2244,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentFrequencyCount = 1,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 70797,
@@ -2227,8 +2255,10 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
         long expectedUsageThresholdAmount = 0;
-        ApiEnum<string, UsageThresholdFailureAction> expectedUsageThresholdFailureAction =
-            UsageThresholdFailureAction.Hold;
+        ApiEnum<
+            string,
+            Subscriptions::UsageThresholdFailureAction
+        > expectedUsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold;
         DateTimeOffset expectedPastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentID = "payment_id";
 
@@ -2334,7 +2364,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2352,6 +2382,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -2367,7 +2398,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -2408,27 +2439,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
             CustomerBusinessName = "customer_business_name",
             DiscountCyclesRemaining = 0,
@@ -2474,7 +2505,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -2485,7 +2516,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
@@ -2507,7 +2538,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2525,6 +2556,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -2540,7 +2572,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -2581,15 +2613,15 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
@@ -2657,7 +2689,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2675,6 +2707,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -2690,7 +2723,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -2731,15 +2764,15 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
@@ -2798,7 +2831,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2816,6 +2849,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -2831,7 +2865,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -2872,15 +2906,15 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
@@ -2955,7 +2989,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2973,6 +3007,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -2988,7 +3023,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -3029,15 +3064,15 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
@@ -3103,7 +3138,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3121,6 +3156,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -3136,7 +3172,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -3177,25 +3213,25 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             ScheduledChange = new()
             {
                 ID = "id",
@@ -3211,7 +3247,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -3219,7 +3255,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         Assert.Null(model.CancellationComment);
@@ -3270,7 +3306,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3288,6 +3324,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -3303,7 +3340,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -3344,25 +3381,25 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             ScheduledChange = new()
             {
                 ID = "id",
@@ -3378,7 +3415,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -3386,7 +3423,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         model.Validate();
@@ -3406,7 +3443,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3424,6 +3461,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -3439,7 +3477,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -3480,25 +3518,25 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             ScheduledChange = new()
             {
                 ID = "id",
@@ -3514,7 +3552,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -3522,7 +3560,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
 
             CancellationComment = null,
             CancelledAt = null,
@@ -3590,7 +3628,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3608,6 +3646,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -3623,7 +3662,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -3664,25 +3703,25 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             ScheduledChange = new()
             {
                 ID = "id",
@@ -3698,7 +3737,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -3706,7 +3745,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 ProductDescription = "product_description",
                 ProductName = "product_name",
             },
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
 
             CancellationComment = null,
             CancelledAt = null,
@@ -3743,7 +3782,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = BillingMode.Normal,
+            BillingMode = Subscriptions::BillingMode.Normal,
             BrandID = "brand_id",
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3761,6 +3800,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -3776,7 +3816,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                     OverageLimit = "overage_limit",
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 },
             ],
             Currency = Currency.Aed,
@@ -3817,27 +3857,27 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancellationComment = "cancellation_comment",
-            CancellationFeedback = CancellationFeedback.TooExpensive,
+            CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
-            CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
+            CollectionMethod = InvoiceCollectionMethod.AutoCharge,
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
             CustomerBusinessName = "customer_business_name",
             DiscountCyclesRemaining = 0,
@@ -3883,7 +3923,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -3894,7 +3934,7 @@ public class SubscriptionUpdatePaymentMethodWebhookEventDataTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };

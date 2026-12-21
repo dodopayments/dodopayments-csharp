@@ -2,6 +2,7 @@ using System;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Disputes;
+using DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Tests.Models.Disputes;
 
@@ -21,6 +22,7 @@ public class DisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -35,6 +37,7 @@ public class DisputeTest : TestBase
             DisputeDisputeStatus.DisputeOpened;
         string expectedPaymentID = "payment_id";
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         bool expectedIsResolvedByRdr = true;
         string expectedRemarks = "remarks";
 
@@ -47,6 +50,7 @@ public class DisputeTest : TestBase
         Assert.Equal(expectedDisputeStatus, model.DisputeStatus);
         Assert.Equal(expectedPaymentID, model.PaymentID);
         Assert.Equal(expectedRespondBy, model.RespondBy);
+        Assert.Equal(expectedFee, model.Fee);
         Assert.Equal(expectedIsResolvedByRdr, model.IsResolvedByRdr);
         Assert.Equal(expectedRemarks, model.Remarks);
     }
@@ -65,6 +69,7 @@ public class DisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -89,6 +94,7 @@ public class DisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -110,6 +116,7 @@ public class DisputeTest : TestBase
             DisputeDisputeStatus.DisputeOpened;
         string expectedPaymentID = "payment_id";
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         bool expectedIsResolvedByRdr = true;
         string expectedRemarks = "remarks";
 
@@ -122,6 +129,7 @@ public class DisputeTest : TestBase
         Assert.Equal(expectedDisputeStatus, deserialized.DisputeStatus);
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
         Assert.Equal(expectedRespondBy, deserialized.RespondBy);
+        Assert.Equal(expectedFee, deserialized.Fee);
         Assert.Equal(expectedIsResolvedByRdr, deserialized.IsResolvedByRdr);
         Assert.Equal(expectedRemarks, deserialized.Remarks);
     }
@@ -140,6 +148,7 @@ public class DisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -163,6 +172,8 @@ public class DisputeTest : TestBase
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
+        Assert.Null(model.Fee);
+        Assert.False(model.RawData.ContainsKey("fee"));
         Assert.Null(model.IsResolvedByRdr);
         Assert.False(model.RawData.ContainsKey("is_resolved_by_rdr"));
         Assert.Null(model.Remarks);
@@ -203,10 +214,13 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
+            Fee = null,
             IsResolvedByRdr = null,
             Remarks = null,
         };
 
+        Assert.Null(model.Fee);
+        Assert.True(model.RawData.ContainsKey("fee"));
         Assert.Null(model.IsResolvedByRdr);
         Assert.True(model.RawData.ContainsKey("is_resolved_by_rdr"));
         Assert.Null(model.Remarks);
@@ -228,6 +242,7 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
+            Fee = null,
             IsResolvedByRdr = null,
             Remarks = null,
         };
@@ -249,6 +264,7 @@ public class DisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };

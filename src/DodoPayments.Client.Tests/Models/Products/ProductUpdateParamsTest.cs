@@ -6,7 +6,7 @@ using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Products;
 using DodoPayments.Client.Models.Products.LocalizedPrices;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.Products;
 
@@ -35,6 +35,7 @@ public class ProductUpdateParamsTest : TestBase
                     },
                     Currency = Currency.Aed,
                     ExpiresAfterDays = 0,
+                    ExpiresAtRenewal = true,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
@@ -45,7 +46,7 @@ public class ProductUpdateParamsTest : TestBase
                     RolloverEnabled = true,
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     TrialCredits = "trial_credits",
                     TrialCreditsExpireAfterTrial = true,
                 },
@@ -61,7 +62,7 @@ public class ProductUpdateParamsTest : TestBase
             ImageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             LicenseKeyActivationMessage = "license_key_activation_message",
             LicenseKeyActivationsLimit = 0,
-            LicenseKeyDuration = new() { Count = 0, Interval = TimeInterval.Day },
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
             LicenseKeyEnabled = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             Name = "name",
@@ -99,6 +100,7 @@ public class ProductUpdateParamsTest : TestBase
                 },
                 Currency = Currency.Aed,
                 ExpiresAfterDays = 0,
+                ExpiresAtRenewal = true,
                 LowBalanceThresholdPercent = 0,
                 MaxRolloverCount = 0,
                 OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
@@ -109,7 +111,7 @@ public class ProductUpdateParamsTest : TestBase
                 RolloverEnabled = true,
                 RolloverPercentage = 0,
                 RolloverTimeframeCount = 0,
-                RolloverTimeframeInterval = TimeInterval.Day,
+                RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                 TrialCredits = "trial_credits",
                 TrialCreditsExpireAfterTrial = true,
             },
@@ -128,7 +130,7 @@ public class ProductUpdateParamsTest : TestBase
         LicenseKeyDuration expectedLicenseKeyDuration = new()
         {
             Count = 0,
-            Interval = TimeInterval.Day,
+            Interval = Subscriptions::TimeInterval.Day,
         };
         bool expectedLicenseKeyEnabled = true;
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
@@ -331,6 +333,7 @@ public class ProductUpdateParamsTest : TestBase
                     },
                     Currency = Currency.Aed,
                     ExpiresAfterDays = 0,
+                    ExpiresAtRenewal = true,
                     LowBalanceThresholdPercent = 0,
                     MaxRolloverCount = 0,
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
@@ -341,7 +344,7 @@ public class ProductUpdateParamsTest : TestBase
                     RolloverEnabled = true,
                     RolloverPercentage = 0,
                     RolloverTimeframeCount = 0,
-                    RolloverTimeframeInterval = TimeInterval.Day,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
                     TrialCredits = "trial_credits",
                     TrialCreditsExpireAfterTrial = true,
                 },
@@ -357,7 +360,7 @@ public class ProductUpdateParamsTest : TestBase
             ImageID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             LicenseKeyActivationMessage = "license_key_activation_message",
             LicenseKeyActivationsLimit = 0,
-            LicenseKeyDuration = new() { Count = 0, Interval = TimeInterval.Day },
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
             LicenseKeyEnabled = true,
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             Name = "name",

@@ -4,7 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Misc;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Models.Subscriptions;
 
@@ -44,12 +44,14 @@ public sealed record class OnDemandSubscription : JsonModel
     /// Optional currency of the product price. If not specified, defaults to the
     /// currency of the product.
     /// </summary>
-    public ApiEnum<string, Currency>? ProductCurrency
+    public ApiEnum<string, Misc::Currency>? ProductCurrency
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, Currency>>("product_currency");
+            return this._rawData.GetNullableClass<ApiEnum<string, Misc::Currency>>(
+                "product_currency"
+            );
         }
         init { this._rawData.Set("product_currency", value); }
     }

@@ -2,7 +2,7 @@ using System;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.CreditEntitlements;
 
@@ -27,7 +27,7 @@ public class CreditEntitlementCreateParamsTest : TestBase
             PricePerUnit = "price_per_unit",
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
         };
 
         string expectedName = "name";
@@ -45,7 +45,8 @@ public class CreditEntitlementCreateParamsTest : TestBase
         string expectedPricePerUnit = "price_per_unit";
         int expectedRolloverPercentage = 0;
         int expectedRolloverTimeframeCount = 0;
-        ApiEnum<string, TimeInterval> expectedRolloverTimeframeInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedRolloverTimeframeInterval =
+            Subscriptions::TimeInterval.Day;
 
         Assert.Equal(expectedName, parameters.Name);
         Assert.Equal(expectedOverageEnabled, parameters.OverageEnabled);
@@ -181,7 +182,7 @@ public class CreditEntitlementCreateParamsTest : TestBase
             PricePerUnit = "price_per_unit",
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
         };
 
         CreditEntitlementCreateParams copied = new(parameters);

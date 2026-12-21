@@ -45,6 +45,7 @@ public class GetDisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
@@ -81,6 +82,7 @@ public class GetDisputeTest : TestBase
         string expectedPaymentID = "payment_id";
         ApiEnum<string, PaymentProvider> expectedPaymentProvider = PaymentProvider.Stripe;
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         bool expectedIsResolvedByRdr = true;
         string expectedReason = "reason";
         string expectedRemarks = "remarks";
@@ -103,6 +105,7 @@ public class GetDisputeTest : TestBase
         Assert.Equal(expectedPaymentID, model.PaymentID);
         Assert.Equal(expectedPaymentProvider, model.PaymentProvider);
         Assert.Equal(expectedRespondBy, model.RespondBy);
+        Assert.Equal(expectedFee, model.Fee);
         Assert.Equal(expectedIsResolvedByRdr, model.IsResolvedByRdr);
         Assert.Equal(expectedReason, model.Reason);
         Assert.Equal(expectedRemarks, model.Remarks);
@@ -143,6 +146,7 @@ public class GetDisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
@@ -192,6 +196,7 @@ public class GetDisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
@@ -235,6 +240,7 @@ public class GetDisputeTest : TestBase
         string expectedPaymentID = "payment_id";
         ApiEnum<string, PaymentProvider> expectedPaymentProvider = PaymentProvider.Stripe;
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         bool expectedIsResolvedByRdr = true;
         string expectedReason = "reason";
         string expectedRemarks = "remarks";
@@ -257,6 +263,7 @@ public class GetDisputeTest : TestBase
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
         Assert.Equal(expectedPaymentProvider, deserialized.PaymentProvider);
         Assert.Equal(expectedRespondBy, deserialized.RespondBy);
+        Assert.Equal(expectedFee, deserialized.Fee);
         Assert.Equal(expectedIsResolvedByRdr, deserialized.IsResolvedByRdr);
         Assert.Equal(expectedReason, deserialized.Reason);
         Assert.Equal(expectedRemarks, deserialized.Remarks);
@@ -297,6 +304,7 @@ public class GetDisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
@@ -342,6 +350,8 @@ public class GetDisputeTest : TestBase
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
+        Assert.Null(model.Fee);
+        Assert.False(model.RawData.ContainsKey("fee"));
         Assert.Null(model.IsResolvedByRdr);
         Assert.False(model.RawData.ContainsKey("is_resolved_by_rdr"));
         Assert.Null(model.Reason);
@@ -426,12 +436,15 @@ public class GetDisputeTest : TestBase
             PaymentProvider = PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
+            Fee = null,
             IsResolvedByRdr = null,
             Reason = null,
             Remarks = null,
             TermsAcceptedAt = null,
         };
 
+        Assert.Null(model.Fee);
+        Assert.True(model.RawData.ContainsKey("fee"));
         Assert.Null(model.IsResolvedByRdr);
         Assert.True(model.RawData.ContainsKey("is_resolved_by_rdr"));
         Assert.Null(model.Reason);
@@ -477,6 +490,7 @@ public class GetDisputeTest : TestBase
             PaymentProvider = PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
+            Fee = null,
             IsResolvedByRdr = null,
             Reason = null,
             Remarks = null,
@@ -520,6 +534,7 @@ public class GetDisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",

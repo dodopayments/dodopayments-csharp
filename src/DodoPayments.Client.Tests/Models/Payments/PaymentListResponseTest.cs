@@ -16,6 +16,7 @@ public class PaymentListResponseTest : TestBase
     {
         var model = new Payments::PaymentListResponse
         {
+            BillingCountry = CountryCode.Af,
             BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -67,6 +68,7 @@ public class PaymentListResponseTest : TestBase
             ThreeDSVersion = "three_ds_version",
         };
 
+        ApiEnum<string, CountryCode> expectedBillingCountry = CountryCode.Af;
         string expectedBrandID = "brand_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
@@ -122,6 +124,7 @@ public class PaymentListResponseTest : TestBase
             Payments::ThreeDSStatus.Authenticated;
         string expectedThreeDSVersion = "three_ds_version";
 
+        Assert.Equal(expectedBillingCountry, model.BillingCountry);
         Assert.Equal(expectedBrandID, model.BrandID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedCurrency, model.Currency);
@@ -176,6 +179,7 @@ public class PaymentListResponseTest : TestBase
     {
         var model = new Payments::PaymentListResponse
         {
+            BillingCountry = CountryCode.Af,
             BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -241,6 +245,7 @@ public class PaymentListResponseTest : TestBase
     {
         var model = new Payments::PaymentListResponse
         {
+            BillingCountry = CountryCode.Af,
             BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -299,6 +304,7 @@ public class PaymentListResponseTest : TestBase
         );
         Assert.NotNull(deserialized);
 
+        ApiEnum<string, CountryCode> expectedBillingCountry = CountryCode.Af;
         string expectedBrandID = "brand_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
@@ -354,6 +360,7 @@ public class PaymentListResponseTest : TestBase
             Payments::ThreeDSStatus.Authenticated;
         string expectedThreeDSVersion = "three_ds_version";
 
+        Assert.Equal(expectedBillingCountry, deserialized.BillingCountry);
         Assert.Equal(expectedBrandID, deserialized.BrandID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedCurrency, deserialized.Currency);
@@ -408,6 +415,7 @@ public class PaymentListResponseTest : TestBase
     {
         var model = new Payments::PaymentListResponse
         {
+            BillingCountry = CountryCode.Af,
             BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -467,6 +475,7 @@ public class PaymentListResponseTest : TestBase
     {
         var model = new Payments::PaymentListResponse
         {
+            BillingCountry = CountryCode.Af,
             BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -543,6 +552,7 @@ public class PaymentListResponseTest : TestBase
     {
         var model = new Payments::PaymentListResponse
         {
+            BillingCountry = CountryCode.Af,
             BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -584,6 +594,7 @@ public class PaymentListResponseTest : TestBase
     {
         var model = new Payments::PaymentListResponse
         {
+            BillingCountry = CountryCode.Af,
             BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -679,6 +690,7 @@ public class PaymentListResponseTest : TestBase
     {
         var model = new Payments::PaymentListResponse
         {
+            BillingCountry = CountryCode.Af,
             BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -739,6 +751,7 @@ public class PaymentListResponseTest : TestBase
     {
         var model = new Payments::PaymentListResponse
         {
+            BillingCountry = CountryCode.Af,
             BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
