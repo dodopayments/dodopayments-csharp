@@ -75,6 +75,7 @@ public class WebhookPayloadTest : TestBase
                         DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Fee = new() { Amount = 0, Currency = Currency.Aed },
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -174,6 +175,7 @@ public class WebhookPayloadTest : TestBase
                     },
                 ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
+                SettlementFee = 0,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
@@ -235,6 +237,7 @@ public class WebhookPayloadTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -332,6 +335,7 @@ public class WebhookPayloadTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -403,6 +407,7 @@ public class WebhookPayloadTest : TestBase
                         DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Fee = new() { Amount = 0, Currency = Currency.Aed },
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -502,6 +507,7 @@ public class WebhookPayloadTest : TestBase
                     },
                 ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
+                SettlementFee = 0,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
@@ -577,6 +583,7 @@ public class WebhookPayloadTest : TestBase
                         DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Fee = new() { Amount = 0, Currency = Currency.Aed },
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -676,6 +683,7 @@ public class WebhookPayloadTest : TestBase
                     },
                 ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
+                SettlementFee = 0,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
@@ -744,6 +752,7 @@ public class WebhookPayloadTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -841,6 +850,7 @@ public class WebhookPayloadTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -912,6 +922,7 @@ public class WebhookPayloadTest : TestBase
                         DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Fee = new() { Amount = 0, Currency = Currency.Aed },
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -1011,6 +1022,7 @@ public class WebhookPayloadTest : TestBase
                     },
                 ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
+                SettlementFee = 0,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
@@ -1080,6 +1092,7 @@ public class WebhookPayloadTest : TestBase
                         DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Fee = new() { Amount = 0, Currency = Currency.Aed },
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -1179,6 +1192,7 @@ public class WebhookPayloadTest : TestBase
                     },
                 ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
+                SettlementFee = 0,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
@@ -1250,6 +1264,7 @@ public class DataTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -1347,6 +1362,7 @@ public class DataTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -1392,6 +1408,7 @@ public class DataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -1556,6 +1573,7 @@ public class DataTest : TestBase
             Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
             NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1598,6 +1616,7 @@ public class DataTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
@@ -1967,6 +1986,7 @@ public class DataTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -2064,6 +2084,7 @@ public class DataTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -2112,6 +2133,7 @@ public class DataTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -2279,6 +2301,7 @@ public class DataTest : TestBase
             Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
             NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2324,6 +2347,7 @@ public class DataTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
@@ -2729,6 +2753,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -2826,6 +2851,7 @@ public class PaymentTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -2881,6 +2907,7 @@ public class PaymentTest : TestBase
                 DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                 PaymentID = "payment_id",
                 RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Fee = new() { Amount = 0, Currency = Currency.Aed },
                 IsResolvedByRdr = true,
                 Remarks = "remarks",
             },
@@ -2982,6 +3009,7 @@ public class PaymentTest : TestBase
         ];
         ApiEnum<string, Payments::PaymentRefundStatus> expectedRefundStatus =
             Payments::PaymentRefundStatus.Partial;
+        long expectedSettlementFee = 0;
         int expectedSettlementTax = 0;
         ApiEnum<string, Payments::IntentStatus> expectedStatus = Payments::IntentStatus.Succeeded;
         string expectedSubscriptionID = "subscription_id";
@@ -3081,6 +3109,7 @@ public class PaymentTest : TestBase
             Assert.Equal(expectedProductCart[i], model.ProductCart[i]);
         }
         Assert.Equal(expectedRefundStatus, model.RefundStatus);
+        Assert.Equal(expectedSettlementFee, model.SettlementFee);
         Assert.Equal(expectedSettlementTax, model.SettlementTax);
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedSubscriptionID, model.SubscriptionID);
@@ -3142,6 +3171,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -3239,6 +3269,7 @@ public class PaymentTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -3305,6 +3336,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -3402,6 +3434,7 @@ public class PaymentTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -3464,6 +3497,7 @@ public class PaymentTest : TestBase
                 DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                 PaymentID = "payment_id",
                 RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                Fee = new() { Amount = 0, Currency = Currency.Aed },
                 IsResolvedByRdr = true,
                 Remarks = "remarks",
             },
@@ -3565,6 +3599,7 @@ public class PaymentTest : TestBase
         ];
         ApiEnum<string, Payments::PaymentRefundStatus> expectedRefundStatus =
             Payments::PaymentRefundStatus.Partial;
+        long expectedSettlementFee = 0;
         int expectedSettlementTax = 0;
         ApiEnum<string, Payments::IntentStatus> expectedStatus = Payments::IntentStatus.Succeeded;
         string expectedSubscriptionID = "subscription_id";
@@ -3664,6 +3699,7 @@ public class PaymentTest : TestBase
             Assert.Equal(expectedProductCart[i], deserialized.ProductCart[i]);
         }
         Assert.Equal(expectedRefundStatus, deserialized.RefundStatus);
+        Assert.Equal(expectedSettlementFee, deserialized.SettlementFee);
         Assert.Equal(expectedSettlementTax, deserialized.SettlementTax);
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedSubscriptionID, deserialized.SubscriptionID);
@@ -3725,6 +3761,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -3822,6 +3859,7 @@ public class PaymentTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -3885,6 +3923,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -3979,6 +4018,7 @@ public class PaymentTest : TestBase
                     Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
                 },
             ],
+            SettlementFee = 0,
             SettlementTax = 0,
             SubscriptionID = "subscription_id",
             Tax = 0,
@@ -4050,6 +4090,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -4144,6 +4185,7 @@ public class PaymentTest : TestBase
                     Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
                 },
             ],
+            SettlementFee = 0,
             SettlementTax = 0,
             SubscriptionID = "subscription_id",
             Tax = 0,
@@ -4204,6 +4246,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -4298,6 +4341,7 @@ public class PaymentTest : TestBase
                     Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
                 },
             ],
+            SettlementFee = 0,
             SettlementTax = 0,
             SubscriptionID = "subscription_id",
             Tax = 0,
@@ -4377,6 +4421,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -4471,6 +4516,7 @@ public class PaymentTest : TestBase
                     Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
                 },
             ],
+            SettlementFee = 0,
             SettlementTax = 0,
             SubscriptionID = "subscription_id",
             Tax = 0,
@@ -4539,6 +4585,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -4631,6 +4678,8 @@ public class PaymentTest : TestBase
         Assert.False(model.RawData.ContainsKey("payment_method_type"));
         Assert.Null(model.ProductCart);
         Assert.False(model.RawData.ContainsKey("product_cart"));
+        Assert.Null(model.SettlementFee);
+        Assert.False(model.RawData.ContainsKey("settlement_fee"));
         Assert.Null(model.SettlementTax);
         Assert.False(model.RawData.ContainsKey("settlement_tax"));
         Assert.Null(model.SubscriptionID);
@@ -4694,6 +4743,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -4800,6 +4850,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -4872,6 +4923,7 @@ public class PaymentTest : TestBase
             PaymentMethodID = null,
             PaymentMethodType = null,
             ProductCart = null,
+            SettlementFee = null,
             SettlementTax = null,
             SubscriptionID = null,
             Tax = null,
@@ -4918,6 +4970,8 @@ public class PaymentTest : TestBase
         Assert.True(model.RawData.ContainsKey("payment_method_type"));
         Assert.Null(model.ProductCart);
         Assert.True(model.RawData.ContainsKey("product_cart"));
+        Assert.Null(model.SettlementFee);
+        Assert.True(model.RawData.ContainsKey("settlement_fee"));
         Assert.Null(model.SettlementTax);
         Assert.True(model.RawData.ContainsKey("settlement_tax"));
         Assert.Null(model.SubscriptionID);
@@ -4981,6 +5035,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -5053,6 +5108,7 @@ public class PaymentTest : TestBase
             PaymentMethodID = null,
             PaymentMethodType = null,
             ProductCart = null,
+            SettlementFee = null,
             SettlementTax = null,
             SubscriptionID = null,
             Tax = null,
@@ -5113,6 +5169,7 @@ public class PaymentTest : TestBase
                     DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -5210,6 +5267,7 @@ public class PaymentTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -5261,6 +5319,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -5430,6 +5489,7 @@ public class SubscriptionTest : TestBase
                 CreditEntitlementID = "credit_entitlement_id",
                 CreditEntitlementName = "credit_entitlement_name",
                 CreditsAmount = "credits_amount",
+                ExpiresAtRenewal = true,
                 OverageBalance = "overage_balance",
                 OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                 OverageEnabled = true,
@@ -5702,6 +5762,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -5881,6 +5942,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -6057,6 +6119,7 @@ public class SubscriptionTest : TestBase
                 CreditEntitlementID = "credit_entitlement_id",
                 CreditEntitlementName = "credit_entitlement_name",
                 CreditsAmount = "credits_amount",
+                ExpiresAtRenewal = true,
                 OverageBalance = "overage_balance",
                 OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                 OverageEnabled = true,
@@ -6329,6 +6392,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -6502,6 +6566,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -6652,6 +6717,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -6793,6 +6859,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -6950,6 +7017,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -7098,6 +7166,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -7265,6 +7334,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -7401,6 +7471,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -7585,6 +7656,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -7738,6 +7810,7 @@ public class SubscriptionTest : TestBase
                     CreditEntitlementID = "credit_entitlement_id",
                     CreditEntitlementName = "credit_entitlement_name",
                     CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
                     OverageBalance = "overage_balance",
                     OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
                     OverageEnabled = true,
@@ -8036,6 +8109,7 @@ public class RefundTest : TestBase
             Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
             NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -8061,6 +8135,7 @@ public class RefundTest : TestBase
         ApiEnum<string, Refunds::RefundStatus> expectedStatus = Refunds::RefundStatus.Succeeded;
         int expectedAmount = 0;
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
+        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         string expectedNetworkReference = "network_reference";
         ApiEnum<string, Refunds::RefundNetworkReferenceType> expectedNetworkReferenceType =
             Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber;
@@ -8088,6 +8163,7 @@ public class RefundTest : TestBase
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedAmount, model.Amount);
         Assert.Equal(expectedCurrency, model.Currency);
+        Assert.Equal(expectedFee, model.Fee);
         Assert.Equal(expectedNetworkReference, model.NetworkReference);
         Assert.Equal(expectedNetworkReferenceType, model.NetworkReferenceType);
         Assert.Equal(expectedNetworkReferenceUpdatedAt, model.NetworkReferenceUpdatedAt);
@@ -8119,6 +8195,7 @@ public class RefundTest : TestBase
             Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
             NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -8155,6 +8232,7 @@ public class RefundTest : TestBase
             Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
             NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -8184,6 +8262,7 @@ public class RefundTest : TestBase
         ApiEnum<string, Refunds::RefundStatus> expectedStatus = Refunds::RefundStatus.Succeeded;
         int expectedAmount = 0;
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
+        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         string expectedNetworkReference = "network_reference";
         ApiEnum<string, Refunds::RefundNetworkReferenceType> expectedNetworkReferenceType =
             Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber;
@@ -8211,6 +8290,7 @@ public class RefundTest : TestBase
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedAmount, deserialized.Amount);
         Assert.Equal(expectedCurrency, deserialized.Currency);
+        Assert.Equal(expectedFee, deserialized.Fee);
         Assert.Equal(expectedNetworkReference, deserialized.NetworkReference);
         Assert.Equal(expectedNetworkReferenceType, deserialized.NetworkReferenceType);
         Assert.Equal(expectedNetworkReferenceUpdatedAt, deserialized.NetworkReferenceUpdatedAt);
@@ -8242,6 +8322,7 @@ public class RefundTest : TestBase
             Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
             NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -8281,6 +8362,8 @@ public class RefundTest : TestBase
 
         Assert.Null(model.Currency);
         Assert.False(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.Fee);
+        Assert.False(model.RawData.ContainsKey("fee"));
         Assert.Null(model.NetworkReferenceType);
         Assert.False(model.RawData.ContainsKey("network_reference_type"));
     }
@@ -8345,11 +8428,14 @@ public class RefundTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             Currency = null,
+            Fee = null,
             NetworkReferenceType = null,
         };
 
         Assert.Null(model.Currency);
         Assert.False(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.Fee);
+        Assert.False(model.RawData.ContainsKey("fee"));
         Assert.Null(model.NetworkReferenceType);
         Assert.False(model.RawData.ContainsKey("network_reference_type"));
     }
@@ -8383,6 +8469,7 @@ public class RefundTest : TestBase
 
             // Null should be interpreted as omitted for these properties
             Currency = null,
+            Fee = null,
             NetworkReferenceType = null,
         };
 
@@ -8412,6 +8499,7 @@ public class RefundTest : TestBase
             RefundID = "refund_id",
             Status = Refunds::RefundStatus.Succeeded,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
         };
 
@@ -8448,6 +8536,7 @@ public class RefundTest : TestBase
             RefundID = "refund_id",
             Status = Refunds::RefundStatus.Succeeded,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
         };
 
@@ -8477,6 +8566,7 @@ public class RefundTest : TestBase
             RefundID = "refund_id",
             Status = Refunds::RefundStatus.Succeeded,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
 
             Amount = null,
@@ -8518,6 +8608,7 @@ public class RefundTest : TestBase
             RefundID = "refund_id",
             Status = Refunds::RefundStatus.Succeeded,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
 
             Amount = null,
@@ -8553,6 +8644,7 @@ public class RefundTest : TestBase
             Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
             NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -8601,6 +8693,7 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
@@ -8639,6 +8732,7 @@ public class DisputeTest : TestBase
         ApiEnum<string, Disputes::PaymentProvider> expectedPaymentProvider =
             Disputes::PaymentProvider.Stripe;
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         bool expectedIsResolvedByRdr = true;
         string expectedReason = "reason";
         string expectedRemarks = "remarks";
@@ -8662,6 +8756,7 @@ public class DisputeTest : TestBase
         Assert.Equal(expectedPaymentID, model.PaymentID);
         Assert.Equal(expectedPaymentProvider, model.PaymentProvider);
         Assert.Equal(expectedRespondBy, model.RespondBy);
+        Assert.Equal(expectedFee, model.Fee);
         Assert.Equal(expectedIsResolvedByRdr, model.IsResolvedByRdr);
         Assert.Equal(expectedReason, model.Reason);
         Assert.Equal(expectedRemarks, model.Remarks);
@@ -8703,6 +8798,7 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
@@ -8749,6 +8845,7 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",
@@ -8794,6 +8891,7 @@ public class DisputeTest : TestBase
         ApiEnum<string, Disputes::PaymentProvider> expectedPaymentProvider =
             Disputes::PaymentProvider.Stripe;
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         bool expectedIsResolvedByRdr = true;
         string expectedReason = "reason";
         string expectedRemarks = "remarks";
@@ -8817,6 +8915,7 @@ public class DisputeTest : TestBase
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
         Assert.Equal(expectedPaymentProvider, deserialized.PaymentProvider);
         Assert.Equal(expectedRespondBy, deserialized.RespondBy);
+        Assert.Equal(expectedFee, deserialized.Fee);
         Assert.Equal(expectedIsResolvedByRdr, deserialized.IsResolvedByRdr);
         Assert.Equal(expectedReason, deserialized.Reason);
         Assert.Equal(expectedRemarks, deserialized.Remarks);
@@ -8826,6 +8925,94 @@ public class DisputeTest : TestBase
 
     [Fact]
     public void Validation_Works()
+    {
+        var model = new Dispute
+        {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
+            Amount = "amount",
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Currency = "currency",
+            Customer = new()
+            {
+                CustomerID = "customer_id",
+                Email = "email",
+                Name = "name",
+                Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                PhoneNumber = "phone_number",
+            },
+            DisputeID = "dispute_id",
+            DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
+            DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
+            PaymentID = "payment_id",
+            PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
+            IsResolvedByRdr = true,
+            Reason = "reason",
+            Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Dispute
+        {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
+            Amount = "amount",
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Currency = "currency",
+            Customer = new()
+            {
+                CustomerID = "customer_id",
+                Email = "email",
+                Name = "name",
+                Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                PhoneNumber = "phone_number",
+            },
+            DisputeID = "dispute_id",
+            DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
+            DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
+            PaymentID = "payment_id",
+            PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            IsResolvedByRdr = true,
+            Reason = "reason",
+            Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        Assert.Null(model.Fee);
+        Assert.False(model.RawData.ContainsKey("fee"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
         var model = new Dispute
         {
@@ -8868,6 +9055,99 @@ public class DisputeTest : TestBase
     }
 
     [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new Dispute
+        {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
+            Amount = "amount",
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Currency = "currency",
+            Customer = new()
+            {
+                CustomerID = "customer_id",
+                Email = "email",
+                Name = "name",
+                Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                PhoneNumber = "phone_number",
+            },
+            DisputeID = "dispute_id",
+            DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
+            DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
+            PaymentID = "payment_id",
+            PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            IsResolvedByRdr = true,
+            Reason = "reason",
+            Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+
+            // Null should be interpreted as omitted for these properties
+            Fee = null,
+        };
+
+        Assert.Null(model.Fee);
+        Assert.False(model.RawData.ContainsKey("fee"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Dispute
+        {
+            AcceptedPolicies =
+            [
+                new()
+                {
+                    BrandID = "brand_id",
+                    TermsOfService = "terms_of_service",
+                    PrivacyPolicy = "privacy_policy",
+                    RefundPolicy = "refund_policy",
+                },
+            ],
+            Amount = "amount",
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Currency = "currency",
+            Customer = new()
+            {
+                CustomerID = "customer_id",
+                Email = "email",
+                Name = "name",
+                Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+                PhoneNumber = "phone_number",
+            },
+            DisputeID = "dispute_id",
+            DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
+            DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
+            PaymentID = "payment_id",
+            PaymentProvider = Disputes::PaymentProvider.Stripe,
+            RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            IsResolvedByRdr = true,
+            Reason = "reason",
+            Remarks = "remarks",
+            TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+
+            // Null should be interpreted as omitted for these properties
+            Fee = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
         var model = new Dispute
@@ -8901,6 +9181,7 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
         };
 
         Assert.Null(model.IsResolvedByRdr);
@@ -8947,6 +9228,7 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
         };
 
         model.Validate();
@@ -8986,6 +9268,7 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
 
             IsResolvedByRdr = null,
             Reason = null,
@@ -9037,6 +9320,7 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
 
             IsResolvedByRdr = null,
             Reason = null,
@@ -9081,6 +9365,7 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
             Reason = "reason",
             Remarks = "remarks",

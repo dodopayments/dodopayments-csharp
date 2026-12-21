@@ -5,6 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
+using DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Models.Disputes;
 
@@ -134,6 +135,20 @@ public sealed record class Dispute : JsonModel
     }
 
     /// <summary>
+    /// Dodo's fee for this dispute, net of reversals. It changes when the dispute
+    /// is resolved through Visa RDR. Null when no fee applies.
+    /// </summary>
+    public FeeAmount? Fee
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FeeAmount>("fee");
+        }
+        init { this._rawData.Set("fee", value); }
+    }
+
+    /// <summary>
     /// Whether the dispute was resolved by Rapid Dispute Resolution
     /// </summary>
     public bool? IsResolvedByRdr
@@ -171,6 +186,7 @@ public sealed record class Dispute : JsonModel
         this.DisputeStatus.Validate();
         _ = this.PaymentID;
         _ = this.RespondBy;
+        this.Fee?.Validate();
         _ = this.IsResolvedByRdr;
         _ = this.Remarks;
     }

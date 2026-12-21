@@ -60,6 +60,19 @@ public sealed record class CreditEntitlementCartResponse : JsonModel
     }
 
     /// <summary>
+    /// Whether the unused credits expire at the next renewal or plan change
+    /// </summary>
+    public required bool ExpiresAtRenewal
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("expires_at_renewal");
+        }
+        init { this._rawData.Set("expires_at_renewal", value); }
+    }
+
+    /// <summary>
     /// Customer's current overage balance for this entitlement
     /// </summary>
     public required string OverageBalance
@@ -262,6 +275,7 @@ public sealed record class CreditEntitlementCartResponse : JsonModel
         _ = this.CreditEntitlementID;
         _ = this.CreditEntitlementName;
         _ = this.CreditsAmount;
+        _ = this.ExpiresAtRenewal;
         _ = this.OverageBalance;
         this.OverageBehavior.Validate();
         _ = this.OverageEnabled;

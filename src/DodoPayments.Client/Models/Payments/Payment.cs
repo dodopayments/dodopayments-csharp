@@ -718,6 +718,23 @@ public sealed record class Payment : JsonModel
     }
 
     /// <summary>
+    /// Dodo's fees for this payment, less any fee credit, in `settlement_currency`.
+    /// It is null until the fees are posted. Normally they are posted when the payment
+    /// succeeds. For IC++ pricing, it is null until the processor settles the payment.
+    /// It is also null when a fee row is in another currency, for example the USD
+    /// BYOP fee of a payment that settles in another currency.
+    /// </summary>
+    public long? SettlementFee
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("settlement_fee");
+        }
+        init { this._rawData.Set("settlement_fee", value); }
+    }
+
+    /// <summary>
     /// This represents the portion of settlement_amount that corresponds to taxes
     /// collected. Especially relevant for adaptive pricing where the tax component
     /// must be tracked separately in your Dodo balance.
@@ -918,6 +935,7 @@ public sealed record class Payment : JsonModel
             item.Validate();
         }
         this.RefundStatus?.Validate();
+        _ = this.SettlementFee;
         _ = this.SettlementTax;
         this.Status?.Validate();
         _ = this.SubscriptionID;

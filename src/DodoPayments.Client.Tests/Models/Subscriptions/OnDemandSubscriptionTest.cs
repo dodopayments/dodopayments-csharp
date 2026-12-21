@@ -1,7 +1,7 @@
 using System.Text.Json;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Subscriptions;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Tests.Models.Subscriptions;
 
@@ -14,14 +14,14 @@ public class OnDemandSubscriptionTest : TestBase
         {
             MandateOnly = true,
             AdaptiveCurrencyFeesInclusive = true,
-            ProductCurrency = Currency.Aed,
+            ProductCurrency = Misc::Currency.Aed,
             ProductDescription = "product_description",
             ProductPrice = 0,
         };
 
         bool expectedMandateOnly = true;
         bool expectedAdaptiveCurrencyFeesInclusive = true;
-        ApiEnum<string, Currency> expectedProductCurrency = Currency.Aed;
+        ApiEnum<string, Misc::Currency> expectedProductCurrency = Misc::Currency.Aed;
         string expectedProductDescription = "product_description";
         int expectedProductPrice = 0;
 
@@ -39,7 +39,7 @@ public class OnDemandSubscriptionTest : TestBase
         {
             MandateOnly = true,
             AdaptiveCurrencyFeesInclusive = true,
-            ProductCurrency = Currency.Aed,
+            ProductCurrency = Misc::Currency.Aed,
             ProductDescription = "product_description",
             ProductPrice = 0,
         };
@@ -60,7 +60,7 @@ public class OnDemandSubscriptionTest : TestBase
         {
             MandateOnly = true,
             AdaptiveCurrencyFeesInclusive = true,
-            ProductCurrency = Currency.Aed,
+            ProductCurrency = Misc::Currency.Aed,
             ProductDescription = "product_description",
             ProductPrice = 0,
         };
@@ -74,7 +74,7 @@ public class OnDemandSubscriptionTest : TestBase
 
         bool expectedMandateOnly = true;
         bool expectedAdaptiveCurrencyFeesInclusive = true;
-        ApiEnum<string, Currency> expectedProductCurrency = Currency.Aed;
+        ApiEnum<string, Misc::Currency> expectedProductCurrency = Misc::Currency.Aed;
         string expectedProductDescription = "product_description";
         int expectedProductPrice = 0;
 
@@ -95,7 +95,7 @@ public class OnDemandSubscriptionTest : TestBase
         {
             MandateOnly = true,
             AdaptiveCurrencyFeesInclusive = true,
-            ProductCurrency = Currency.Aed,
+            ProductCurrency = Misc::Currency.Aed,
             ProductDescription = "product_description",
             ProductPrice = 0,
         };
@@ -172,7 +172,7 @@ public class OnDemandSubscriptionTest : TestBase
         {
             MandateOnly = true,
             AdaptiveCurrencyFeesInclusive = true,
-            ProductCurrency = Currency.Aed,
+            ProductCurrency = Misc::Currency.Aed,
             ProductDescription = "product_description",
             ProductPrice = 0,
         };

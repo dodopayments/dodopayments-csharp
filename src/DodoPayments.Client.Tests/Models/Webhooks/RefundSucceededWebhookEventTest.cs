@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Refunds;
 using DodoPayments.Client.Models.Webhooks;
+using Refunds = DodoPayments.Client.Models.Refunds;
 
 namespace DodoPayments.Client.Tests.Models.Webhooks;
 
@@ -34,11 +34,12 @@ public class RefundSucceededWebhookEventTest : TestBase
                 Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
                 PaymentID = "payment_id",
                 RefundID = "refund_id",
-                Status = RefundStatus.Succeeded,
+                Status = Refunds::RefundStatus.Succeeded,
                 Amount = 0,
                 Currency = Currency.Aed,
+                Fee = new() { Amount = 0, Currency = Currency.Aed },
                 NetworkReference = "network_reference",
-                NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                 NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Reason = "reason",
             },
@@ -46,7 +47,7 @@ public class RefundSucceededWebhookEventTest : TestBase
         };
 
         string expectedBusinessID = "business_id";
-        Refund expectedData = new()
+        Refunds::Refund expectedData = new()
         {
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -64,11 +65,12 @@ public class RefundSucceededWebhookEventTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
-            Status = RefundStatus.Succeeded,
+            Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
-            NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+            NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Reason = "reason",
         };
@@ -105,11 +107,12 @@ public class RefundSucceededWebhookEventTest : TestBase
                 Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
                 PaymentID = "payment_id",
                 RefundID = "refund_id",
-                Status = RefundStatus.Succeeded,
+                Status = Refunds::RefundStatus.Succeeded,
                 Amount = 0,
                 Currency = Currency.Aed,
+                Fee = new() { Amount = 0, Currency = Currency.Aed },
                 NetworkReference = "network_reference",
-                NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                 NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Reason = "reason",
             },
@@ -149,11 +152,12 @@ public class RefundSucceededWebhookEventTest : TestBase
                 Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
                 PaymentID = "payment_id",
                 RefundID = "refund_id",
-                Status = RefundStatus.Succeeded,
+                Status = Refunds::RefundStatus.Succeeded,
                 Amount = 0,
                 Currency = Currency.Aed,
+                Fee = new() { Amount = 0, Currency = Currency.Aed },
                 NetworkReference = "network_reference",
-                NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                 NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Reason = "reason",
             },
@@ -168,7 +172,7 @@ public class RefundSucceededWebhookEventTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedBusinessID = "business_id";
-        Refund expectedData = new()
+        Refunds::Refund expectedData = new()
         {
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -186,11 +190,12 @@ public class RefundSucceededWebhookEventTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
-            Status = RefundStatus.Succeeded,
+            Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
-            NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+            NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Reason = "reason",
         };
@@ -227,11 +232,12 @@ public class RefundSucceededWebhookEventTest : TestBase
                 Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
                 PaymentID = "payment_id",
                 RefundID = "refund_id",
-                Status = RefundStatus.Succeeded,
+                Status = Refunds::RefundStatus.Succeeded,
                 Amount = 0,
                 Currency = Currency.Aed,
+                Fee = new() { Amount = 0, Currency = Currency.Aed },
                 NetworkReference = "network_reference",
-                NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                 NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Reason = "reason",
             },
@@ -265,11 +271,12 @@ public class RefundSucceededWebhookEventTest : TestBase
                 Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
                 PaymentID = "payment_id",
                 RefundID = "refund_id",
-                Status = RefundStatus.Succeeded,
+                Status = Refunds::RefundStatus.Succeeded,
                 Amount = 0,
                 Currency = Currency.Aed,
+                Fee = new() { Amount = 0, Currency = Currency.Aed },
                 NetworkReference = "network_reference",
-                NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                 NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Reason = "reason",
             },

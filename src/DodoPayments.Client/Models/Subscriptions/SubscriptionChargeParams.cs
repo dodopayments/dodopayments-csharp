@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Misc;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Models.Subscriptions;
 
@@ -74,18 +74,18 @@ public record class SubscriptionChargeParams : ParamsBase
     /// Metadata for the payment. If not passed, the metadata of the subscription
     /// will be taken
     /// </summary>
-    public IReadOnlyDictionary<string, MetadataItem>? Metadata
+    public IReadOnlyDictionary<string, Misc::MetadataItem>? Metadata
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<FrozenDictionary<string, MetadataItem>>(
+            return this._rawBodyData.GetNullableClass<FrozenDictionary<string, Misc::MetadataItem>>(
                 "metadata"
             );
         }
         init
         {
-            this._rawBodyData.Set<FrozenDictionary<string, MetadataItem>?>(
+            this._rawBodyData.Set<FrozenDictionary<string, Misc::MetadataItem>?>(
                 "metadata",
                 value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
             );
@@ -96,12 +96,12 @@ public record class SubscriptionChargeParams : ParamsBase
     /// Optional currency of the product price. If not specified, defaults to the
     /// currency of the product.
     /// </summary>
-    public ApiEnum<string, Currency>? ProductCurrency
+    public ApiEnum<string, Misc::Currency>? ProductCurrency
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<ApiEnum<string, Currency>>(
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, Misc::Currency>>(
                 "product_currency"
             );
         }
