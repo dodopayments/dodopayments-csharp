@@ -3,9 +3,9 @@ using System.Net.Http;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
-using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Subscriptions;
 using Invoices = DodoPayments.Client.Models.Invoices;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Tests.Models.Subscriptions;
 
@@ -17,12 +17,12 @@ public class SubscriptionStartTrialParamsTest : TestBase
         var parameters = new SubscriptionStartTrialParams
         {
             CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             CustomerID = "customer_id",
             ProductID = "product_id",
             BillingAddress = new()
             {
-                Country = CountryCode.Af,
+                Country = Misc::CountryCode.Af,
                 City = "city",
                 State = "state",
                 Street = "street",
@@ -39,12 +39,12 @@ public class SubscriptionStartTrialParamsTest : TestBase
 
         ApiEnum<string, Invoices::InvoiceCollectionMethod> expectedCollectionMethod =
             Invoices::InvoiceCollectionMethod.AutoCharge;
-        ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
+        ApiEnum<string, Misc::Currency> expectedCurrency = Misc::Currency.Aed;
         string expectedCustomerID = "customer_id";
         string expectedProductID = "product_id";
         BillingAddress expectedBillingAddress = new()
         {
-            Country = CountryCode.Af,
+            Country = Misc::CountryCode.Af,
             City = "city",
             State = "state",
             Street = "street",
@@ -79,12 +79,12 @@ public class SubscriptionStartTrialParamsTest : TestBase
         var parameters = new SubscriptionStartTrialParams
         {
             CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             CustomerID = "customer_id",
             ProductID = "product_id",
             BillingAddress = new()
             {
-                Country = CountryCode.Af,
+                Country = Misc::CountryCode.Af,
                 City = "city",
                 State = "state",
                 Street = "street",
@@ -110,12 +110,12 @@ public class SubscriptionStartTrialParamsTest : TestBase
         var parameters = new SubscriptionStartTrialParams
         {
             CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             CustomerID = "customer_id",
             ProductID = "product_id",
             BillingAddress = new()
             {
-                Country = CountryCode.Af,
+                Country = Misc::CountryCode.Af,
                 City = "city",
                 State = "state",
                 Street = "street",
@@ -146,7 +146,7 @@ public class SubscriptionStartTrialParamsTest : TestBase
         var parameters = new SubscriptionStartTrialParams
         {
             CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             CustomerID = "customer_id",
             ProductID = "product_id",
             Quantity = 0,
@@ -172,7 +172,7 @@ public class SubscriptionStartTrialParamsTest : TestBase
         var parameters = new SubscriptionStartTrialParams
         {
             CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             CustomerID = "customer_id",
             ProductID = "product_id",
             Quantity = 0,
@@ -204,7 +204,7 @@ public class SubscriptionStartTrialParamsTest : TestBase
         SubscriptionStartTrialParams parameters = new()
         {
             CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             CustomerID = "customer_id",
             ProductID = "product_id",
         };
@@ -223,7 +223,7 @@ public class SubscriptionStartTrialParamsTest : TestBase
         SubscriptionStartTrialParams parameters = new()
         {
             CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             CustomerID = "customer_id",
             ProductID = "product_id",
             IdempotencyKey = "Idempotency-Key",
@@ -240,12 +240,12 @@ public class SubscriptionStartTrialParamsTest : TestBase
         var parameters = new SubscriptionStartTrialParams
         {
             CollectionMethod = Invoices::InvoiceCollectionMethod.AutoCharge,
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             CustomerID = "customer_id",
             ProductID = "product_id",
             BillingAddress = new()
             {
-                Country = CountryCode.Af,
+                Country = Misc::CountryCode.Af,
                 City = "city",
                 State = "state",
                 Street = "street",
@@ -273,14 +273,14 @@ public class BillingAddressTest : TestBase
     {
         var model = new BillingAddress
         {
-            Country = CountryCode.Af,
+            Country = Misc::CountryCode.Af,
             City = "city",
             State = "state",
             Street = "street",
             Zipcode = "zipcode",
         };
 
-        ApiEnum<string, CountryCode> expectedCountry = CountryCode.Af;
+        ApiEnum<string, Misc::CountryCode> expectedCountry = Misc::CountryCode.Af;
         string expectedCity = "city";
         string expectedState = "state";
         string expectedStreet = "street";
@@ -298,7 +298,7 @@ public class BillingAddressTest : TestBase
     {
         var model = new BillingAddress
         {
-            Country = CountryCode.Af,
+            Country = Misc::CountryCode.Af,
             City = "city",
             State = "state",
             Street = "street",
@@ -319,7 +319,7 @@ public class BillingAddressTest : TestBase
     {
         var model = new BillingAddress
         {
-            Country = CountryCode.Af,
+            Country = Misc::CountryCode.Af,
             City = "city",
             State = "state",
             Street = "street",
@@ -333,7 +333,7 @@ public class BillingAddressTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, CountryCode> expectedCountry = CountryCode.Af;
+        ApiEnum<string, Misc::CountryCode> expectedCountry = Misc::CountryCode.Af;
         string expectedCity = "city";
         string expectedState = "state";
         string expectedStreet = "street";
@@ -351,7 +351,7 @@ public class BillingAddressTest : TestBase
     {
         var model = new BillingAddress
         {
-            Country = CountryCode.Af,
+            Country = Misc::CountryCode.Af,
             City = "city",
             State = "state",
             Street = "street",
@@ -364,7 +364,7 @@ public class BillingAddressTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new BillingAddress { Country = CountryCode.Af };
+        var model = new BillingAddress { Country = Misc::CountryCode.Af };
 
         Assert.Null(model.City);
         Assert.False(model.RawData.ContainsKey("city"));
@@ -379,7 +379,7 @@ public class BillingAddressTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new BillingAddress { Country = CountryCode.Af };
+        var model = new BillingAddress { Country = Misc::CountryCode.Af };
 
         model.Validate();
     }
@@ -389,7 +389,7 @@ public class BillingAddressTest : TestBase
     {
         var model = new BillingAddress
         {
-            Country = CountryCode.Af,
+            Country = Misc::CountryCode.Af,
 
             City = null,
             State = null,
@@ -412,7 +412,7 @@ public class BillingAddressTest : TestBase
     {
         var model = new BillingAddress
         {
-            Country = CountryCode.Af,
+            Country = Misc::CountryCode.Af,
 
             City = null,
             State = null,
@@ -428,7 +428,7 @@ public class BillingAddressTest : TestBase
     {
         var model = new BillingAddress
         {
-            Country = CountryCode.Af,
+            Country = Misc::CountryCode.Af,
             City = "city",
             State = "state",
             Street = "street",

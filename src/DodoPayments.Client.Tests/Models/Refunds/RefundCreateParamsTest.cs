@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Refunds;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Tests.Models.Refunds;
 
@@ -15,7 +15,7 @@ public class RefundCreateParamsTest : TestBase
         var parameters = new RefundCreateParams
         {
             PaymentID = "payment_id",
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             Items =
             [
                 new()
@@ -25,12 +25,12 @@ public class RefundCreateParamsTest : TestBase
                     TaxInclusive = true,
                 },
             ],
-            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Metadata = new Dictionary<string, Misc::MetadataItem>() { { "foo", "string" } },
             Reason = "reason",
         };
 
         string expectedPaymentID = "payment_id";
-        ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
+        ApiEnum<string, Misc::Currency> expectedCurrency = Misc::Currency.Aed;
         List<Item> expectedItems =
         [
             new()
@@ -40,7 +40,7 @@ public class RefundCreateParamsTest : TestBase
                 TaxInclusive = true,
             },
         ];
-        Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
+        Dictionary<string, Misc::MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         string expectedReason = "reason";
 
         Assert.Equal(expectedPaymentID, parameters.PaymentID);
@@ -68,7 +68,7 @@ public class RefundCreateParamsTest : TestBase
         var parameters = new RefundCreateParams
         {
             PaymentID = "payment_id",
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             Items =
             [
                 new()
@@ -91,7 +91,7 @@ public class RefundCreateParamsTest : TestBase
         var parameters = new RefundCreateParams
         {
             PaymentID = "payment_id",
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             Items =
             [
                 new()
@@ -117,7 +117,7 @@ public class RefundCreateParamsTest : TestBase
         var parameters = new RefundCreateParams
         {
             PaymentID = "payment_id",
-            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Metadata = new Dictionary<string, Misc::MetadataItem>() { { "foo", "string" } },
         };
 
         Assert.Null(parameters.Currency);
@@ -134,7 +134,7 @@ public class RefundCreateParamsTest : TestBase
         var parameters = new RefundCreateParams
         {
             PaymentID = "payment_id",
-            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Metadata = new Dictionary<string, Misc::MetadataItem>() { { "foo", "string" } },
 
             Currency = null,
             Items = null,
@@ -165,7 +165,7 @@ public class RefundCreateParamsTest : TestBase
         var parameters = new RefundCreateParams
         {
             PaymentID = "payment_id",
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             Items =
             [
                 new()
@@ -175,7 +175,7 @@ public class RefundCreateParamsTest : TestBase
                     TaxInclusive = true,
                 },
             ],
-            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Metadata = new Dictionary<string, Misc::MetadataItem>() { { "foo", "string" } },
             Reason = "reason",
         };
 

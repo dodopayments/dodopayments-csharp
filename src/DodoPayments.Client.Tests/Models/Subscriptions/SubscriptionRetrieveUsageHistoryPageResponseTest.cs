@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Subscriptions;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Tests.Models.Subscriptions;
 
@@ -26,7 +26,7 @@ public class SubscriptionRetrieveUsageHistoryPageResponseTest : TestBase
                             ID = "id",
                             ChargeableUnits = "chargeable_units",
                             ConsumedUnits = "consumed_units",
-                            Currency = Currency.Aed,
+                            Currency = Misc::Currency.Aed,
                             FreeThreshold = 0,
                             Name = "name",
                             PricePerUnit = "price_per_unit",
@@ -50,7 +50,7 @@ public class SubscriptionRetrieveUsageHistoryPageResponseTest : TestBase
                         ID = "id",
                         ChargeableUnits = "chargeable_units",
                         ConsumedUnits = "consumed_units",
-                        Currency = Currency.Aed,
+                        Currency = Misc::Currency.Aed,
                         FreeThreshold = 0,
                         Name = "name",
                         PricePerUnit = "price_per_unit",
@@ -85,7 +85,7 @@ public class SubscriptionRetrieveUsageHistoryPageResponseTest : TestBase
                             ID = "id",
                             ChargeableUnits = "chargeable_units",
                             ConsumedUnits = "consumed_units",
-                            Currency = Currency.Aed,
+                            Currency = Misc::Currency.Aed,
                             FreeThreshold = 0,
                             Name = "name",
                             PricePerUnit = "price_per_unit",
@@ -123,7 +123,7 @@ public class SubscriptionRetrieveUsageHistoryPageResponseTest : TestBase
                             ID = "id",
                             ChargeableUnits = "chargeable_units",
                             ConsumedUnits = "consumed_units",
-                            Currency = Currency.Aed,
+                            Currency = Misc::Currency.Aed,
                             FreeThreshold = 0,
                             Name = "name",
                             PricePerUnit = "price_per_unit",
@@ -154,7 +154,7 @@ public class SubscriptionRetrieveUsageHistoryPageResponseTest : TestBase
                         ID = "id",
                         ChargeableUnits = "chargeable_units",
                         ConsumedUnits = "consumed_units",
-                        Currency = Currency.Aed,
+                        Currency = Misc::Currency.Aed,
                         FreeThreshold = 0,
                         Name = "name",
                         PricePerUnit = "price_per_unit",
@@ -189,7 +189,7 @@ public class SubscriptionRetrieveUsageHistoryPageResponseTest : TestBase
                             ID = "id",
                             ChargeableUnits = "chargeable_units",
                             ConsumedUnits = "consumed_units",
-                            Currency = Currency.Aed,
+                            Currency = Misc::Currency.Aed,
                             FreeThreshold = 0,
                             Name = "name",
                             PricePerUnit = "price_per_unit",
@@ -221,7 +221,7 @@ public class SubscriptionRetrieveUsageHistoryPageResponseTest : TestBase
                             ID = "id",
                             ChargeableUnits = "chargeable_units",
                             ConsumedUnits = "consumed_units",
-                            Currency = Currency.Aed,
+                            Currency = Misc::Currency.Aed,
                             FreeThreshold = 0,
                             Name = "name",
                             PricePerUnit = "price_per_unit",

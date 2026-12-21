@@ -159,6 +159,21 @@ public sealed record class WebsiteDomain : JsonModel
         init { this._rawData.Set("can_appeal", value); }
     }
 
+    /// <summary>
+    /// True when the reviewer lets the merchant change this on hold or failed domain
+    /// and submit it again. The merchant deletes it and adds the changed domain,
+    /// which gets a new review.
+    /// </summary>
+    public required bool CanResubmit
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("can_resubmit");
+        }
+        init { this._rawData.Set("can_resubmit", value); }
+    }
+
     public required DateTimeOffset CreatedAt
     {
         get
@@ -264,6 +279,7 @@ public sealed record class WebsiteDomain : JsonModel
         _ = this.AppealAllowed;
         _ = this.BrandID;
         _ = this.CanAppeal;
+        _ = this.CanResubmit;
         _ = this.CreatedAt;
         _ = this.DomainName;
         _ = this.SharedHost;

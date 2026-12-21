@@ -5,8 +5,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Misc;
-using Payments = DodoPayments.Client.Models.Payments;
+using DodoPayments.Client.Models.Payments;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Models.Refunds;
 
@@ -55,12 +55,12 @@ public sealed record class Refund : JsonModel
     /// <summary>
     /// Details about the customer for this refund (from the associated payment)
     /// </summary>
-    public required Payments::CustomerLimitedDetails Customer
+    public required CustomerLimitedDetails Customer
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<Payments::CustomerLimitedDetails>("customer");
+            return this._rawData.GetNotNullClass<CustomerLimitedDetails>("customer");
         }
         init { this._rawData.Set("customer", value); }
     }
@@ -95,18 +95,18 @@ public sealed record class Refund : JsonModel
     /// <summary>
     /// Additional metadata stored with the refund.
     /// </summary>
-    public required IReadOnlyDictionary<string, MetadataItem> Metadata
+    public required IReadOnlyDictionary<string, Misc::MetadataItem> Metadata
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<FrozenDictionary<string, MetadataItem>>(
+            return this._rawData.GetNotNullClass<FrozenDictionary<string, Misc::MetadataItem>>(
                 "metadata"
             );
         }
         init
         {
-            this._rawData.Set<FrozenDictionary<string, MetadataItem>>(
+            this._rawData.Set<FrozenDictionary<string, Misc::MetadataItem>>(
                 "metadata",
                 FrozenDictionary.ToFrozenDictionary(value)
             );
@@ -168,14 +168,28 @@ public sealed record class Refund : JsonModel
     /// <summary>
     /// The currency of the refund, represented as an ISO 4217 currency code.
     /// </summary>
-    public ApiEnum<string, Currency>? Currency
+    public ApiEnum<string, Misc::Currency>? Currency
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, Currency>>("currency");
+            return this._rawData.GetNullableClass<ApiEnum<string, Misc::Currency>>("currency");
         }
         init { this._rawData.Set("currency", value); }
+    }
+
+    /// <summary>
+    /// Dodo's fee for this refund, net of reversals. It changes when the refund fails.
+    /// Null when no fee applies.
+    /// </summary>
+    public Misc::FeeAmount? Fee
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<Misc::FeeAmount>("fee");
+        }
+        init { this._rawData.Set("fee", value); }
     }
 
     /// <summary>
@@ -253,6 +267,7 @@ public sealed record class Refund : JsonModel
         this.Status.Validate();
         _ = this.Amount;
         this.Currency?.Validate();
+        this.Fee?.Validate();
         _ = this.NetworkReference;
         this.NetworkReferenceType?.Validate();
         _ = this.NetworkReferenceUpdatedAt;
