@@ -5,8 +5,8 @@ using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Invoices;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
 using Payments = DodoPayments.Client.Models.Payments;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.Subscriptions;
 
@@ -15,7 +15,7 @@ public class SubscriptionListResponseTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SubscriptionListResponse
+        var model = new Subscriptions::SubscriptionListResponse
         {
             Billing = new()
             {
@@ -25,7 +25,7 @@ public class SubscriptionListResponseTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = SubscriptionListResponseBillingMode.Normal,
+            BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -43,21 +43,21 @@ public class SubscriptionListResponseTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
@@ -84,7 +84,7 @@ public class SubscriptionListResponseTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -95,7 +95,7 @@ public class SubscriptionListResponseTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         Payments::BillingAddress expectedBilling = new()
@@ -106,8 +106,8 @@ public class SubscriptionListResponseTest : TestBase
             Street = "street",
             Zipcode = "zipcode",
         };
-        ApiEnum<string, SubscriptionListResponseBillingMode> expectedBillingMode =
-            SubscriptionListResponseBillingMode.Normal;
+        ApiEnum<string, Subscriptions::SubscriptionListResponseBillingMode> expectedBillingMode =
+            Subscriptions::SubscriptionListResponseBillingMode.Normal;
         bool expectedCancelAtNextBillingDate = true;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
@@ -119,7 +119,7 @@ public class SubscriptionListResponseTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PhoneNumber = "phone_number",
         };
-        List<Discount> expectedDiscounts =
+        List<Subscriptions::Discount> expectedDiscounts =
         [
             new() { DiscountID = "discount_id", DiscountCyclesRemaining = 0 },
         ];
@@ -128,23 +128,26 @@ public class SubscriptionListResponseTest : TestBase
         DateTimeOffset expectedNextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedOnDemand = true;
         int expectedPaymentFrequencyCount = 0;
-        ApiEnum<string, TimeInterval> expectedPaymentFrequencyInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
+            Subscriptions::TimeInterval.Day;
         DateTimeOffset expectedPreviousBillingDate = DateTimeOffset.Parse(
             "2019-12-27T18:11:19.117Z"
         );
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
         int expectedRecurringPreTaxAmount = 0;
-        ApiEnum<string, SubscriptionStatus> expectedStatus = SubscriptionStatus.Pending;
+        ApiEnum<string, Subscriptions::SubscriptionStatus> expectedStatus =
+            Subscriptions::SubscriptionStatus.Pending;
         string expectedSubscriptionID = "subscription_id";
         int expectedSubscriptionPeriodCount = 0;
-        ApiEnum<string, TimeInterval> expectedSubscriptionPeriodInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedSubscriptionPeriodInterval =
+            Subscriptions::TimeInterval.Day;
         bool expectedTaxInclusive = true;
         int expectedTrialPeriodDays = 0;
         DateTimeOffset expectedCancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        SubscriptionCancelledBy expectedCancelledBy = new()
+        Subscriptions::SubscriptionCancelledBy expectedCancelledBy = new()
         {
-            ActorType = ActorType.Customer,
+            ActorType = Subscriptions::ActorType.Customer,
             Email = "email",
             Name = "name",
         };
@@ -157,7 +160,7 @@ public class SubscriptionListResponseTest : TestBase
         string expectedPaymentMethodID = "payment_method_id";
         int expectedPaymentTermsDays = 0;
         string expectedProductName = "product_name";
-        ScheduledPlanChange expectedScheduledChange = new()
+        Subscriptions::ScheduledPlanChange expectedScheduledChange = new()
         {
             ID = "id",
             Addons =
@@ -172,7 +175,7 @@ public class SubscriptionListResponseTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentFrequencyCount = 1,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 70797,
@@ -183,8 +186,10 @@ public class SubscriptionListResponseTest : TestBase
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
         long expectedUsageThresholdAmount = 0;
-        ApiEnum<string, UsageThresholdFailureAction> expectedUsageThresholdFailureAction =
-            UsageThresholdFailureAction.Hold;
+        ApiEnum<
+            string,
+            Subscriptions::UsageThresholdFailureAction
+        > expectedUsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold;
 
         Assert.Equal(expectedBilling, model.Billing);
         Assert.Equal(expectedBillingMode, model.BillingMode);
@@ -239,7 +244,7 @@ public class SubscriptionListResponseTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SubscriptionListResponse
+        var model = new Subscriptions::SubscriptionListResponse
         {
             Billing = new()
             {
@@ -249,7 +254,7 @@ public class SubscriptionListResponseTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = SubscriptionListResponseBillingMode.Normal,
+            BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -267,21 +272,21 @@ public class SubscriptionListResponseTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
@@ -308,7 +313,7 @@ public class SubscriptionListResponseTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -319,11 +324,11 @@ public class SubscriptionListResponseTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SubscriptionListResponse>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::SubscriptionListResponse>(
             json,
             ModelBase.SerializerOptions
         );
@@ -334,7 +339,7 @@ public class SubscriptionListResponseTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SubscriptionListResponse
+        var model = new Subscriptions::SubscriptionListResponse
         {
             Billing = new()
             {
@@ -344,7 +349,7 @@ public class SubscriptionListResponseTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = SubscriptionListResponseBillingMode.Normal,
+            BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -362,21 +367,21 @@ public class SubscriptionListResponseTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
@@ -403,7 +408,7 @@ public class SubscriptionListResponseTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -414,11 +419,11 @@ public class SubscriptionListResponseTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SubscriptionListResponse>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::SubscriptionListResponse>(
             element,
             ModelBase.SerializerOptions
         );
@@ -432,8 +437,8 @@ public class SubscriptionListResponseTest : TestBase
             Street = "street",
             Zipcode = "zipcode",
         };
-        ApiEnum<string, SubscriptionListResponseBillingMode> expectedBillingMode =
-            SubscriptionListResponseBillingMode.Normal;
+        ApiEnum<string, Subscriptions::SubscriptionListResponseBillingMode> expectedBillingMode =
+            Subscriptions::SubscriptionListResponseBillingMode.Normal;
         bool expectedCancelAtNextBillingDate = true;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
@@ -445,7 +450,7 @@ public class SubscriptionListResponseTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PhoneNumber = "phone_number",
         };
-        List<Discount> expectedDiscounts =
+        List<Subscriptions::Discount> expectedDiscounts =
         [
             new() { DiscountID = "discount_id", DiscountCyclesRemaining = 0 },
         ];
@@ -454,23 +459,26 @@ public class SubscriptionListResponseTest : TestBase
         DateTimeOffset expectedNextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedOnDemand = true;
         int expectedPaymentFrequencyCount = 0;
-        ApiEnum<string, TimeInterval> expectedPaymentFrequencyInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
+            Subscriptions::TimeInterval.Day;
         DateTimeOffset expectedPreviousBillingDate = DateTimeOffset.Parse(
             "2019-12-27T18:11:19.117Z"
         );
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
         int expectedRecurringPreTaxAmount = 0;
-        ApiEnum<string, SubscriptionStatus> expectedStatus = SubscriptionStatus.Pending;
+        ApiEnum<string, Subscriptions::SubscriptionStatus> expectedStatus =
+            Subscriptions::SubscriptionStatus.Pending;
         string expectedSubscriptionID = "subscription_id";
         int expectedSubscriptionPeriodCount = 0;
-        ApiEnum<string, TimeInterval> expectedSubscriptionPeriodInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedSubscriptionPeriodInterval =
+            Subscriptions::TimeInterval.Day;
         bool expectedTaxInclusive = true;
         int expectedTrialPeriodDays = 0;
         DateTimeOffset expectedCancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        SubscriptionCancelledBy expectedCancelledBy = new()
+        Subscriptions::SubscriptionCancelledBy expectedCancelledBy = new()
         {
-            ActorType = ActorType.Customer,
+            ActorType = Subscriptions::ActorType.Customer,
             Email = "email",
             Name = "name",
         };
@@ -483,7 +491,7 @@ public class SubscriptionListResponseTest : TestBase
         string expectedPaymentMethodID = "payment_method_id";
         int expectedPaymentTermsDays = 0;
         string expectedProductName = "product_name";
-        ScheduledPlanChange expectedScheduledChange = new()
+        Subscriptions::ScheduledPlanChange expectedScheduledChange = new()
         {
             ID = "id",
             Addons =
@@ -498,7 +506,7 @@ public class SubscriptionListResponseTest : TestBase
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentFrequencyCount = 1,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 70797,
@@ -509,8 +517,10 @@ public class SubscriptionListResponseTest : TestBase
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
         long expectedUsageThresholdAmount = 0;
-        ApiEnum<string, UsageThresholdFailureAction> expectedUsageThresholdFailureAction =
-            UsageThresholdFailureAction.Hold;
+        ApiEnum<
+            string,
+            Subscriptions::UsageThresholdFailureAction
+        > expectedUsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold;
 
         Assert.Equal(expectedBilling, deserialized.Billing);
         Assert.Equal(expectedBillingMode, deserialized.BillingMode);
@@ -565,7 +575,7 @@ public class SubscriptionListResponseTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new SubscriptionListResponse
+        var model = new Subscriptions::SubscriptionListResponse
         {
             Billing = new()
             {
@@ -575,7 +585,7 @@ public class SubscriptionListResponseTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = SubscriptionListResponseBillingMode.Normal,
+            BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -593,21 +603,21 @@ public class SubscriptionListResponseTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
@@ -634,7 +644,7 @@ public class SubscriptionListResponseTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -645,7 +655,7 @@ public class SubscriptionListResponseTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         model.Validate();
@@ -654,7 +664,7 @@ public class SubscriptionListResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new SubscriptionListResponse
+        var model = new Subscriptions::SubscriptionListResponse
         {
             Billing = new()
             {
@@ -664,7 +674,7 @@ public class SubscriptionListResponseTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = SubscriptionListResponseBillingMode.Normal,
+            BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -682,15 +692,15 @@ public class SubscriptionListResponseTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
         };
@@ -730,7 +740,7 @@ public class SubscriptionListResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new SubscriptionListResponse
+        var model = new Subscriptions::SubscriptionListResponse
         {
             Billing = new()
             {
@@ -740,7 +750,7 @@ public class SubscriptionListResponseTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = SubscriptionListResponseBillingMode.Normal,
+            BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -758,15 +768,15 @@ public class SubscriptionListResponseTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
         };
@@ -777,7 +787,7 @@ public class SubscriptionListResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new SubscriptionListResponse
+        var model = new Subscriptions::SubscriptionListResponse
         {
             Billing = new()
             {
@@ -787,7 +797,7 @@ public class SubscriptionListResponseTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = SubscriptionListResponseBillingMode.Normal,
+            BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -805,15 +815,15 @@ public class SubscriptionListResponseTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
 
@@ -869,7 +879,7 @@ public class SubscriptionListResponseTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new SubscriptionListResponse
+        var model = new Subscriptions::SubscriptionListResponse
         {
             Billing = new()
             {
@@ -879,7 +889,7 @@ public class SubscriptionListResponseTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = SubscriptionListResponseBillingMode.Normal,
+            BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -897,15 +907,15 @@ public class SubscriptionListResponseTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
 
@@ -932,7 +942,7 @@ public class SubscriptionListResponseTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SubscriptionListResponse
+        var model = new Subscriptions::SubscriptionListResponse
         {
             Billing = new()
             {
@@ -942,7 +952,7 @@ public class SubscriptionListResponseTest : TestBase
                 Street = "street",
                 Zipcode = "zipcode",
             },
-            BillingMode = SubscriptionListResponseBillingMode.Normal,
+            BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
             CancelAtNextBillingDate = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
@@ -960,21 +970,21 @@ public class SubscriptionListResponseTest : TestBase
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ProductID = "product_id",
             Quantity = 0,
             RecurringPreTaxAmount = 0,
-            Status = SubscriptionStatus.Pending,
+            Status = Subscriptions::SubscriptionStatus.Pending,
             SubscriptionID = "subscription_id",
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
-                ActorType = ActorType.Customer,
+                ActorType = Subscriptions::ActorType.Customer,
                 Email = "email",
                 Name = "name",
             },
@@ -1001,7 +1011,7 @@ public class SubscriptionListResponseTest : TestBase
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentFrequencyCount = 1,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 70797,
@@ -1012,10 +1022,10 @@ public class SubscriptionListResponseTest : TestBase
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
-        SubscriptionListResponse copied = new(model);
+        Subscriptions::SubscriptionListResponse copied = new(model);
 
         Assert.Equal(model, copied);
     }
@@ -1024,12 +1034,12 @@ public class SubscriptionListResponseTest : TestBase
 public class SubscriptionListResponseBillingModeTest : TestBase
 {
     [Theory]
-    [InlineData(SubscriptionListResponseBillingMode.Normal)]
-    [InlineData(SubscriptionListResponseBillingMode.InvoiceLed)]
-    public void Validation_Works(SubscriptionListResponseBillingMode rawValue)
+    [InlineData(Subscriptions::SubscriptionListResponseBillingMode.Normal)]
+    [InlineData(Subscriptions::SubscriptionListResponseBillingMode.InvoiceLed)]
+    public void Validation_Works(Subscriptions::SubscriptionListResponseBillingMode rawValue)
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, SubscriptionListResponseBillingMode> value = rawValue;
+        ApiEnum<string, Subscriptions::SubscriptionListResponseBillingMode> value = rawValue;
         value.Validate();
     }
 
@@ -1037,7 +1047,7 @@ public class SubscriptionListResponseBillingModeTest : TestBase
     public void InvalidEnumValidationThrows_Works()
     {
         var value = JsonSerializer.Deserialize<
-            ApiEnum<string, SubscriptionListResponseBillingMode>
+            ApiEnum<string, Subscriptions::SubscriptionListResponseBillingMode>
         >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
 
         Assert.NotNull(value);
@@ -1045,16 +1055,18 @@ public class SubscriptionListResponseBillingModeTest : TestBase
     }
 
     [Theory]
-    [InlineData(SubscriptionListResponseBillingMode.Normal)]
-    [InlineData(SubscriptionListResponseBillingMode.InvoiceLed)]
-    public void SerializationRoundtrip_Works(SubscriptionListResponseBillingMode rawValue)
+    [InlineData(Subscriptions::SubscriptionListResponseBillingMode.Normal)]
+    [InlineData(Subscriptions::SubscriptionListResponseBillingMode.InvoiceLed)]
+    public void SerializationRoundtrip_Works(
+        Subscriptions::SubscriptionListResponseBillingMode rawValue
+    )
     {
         // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, SubscriptionListResponseBillingMode> value = rawValue;
+        ApiEnum<string, Subscriptions::SubscriptionListResponseBillingMode> value = rawValue;
 
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, SubscriptionListResponseBillingMode>
+            ApiEnum<string, Subscriptions::SubscriptionListResponseBillingMode>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
@@ -1064,11 +1076,11 @@ public class SubscriptionListResponseBillingModeTest : TestBase
     public void InvalidEnumSerializationRoundtrip_Works()
     {
         var value = JsonSerializer.Deserialize<
-            ApiEnum<string, SubscriptionListResponseBillingMode>
+            ApiEnum<string, Subscriptions::SubscriptionListResponseBillingMode>
         >(JsonSerializer.SerializeToElement("invalid value"), ModelBase.SerializerOptions);
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, SubscriptionListResponseBillingMode>
+            ApiEnum<string, Subscriptions::SubscriptionListResponseBillingMode>
         >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
@@ -1080,7 +1092,11 @@ public class DiscountTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Discount { DiscountID = "discount_id", DiscountCyclesRemaining = 0 };
+        var model = new Subscriptions::Discount
+        {
+            DiscountID = "discount_id",
+            DiscountCyclesRemaining = 0,
+        };
 
         string expectedDiscountID = "discount_id";
         int expectedDiscountCyclesRemaining = 0;
@@ -1092,10 +1108,17 @@ public class DiscountTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Discount { DiscountID = "discount_id", DiscountCyclesRemaining = 0 };
+        var model = new Subscriptions::Discount
+        {
+            DiscountID = "discount_id",
+            DiscountCyclesRemaining = 0,
+        };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Discount>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::Discount>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -1103,10 +1126,14 @@ public class DiscountTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Discount { DiscountID = "discount_id", DiscountCyclesRemaining = 0 };
+        var model = new Subscriptions::Discount
+        {
+            DiscountID = "discount_id",
+            DiscountCyclesRemaining = 0,
+        };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Discount>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::Discount>(
             element,
             ModelBase.SerializerOptions
         );
@@ -1122,7 +1149,11 @@ public class DiscountTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Discount { DiscountID = "discount_id", DiscountCyclesRemaining = 0 };
+        var model = new Subscriptions::Discount
+        {
+            DiscountID = "discount_id",
+            DiscountCyclesRemaining = 0,
+        };
 
         model.Validate();
     }
@@ -1130,7 +1161,7 @@ public class DiscountTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Discount { DiscountID = "discount_id" };
+        var model = new Subscriptions::Discount { DiscountID = "discount_id" };
 
         Assert.Null(model.DiscountCyclesRemaining);
         Assert.False(model.RawData.ContainsKey("discount_cycles_remaining"));
@@ -1139,7 +1170,7 @@ public class DiscountTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Discount { DiscountID = "discount_id" };
+        var model = new Subscriptions::Discount { DiscountID = "discount_id" };
 
         model.Validate();
     }
@@ -1147,7 +1178,7 @@ public class DiscountTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Discount
+        var model = new Subscriptions::Discount
         {
             DiscountID = "discount_id",
 
@@ -1161,7 +1192,7 @@ public class DiscountTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Discount
+        var model = new Subscriptions::Discount
         {
             DiscountID = "discount_id",
 
@@ -1174,9 +1205,13 @@ public class DiscountTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Discount { DiscountID = "discount_id", DiscountCyclesRemaining = 0 };
+        var model = new Subscriptions::Discount
+        {
+            DiscountID = "discount_id",
+            DiscountCyclesRemaining = 0,
+        };
 
-        Discount copied = new(model);
+        Subscriptions::Discount copied = new(model);
 
         Assert.Equal(model, copied);
     }

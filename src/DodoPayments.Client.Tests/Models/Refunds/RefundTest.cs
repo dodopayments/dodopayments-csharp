@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Refunds;
 using Payments = DodoPayments.Client.Models.Payments;
+using Refunds = DodoPayments.Client.Models.Refunds;
 
 namespace DodoPayments.Client.Tests.Models.Refunds;
 
@@ -13,7 +13,7 @@ public class RefundTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new Refund
+        var model = new Refunds::Refund
         {
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -31,11 +31,12 @@ public class RefundTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
-            Status = RefundStatus.Succeeded,
+            Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
-            NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+            NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Reason = "reason",
         };
@@ -56,12 +57,13 @@ public class RefundTest : TestBase
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         string expectedPaymentID = "payment_id";
         string expectedRefundID = "refund_id";
-        ApiEnum<string, RefundStatus> expectedStatus = RefundStatus.Succeeded;
+        ApiEnum<string, Refunds::RefundStatus> expectedStatus = Refunds::RefundStatus.Succeeded;
         int expectedAmount = 0;
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
+        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         string expectedNetworkReference = "network_reference";
-        ApiEnum<string, RefundNetworkReferenceType> expectedNetworkReferenceType =
-            RefundNetworkReferenceType.AcquirerReferenceNumber;
+        ApiEnum<string, Refunds::RefundNetworkReferenceType> expectedNetworkReferenceType =
+            Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber;
         DateTimeOffset expectedNetworkReferenceUpdatedAt = DateTimeOffset.Parse(
             "2019-12-27T18:11:19.117Z"
         );
@@ -85,6 +87,7 @@ public class RefundTest : TestBase
         Assert.Equal(expectedStatus, model.Status);
         Assert.Equal(expectedAmount, model.Amount);
         Assert.Equal(expectedCurrency, model.Currency);
+        Assert.Equal(expectedFee, model.Fee);
         Assert.Equal(expectedNetworkReference, model.NetworkReference);
         Assert.Equal(expectedNetworkReferenceType, model.NetworkReferenceType);
         Assert.Equal(expectedNetworkReferenceUpdatedAt, model.NetworkReferenceUpdatedAt);
@@ -94,7 +97,7 @@ public class RefundTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new Refund
+        var model = new Refunds::Refund
         {
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -112,17 +115,21 @@ public class RefundTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
-            Status = RefundStatus.Succeeded,
+            Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
-            NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+            NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Reason = "reason",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Refund>(json, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Refunds::Refund>(
+            json,
+            ModelBase.SerializerOptions
+        );
 
         Assert.Equal(model, deserialized);
     }
@@ -130,7 +137,7 @@ public class RefundTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new Refund
+        var model = new Refunds::Refund
         {
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -148,17 +155,21 @@ public class RefundTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
-            Status = RefundStatus.Succeeded,
+            Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
-            NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+            NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Reason = "reason",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<Refund>(element, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Refunds::Refund>(
+            element,
+            ModelBase.SerializerOptions
+        );
         Assert.NotNull(deserialized);
 
         string expectedBrandID = "brand_id";
@@ -177,12 +188,13 @@ public class RefundTest : TestBase
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         string expectedPaymentID = "payment_id";
         string expectedRefundID = "refund_id";
-        ApiEnum<string, RefundStatus> expectedStatus = RefundStatus.Succeeded;
+        ApiEnum<string, Refunds::RefundStatus> expectedStatus = Refunds::RefundStatus.Succeeded;
         int expectedAmount = 0;
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
+        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         string expectedNetworkReference = "network_reference";
-        ApiEnum<string, RefundNetworkReferenceType> expectedNetworkReferenceType =
-            RefundNetworkReferenceType.AcquirerReferenceNumber;
+        ApiEnum<string, Refunds::RefundNetworkReferenceType> expectedNetworkReferenceType =
+            Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber;
         DateTimeOffset expectedNetworkReferenceUpdatedAt = DateTimeOffset.Parse(
             "2019-12-27T18:11:19.117Z"
         );
@@ -206,6 +218,7 @@ public class RefundTest : TestBase
         Assert.Equal(expectedStatus, deserialized.Status);
         Assert.Equal(expectedAmount, deserialized.Amount);
         Assert.Equal(expectedCurrency, deserialized.Currency);
+        Assert.Equal(expectedFee, deserialized.Fee);
         Assert.Equal(expectedNetworkReference, deserialized.NetworkReference);
         Assert.Equal(expectedNetworkReferenceType, deserialized.NetworkReferenceType);
         Assert.Equal(expectedNetworkReferenceUpdatedAt, deserialized.NetworkReferenceUpdatedAt);
@@ -215,7 +228,7 @@ public class RefundTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new Refund
+        var model = new Refunds::Refund
         {
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -233,11 +246,12 @@ public class RefundTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
-            Status = RefundStatus.Succeeded,
+            Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
-            NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+            NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Reason = "reason",
         };
@@ -248,7 +262,7 @@ public class RefundTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new Refund
+        var model = new Refunds::Refund
         {
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -266,13 +280,15 @@ public class RefundTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
-            Status = RefundStatus.Succeeded,
+            Status = Refunds::RefundStatus.Succeeded,
         };
 
         Assert.Null(model.Amount);
         Assert.False(model.RawData.ContainsKey("amount"));
         Assert.Null(model.Currency);
         Assert.False(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.Fee);
+        Assert.False(model.RawData.ContainsKey("fee"));
         Assert.Null(model.NetworkReference);
         Assert.False(model.RawData.ContainsKey("network_reference"));
         Assert.Null(model.NetworkReferenceType);
@@ -286,7 +302,7 @@ public class RefundTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new Refund
+        var model = new Refunds::Refund
         {
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -304,7 +320,7 @@ public class RefundTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
-            Status = RefundStatus.Succeeded,
+            Status = Refunds::RefundStatus.Succeeded,
         };
 
         model.Validate();
@@ -313,7 +329,7 @@ public class RefundTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new Refund
+        var model = new Refunds::Refund
         {
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -331,10 +347,11 @@ public class RefundTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
-            Status = RefundStatus.Succeeded,
+            Status = Refunds::RefundStatus.Succeeded,
 
             Amount = null,
             Currency = null,
+            Fee = null,
             NetworkReference = null,
             NetworkReferenceType = null,
             NetworkReferenceUpdatedAt = null,
@@ -345,6 +362,8 @@ public class RefundTest : TestBase
         Assert.True(model.RawData.ContainsKey("amount"));
         Assert.Null(model.Currency);
         Assert.True(model.RawData.ContainsKey("currency"));
+        Assert.Null(model.Fee);
+        Assert.True(model.RawData.ContainsKey("fee"));
         Assert.Null(model.NetworkReference);
         Assert.True(model.RawData.ContainsKey("network_reference"));
         Assert.Null(model.NetworkReferenceType);
@@ -358,7 +377,7 @@ public class RefundTest : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new Refund
+        var model = new Refunds::Refund
         {
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -376,10 +395,11 @@ public class RefundTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
-            Status = RefundStatus.Succeeded,
+            Status = Refunds::RefundStatus.Succeeded,
 
             Amount = null,
             Currency = null,
+            Fee = null,
             NetworkReference = null,
             NetworkReferenceType = null,
             NetworkReferenceUpdatedAt = null,
@@ -392,7 +412,7 @@ public class RefundTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new Refund
+        var model = new Refunds::Refund
         {
             BrandID = "brand_id",
             BusinessID = "business_id",
@@ -410,16 +430,17 @@ public class RefundTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             PaymentID = "payment_id",
             RefundID = "refund_id",
-            Status = RefundStatus.Succeeded,
+            Status = Refunds::RefundStatus.Succeeded,
             Amount = 0,
             Currency = Currency.Aed,
+            Fee = new() { Amount = 0, Currency = Currency.Aed },
             NetworkReference = "network_reference",
-            NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+            NetworkReferenceType = Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
             NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Reason = "reason",
         };
 
-        Refund copied = new(model);
+        Refunds::Refund copied = new(model);
 
         Assert.Equal(model, copied);
     }

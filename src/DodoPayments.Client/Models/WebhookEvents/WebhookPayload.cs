@@ -2431,6 +2431,23 @@ public sealed record class Payment : JsonModel
     }
 
     /// <summary>
+    /// Dodo's fees for this payment, less any fee credit, in `settlement_currency`.
+    /// It is null until the fees are posted. Normally they are posted when the payment
+    /// succeeds. For IC++ pricing, it is null until the processor settles the payment.
+    /// It is also null when a fee row is in another currency, for example the USD
+    /// BYOP fee of a payment that settles in another currency.
+    /// </summary>
+    public long? SettlementFee
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<long>("settlement_fee");
+        }
+        init { this._rawData.Set("settlement_fee", value); }
+    }
+
+    /// <summary>
     /// This represents the portion of settlement_amount that corresponds to taxes
     /// collected. Especially relevant for adaptive pricing where the tax component
     /// must be tracked separately in your Dodo balance.
@@ -2639,6 +2656,7 @@ public sealed record class Payment : JsonModel
             PaymentMethodType = payment.PaymentMethodType,
             ProductCart = payment.ProductCart,
             RefundStatus = payment.RefundStatus,
+            SettlementFee = payment.SettlementFee,
             SettlementTax = payment.SettlementTax,
             Status = payment.Status,
             SubscriptionID = payment.SubscriptionID,
@@ -2722,6 +2740,7 @@ public sealed record class Payment : JsonModel
             item.Validate();
         }
         this.RefundStatus?.Validate();
+        _ = this.SettlementFee;
         _ = this.SettlementTax;
         this.Status?.Validate();
         _ = this.SubscriptionID;
@@ -3970,6 +3989,27 @@ public sealed record class Refund : JsonModel
     }
 
     /// <summary>
+    /// A fee that Dodo takes, net of its reversals.
+    /// </summary>
+    public FeeAmount? Fee
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FeeAmount>("fee");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("fee", value);
+        }
+    }
+
+    /// <summary>
     /// The reference number that the card network or the bank gives to the refund.
     /// The customer can give this number to their bank to trace the refund. It is
     /// null until the reference is available.
@@ -4059,6 +4099,7 @@ public sealed record class Refund : JsonModel
             Status = refund.Status,
             Amount = refund.Amount,
             Currency = refund.Currency,
+            Fee = refund.Fee,
             NetworkReference = refund.NetworkReference,
             NetworkReferenceType = refund.NetworkReferenceType,
             NetworkReferenceUpdatedAt = refund.NetworkReferenceUpdatedAt,
@@ -4083,6 +4124,7 @@ public sealed record class Refund : JsonModel
         this.Status.Validate();
         _ = this.Amount;
         this.Currency?.Validate();
+        this.Fee?.Validate();
         _ = this.NetworkReference;
         this.NetworkReferenceType?.Validate();
         _ = this.NetworkReferenceUpdatedAt;
@@ -4314,6 +4356,27 @@ public sealed record class Dispute : JsonModel
     }
 
     /// <summary>
+    /// A fee that Dodo takes, net of its reversals.
+    /// </summary>
+    public FeeAmount? Fee
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FeeAmount>("fee");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("fee", value);
+        }
+    }
+
+    /// <summary>
     /// Whether the dispute was resolved by Rapid Dispute Resolution
     /// </summary>
     public bool? IsResolvedByRdr
@@ -4393,6 +4456,7 @@ public sealed record class Dispute : JsonModel
             PaymentID = dispute.PaymentID,
             PaymentProvider = dispute.PaymentProvider,
             RespondBy = dispute.RespondBy,
+            Fee = dispute.Fee,
             IsResolvedByRdr = dispute.IsResolvedByRdr,
             Reason = dispute.Reason,
             Remarks = dispute.Remarks,
@@ -4418,6 +4482,7 @@ public sealed record class Dispute : JsonModel
         _ = this.PaymentID;
         this.PaymentProvider.Validate();
         _ = this.RespondBy;
+        this.Fee?.Validate();
         _ = this.IsResolvedByRdr;
         _ = this.Reason;
         _ = this.Remarks;

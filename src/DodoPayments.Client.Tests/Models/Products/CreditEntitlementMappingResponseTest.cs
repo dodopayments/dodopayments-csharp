@@ -3,7 +3,7 @@ using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Products;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.Products;
 
@@ -26,6 +26,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
             ProrationBehavior = CbbProrationBehavior.Prorate,
@@ -39,7 +40,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             PricePerUnit = "price_per_unit",
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             TrialCredits = "trial_credits",
         };
 
@@ -55,6 +56,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
         string expectedCreditEntitlementName = "credit_entitlement_name";
         string expectedCreditEntitlementUnit = "credit_entitlement_unit";
         string expectedCreditsAmount = "credits_amount";
+        bool expectedExpiresAtRenewal = true;
         ApiEnum<string, CbbOverageBehavior> expectedOverageBehavior =
             CbbOverageBehavior.ForgiveAtReset;
         bool expectedOverageEnabled = true;
@@ -70,7 +72,8 @@ public class CreditEntitlementMappingResponseTest : TestBase
         string expectedPricePerUnit = "price_per_unit";
         int expectedRolloverPercentage = 0;
         int expectedRolloverTimeframeCount = 0;
-        ApiEnum<string, TimeInterval> expectedRolloverTimeframeInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedRolloverTimeframeInterval =
+            Subscriptions::TimeInterval.Day;
         string expectedTrialCredits = "trial_credits";
 
         Assert.Equal(expectedID, model.ID);
@@ -79,6 +82,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
         Assert.Equal(expectedCreditEntitlementName, model.CreditEntitlementName);
         Assert.Equal(expectedCreditEntitlementUnit, model.CreditEntitlementUnit);
         Assert.Equal(expectedCreditsAmount, model.CreditsAmount);
+        Assert.Equal(expectedExpiresAtRenewal, model.ExpiresAtRenewal);
         Assert.Equal(expectedOverageBehavior, model.OverageBehavior);
         Assert.Equal(expectedOverageEnabled, model.OverageEnabled);
         Assert.Equal(expectedProrationBehavior, model.ProrationBehavior);
@@ -113,6 +117,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
             ProrationBehavior = CbbProrationBehavior.Prorate,
@@ -126,7 +131,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             PricePerUnit = "price_per_unit",
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             TrialCredits = "trial_credits",
         };
 
@@ -156,6 +161,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
             ProrationBehavior = CbbProrationBehavior.Prorate,
@@ -169,7 +175,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             PricePerUnit = "price_per_unit",
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             TrialCredits = "trial_credits",
         };
 
@@ -192,6 +198,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
         string expectedCreditEntitlementName = "credit_entitlement_name";
         string expectedCreditEntitlementUnit = "credit_entitlement_unit";
         string expectedCreditsAmount = "credits_amount";
+        bool expectedExpiresAtRenewal = true;
         ApiEnum<string, CbbOverageBehavior> expectedOverageBehavior =
             CbbOverageBehavior.ForgiveAtReset;
         bool expectedOverageEnabled = true;
@@ -207,7 +214,8 @@ public class CreditEntitlementMappingResponseTest : TestBase
         string expectedPricePerUnit = "price_per_unit";
         int expectedRolloverPercentage = 0;
         int expectedRolloverTimeframeCount = 0;
-        ApiEnum<string, TimeInterval> expectedRolloverTimeframeInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedRolloverTimeframeInterval =
+            Subscriptions::TimeInterval.Day;
         string expectedTrialCredits = "trial_credits";
 
         Assert.Equal(expectedID, deserialized.ID);
@@ -216,6 +224,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
         Assert.Equal(expectedCreditEntitlementName, deserialized.CreditEntitlementName);
         Assert.Equal(expectedCreditEntitlementUnit, deserialized.CreditEntitlementUnit);
         Assert.Equal(expectedCreditsAmount, deserialized.CreditsAmount);
+        Assert.Equal(expectedExpiresAtRenewal, deserialized.ExpiresAtRenewal);
         Assert.Equal(expectedOverageBehavior, deserialized.OverageBehavior);
         Assert.Equal(expectedOverageEnabled, deserialized.OverageEnabled);
         Assert.Equal(expectedProrationBehavior, deserialized.ProrationBehavior);
@@ -253,6 +262,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
             ProrationBehavior = CbbProrationBehavior.Prorate,
@@ -266,7 +276,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             PricePerUnit = "price_per_unit",
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             TrialCredits = "trial_credits",
         };
 
@@ -290,6 +300,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
             ProrationBehavior = CbbProrationBehavior.Prorate,
@@ -336,6 +347,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
             ProrationBehavior = CbbProrationBehavior.Prorate,
@@ -363,6 +375,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
             ProrationBehavior = CbbProrationBehavior.Prorate,
@@ -420,6 +433,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
             ProrationBehavior = CbbProrationBehavior.Prorate,
@@ -458,6 +472,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             CreditEntitlementName = "credit_entitlement_name",
             CreditEntitlementUnit = "credit_entitlement_unit",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
             ProrationBehavior = CbbProrationBehavior.Prorate,
@@ -471,7 +486,7 @@ public class CreditEntitlementMappingResponseTest : TestBase
             PricePerUnit = "price_per_unit",
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             TrialCredits = "trial_credits",
         };
 

@@ -8,7 +8,7 @@ using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Invoices;
-using DodoPayments.Client.Models.Misc;
+using Misc = DodoPayments.Client.Models.Misc;
 using Payments = DodoPayments.Client.Models.Payments;
 
 namespace DodoPayments.Client.Models.Subscriptions;
@@ -78,12 +78,12 @@ public sealed record class SubscriptionListResponse : JsonModel
     /// <summary>
     /// Currency used for the subscription payments
     /// </summary>
-    public required ApiEnum<string, Currency> Currency
+    public required ApiEnum<string, Misc::Currency> Currency
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Currency>>("currency");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Misc::Currency>>("currency");
         }
         init { this._rawData.Set("currency", value); }
     }
@@ -137,18 +137,18 @@ public sealed record class SubscriptionListResponse : JsonModel
     /// <summary>
     /// Additional custom data associated with the subscription
     /// </summary>
-    public required IReadOnlyDictionary<string, MetadataItem> Metadata
+    public required IReadOnlyDictionary<string, Misc::MetadataItem> Metadata
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<FrozenDictionary<string, MetadataItem>>(
+            return this._rawData.GetNotNullClass<FrozenDictionary<string, Misc::MetadataItem>>(
                 "metadata"
             );
         }
         init
         {
-            this._rawData.Set<FrozenDictionary<string, MetadataItem>>(
+            this._rawData.Set<FrozenDictionary<string, Misc::MetadataItem>>(
                 "metadata",
                 FrozenDictionary.ToFrozenDictionary(value)
             );

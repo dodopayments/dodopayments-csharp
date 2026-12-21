@@ -40,6 +40,7 @@ public class BrandListResponseTest : TestBase
                     AppealAllowed = true,
                     BrandID = "brand_id",
                     CanAppeal = true,
+                    CanResubmit = true,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     DomainName = "domain_name",
                     SharedHost = true,
@@ -85,6 +86,7 @@ public class BrandListResponseTest : TestBase
                 AppealAllowed = true,
                 BrandID = "brand_id",
                 CanAppeal = true,
+                CanResubmit = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 DomainName = "domain_name",
                 SharedHost = true,
@@ -147,6 +149,7 @@ public class BrandListResponseTest : TestBase
                     AppealAllowed = true,
                     BrandID = "brand_id",
                     CanAppeal = true,
+                    CanResubmit = true,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     DomainName = "domain_name",
                     SharedHost = true,
@@ -206,6 +209,7 @@ public class BrandListResponseTest : TestBase
                     AppealAllowed = true,
                     BrandID = "brand_id",
                     CanAppeal = true,
+                    CanResubmit = true,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     DomainName = "domain_name",
                     SharedHost = true,
@@ -258,6 +262,7 @@ public class BrandListResponseTest : TestBase
                 AppealAllowed = true,
                 BrandID = "brand_id",
                 CanAppeal = true,
+                CanResubmit = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 DomainName = "domain_name",
                 SharedHost = true,
@@ -320,6 +325,7 @@ public class BrandListResponseTest : TestBase
                     AppealAllowed = true,
                     BrandID = "brand_id",
                     CanAppeal = true,
+                    CanResubmit = true,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     DomainName = "domain_name",
                     SharedHost = true,
@@ -497,6 +503,7 @@ public class BrandListResponseTest : TestBase
                     AppealAllowed = true,
                     BrandID = "brand_id",
                     CanAppeal = true,
+                    CanResubmit = true,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     DomainName = "domain_name",
                     SharedHost = true,
@@ -532,6 +539,7 @@ public class WebsiteDomainTest : TestBase
             AppealAllowed = true,
             BrandID = "brand_id",
             CanAppeal = true,
+            CanResubmit = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DomainName = "domain_name",
             SharedHost = true,
@@ -552,6 +560,7 @@ public class WebsiteDomainTest : TestBase
         bool expectedAppealAllowed = true;
         string expectedBrandID = "brand_id";
         bool expectedCanAppeal = true;
+        bool expectedCanResubmit = true;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedDomainName = "domain_name";
         bool expectedSharedHost = true;
@@ -571,6 +580,7 @@ public class WebsiteDomainTest : TestBase
         Assert.Equal(expectedAppealAllowed, model.AppealAllowed);
         Assert.Equal(expectedBrandID, model.BrandID);
         Assert.Equal(expectedCanAppeal, model.CanAppeal);
+        Assert.Equal(expectedCanResubmit, model.CanResubmit);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedDomainName, model.DomainName);
         Assert.Equal(expectedSharedHost, model.SharedHost);
@@ -589,6 +599,7 @@ public class WebsiteDomainTest : TestBase
             AppealAllowed = true,
             BrandID = "brand_id",
             CanAppeal = true,
+            CanResubmit = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DomainName = "domain_name",
             SharedHost = true,
@@ -623,6 +634,7 @@ public class WebsiteDomainTest : TestBase
             AppealAllowed = true,
             BrandID = "brand_id",
             CanAppeal = true,
+            CanResubmit = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DomainName = "domain_name",
             SharedHost = true,
@@ -650,6 +662,7 @@ public class WebsiteDomainTest : TestBase
         bool expectedAppealAllowed = true;
         string expectedBrandID = "brand_id";
         bool expectedCanAppeal = true;
+        bool expectedCanResubmit = true;
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedDomainName = "domain_name";
         bool expectedSharedHost = true;
@@ -669,6 +682,7 @@ public class WebsiteDomainTest : TestBase
         Assert.Equal(expectedAppealAllowed, deserialized.AppealAllowed);
         Assert.Equal(expectedBrandID, deserialized.BrandID);
         Assert.Equal(expectedCanAppeal, deserialized.CanAppeal);
+        Assert.Equal(expectedCanResubmit, deserialized.CanResubmit);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedDomainName, deserialized.DomainName);
         Assert.Equal(expectedSharedHost, deserialized.SharedHost);
@@ -687,6 +701,7 @@ public class WebsiteDomainTest : TestBase
             AppealAllowed = true,
             BrandID = "brand_id",
             CanAppeal = true,
+            CanResubmit = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DomainName = "domain_name",
             SharedHost = true,
@@ -715,6 +730,7 @@ public class WebsiteDomainTest : TestBase
             AppealAllowed = true,
             BrandID = "brand_id",
             CanAppeal = true,
+            CanResubmit = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DomainName = "domain_name",
             SharedHost = true,
@@ -738,6 +754,7 @@ public class WebsiteDomainTest : TestBase
             AppealAllowed = true,
             BrandID = "brand_id",
             CanAppeal = true,
+            CanResubmit = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DomainName = "domain_name",
             SharedHost = true,
@@ -756,6 +773,7 @@ public class WebsiteDomainTest : TestBase
             AppealAllowed = true,
             BrandID = "brand_id",
             CanAppeal = true,
+            CanResubmit = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DomainName = "domain_name",
             SharedHost = true,
@@ -783,6 +801,7 @@ public class WebsiteDomainTest : TestBase
             AppealAllowed = true,
             BrandID = "brand_id",
             CanAppeal = true,
+            CanResubmit = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DomainName = "domain_name",
             SharedHost = true,
@@ -805,6 +824,7 @@ public class WebsiteDomainTest : TestBase
             AppealAllowed = true,
             BrandID = "brand_id",
             CanAppeal = true,
+            CanResubmit = true,
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             DomainName = "domain_name",
             SharedHost = true,

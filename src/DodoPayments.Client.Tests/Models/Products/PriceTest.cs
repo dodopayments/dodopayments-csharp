@@ -3,7 +3,7 @@ using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Products;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.Products;
 
@@ -33,10 +33,10 @@ public class PriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             PurchasingPowerParity = true,
@@ -58,9 +58,9 @@ public class PriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             Meters =
@@ -80,7 +80,7 @@ public class PriceTest : TestBase
             PurchasingPowerParity = true,
             TaxInclusive = true,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
         value.Validate();
     }
@@ -112,10 +112,10 @@ public class PriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             PurchasingPowerParity = true,
@@ -140,9 +140,9 @@ public class PriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             Meters =
@@ -162,7 +162,7 @@ public class PriceTest : TestBase
             PurchasingPowerParity = true,
             TaxInclusive = true,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<Price>(element, ModelBase.SerializerOptions);
@@ -482,10 +482,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             PurchasingPowerParity = true,
@@ -499,10 +499,12 @@ public class RecurringPriceTest : TestBase
 
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         int expectedPaymentFrequencyCount = 0;
-        ApiEnum<string, TimeInterval> expectedPaymentFrequencyInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
+            Subscriptions::TimeInterval.Day;
         int expectedPrice = 0;
         int expectedSubscriptionPeriodCount = 0;
-        ApiEnum<string, TimeInterval> expectedSubscriptionPeriodInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedSubscriptionPeriodInterval =
+            Subscriptions::TimeInterval.Day;
         JsonElement expectedType = JsonSerializer.SerializeToElement("recurring_price");
         long expectedDiscount = 0;
         int expectedDiscountBps = 0;
@@ -542,10 +544,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             PurchasingPowerParity = true,
@@ -573,10 +575,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             PurchasingPowerParity = true,
@@ -597,10 +599,12 @@ public class RecurringPriceTest : TestBase
 
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         int expectedPaymentFrequencyCount = 0;
-        ApiEnum<string, TimeInterval> expectedPaymentFrequencyInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
+            Subscriptions::TimeInterval.Day;
         int expectedPrice = 0;
         int expectedSubscriptionPeriodCount = 0;
-        ApiEnum<string, TimeInterval> expectedSubscriptionPeriodInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedSubscriptionPeriodInterval =
+            Subscriptions::TimeInterval.Day;
         JsonElement expectedType = JsonSerializer.SerializeToElement("recurring_price");
         long expectedDiscount = 0;
         int expectedDiscountBps = 0;
@@ -640,10 +644,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             PurchasingPowerParity = true,
@@ -665,10 +669,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             DiscountBps = 0,
             TaxInclusive = true,
             TrialAmount = 0,
@@ -694,10 +698,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             DiscountBps = 0,
             TaxInclusive = true,
             TrialAmount = 0,
@@ -714,10 +718,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             DiscountBps = 0,
             TaxInclusive = true,
             TrialAmount = 0,
@@ -750,10 +754,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             DiscountBps = 0,
             TaxInclusive = true,
             TrialAmount = 0,
@@ -777,10 +781,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             PurchasingPowerParity = true,
             TrialPaymentMethodOptional = true,
@@ -805,10 +809,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             PurchasingPowerParity = true,
             TrialPaymentMethodOptional = true,
@@ -826,10 +830,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             PurchasingPowerParity = true,
             TrialPaymentMethodOptional = true,
@@ -859,10 +863,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             PurchasingPowerParity = true,
             TrialPaymentMethodOptional = true,
@@ -885,10 +889,10 @@ public class RecurringPriceTest : TestBase
         {
             Currency = Currency.Aed,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             Price = 0,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             PurchasingPowerParity = true,
@@ -916,9 +920,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             Meters =
@@ -938,15 +942,17 @@ public class UsageBasedPriceTest : TestBase
             PurchasingPowerParity = true,
             TaxInclusive = true,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         int expectedFixedPrice = 0;
         int expectedPaymentFrequencyCount = 0;
-        ApiEnum<string, TimeInterval> expectedPaymentFrequencyInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
+            Subscriptions::TimeInterval.Day;
         int expectedSubscriptionPeriodCount = 0;
-        ApiEnum<string, TimeInterval> expectedSubscriptionPeriodInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedSubscriptionPeriodInterval =
+            Subscriptions::TimeInterval.Day;
         JsonElement expectedType = JsonSerializer.SerializeToElement("usage_based_price");
         long expectedDiscount = 0;
         int expectedDiscountBps = 0;
@@ -967,8 +973,10 @@ public class UsageBasedPriceTest : TestBase
         bool expectedPurchasingPowerParity = true;
         bool expectedTaxInclusive = true;
         long expectedUsageThresholdAmount = 0;
-        ApiEnum<string, UsageThresholdFailureAction> expectedUsageThresholdFailureAction =
-            UsageThresholdFailureAction.Hold;
+        ApiEnum<
+            string,
+            Subscriptions::UsageThresholdFailureAction
+        > expectedUsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold;
 
         Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedFixedPrice, model.FixedPrice);
@@ -999,9 +1007,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             Meters =
@@ -1021,7 +1029,7 @@ public class UsageBasedPriceTest : TestBase
             PurchasingPowerParity = true,
             TaxInclusive = true,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -1041,9 +1049,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             Meters =
@@ -1063,7 +1071,7 @@ public class UsageBasedPriceTest : TestBase
             PurchasingPowerParity = true,
             TaxInclusive = true,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -1076,9 +1084,11 @@ public class UsageBasedPriceTest : TestBase
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         int expectedFixedPrice = 0;
         int expectedPaymentFrequencyCount = 0;
-        ApiEnum<string, TimeInterval> expectedPaymentFrequencyInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
+            Subscriptions::TimeInterval.Day;
         int expectedSubscriptionPeriodCount = 0;
-        ApiEnum<string, TimeInterval> expectedSubscriptionPeriodInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedSubscriptionPeriodInterval =
+            Subscriptions::TimeInterval.Day;
         JsonElement expectedType = JsonSerializer.SerializeToElement("usage_based_price");
         long expectedDiscount = 0;
         int expectedDiscountBps = 0;
@@ -1099,8 +1109,10 @@ public class UsageBasedPriceTest : TestBase
         bool expectedPurchasingPowerParity = true;
         bool expectedTaxInclusive = true;
         long expectedUsageThresholdAmount = 0;
-        ApiEnum<string, UsageThresholdFailureAction> expectedUsageThresholdFailureAction =
-            UsageThresholdFailureAction.Hold;
+        ApiEnum<
+            string,
+            Subscriptions::UsageThresholdFailureAction
+        > expectedUsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold;
 
         Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedFixedPrice, deserialized.FixedPrice);
@@ -1131,9 +1143,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             Meters =
@@ -1153,7 +1165,7 @@ public class UsageBasedPriceTest : TestBase
             PurchasingPowerParity = true,
             TaxInclusive = true,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         model.Validate();
@@ -1167,9 +1179,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             DiscountBps = 0,
             Meters =
             [
@@ -1187,7 +1199,7 @@ public class UsageBasedPriceTest : TestBase
             ],
             TaxInclusive = true,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         Assert.Null(model.Discount);
@@ -1204,9 +1216,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             DiscountBps = 0,
             Meters =
             [
@@ -1224,7 +1236,7 @@ public class UsageBasedPriceTest : TestBase
             ],
             TaxInclusive = true,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         model.Validate();
@@ -1238,9 +1250,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             DiscountBps = 0,
             Meters =
             [
@@ -1258,7 +1270,7 @@ public class UsageBasedPriceTest : TestBase
             ],
             TaxInclusive = true,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
 
             // Null should be interpreted as omitted for these properties
             Discount = null,
@@ -1279,9 +1291,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             DiscountBps = 0,
             Meters =
             [
@@ -1299,7 +1311,7 @@ public class UsageBasedPriceTest : TestBase
             ],
             TaxInclusive = true,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
 
             // Null should be interpreted as omitted for these properties
             Discount = null,
@@ -1317,9 +1329,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             PurchasingPowerParity = true,
         };
@@ -1344,9 +1356,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             PurchasingPowerParity = true,
         };
@@ -1362,9 +1374,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             PurchasingPowerParity = true,
 
@@ -1395,9 +1407,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             PurchasingPowerParity = true,
 
@@ -1419,9 +1431,9 @@ public class UsageBasedPriceTest : TestBase
             Currency = Currency.Aed,
             FixedPrice = 0,
             PaymentFrequencyCount = 0,
-            PaymentFrequencyInterval = TimeInterval.Day,
+            PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             SubscriptionPeriodCount = 0,
-            SubscriptionPeriodInterval = TimeInterval.Day,
+            SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             Discount = 0,
             DiscountBps = 0,
             Meters =
@@ -1441,7 +1453,7 @@ public class UsageBasedPriceTest : TestBase
             PurchasingPowerParity = true,
             TaxInclusive = true,
             UsageThresholdAmount = 0,
-            UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+            UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
 
         UsageBasedPrice copied = new(model);
