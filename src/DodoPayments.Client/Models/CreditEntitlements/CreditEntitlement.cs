@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Models.CreditEntitlements;
 
@@ -204,12 +204,12 @@ public sealed record class CreditEntitlement : JsonModel
     /// <summary>
     /// Unit of a duration count (e.g. license-key validity period).
     /// </summary>
-    public ApiEnum<string, TimeInterval>? RolloverTimeframeInterval
+    public ApiEnum<string, Subscriptions::TimeInterval>? RolloverTimeframeInterval
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, TimeInterval>>(
+            return this._rawData.GetNullableClass<ApiEnum<string, Subscriptions::TimeInterval>>(
                 "rollover_timeframe_interval"
             );
         }

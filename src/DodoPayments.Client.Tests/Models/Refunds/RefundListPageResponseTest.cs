@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Misc;
+using DodoPayments.Client.Models.Payments;
 using DodoPayments.Client.Models.Refunds;
-using Payments = DodoPayments.Client.Models.Payments;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Tests.Models.Refunds;
 
@@ -27,7 +27,7 @@ public class RefundListPageResponseTest : TestBase
                     RefundID = "refund_id",
                     Status = RefundStatus.Succeeded,
                     Amount = 0,
-                    Currency = Currency.Aed,
+                    Currency = Misc::Currency.Aed,
                     NetworkReference = "network_reference",
                     NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -36,7 +36,7 @@ public class RefundListPageResponseTest : TestBase
             ],
         };
 
-        List<Payments::RefundListItem> expectedItems =
+        List<RefundListItem> expectedItems =
         [
             new()
             {
@@ -48,7 +48,7 @@ public class RefundListPageResponseTest : TestBase
                 RefundID = "refund_id",
                 Status = RefundStatus.Succeeded,
                 Amount = 0,
-                Currency = Currency.Aed,
+                Currency = Misc::Currency.Aed,
                 NetworkReference = "network_reference",
                 NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
                 NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -80,7 +80,7 @@ public class RefundListPageResponseTest : TestBase
                     RefundID = "refund_id",
                     Status = RefundStatus.Succeeded,
                     Amount = 0,
-                    Currency = Currency.Aed,
+                    Currency = Misc::Currency.Aed,
                     NetworkReference = "network_reference",
                     NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -115,7 +115,7 @@ public class RefundListPageResponseTest : TestBase
                     RefundID = "refund_id",
                     Status = RefundStatus.Succeeded,
                     Amount = 0,
-                    Currency = Currency.Aed,
+                    Currency = Misc::Currency.Aed,
                     NetworkReference = "network_reference",
                     NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -131,7 +131,7 @@ public class RefundListPageResponseTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        List<Payments::RefundListItem> expectedItems =
+        List<RefundListItem> expectedItems =
         [
             new()
             {
@@ -143,7 +143,7 @@ public class RefundListPageResponseTest : TestBase
                 RefundID = "refund_id",
                 Status = RefundStatus.Succeeded,
                 Amount = 0,
-                Currency = Currency.Aed,
+                Currency = Misc::Currency.Aed,
                 NetworkReference = "network_reference",
                 NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
                 NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -175,7 +175,7 @@ public class RefundListPageResponseTest : TestBase
                     RefundID = "refund_id",
                     Status = RefundStatus.Succeeded,
                     Amount = 0,
-                    Currency = Currency.Aed,
+                    Currency = Misc::Currency.Aed,
                     NetworkReference = "network_reference",
                     NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -204,7 +204,7 @@ public class RefundListPageResponseTest : TestBase
                     RefundID = "refund_id",
                     Status = RefundStatus.Succeeded,
                     Amount = 0,
-                    Currency = Currency.Aed,
+                    Currency = Misc::Currency.Aed,
                     NetworkReference = "network_reference",
                     NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),

@@ -22,6 +22,7 @@ public class CreditEntitlementCartResponseTest : TestBase
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBalance = "overage_balance",
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
@@ -50,6 +51,7 @@ public class CreditEntitlementCartResponseTest : TestBase
         string expectedCreditEntitlementID = "credit_entitlement_id";
         string expectedCreditEntitlementName = "credit_entitlement_name";
         string expectedCreditsAmount = "credits_amount";
+        bool expectedExpiresAtRenewal = true;
         string expectedOverageBalance = "overage_balance";
         ApiEnum<string, CbbOverageBehavior> expectedOverageBehavior =
             CbbOverageBehavior.ForgiveAtReset;
@@ -72,6 +74,7 @@ public class CreditEntitlementCartResponseTest : TestBase
         Assert.Equal(expectedCreditEntitlementID, model.CreditEntitlementID);
         Assert.Equal(expectedCreditEntitlementName, model.CreditEntitlementName);
         Assert.Equal(expectedCreditsAmount, model.CreditsAmount);
+        Assert.Equal(expectedExpiresAtRenewal, model.ExpiresAtRenewal);
         Assert.Equal(expectedOverageBalance, model.OverageBalance);
         Assert.Equal(expectedOverageBehavior, model.OverageBehavior);
         Assert.Equal(expectedOverageEnabled, model.OverageEnabled);
@@ -105,6 +108,7 @@ public class CreditEntitlementCartResponseTest : TestBase
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBalance = "overage_balance",
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
@@ -147,6 +151,7 @@ public class CreditEntitlementCartResponseTest : TestBase
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBalance = "overage_balance",
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
@@ -182,6 +187,7 @@ public class CreditEntitlementCartResponseTest : TestBase
         string expectedCreditEntitlementID = "credit_entitlement_id";
         string expectedCreditEntitlementName = "credit_entitlement_name";
         string expectedCreditsAmount = "credits_amount";
+        bool expectedExpiresAtRenewal = true;
         string expectedOverageBalance = "overage_balance";
         ApiEnum<string, CbbOverageBehavior> expectedOverageBehavior =
             CbbOverageBehavior.ForgiveAtReset;
@@ -204,6 +210,7 @@ public class CreditEntitlementCartResponseTest : TestBase
         Assert.Equal(expectedCreditEntitlementID, deserialized.CreditEntitlementID);
         Assert.Equal(expectedCreditEntitlementName, deserialized.CreditEntitlementName);
         Assert.Equal(expectedCreditsAmount, deserialized.CreditsAmount);
+        Assert.Equal(expectedExpiresAtRenewal, deserialized.ExpiresAtRenewal);
         Assert.Equal(expectedOverageBalance, deserialized.OverageBalance);
         Assert.Equal(expectedOverageBehavior, deserialized.OverageBehavior);
         Assert.Equal(expectedOverageEnabled, deserialized.OverageEnabled);
@@ -237,6 +244,7 @@ public class CreditEntitlementCartResponseTest : TestBase
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBalance = "overage_balance",
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
@@ -273,6 +281,7 @@ public class CreditEntitlementCartResponseTest : TestBase
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBalance = "overage_balance",
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
@@ -317,6 +326,7 @@ public class CreditEntitlementCartResponseTest : TestBase
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBalance = "overage_balance",
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
@@ -344,6 +354,7 @@ public class CreditEntitlementCartResponseTest : TestBase
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBalance = "overage_balance",
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
@@ -398,6 +409,7 @@ public class CreditEntitlementCartResponseTest : TestBase
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBalance = "overage_balance",
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,
@@ -435,6 +447,7 @@ public class CreditEntitlementCartResponseTest : TestBase
             CreditEntitlementID = "credit_entitlement_id",
             CreditEntitlementName = "credit_entitlement_name",
             CreditsAmount = "credits_amount",
+            ExpiresAtRenewal = true,
             OverageBalance = "overage_balance",
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
             OverageEnabled = true,

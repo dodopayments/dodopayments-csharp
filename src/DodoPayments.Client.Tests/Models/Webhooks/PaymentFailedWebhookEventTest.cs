@@ -5,9 +5,9 @@ using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Discounts;
 using DodoPayments.Client.Models.Disputes;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Refunds;
 using DodoPayments.Client.Models.Webhooks;
 using Payments = DodoPayments.Client.Models.Payments;
+using Refunds = DodoPayments.Client.Models.Refunds;
 
 namespace DodoPayments.Client.Tests.Models.Webhooks;
 
@@ -65,6 +65,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                         DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Fee = new() { Amount = 0, Currency = Currency.Aed },
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -85,11 +86,12 @@ public class PaymentFailedWebhookEventTest : TestBase
                         IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
-                        Status = RefundStatus.Succeeded,
+                        Status = Refunds::RefundStatus.Succeeded,
                         Amount = 0,
                         Currency = Currency.Aed,
                         NetworkReference = "network_reference",
-                        NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                        NetworkReferenceType =
+                            Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                         NetworkReferenceUpdatedAt = DateTimeOffset.Parse(
                             "2019-12-27T18:11:19.117Z"
                         ),
@@ -163,6 +165,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                     },
                 ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
+                SettlementFee = 0,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
@@ -223,6 +226,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -243,11 +247,12 @@ public class PaymentFailedWebhookEventTest : TestBase
                     IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
-                    Status = RefundStatus.Succeeded,
+                    Status = Refunds::RefundStatus.Succeeded,
                     Amount = 0,
                     Currency = Currency.Aed,
                     NetworkReference = "network_reference",
-                    NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                    NetworkReferenceType =
+                        Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Reason = "reason",
                 },
@@ -319,6 +324,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -390,6 +396,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                         DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Fee = new() { Amount = 0, Currency = Currency.Aed },
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -410,11 +417,12 @@ public class PaymentFailedWebhookEventTest : TestBase
                         IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
-                        Status = RefundStatus.Succeeded,
+                        Status = Refunds::RefundStatus.Succeeded,
                         Amount = 0,
                         Currency = Currency.Aed,
                         NetworkReference = "network_reference",
-                        NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                        NetworkReferenceType =
+                            Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                         NetworkReferenceUpdatedAt = DateTimeOffset.Parse(
                             "2019-12-27T18:11:19.117Z"
                         ),
@@ -488,6 +496,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                     },
                 ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
+                SettlementFee = 0,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
@@ -562,6 +571,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                         DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Fee = new() { Amount = 0, Currency = Currency.Aed },
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -582,11 +592,12 @@ public class PaymentFailedWebhookEventTest : TestBase
                         IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
-                        Status = RefundStatus.Succeeded,
+                        Status = Refunds::RefundStatus.Succeeded,
                         Amount = 0,
                         Currency = Currency.Aed,
                         NetworkReference = "network_reference",
-                        NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                        NetworkReferenceType =
+                            Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                         NetworkReferenceUpdatedAt = DateTimeOffset.Parse(
                             "2019-12-27T18:11:19.117Z"
                         ),
@@ -660,6 +671,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                     },
                 ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
+                SettlementFee = 0,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
@@ -727,6 +739,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                     DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    Fee = new() { Amount = 0, Currency = Currency.Aed },
                     IsResolvedByRdr = true,
                     Remarks = "remarks",
                 },
@@ -747,11 +760,12 @@ public class PaymentFailedWebhookEventTest : TestBase
                     IsRefundedByEthoca = true,
                     PaymentID = "payment_id",
                     RefundID = "refund_id",
-                    Status = RefundStatus.Succeeded,
+                    Status = Refunds::RefundStatus.Succeeded,
                     Amount = 0,
                     Currency = Currency.Aed,
                     NetworkReference = "network_reference",
-                    NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                    NetworkReferenceType =
+                        Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                     NetworkReferenceUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Reason = "reason",
                 },
@@ -823,6 +837,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                 },
             ],
             RefundStatus = Payments::PaymentRefundStatus.Partial,
+            SettlementFee = 0,
             SettlementTax = 0,
             Status = Payments::IntentStatus.Succeeded,
             SubscriptionID = "subscription_id",
@@ -894,6 +909,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                         DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Fee = new() { Amount = 0, Currency = Currency.Aed },
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -914,11 +930,12 @@ public class PaymentFailedWebhookEventTest : TestBase
                         IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
-                        Status = RefundStatus.Succeeded,
+                        Status = Refunds::RefundStatus.Succeeded,
                         Amount = 0,
                         Currency = Currency.Aed,
                         NetworkReference = "network_reference",
-                        NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                        NetworkReferenceType =
+                            Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                         NetworkReferenceUpdatedAt = DateTimeOffset.Parse(
                             "2019-12-27T18:11:19.117Z"
                         ),
@@ -992,6 +1009,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                     },
                 ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
+                SettlementFee = 0,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",
@@ -1060,6 +1078,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                         DisputeStatus = DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                        Fee = new() { Amount = 0, Currency = Currency.Aed },
                         IsResolvedByRdr = true,
                         Remarks = "remarks",
                     },
@@ -1080,11 +1099,12 @@ public class PaymentFailedWebhookEventTest : TestBase
                         IsRefundedByEthoca = true,
                         PaymentID = "payment_id",
                         RefundID = "refund_id",
-                        Status = RefundStatus.Succeeded,
+                        Status = Refunds::RefundStatus.Succeeded,
                         Amount = 0,
                         Currency = Currency.Aed,
                         NetworkReference = "network_reference",
-                        NetworkReferenceType = RefundNetworkReferenceType.AcquirerReferenceNumber,
+                        NetworkReferenceType =
+                            Refunds::RefundNetworkReferenceType.AcquirerReferenceNumber,
                         NetworkReferenceUpdatedAt = DateTimeOffset.Parse(
                             "2019-12-27T18:11:19.117Z"
                         ),
@@ -1158,6 +1178,7 @@ public class PaymentFailedWebhookEventTest : TestBase
                     },
                 ],
                 RefundStatus = Payments::PaymentRefundStatus.Partial,
+                SettlementFee = 0,
                 SettlementTax = 0,
                 Status = Payments::IntentStatus.Succeeded,
                 SubscriptionID = "subscription_id",

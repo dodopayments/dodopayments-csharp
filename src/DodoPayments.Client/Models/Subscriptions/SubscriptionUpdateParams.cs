@@ -507,6 +507,11 @@ public sealed record class CreditEntitlementCart : JsonModel
         init { this._rawData.Set("credits_amount", value); }
     }
 
+    /// <summary>
+    /// The number of days until the credits of each new grant expire. On a row with
+    /// `expires_at_renewal`, the credits also expire at the next renewal or plan
+    /// change. The earlier time applies.
+    /// </summary>
     public int? ExpiresAfterDays
     {
         get

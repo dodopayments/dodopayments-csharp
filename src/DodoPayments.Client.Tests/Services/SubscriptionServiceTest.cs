@@ -1,8 +1,8 @@
 using System.Threading.Tasks;
 using DodoPayments.Client.Models.Invoices;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
 using Payments = DodoPayments.Client.Models.Payments;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Services;
 
@@ -81,7 +81,7 @@ public class SubscriptionServiceTest : TestBase
             new()
             {
                 ProductID = "product_id",
-                ProrationBillingMode = ProrationBillingMode.ProratedImmediately,
+                ProrationBillingMode = Subscriptions::ProrationBillingMode.ProratedImmediately,
                 Quantity = 0,
             },
             TestContext.Current.CancellationToken
@@ -109,7 +109,7 @@ public class SubscriptionServiceTest : TestBase
             {
                 ProductID = "product_id",
                 ProrationBillingMode =
-                    SubscriptionPreviewChangePlanParamsProrationBillingMode.ProratedImmediately,
+                    Subscriptions::SubscriptionPreviewChangePlanParamsProrationBillingMode.ProratedImmediately,
                 Quantity = 0,
             },
             TestContext.Current.CancellationToken
@@ -173,7 +173,7 @@ public class SubscriptionServiceTest : TestBase
             "sub_Iuaq622bbmmfOGrVTqdXv",
             new()
             {
-                PaymentMethod = new New()
+                PaymentMethod = new Subscriptions::New()
                 {
                     AllowedPaymentMethodTypes = [Payments::PaymentMethodTypes.Ach],
                     ReturnUrl = "return_url",
