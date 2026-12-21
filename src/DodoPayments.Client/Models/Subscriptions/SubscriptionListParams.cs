@@ -464,13 +464,13 @@ public record class SubscriptionListParams : ParamsBase
     /// Filter by more than one status. Each subscription in the list has one of
     /// these statuses. With `status`, each subscription must also have that status.
     /// </summary>
-    public IReadOnlyList<ApiEnum<string, SubscriptionListParamsStatus>>? Statuses
+    public IReadOnlyList<ApiEnum<string, SubscriptionStatus>>? Statuses
     {
         get
         {
             this._rawQueryData.Freeze();
             return this._rawQueryData.GetNullableStruct<
-                ImmutableArray<ApiEnum<string, SubscriptionListParamsStatus>>
+                ImmutableArray<ApiEnum<string, SubscriptionStatus>>
             >("statuses");
         }
         init
@@ -480,7 +480,7 @@ public record class SubscriptionListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData.Set<ImmutableArray<ApiEnum<string, SubscriptionListParamsStatus>>?>(
+            this._rawQueryData.Set<ImmutableArray<ApiEnum<string, SubscriptionStatus>>?>(
                 "statuses",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -2038,68 +2038,6 @@ sealed class StatusConverter : JsonConverter<Status>
                 Status.Failed => "failed",
                 Status.Expired => "expired",
                 Status.PastDue => "past_due",
-                _ => throw new DodoPaymentsInvalidDataException(
-                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
-                ),
-            },
-            options
-        );
-    }
-}
-
-[JsonConverter(typeof(SubscriptionListParamsStatusConverter))]
-public enum SubscriptionListParamsStatus
-{
-    Pending,
-    Active,
-    OnHold,
-    Paused,
-    Cancelled,
-    Failed,
-    Expired,
-    PastDue,
-}
-
-sealed class SubscriptionListParamsStatusConverter : JsonConverter<SubscriptionListParamsStatus>
-{
-    public override SubscriptionListParamsStatus Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "pending" => SubscriptionListParamsStatus.Pending,
-            "active" => SubscriptionListParamsStatus.Active,
-            "on_hold" => SubscriptionListParamsStatus.OnHold,
-            "paused" => SubscriptionListParamsStatus.Paused,
-            "cancelled" => SubscriptionListParamsStatus.Cancelled,
-            "failed" => SubscriptionListParamsStatus.Failed,
-            "expired" => SubscriptionListParamsStatus.Expired,
-            "past_due" => SubscriptionListParamsStatus.PastDue,
-            _ => (SubscriptionListParamsStatus)(-1),
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        SubscriptionListParamsStatus value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(
-            writer,
-            value switch
-            {
-                SubscriptionListParamsStatus.Pending => "pending",
-                SubscriptionListParamsStatus.Active => "active",
-                SubscriptionListParamsStatus.OnHold => "on_hold",
-                SubscriptionListParamsStatus.Paused => "paused",
-                SubscriptionListParamsStatus.Cancelled => "cancelled",
-                SubscriptionListParamsStatus.Failed => "failed",
-                SubscriptionListParamsStatus.Expired => "expired",
-                SubscriptionListParamsStatus.PastDue => "past_due",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

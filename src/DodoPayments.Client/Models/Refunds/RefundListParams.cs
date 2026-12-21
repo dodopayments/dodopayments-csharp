@@ -307,13 +307,13 @@ public record class RefundListParams : ParamsBase
     /// Filter by more than one status. Each refund in the list has one of these statuses.
     /// With `status`, each refund must also have that status.
     /// </summary>
-    public IReadOnlyList<ApiEnum<string, RefundListParamsStatus>>? Statuses
+    public IReadOnlyList<ApiEnum<string, RefundStatus>>? Statuses
     {
         get
         {
             this._rawQueryData.Freeze();
             return this._rawQueryData.GetNullableStruct<
-                ImmutableArray<ApiEnum<string, RefundListParamsStatus>>
+                ImmutableArray<ApiEnum<string, RefundStatus>>
             >("statuses");
         }
         init
@@ -323,7 +323,7 @@ public record class RefundListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData.Set<ImmutableArray<ApiEnum<string, RefundListParamsStatus>>?>(
+            this._rawQueryData.Set<ImmutableArray<ApiEnum<string, RefundStatus>>?>(
                 "statuses",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -1833,56 +1833,6 @@ sealed class StatusConverter : JsonConverter<Status>
                 Status.Failed => "failed",
                 Status.Pending => "pending",
                 Status.Review => "review",
-                _ => throw new DodoPaymentsInvalidDataException(
-                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
-                ),
-            },
-            options
-        );
-    }
-}
-
-[JsonConverter(typeof(RefundListParamsStatusConverter))]
-public enum RefundListParamsStatus
-{
-    Succeeded,
-    Failed,
-    Pending,
-    Review,
-}
-
-sealed class RefundListParamsStatusConverter : JsonConverter<RefundListParamsStatus>
-{
-    public override RefundListParamsStatus Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "succeeded" => RefundListParamsStatus.Succeeded,
-            "failed" => RefundListParamsStatus.Failed,
-            "pending" => RefundListParamsStatus.Pending,
-            "review" => RefundListParamsStatus.Review,
-            _ => (RefundListParamsStatus)(-1),
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        RefundListParamsStatus value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(
-            writer,
-            value switch
-            {
-                RefundListParamsStatus.Succeeded => "succeeded",
-                RefundListParamsStatus.Failed => "failed",
-                RefundListParamsStatus.Pending => "pending",
-                RefundListParamsStatus.Review => "review",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

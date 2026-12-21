@@ -34,7 +34,7 @@ public class SubscriptionListParamsTest : TestBase
             SortBy = SortBy.CreatedAt,
             SortOrder = SortOrder.Asc,
             Status = Status.Pending,
-            Statuses = [SubscriptionListParamsStatus.Pending],
+            Statuses = [SubscriptionStatus.Pending],
         };
 
         List<ApiEnum<string, BillingCountry>> expectedBillingCountry = [BillingCountry.Af];
@@ -64,10 +64,7 @@ public class SubscriptionListParamsTest : TestBase
         ApiEnum<string, SortBy> expectedSortBy = SortBy.CreatedAt;
         ApiEnum<string, SortOrder> expectedSortOrder = SortOrder.Asc;
         ApiEnum<string, Status> expectedStatus = Status.Pending;
-        List<ApiEnum<string, SubscriptionListParamsStatus>> expectedStatuses =
-        [
-            SubscriptionListParamsStatus.Pending,
-        ];
+        List<ApiEnum<string, SubscriptionStatus>> expectedStatuses = [SubscriptionStatus.Pending];
 
         Assert.NotNull(parameters.BillingCountry);
         Assert.Equal(expectedBillingCountry.Count, parameters.BillingCountry.Count);
@@ -260,7 +257,7 @@ public class SubscriptionListParamsTest : TestBase
             SortBy = SortBy.CreatedAt,
             SortOrder = SortOrder.Asc,
             Status = Status.Pending,
-            Statuses = [SubscriptionListParamsStatus.Pending],
+            Statuses = [SubscriptionStatus.Pending],
         };
 
         var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
@@ -300,7 +297,7 @@ public class SubscriptionListParamsTest : TestBase
             SortBy = SortBy.CreatedAt,
             SortOrder = SortOrder.Asc,
             Status = Status.Pending,
-            Statuses = [SubscriptionListParamsStatus.Pending],
+            Statuses = [SubscriptionStatus.Pending],
         };
 
         SubscriptionListParams copied = new(parameters);
@@ -1450,74 +1447,6 @@ public class StatusTest : TestBase
             json,
             ModelBase.SerializerOptions
         );
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class SubscriptionListParamsStatusTest : TestBase
-{
-    [Theory]
-    [InlineData(SubscriptionListParamsStatus.Pending)]
-    [InlineData(SubscriptionListParamsStatus.Active)]
-    [InlineData(SubscriptionListParamsStatus.OnHold)]
-    [InlineData(SubscriptionListParamsStatus.Paused)]
-    [InlineData(SubscriptionListParamsStatus.Cancelled)]
-    [InlineData(SubscriptionListParamsStatus.Failed)]
-    [InlineData(SubscriptionListParamsStatus.Expired)]
-    [InlineData(SubscriptionListParamsStatus.PastDue)]
-    public void Validation_Works(SubscriptionListParamsStatus rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, SubscriptionListParamsStatus> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, SubscriptionListParamsStatus>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-
-        Assert.NotNull(value);
-        Assert.Throws<DodoPaymentsInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory]
-    [InlineData(SubscriptionListParamsStatus.Pending)]
-    [InlineData(SubscriptionListParamsStatus.Active)]
-    [InlineData(SubscriptionListParamsStatus.OnHold)]
-    [InlineData(SubscriptionListParamsStatus.Paused)]
-    [InlineData(SubscriptionListParamsStatus.Cancelled)]
-    [InlineData(SubscriptionListParamsStatus.Failed)]
-    [InlineData(SubscriptionListParamsStatus.Expired)]
-    [InlineData(SubscriptionListParamsStatus.PastDue)]
-    public void SerializationRoundtrip_Works(SubscriptionListParamsStatus rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, SubscriptionListParamsStatus> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, SubscriptionListParamsStatus>
-        >(json, ModelBase.SerializerOptions);
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, SubscriptionListParamsStatus>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<
-            ApiEnum<string, SubscriptionListParamsStatus>
-        >(json, ModelBase.SerializerOptions);
 
         Assert.Equal(value, deserialized);
     }

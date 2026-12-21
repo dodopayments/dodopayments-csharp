@@ -31,7 +31,7 @@ public class PaymentListParamsTest : TestBase
             SortBy = SortBy.CreatedAt,
             SortOrder = SortOrder.Asc,
             Status = Status.Succeeded,
-            Statuses = [PaymentListParamsStatus.Succeeded],
+            Statuses = [IntentStatus.Succeeded],
             SubscriptionID = "subscription_id",
             TotalAmountGte = 0,
             TotalAmountLte = 0,
@@ -54,10 +54,7 @@ public class PaymentListParamsTest : TestBase
         ApiEnum<string, SortBy> expectedSortBy = SortBy.CreatedAt;
         ApiEnum<string, SortOrder> expectedSortOrder = SortOrder.Asc;
         ApiEnum<string, Status> expectedStatus = Status.Succeeded;
-        List<ApiEnum<string, PaymentListParamsStatus>> expectedStatuses =
-        [
-            PaymentListParamsStatus.Succeeded,
-        ];
+        List<ApiEnum<string, IntentStatus>> expectedStatuses = [IntentStatus.Succeeded];
         string expectedSubscriptionID = "subscription_id";
         long expectedTotalAmountGte = 0;
         long expectedTotalAmountLte = 0;
@@ -249,7 +246,7 @@ public class PaymentListParamsTest : TestBase
             SortBy = SortBy.CreatedAt,
             SortOrder = SortOrder.Asc,
             Status = Status.Succeeded,
-            Statuses = [PaymentListParamsStatus.Succeeded],
+            Statuses = [IntentStatus.Succeeded],
             SubscriptionID = "subscription_id",
             TotalAmountGte = 0,
             TotalAmountLte = 0,
@@ -289,7 +286,7 @@ public class PaymentListParamsTest : TestBase
             SortBy = SortBy.CreatedAt,
             SortOrder = SortOrder.Asc,
             Status = Status.Succeeded,
-            Statuses = [PaymentListParamsStatus.Succeeded],
+            Statuses = [IntentStatus.Succeeded],
             SubscriptionID = "subscription_id",
             TotalAmountGte = 0,
             TotalAmountLte = 0,
@@ -1381,82 +1378,6 @@ public class StatusTest : TestBase
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            json,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class PaymentListParamsStatusTest : TestBase
-{
-    [Theory]
-    [InlineData(PaymentListParamsStatus.Succeeded)]
-    [InlineData(PaymentListParamsStatus.Failed)]
-    [InlineData(PaymentListParamsStatus.Cancelled)]
-    [InlineData(PaymentListParamsStatus.Processing)]
-    [InlineData(PaymentListParamsStatus.RequiresCustomerAction)]
-    [InlineData(PaymentListParamsStatus.RequiresMerchantAction)]
-    [InlineData(PaymentListParamsStatus.RequiresPaymentMethod)]
-    [InlineData(PaymentListParamsStatus.RequiresConfirmation)]
-    [InlineData(PaymentListParamsStatus.RequiresCapture)]
-    [InlineData(PaymentListParamsStatus.PartiallyCaptured)]
-    [InlineData(PaymentListParamsStatus.PartiallyCapturedAndCapturable)]
-    public void Validation_Works(PaymentListParamsStatus rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, PaymentListParamsStatus> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, PaymentListParamsStatus>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-
-        Assert.NotNull(value);
-        Assert.Throws<DodoPaymentsInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory]
-    [InlineData(PaymentListParamsStatus.Succeeded)]
-    [InlineData(PaymentListParamsStatus.Failed)]
-    [InlineData(PaymentListParamsStatus.Cancelled)]
-    [InlineData(PaymentListParamsStatus.Processing)]
-    [InlineData(PaymentListParamsStatus.RequiresCustomerAction)]
-    [InlineData(PaymentListParamsStatus.RequiresMerchantAction)]
-    [InlineData(PaymentListParamsStatus.RequiresPaymentMethod)]
-    [InlineData(PaymentListParamsStatus.RequiresConfirmation)]
-    [InlineData(PaymentListParamsStatus.RequiresCapture)]
-    [InlineData(PaymentListParamsStatus.PartiallyCaptured)]
-    [InlineData(PaymentListParamsStatus.PartiallyCapturedAndCapturable)]
-    public void SerializationRoundtrip_Works(PaymentListParamsStatus rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, PaymentListParamsStatus> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, PaymentListParamsStatus>>(
-            json,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, PaymentListParamsStatus>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, PaymentListParamsStatus>>(
             json,
             ModelBase.SerializerOptions
         );

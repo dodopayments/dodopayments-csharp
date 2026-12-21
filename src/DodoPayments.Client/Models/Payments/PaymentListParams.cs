@@ -405,13 +405,13 @@ public record class PaymentListParams : ParamsBase
     /// Filter by more than one status. Each payment in the list has one of these
     /// statuses. With `status`, each payment must also have that status.
     /// </summary>
-    public IReadOnlyList<ApiEnum<string, PaymentListParamsStatus>>? Statuses
+    public IReadOnlyList<ApiEnum<string, IntentStatus>>? Statuses
     {
         get
         {
             this._rawQueryData.Freeze();
             return this._rawQueryData.GetNullableStruct<
-                ImmutableArray<ApiEnum<string, PaymentListParamsStatus>>
+                ImmutableArray<ApiEnum<string, IntentStatus>>
             >("statuses");
         }
         init
@@ -421,7 +421,7 @@ public record class PaymentListParams : ParamsBase
                 return;
             }
 
-            this._rawQueryData.Set<ImmutableArray<ApiEnum<string, PaymentListParamsStatus>>?>(
+            this._rawQueryData.Set<ImmutableArray<ApiEnum<string, IntentStatus>>?>(
                 "statuses",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -2001,79 +2001,6 @@ sealed class StatusConverter : JsonConverter<Status>
                 Status.RequiresCapture => "requires_capture",
                 Status.PartiallyCaptured => "partially_captured",
                 Status.PartiallyCapturedAndCapturable => "partially_captured_and_capturable",
-                _ => throw new DodoPaymentsInvalidDataException(
-                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
-                ),
-            },
-            options
-        );
-    }
-}
-
-[JsonConverter(typeof(PaymentListParamsStatusConverter))]
-public enum PaymentListParamsStatus
-{
-    Succeeded,
-    Failed,
-    Cancelled,
-    Processing,
-    RequiresCustomerAction,
-    RequiresMerchantAction,
-    RequiresPaymentMethod,
-    RequiresConfirmation,
-    RequiresCapture,
-    PartiallyCaptured,
-    PartiallyCapturedAndCapturable,
-}
-
-sealed class PaymentListParamsStatusConverter : JsonConverter<PaymentListParamsStatus>
-{
-    public override PaymentListParamsStatus Read(
-        ref Utf8JsonReader reader,
-        Type typeToConvert,
-        JsonSerializerOptions options
-    )
-    {
-        return JsonSerializer.Deserialize<string>(ref reader, options) switch
-        {
-            "succeeded" => PaymentListParamsStatus.Succeeded,
-            "failed" => PaymentListParamsStatus.Failed,
-            "cancelled" => PaymentListParamsStatus.Cancelled,
-            "processing" => PaymentListParamsStatus.Processing,
-            "requires_customer_action" => PaymentListParamsStatus.RequiresCustomerAction,
-            "requires_merchant_action" => PaymentListParamsStatus.RequiresMerchantAction,
-            "requires_payment_method" => PaymentListParamsStatus.RequiresPaymentMethod,
-            "requires_confirmation" => PaymentListParamsStatus.RequiresConfirmation,
-            "requires_capture" => PaymentListParamsStatus.RequiresCapture,
-            "partially_captured" => PaymentListParamsStatus.PartiallyCaptured,
-            "partially_captured_and_capturable" =>
-                PaymentListParamsStatus.PartiallyCapturedAndCapturable,
-            _ => (PaymentListParamsStatus)(-1),
-        };
-    }
-
-    public override void Write(
-        Utf8JsonWriter writer,
-        PaymentListParamsStatus value,
-        JsonSerializerOptions options
-    )
-    {
-        JsonSerializer.Serialize(
-            writer,
-            value switch
-            {
-                PaymentListParamsStatus.Succeeded => "succeeded",
-                PaymentListParamsStatus.Failed => "failed",
-                PaymentListParamsStatus.Cancelled => "cancelled",
-                PaymentListParamsStatus.Processing => "processing",
-                PaymentListParamsStatus.RequiresCustomerAction => "requires_customer_action",
-                PaymentListParamsStatus.RequiresMerchantAction => "requires_merchant_action",
-                PaymentListParamsStatus.RequiresPaymentMethod => "requires_payment_method",
-                PaymentListParamsStatus.RequiresConfirmation => "requires_confirmation",
-                PaymentListParamsStatus.RequiresCapture => "requires_capture",
-                PaymentListParamsStatus.PartiallyCaptured => "partially_captured",
-                PaymentListParamsStatus.PartiallyCapturedAndCapturable =>
-                    "partially_captured_and_capturable",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

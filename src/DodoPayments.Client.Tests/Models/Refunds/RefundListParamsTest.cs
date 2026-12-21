@@ -27,7 +27,7 @@ public class RefundListParamsTest : TestBase
             SortBy = SortBy.CreatedAt,
             SortOrder = SortOrder.Asc,
             Status = Status.Succeeded,
-            Statuses = [RefundListParamsStatus.Succeeded],
+            Statuses = [RefundStatus.Succeeded],
             SubscriptionID = "subscription_id",
         };
 
@@ -44,10 +44,7 @@ public class RefundListParamsTest : TestBase
         ApiEnum<string, SortBy> expectedSortBy = SortBy.CreatedAt;
         ApiEnum<string, SortOrder> expectedSortOrder = SortOrder.Asc;
         ApiEnum<string, Status> expectedStatus = Status.Succeeded;
-        List<ApiEnum<string, RefundListParamsStatus>> expectedStatuses =
-        [
-            RefundListParamsStatus.Succeeded,
-        ];
+        List<ApiEnum<string, RefundStatus>> expectedStatuses = [RefundStatus.Succeeded];
         string expectedSubscriptionID = "subscription_id";
 
         Assert.Equal(expectedAmountGte, parameters.AmountGte);
@@ -187,7 +184,7 @@ public class RefundListParamsTest : TestBase
             SortBy = SortBy.CreatedAt,
             SortOrder = SortOrder.Asc,
             Status = Status.Succeeded,
-            Statuses = [RefundListParamsStatus.Succeeded],
+            Statuses = [RefundStatus.Succeeded],
             SubscriptionID = "subscription_id",
         };
 
@@ -221,7 +218,7 @@ public class RefundListParamsTest : TestBase
             SortBy = SortBy.CreatedAt,
             SortOrder = SortOrder.Asc,
             Status = Status.Succeeded,
-            Statuses = [RefundListParamsStatus.Succeeded],
+            Statuses = [RefundStatus.Succeeded],
             SubscriptionID = "subscription_id",
         };
 
@@ -1297,68 +1294,6 @@ public class StatusTest : TestBase
         );
         string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Status>>(
-            json,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-}
-
-public class RefundListParamsStatusTest : TestBase
-{
-    [Theory]
-    [InlineData(RefundListParamsStatus.Succeeded)]
-    [InlineData(RefundListParamsStatus.Failed)]
-    [InlineData(RefundListParamsStatus.Pending)]
-    [InlineData(RefundListParamsStatus.Review)]
-    public void Validation_Works(RefundListParamsStatus rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, RefundListParamsStatus> value = rawValue;
-        value.Validate();
-    }
-
-    [Fact]
-    public void InvalidEnumValidationThrows_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, RefundListParamsStatus>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-
-        Assert.NotNull(value);
-        Assert.Throws<DodoPaymentsInvalidDataException>(() => value.Validate());
-    }
-
-    [Theory]
-    [InlineData(RefundListParamsStatus.Succeeded)]
-    [InlineData(RefundListParamsStatus.Failed)]
-    [InlineData(RefundListParamsStatus.Pending)]
-    [InlineData(RefundListParamsStatus.Review)]
-    public void SerializationRoundtrip_Works(RefundListParamsStatus rawValue)
-    {
-        // force implicit conversion because Theory can't do that for us
-        ApiEnum<string, RefundListParamsStatus> value = rawValue;
-
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, RefundListParamsStatus>>(
-            json,
-            ModelBase.SerializerOptions
-        );
-
-        Assert.Equal(value, deserialized);
-    }
-
-    [Fact]
-    public void InvalidEnumSerializationRoundtrip_Works()
-    {
-        var value = JsonSerializer.Deserialize<ApiEnum<string, RefundListParamsStatus>>(
-            JsonSerializer.SerializeToElement("invalid value"),
-            ModelBase.SerializerOptions
-        );
-        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, RefundListParamsStatus>>(
             json,
             ModelBase.SerializerOptions
         );
