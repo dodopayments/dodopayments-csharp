@@ -1,7 +1,7 @@
 using System.Text.Json;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Subscriptions;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Tests.Models.Subscriptions;
 
@@ -12,7 +12,7 @@ public class MeterCartResponseItemTest : TestBase
     {
         var model = new MeterCartResponseItem
         {
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             FreeThreshold = 0,
             MeasurementUnit = "measurement_unit",
             MeterID = "meter_id",
@@ -21,7 +21,7 @@ public class MeterCartResponseItemTest : TestBase
             PricePerUnit = "10.50",
         };
 
-        ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
+        ApiEnum<string, Misc::Currency> expectedCurrency = Misc::Currency.Aed;
         long expectedFreeThreshold = 0;
         string expectedMeasurementUnit = "measurement_unit";
         string expectedMeterID = "meter_id";
@@ -43,7 +43,7 @@ public class MeterCartResponseItemTest : TestBase
     {
         var model = new MeterCartResponseItem
         {
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             FreeThreshold = 0,
             MeasurementUnit = "measurement_unit",
             MeterID = "meter_id",
@@ -66,7 +66,7 @@ public class MeterCartResponseItemTest : TestBase
     {
         var model = new MeterCartResponseItem
         {
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             FreeThreshold = 0,
             MeasurementUnit = "measurement_unit",
             MeterID = "meter_id",
@@ -82,7 +82,7 @@ public class MeterCartResponseItemTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
+        ApiEnum<string, Misc::Currency> expectedCurrency = Misc::Currency.Aed;
         long expectedFreeThreshold = 0;
         string expectedMeasurementUnit = "measurement_unit";
         string expectedMeterID = "meter_id";
@@ -104,7 +104,7 @@ public class MeterCartResponseItemTest : TestBase
     {
         var model = new MeterCartResponseItem
         {
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             FreeThreshold = 0,
             MeasurementUnit = "measurement_unit",
             MeterID = "meter_id",
@@ -121,7 +121,7 @@ public class MeterCartResponseItemTest : TestBase
     {
         var model = new MeterCartResponseItem
         {
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             FreeThreshold = 0,
             MeasurementUnit = "measurement_unit",
             MeterID = "meter_id",
@@ -139,7 +139,7 @@ public class MeterCartResponseItemTest : TestBase
     {
         var model = new MeterCartResponseItem
         {
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             FreeThreshold = 0,
             MeasurementUnit = "measurement_unit",
             MeterID = "meter_id",
@@ -154,7 +154,7 @@ public class MeterCartResponseItemTest : TestBase
     {
         var model = new MeterCartResponseItem
         {
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             FreeThreshold = 0,
             MeasurementUnit = "measurement_unit",
             MeterID = "meter_id",
@@ -175,7 +175,7 @@ public class MeterCartResponseItemTest : TestBase
     {
         var model = new MeterCartResponseItem
         {
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             FreeThreshold = 0,
             MeasurementUnit = "measurement_unit",
             MeterID = "meter_id",
@@ -193,7 +193,7 @@ public class MeterCartResponseItemTest : TestBase
     {
         var model = new MeterCartResponseItem
         {
-            Currency = Currency.Aed,
+            Currency = Misc::Currency.Aed,
             FreeThreshold = 0,
             MeasurementUnit = "measurement_unit",
             MeterID = "meter_id",

@@ -8,7 +8,7 @@ using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Models.CheckoutSessions;
 
@@ -151,18 +151,18 @@ public sealed record class CheckoutSessionPreviewResponse : JsonModel
     /// a cart of more than one subscription: `subscriptions` gives the renewals of
     /// each one. Absent when the add-on discounts are off.
     /// </summary>
-    public IReadOnlyList<FuturePayment>? FuturePayments
+    public IReadOnlyList<Subscriptions::FuturePayment>? FuturePayments
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<FuturePayment>>(
+            return this._rawData.GetNullableStruct<ImmutableArray<Subscriptions::FuturePayment>>(
                 "future_payments"
             );
         }
         init
         {
-            this._rawData.Set<ImmutableArray<FuturePayment>?>(
+            this._rawData.Set<ImmutableArray<Subscriptions::FuturePayment>?>(
                 "future_payments",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -204,18 +204,16 @@ public sealed record class CheckoutSessionPreviewResponse : JsonModel
     /// One entry for each subscription of a cart that holds more than one. Each
     /// subscription renews on its own schedule, so the checkout shows each one here.
     /// </summary>
-    public IReadOnlyList<global::DodoPayments.Client.Models.CheckoutSessions.Subscription>? Subscriptions
+    public IReadOnlyList<Subscription>? Subscriptions
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<
-                ImmutableArray<global::DodoPayments.Client.Models.CheckoutSessions.Subscription>
-            >("subscriptions");
+            return this._rawData.GetNullableStruct<ImmutableArray<Subscription>>("subscriptions");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<global::DodoPayments.Client.Models.CheckoutSessions.Subscription>?>(
+            this._rawData.Set<ImmutableArray<Subscription>?>(
                 "subscriptions",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -556,20 +554,19 @@ public sealed record class ProductCart : JsonModel
         init { this._rawData.Set("is_usage_based", value); }
     }
 
-    public required IReadOnlyList<global::DodoPayments.Client.Models.CheckoutSessions.Meter> Meters
+    public required IReadOnlyList<Meter> Meters
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<
-                ImmutableArray<global::DodoPayments.Client.Models.CheckoutSessions.Meter>
-            >("meters");
+            return this._rawData.GetNotNullStruct<ImmutableArray<Meter>>("meters");
         }
         init
         {
-            this._rawData.Set<
-                ImmutableArray<global::DodoPayments.Client.Models.CheckoutSessions.Meter>
-            >("meters", ImmutableArray.ToImmutableArray(value));
+            this._rawData.Set<ImmutableArray<Meter>>(
+                "meters",
+                ImmutableArray.ToImmutableArray(value)
+            );
         }
     }
 
@@ -664,18 +661,16 @@ public sealed record class ProductCart : JsonModel
         init { this._rawData.Set("tax_rate", value); }
     }
 
-    public IReadOnlyList<global::DodoPayments.Client.Models.CheckoutSessions.Addon>? Addons
+    public IReadOnlyList<Addon>? Addons
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<
-                ImmutableArray<global::DodoPayments.Client.Models.CheckoutSessions.Addon>
-            >("addons");
+            return this._rawData.GetNullableStruct<ImmutableArray<Addon>>("addons");
         }
         init
         {
-            this._rawData.Set<ImmutableArray<global::DodoPayments.Client.Models.CheckoutSessions.Addon>?>(
+            this._rawData.Set<ImmutableArray<Addon>?>(
                 "addons",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -1065,12 +1060,7 @@ class OverageFromRaw : IFromRawJson<Overage>
         Overage.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(
-    typeof(JsonModelConverter<
-        global::DodoPayments.Client.Models.CheckoutSessions.Meter,
-        global::DodoPayments.Client.Models.CheckoutSessions.MeterFromRaw
-    >)
-)]
+[JsonConverter(typeof(JsonModelConverter<Meter, MeterFromRaw>))]
 public sealed record class Meter : JsonModel
 {
     public required string MeasurementUnit
@@ -1166,7 +1156,7 @@ public sealed record class Meter : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Meter(global::DodoPayments.Client.Models.CheckoutSessions.Meter meter)
+    public Meter(Meter meter)
         : base(meter) { }
 #pragma warning restore CS8618
 
@@ -1183,29 +1173,21 @@ public sealed record class Meter : JsonModel
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="global::DodoPayments.Client.Models.CheckoutSessions.MeterFromRaw.FromRawUnchecked"/>
-    public static global::DodoPayments.Client.Models.CheckoutSessions.Meter FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
+    /// <inheritdoc cref="MeterFromRaw.FromRawUnchecked"/>
+    public static Meter FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class MeterFromRaw : IFromRawJson<global::DodoPayments.Client.Models.CheckoutSessions.Meter>
+class MeterFromRaw : IFromRawJson<Meter>
 {
     /// <inheritdoc/>
-    public global::DodoPayments.Client.Models.CheckoutSessions.Meter FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    ) => global::DodoPayments.Client.Models.CheckoutSessions.Meter.FromRawUnchecked(rawData);
+    public Meter FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Meter.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(
-    typeof(JsonModelConverter<
-        global::DodoPayments.Client.Models.CheckoutSessions.Addon,
-        global::DodoPayments.Client.Models.CheckoutSessions.AddonFromRaw
-    >)
-)]
+[JsonConverter(typeof(JsonModelConverter<Addon, AddonFromRaw>))]
 public sealed record class Addon : JsonModel
 {
     public required string AddonID
@@ -1471,7 +1453,7 @@ public sealed record class Addon : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Addon(global::DodoPayments.Client.Models.CheckoutSessions.Addon addon)
+    public Addon(Addon addon)
         : base(addon) { }
 #pragma warning restore CS8618
 
@@ -1488,21 +1470,18 @@ public sealed record class Addon : JsonModel
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="global::DodoPayments.Client.Models.CheckoutSessions.AddonFromRaw.FromRawUnchecked"/>
-    public static global::DodoPayments.Client.Models.CheckoutSessions.Addon FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
+    /// <inheritdoc cref="AddonFromRaw.FromRawUnchecked"/>
+    public static Addon FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class AddonFromRaw : IFromRawJson<global::DodoPayments.Client.Models.CheckoutSessions.Addon>
+class AddonFromRaw : IFromRawJson<Addon>
 {
     /// <inheritdoc/>
-    public global::DodoPayments.Client.Models.CheckoutSessions.Addon FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    ) => global::DodoPayments.Client.Models.CheckoutSessions.Addon.FromRawUnchecked(rawData);
+    public Addon FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Addon.FromRawUnchecked(rawData);
 }
 
 /// <summary>
@@ -1612,12 +1591,7 @@ class RecurringBreakupFromRaw : IFromRawJson<RecurringBreakup>
 /// <summary>
 /// The quote of one subscription in a cart of several.
 /// </summary>
-[JsonConverter(
-    typeof(JsonModelConverter<
-        global::DodoPayments.Client.Models.CheckoutSessions.Subscription,
-        global::DodoPayments.Client.Models.CheckoutSessions.SubscriptionFromRaw
-    >)
-)]
+[JsonConverter(typeof(JsonModelConverter<Subscription, SubscriptionFromRaw>))]
 public sealed record class Subscription : JsonModel
 {
     /// <summary>
@@ -1685,18 +1659,18 @@ public sealed record class Subscription : JsonModel
     /// The renewals of this subscription, one item each time a code ends. Absent
     /// when the add-on discounts are off.
     /// </summary>
-    public IReadOnlyList<FuturePayment>? FuturePayments
+    public IReadOnlyList<Subscriptions::FuturePayment>? FuturePayments
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<FuturePayment>>(
+            return this._rawData.GetNullableStruct<ImmutableArray<Subscriptions::FuturePayment>>(
                 "future_payments"
             );
         }
         init
         {
-            this._rawData.Set<ImmutableArray<FuturePayment>?>(
+            this._rawData.Set<ImmutableArray<Subscriptions::FuturePayment>?>(
                 "future_payments",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -1779,9 +1753,7 @@ public sealed record class Subscription : JsonModel
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public Subscription(
-        global::DodoPayments.Client.Models.CheckoutSessions.Subscription subscription
-    )
+    public Subscription(Subscription subscription)
         : base(subscription) { }
 #pragma warning restore CS8618
 
@@ -1798,20 +1770,16 @@ public sealed record class Subscription : JsonModel
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="global::DodoPayments.Client.Models.CheckoutSessions.SubscriptionFromRaw.FromRawUnchecked"/>
-    public static global::DodoPayments.Client.Models.CheckoutSessions.Subscription FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    )
+    /// <inheritdoc cref="SubscriptionFromRaw.FromRawUnchecked"/>
+    public static Subscription FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         return new(FrozenDictionary.ToFrozenDictionary(rawData));
     }
 }
 
-class SubscriptionFromRaw
-    : IFromRawJson<global::DodoPayments.Client.Models.CheckoutSessions.Subscription>
+class SubscriptionFromRaw : IFromRawJson<Subscription>
 {
     /// <inheritdoc/>
-    public global::DodoPayments.Client.Models.CheckoutSessions.Subscription FromRawUnchecked(
-        IReadOnlyDictionary<string, JsonElement> rawData
-    ) => global::DodoPayments.Client.Models.CheckoutSessions.Subscription.FromRawUnchecked(rawData);
+    public Subscription FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Subscription.FromRawUnchecked(rawData);
 }

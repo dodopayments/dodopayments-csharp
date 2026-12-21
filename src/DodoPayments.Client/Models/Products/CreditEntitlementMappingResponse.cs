@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Models.Products;
 
@@ -97,6 +97,19 @@ public sealed record class CreditEntitlementMappingResponse : JsonModel
             return this._rawData.GetNotNullClass<string>("credits_amount");
         }
         init { this._rawData.Set("credits_amount", value); }
+    }
+
+    /// <summary>
+    /// Whether the unused subscription credits expire at the next renewal or plan change
+    /// </summary>
+    public required bool ExpiresAtRenewal
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("expires_at_renewal");
+        }
+        init { this._rawData.Set("expires_at_renewal", value); }
     }
 
     /// <summary>
@@ -275,12 +288,12 @@ public sealed record class CreditEntitlementMappingResponse : JsonModel
     /// <summary>
     /// Rollover timeframe interval
     /// </summary>
-    public ApiEnum<string, TimeInterval>? RolloverTimeframeInterval
+    public ApiEnum<string, Subscriptions::TimeInterval>? RolloverTimeframeInterval
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ApiEnum<string, TimeInterval>>(
+            return this._rawData.GetNullableClass<ApiEnum<string, Subscriptions::TimeInterval>>(
                 "rollover_timeframe_interval"
             );
         }
@@ -309,6 +322,7 @@ public sealed record class CreditEntitlementMappingResponse : JsonModel
         _ = this.CreditEntitlementName;
         _ = this.CreditEntitlementUnit;
         _ = this.CreditsAmount;
+        _ = this.ExpiresAtRenewal;
         this.OverageBehavior.Validate();
         _ = this.OverageEnabled;
         this.ProrationBehavior.Validate();

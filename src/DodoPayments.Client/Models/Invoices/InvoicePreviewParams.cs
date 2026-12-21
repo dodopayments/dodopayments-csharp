@@ -9,7 +9,7 @@ using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 using System = System;
 
 namespace DodoPayments.Client.Models.Invoices;
@@ -844,16 +844,18 @@ public sealed record class InvoicePreviewParamsItemProductItem : JsonModel
         init { this._rawData.Set("quantity", value); }
     }
 
-    public IReadOnlyList<AttachAddon>? Addons
+    public IReadOnlyList<Subscriptions::AttachAddon>? Addons
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<AttachAddon>>("addons");
+            return this._rawData.GetNullableStruct<ImmutableArray<Subscriptions::AttachAddon>>(
+                "addons"
+            );
         }
         init
         {
-            this._rawData.Set<ImmutableArray<AttachAddon>?>(
+            this._rawData.Set<ImmutableArray<Subscriptions::AttachAddon>?>(
                 "addons",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );

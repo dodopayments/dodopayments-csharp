@@ -2,7 +2,7 @@ using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.CheckoutSessions;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.CheckoutSessions;
 
@@ -24,7 +24,7 @@ public class SubscriptionDataTest : TestBase
             TrialPeriodDays = 0,
         };
 
-        OnDemandSubscription expectedOnDemand = new()
+        Subscriptions::OnDemandSubscription expectedOnDemand = new()
         {
             MandateOnly = true,
             AdaptiveCurrencyFeesInclusive = true,
@@ -86,7 +86,7 @@ public class SubscriptionDataTest : TestBase
         );
         Assert.NotNull(deserialized);
 
-        OnDemandSubscription expectedOnDemand = new()
+        Subscriptions::OnDemandSubscription expectedOnDemand = new()
         {
             MandateOnly = true,
             AdaptiveCurrencyFeesInclusive = true,

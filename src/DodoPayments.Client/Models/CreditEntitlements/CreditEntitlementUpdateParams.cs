@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Models.CreditEntitlements;
 
@@ -224,12 +224,12 @@ public record class CreditEntitlementUpdateParams : ParamsBase
     /// <summary>
     /// Interval type for rollover timeframe
     /// </summary>
-    public ApiEnum<string, TimeInterval>? RolloverTimeframeInterval
+    public ApiEnum<string, Subscriptions::TimeInterval>? RolloverTimeframeInterval
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNullableClass<ApiEnum<string, TimeInterval>>(
+            return this._rawBodyData.GetNullableClass<ApiEnum<string, Subscriptions::TimeInterval>>(
                 "rollover_timeframe_interval"
             );
         }

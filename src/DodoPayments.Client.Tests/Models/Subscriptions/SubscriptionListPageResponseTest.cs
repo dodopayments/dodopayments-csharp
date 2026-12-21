@@ -4,7 +4,7 @@ using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Invoices;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.Subscriptions;
 
@@ -13,7 +13,7 @@ public class SubscriptionListPageResponseTest : TestBase
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new SubscriptionListPageResponse
+        var model = new Subscriptions::SubscriptionListPageResponse
         {
             Items =
             [
@@ -27,7 +27,7 @@ public class SubscriptionListPageResponseTest : TestBase
                         Street = "street",
                         Zipcode = "zipcode",
                     },
-                    BillingMode = SubscriptionListResponseBillingMode.Normal,
+                    BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
                     CancelAtNextBillingDate = true,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = Currency.Aed,
@@ -45,21 +45,21 @@ public class SubscriptionListPageResponseTest : TestBase
                     NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     OnDemand = true,
                     PaymentFrequencyCount = 0,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 0,
-                    Status = SubscriptionStatus.Pending,
+                    Status = Subscriptions::SubscriptionStatus.Pending,
                     SubscriptionID = "subscription_id",
                     SubscriptionPeriodCount = 0,
-                    SubscriptionPeriodInterval = TimeInterval.Day,
+                    SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                     TaxInclusive = true,
                     TrialPeriodDays = 0,
                     CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CancelledBy = new()
                     {
-                        ActorType = ActorType.Customer,
+                        ActorType = Subscriptions::ActorType.Customer,
                         Email = "email",
                         Name = "name",
                     },
@@ -86,7 +86,7 @@ public class SubscriptionListPageResponseTest : TestBase
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         PaymentFrequencyCount = 1,
-                        PaymentFrequencyInterval = TimeInterval.Day,
+                        PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                         ProductID = "product_id",
                         Quantity = 0,
                         RecurringPreTaxAmount = 70797,
@@ -97,12 +97,12 @@ public class SubscriptionListPageResponseTest : TestBase
                     TaxID = "tax_id",
                     TrialAmount = 0,
                     UsageThresholdAmount = 0,
-                    UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                    UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 },
             ],
         };
 
-        List<SubscriptionListResponse> expectedItems =
+        List<Subscriptions::SubscriptionListResponse> expectedItems =
         [
             new()
             {
@@ -114,7 +114,7 @@ public class SubscriptionListPageResponseTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = SubscriptionListResponseBillingMode.Normal,
+                BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = Currency.Aed,
@@ -132,21 +132,21 @@ public class SubscriptionListPageResponseTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
@@ -173,7 +173,7 @@ public class SubscriptionListPageResponseTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -184,7 +184,7 @@ public class SubscriptionListPageResponseTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
         ];
 
@@ -198,7 +198,7 @@ public class SubscriptionListPageResponseTest : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new SubscriptionListPageResponse
+        var model = new Subscriptions::SubscriptionListPageResponse
         {
             Items =
             [
@@ -212,7 +212,7 @@ public class SubscriptionListPageResponseTest : TestBase
                         Street = "street",
                         Zipcode = "zipcode",
                     },
-                    BillingMode = SubscriptionListResponseBillingMode.Normal,
+                    BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
                     CancelAtNextBillingDate = true,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = Currency.Aed,
@@ -230,21 +230,21 @@ public class SubscriptionListPageResponseTest : TestBase
                     NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     OnDemand = true,
                     PaymentFrequencyCount = 0,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 0,
-                    Status = SubscriptionStatus.Pending,
+                    Status = Subscriptions::SubscriptionStatus.Pending,
                     SubscriptionID = "subscription_id",
                     SubscriptionPeriodCount = 0,
-                    SubscriptionPeriodInterval = TimeInterval.Day,
+                    SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                     TaxInclusive = true,
                     TrialPeriodDays = 0,
                     CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CancelledBy = new()
                     {
-                        ActorType = ActorType.Customer,
+                        ActorType = Subscriptions::ActorType.Customer,
                         Email = "email",
                         Name = "name",
                     },
@@ -271,7 +271,7 @@ public class SubscriptionListPageResponseTest : TestBase
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         PaymentFrequencyCount = 1,
-                        PaymentFrequencyInterval = TimeInterval.Day,
+                        PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                         ProductID = "product_id",
                         Quantity = 0,
                         RecurringPreTaxAmount = 70797,
@@ -282,13 +282,13 @@ public class SubscriptionListPageResponseTest : TestBase
                     TaxID = "tax_id",
                     TrialAmount = 0,
                     UsageThresholdAmount = 0,
-                    UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                    UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 },
             ],
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SubscriptionListPageResponse>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::SubscriptionListPageResponse>(
             json,
             ModelBase.SerializerOptions
         );
@@ -299,7 +299,7 @@ public class SubscriptionListPageResponseTest : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new SubscriptionListPageResponse
+        var model = new Subscriptions::SubscriptionListPageResponse
         {
             Items =
             [
@@ -313,7 +313,7 @@ public class SubscriptionListPageResponseTest : TestBase
                         Street = "street",
                         Zipcode = "zipcode",
                     },
-                    BillingMode = SubscriptionListResponseBillingMode.Normal,
+                    BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
                     CancelAtNextBillingDate = true,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = Currency.Aed,
@@ -331,21 +331,21 @@ public class SubscriptionListPageResponseTest : TestBase
                     NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     OnDemand = true,
                     PaymentFrequencyCount = 0,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 0,
-                    Status = SubscriptionStatus.Pending,
+                    Status = Subscriptions::SubscriptionStatus.Pending,
                     SubscriptionID = "subscription_id",
                     SubscriptionPeriodCount = 0,
-                    SubscriptionPeriodInterval = TimeInterval.Day,
+                    SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                     TaxInclusive = true,
                     TrialPeriodDays = 0,
                     CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CancelledBy = new()
                     {
-                        ActorType = ActorType.Customer,
+                        ActorType = Subscriptions::ActorType.Customer,
                         Email = "email",
                         Name = "name",
                     },
@@ -372,7 +372,7 @@ public class SubscriptionListPageResponseTest : TestBase
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         PaymentFrequencyCount = 1,
-                        PaymentFrequencyInterval = TimeInterval.Day,
+                        PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                         ProductID = "product_id",
                         Quantity = 0,
                         RecurringPreTaxAmount = 70797,
@@ -383,19 +383,19 @@ public class SubscriptionListPageResponseTest : TestBase
                     TaxID = "tax_id",
                     TrialAmount = 0,
                     UsageThresholdAmount = 0,
-                    UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                    UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 },
             ],
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<SubscriptionListPageResponse>(
+        var deserialized = JsonSerializer.Deserialize<Subscriptions::SubscriptionListPageResponse>(
             element,
             ModelBase.SerializerOptions
         );
         Assert.NotNull(deserialized);
 
-        List<SubscriptionListResponse> expectedItems =
+        List<Subscriptions::SubscriptionListResponse> expectedItems =
         [
             new()
             {
@@ -407,7 +407,7 @@ public class SubscriptionListPageResponseTest : TestBase
                     Street = "street",
                     Zipcode = "zipcode",
                 },
-                BillingMode = SubscriptionListResponseBillingMode.Normal,
+                BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
                 CancelAtNextBillingDate = true,
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Currency = Currency.Aed,
@@ -425,21 +425,21 @@ public class SubscriptionListPageResponseTest : TestBase
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
                 PaymentFrequencyCount = 0,
-                PaymentFrequencyInterval = TimeInterval.Day,
+                PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ProductID = "product_id",
                 Quantity = 0,
                 RecurringPreTaxAmount = 0,
-                Status = SubscriptionStatus.Pending,
+                Status = Subscriptions::SubscriptionStatus.Pending,
                 SubscriptionID = "subscription_id",
                 SubscriptionPeriodCount = 0,
-                SubscriptionPeriodInterval = TimeInterval.Day,
+                SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
-                    ActorType = ActorType.Customer,
+                    ActorType = Subscriptions::ActorType.Customer,
                     Email = "email",
                     Name = "name",
                 },
@@ -466,7 +466,7 @@ public class SubscriptionListPageResponseTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     PaymentFrequencyCount = 1,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 70797,
@@ -477,7 +477,7 @@ public class SubscriptionListPageResponseTest : TestBase
                 TaxID = "tax_id",
                 TrialAmount = 0,
                 UsageThresholdAmount = 0,
-                UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
         ];
 
@@ -491,7 +491,7 @@ public class SubscriptionListPageResponseTest : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new SubscriptionListPageResponse
+        var model = new Subscriptions::SubscriptionListPageResponse
         {
             Items =
             [
@@ -505,7 +505,7 @@ public class SubscriptionListPageResponseTest : TestBase
                         Street = "street",
                         Zipcode = "zipcode",
                     },
-                    BillingMode = SubscriptionListResponseBillingMode.Normal,
+                    BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
                     CancelAtNextBillingDate = true,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = Currency.Aed,
@@ -523,21 +523,21 @@ public class SubscriptionListPageResponseTest : TestBase
                     NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     OnDemand = true,
                     PaymentFrequencyCount = 0,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 0,
-                    Status = SubscriptionStatus.Pending,
+                    Status = Subscriptions::SubscriptionStatus.Pending,
                     SubscriptionID = "subscription_id",
                     SubscriptionPeriodCount = 0,
-                    SubscriptionPeriodInterval = TimeInterval.Day,
+                    SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                     TaxInclusive = true,
                     TrialPeriodDays = 0,
                     CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CancelledBy = new()
                     {
-                        ActorType = ActorType.Customer,
+                        ActorType = Subscriptions::ActorType.Customer,
                         Email = "email",
                         Name = "name",
                     },
@@ -564,7 +564,7 @@ public class SubscriptionListPageResponseTest : TestBase
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         PaymentFrequencyCount = 1,
-                        PaymentFrequencyInterval = TimeInterval.Day,
+                        PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                         ProductID = "product_id",
                         Quantity = 0,
                         RecurringPreTaxAmount = 70797,
@@ -575,7 +575,7 @@ public class SubscriptionListPageResponseTest : TestBase
                     TaxID = "tax_id",
                     TrialAmount = 0,
                     UsageThresholdAmount = 0,
-                    UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                    UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 },
             ],
         };
@@ -586,7 +586,7 @@ public class SubscriptionListPageResponseTest : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new SubscriptionListPageResponse
+        var model = new Subscriptions::SubscriptionListPageResponse
         {
             Items =
             [
@@ -600,7 +600,7 @@ public class SubscriptionListPageResponseTest : TestBase
                         Street = "street",
                         Zipcode = "zipcode",
                     },
-                    BillingMode = SubscriptionListResponseBillingMode.Normal,
+                    BillingMode = Subscriptions::SubscriptionListResponseBillingMode.Normal,
                     CancelAtNextBillingDate = true,
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = Currency.Aed,
@@ -618,21 +618,21 @@ public class SubscriptionListPageResponseTest : TestBase
                     NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     OnDemand = true,
                     PaymentFrequencyCount = 0,
-                    PaymentFrequencyInterval = TimeInterval.Day,
+                    PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                     PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     ProductID = "product_id",
                     Quantity = 0,
                     RecurringPreTaxAmount = 0,
-                    Status = SubscriptionStatus.Pending,
+                    Status = Subscriptions::SubscriptionStatus.Pending,
                     SubscriptionID = "subscription_id",
                     SubscriptionPeriodCount = 0,
-                    SubscriptionPeriodInterval = TimeInterval.Day,
+                    SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                     TaxInclusive = true,
                     TrialPeriodDays = 0,
                     CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CancelledBy = new()
                     {
-                        ActorType = ActorType.Customer,
+                        ActorType = Subscriptions::ActorType.Customer,
                         Email = "email",
                         Name = "name",
                     },
@@ -659,7 +659,7 @@ public class SubscriptionListPageResponseTest : TestBase
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         EffectiveAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         PaymentFrequencyCount = 1,
-                        PaymentFrequencyInterval = TimeInterval.Day,
+                        PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                         ProductID = "product_id",
                         Quantity = 0,
                         RecurringPreTaxAmount = 70797,
@@ -670,12 +670,12 @@ public class SubscriptionListPageResponseTest : TestBase
                     TaxID = "tax_id",
                     TrialAmount = 0,
                     UsageThresholdAmount = 0,
-                    UsageThresholdFailureAction = UsageThresholdFailureAction.Hold,
+                    UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 },
             ],
         };
 
-        SubscriptionListPageResponse copied = new(model);
+        Subscriptions::SubscriptionListPageResponse copied = new(model);
 
         Assert.Equal(model, copied);
     }

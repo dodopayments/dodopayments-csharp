@@ -8,8 +8,8 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
-using DodoPayments.Client.Models.Misc;
 using Invoices = DodoPayments.Client.Models.Invoices;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Models.Subscriptions;
 
@@ -43,12 +43,12 @@ public record class SubscriptionStartTrialParams : ParamsBase
         init { this._rawBodyData.Set("collection_method", value); }
     }
 
-    public required ApiEnum<string, Currency> Currency
+    public required ApiEnum<string, Misc::Currency> Currency
     {
         get
         {
             this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<ApiEnum<string, Currency>>("currency");
+            return this._rawBodyData.GetNotNullClass<ApiEnum<string, Misc::Currency>>("currency");
         }
         init { this._rawBodyData.Set("currency", value); }
     }
@@ -317,12 +317,12 @@ public sealed record class BillingAddress : JsonModel
     /// <summary>
     /// Two-letter ISO country code (ISO 3166-1 alpha-2)
     /// </summary>
-    public required ApiEnum<string, CountryCode> Country
+    public required ApiEnum<string, Misc::CountryCode> Country
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, CountryCode>>("country");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Misc::CountryCode>>("country");
         }
         init { this._rawData.Set("country", value); }
     }
@@ -405,7 +405,7 @@ public sealed record class BillingAddress : JsonModel
     }
 
     [SetsRequiredMembers]
-    public BillingAddress(ApiEnum<string, CountryCode> country)
+    public BillingAddress(ApiEnum<string, Misc::CountryCode> country)
         : this()
     {
         this.Country = country;
