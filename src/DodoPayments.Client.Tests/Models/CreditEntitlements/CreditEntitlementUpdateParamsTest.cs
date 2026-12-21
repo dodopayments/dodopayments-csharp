@@ -2,7 +2,7 @@ using System;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.CreditEntitlements;
 
@@ -26,7 +26,7 @@ public class CreditEntitlementUpdateParamsTest : TestBase
             RolloverEnabled = true,
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             Unit = "unit",
         };
 
@@ -44,7 +44,8 @@ public class CreditEntitlementUpdateParamsTest : TestBase
         bool expectedRolloverEnabled = true;
         int expectedRolloverPercentage = 0;
         int expectedRolloverTimeframeCount = 0;
-        ApiEnum<string, TimeInterval> expectedRolloverTimeframeInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedRolloverTimeframeInterval =
+            Subscriptions::TimeInterval.Day;
         string expectedUnit = "unit";
 
         Assert.Equal(expectedID, parameters.ID);
@@ -187,7 +188,7 @@ public class CreditEntitlementUpdateParamsTest : TestBase
             RolloverEnabled = true,
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             Unit = "unit",
         };
 

@@ -8,7 +8,7 @@ using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Addons;
-using DodoPayments.Client.Models.Misc;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Models.Subscriptions;
 
@@ -228,7 +228,7 @@ public record class LineItem : ModelBase
         get { return Match(subscription: (x) => x.ID, addon: (x) => x.ID, meter: (x) => x.ID); }
     }
 
-    public ApiEnum<string, Currency> Currency
+    public ApiEnum<string, Misc::Currency> Currency
     {
         get
         {
@@ -674,12 +674,12 @@ public sealed record class LineItemSubscription : JsonModel
         init { this._rawData.Set("id", value); }
     }
 
-    public required ApiEnum<string, Currency> Currency
+    public required ApiEnum<string, Misc::Currency> Currency
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Currency>>("currency");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Misc::Currency>>("currency");
         }
         init { this._rawData.Set("currency", value); }
     }
@@ -860,12 +860,12 @@ public sealed record class LineItemAddon : JsonModel
         init { this._rawData.Set("id", value); }
     }
 
-    public required ApiEnum<string, Currency> Currency
+    public required ApiEnum<string, Misc::Currency> Currency
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Currency>>("currency");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Misc::Currency>>("currency");
         }
         init { this._rawData.Set("currency", value); }
     }
@@ -919,12 +919,14 @@ public sealed record class LineItemAddon : JsonModel
     /// Represents the different categories of taxation applicable to various products
     /// and services.
     /// </summary>
-    public required ApiEnum<string, TaxCategory> TaxCategory
+    public required ApiEnum<string, Misc::TaxCategory> TaxCategory
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, TaxCategory>>("tax_category");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Misc::TaxCategory>>(
+                "tax_category"
+            );
         }
         init { this._rawData.Set("tax_category", value); }
     }
@@ -1105,12 +1107,12 @@ public sealed record class Meter : JsonModel
         init { this._rawData.Set("chargeable_units", value); }
     }
 
-    public required ApiEnum<string, Currency> Currency
+    public required ApiEnum<string, Misc::Currency> Currency
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Currency>>("currency");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Misc::Currency>>("currency");
         }
         init { this._rawData.Set("currency", value); }
     }
@@ -1279,12 +1281,12 @@ class MeterFromRaw : IFromRawJson<Meter>
 [JsonConverter(typeof(JsonModelConverter<Summary, SummaryFromRaw>))]
 public sealed record class Summary : JsonModel
 {
-    public required ApiEnum<string, Currency> Currency
+    public required ApiEnum<string, Misc::Currency> Currency
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Currency>>("currency");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Misc::Currency>>("currency");
         }
         init { this._rawData.Set("currency", value); }
     }
@@ -1312,12 +1314,12 @@ public sealed record class Summary : JsonModel
     /// This field gives the currency of `customer_credits`. The credit wallet uses
     /// the subscription currency.
     /// </summary>
-    public required ApiEnum<string, Currency> CustomerCreditsCurrency
+    public required ApiEnum<string, Misc::Currency> CustomerCreditsCurrency
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Currency>>(
+            return this._rawData.GetNotNullClass<ApiEnum<string, Misc::Currency>>(
                 "customer_credits_currency"
             );
         }
@@ -1334,12 +1336,14 @@ public sealed record class Summary : JsonModel
         init { this._rawData.Set("settlement_amount", value); }
     }
 
-    public required ApiEnum<string, Currency> SettlementCurrency
+    public required ApiEnum<string, Misc::Currency> SettlementCurrency
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, Currency>>("settlement_currency");
+            return this._rawData.GetNotNullClass<ApiEnum<string, Misc::Currency>>(
+                "settlement_currency"
+            );
         }
         init { this._rawData.Set("settlement_currency", value); }
     }

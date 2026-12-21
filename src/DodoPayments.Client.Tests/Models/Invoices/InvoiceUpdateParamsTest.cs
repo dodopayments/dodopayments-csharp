@@ -6,7 +6,7 @@ using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Invoices;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.Invoices;
 
@@ -848,7 +848,10 @@ public class InvoiceUpdateParamsItemProductItemTest : TestBase
 
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
-        List<AttachAddon> expectedAddons = [new() { AddonID = "addon_id", Quantity = 0 }];
+        List<Subscriptions::AttachAddon> expectedAddons =
+        [
+            new() { AddonID = "addon_id", Quantity = 0 },
+        ];
 
         Assert.Equal(expectedProductID, model.ProductID);
         Assert.Equal(expectedQuantity, model.Quantity);
@@ -898,7 +901,10 @@ public class InvoiceUpdateParamsItemProductItemTest : TestBase
 
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
-        List<AttachAddon> expectedAddons = [new() { AddonID = "addon_id", Quantity = 0 }];
+        List<Subscriptions::AttachAddon> expectedAddons =
+        [
+            new() { AddonID = "addon_id", Quantity = 0 },
+        ];
 
         Assert.Equal(expectedProductID, deserialized.ProductID);
         Assert.Equal(expectedQuantity, deserialized.Quantity);

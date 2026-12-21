@@ -3,7 +3,7 @@ using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Products;
-using DodoPayments.Client.Models.Subscriptions;
+using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
 namespace DodoPayments.Client.Tests.Models.Products;
 
@@ -25,6 +25,7 @@ public class AttachCreditEntitlementTest : TestBase
             },
             Currency = Currency.Aed,
             ExpiresAfterDays = 0,
+            ExpiresAtRenewal = true,
             LowBalanceThresholdPercent = 0,
             MaxRolloverCount = 0,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
@@ -35,7 +36,7 @@ public class AttachCreditEntitlementTest : TestBase
             RolloverEnabled = true,
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             TrialCredits = "trial_credits",
             TrialCreditsExpireAfterTrial = true,
         };
@@ -51,6 +52,7 @@ public class AttachCreditEntitlementTest : TestBase
         };
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         int expectedExpiresAfterDays = 0;
+        bool expectedExpiresAtRenewal = true;
         int expectedLowBalanceThresholdPercent = 0;
         int expectedMaxRolloverCount = 0;
         ApiEnum<string, CbbOverageBehavior> expectedOverageBehavior =
@@ -63,7 +65,8 @@ public class AttachCreditEntitlementTest : TestBase
         bool expectedRolloverEnabled = true;
         int expectedRolloverPercentage = 0;
         int expectedRolloverTimeframeCount = 0;
-        ApiEnum<string, TimeInterval> expectedRolloverTimeframeInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedRolloverTimeframeInterval =
+            Subscriptions::TimeInterval.Day;
         string expectedTrialCredits = "trial_credits";
         bool expectedTrialCreditsExpireAfterTrial = true;
 
@@ -72,6 +75,7 @@ public class AttachCreditEntitlementTest : TestBase
         Assert.Equal(expectedAutoTopUp, model.AutoTopUp);
         Assert.Equal(expectedCurrency, model.Currency);
         Assert.Equal(expectedExpiresAfterDays, model.ExpiresAfterDays);
+        Assert.Equal(expectedExpiresAtRenewal, model.ExpiresAtRenewal);
         Assert.Equal(expectedLowBalanceThresholdPercent, model.LowBalanceThresholdPercent);
         Assert.Equal(expectedMaxRolloverCount, model.MaxRolloverCount);
         Assert.Equal(expectedOverageBehavior, model.OverageBehavior);
@@ -103,6 +107,7 @@ public class AttachCreditEntitlementTest : TestBase
             },
             Currency = Currency.Aed,
             ExpiresAfterDays = 0,
+            ExpiresAtRenewal = true,
             LowBalanceThresholdPercent = 0,
             MaxRolloverCount = 0,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
@@ -113,7 +118,7 @@ public class AttachCreditEntitlementTest : TestBase
             RolloverEnabled = true,
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             TrialCredits = "trial_credits",
             TrialCreditsExpireAfterTrial = true,
         };
@@ -143,6 +148,7 @@ public class AttachCreditEntitlementTest : TestBase
             },
             Currency = Currency.Aed,
             ExpiresAfterDays = 0,
+            ExpiresAtRenewal = true,
             LowBalanceThresholdPercent = 0,
             MaxRolloverCount = 0,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
@@ -153,7 +159,7 @@ public class AttachCreditEntitlementTest : TestBase
             RolloverEnabled = true,
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             TrialCredits = "trial_credits",
             TrialCreditsExpireAfterTrial = true,
         };
@@ -176,6 +182,7 @@ public class AttachCreditEntitlementTest : TestBase
         };
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         int expectedExpiresAfterDays = 0;
+        bool expectedExpiresAtRenewal = true;
         int expectedLowBalanceThresholdPercent = 0;
         int expectedMaxRolloverCount = 0;
         ApiEnum<string, CbbOverageBehavior> expectedOverageBehavior =
@@ -188,7 +195,8 @@ public class AttachCreditEntitlementTest : TestBase
         bool expectedRolloverEnabled = true;
         int expectedRolloverPercentage = 0;
         int expectedRolloverTimeframeCount = 0;
-        ApiEnum<string, TimeInterval> expectedRolloverTimeframeInterval = TimeInterval.Day;
+        ApiEnum<string, Subscriptions::TimeInterval> expectedRolloverTimeframeInterval =
+            Subscriptions::TimeInterval.Day;
         string expectedTrialCredits = "trial_credits";
         bool expectedTrialCreditsExpireAfterTrial = true;
 
@@ -197,6 +205,7 @@ public class AttachCreditEntitlementTest : TestBase
         Assert.Equal(expectedAutoTopUp, deserialized.AutoTopUp);
         Assert.Equal(expectedCurrency, deserialized.Currency);
         Assert.Equal(expectedExpiresAfterDays, deserialized.ExpiresAfterDays);
+        Assert.Equal(expectedExpiresAtRenewal, deserialized.ExpiresAtRenewal);
         Assert.Equal(expectedLowBalanceThresholdPercent, deserialized.LowBalanceThresholdPercent);
         Assert.Equal(expectedMaxRolloverCount, deserialized.MaxRolloverCount);
         Assert.Equal(expectedOverageBehavior, deserialized.OverageBehavior);
@@ -231,6 +240,7 @@ public class AttachCreditEntitlementTest : TestBase
             },
             Currency = Currency.Aed,
             ExpiresAfterDays = 0,
+            ExpiresAtRenewal = true,
             LowBalanceThresholdPercent = 0,
             MaxRolloverCount = 0,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
@@ -241,7 +251,7 @@ public class AttachCreditEntitlementTest : TestBase
             RolloverEnabled = true,
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             TrialCredits = "trial_credits",
             TrialCreditsExpireAfterTrial = true,
         };
@@ -264,6 +274,8 @@ public class AttachCreditEntitlementTest : TestBase
         Assert.False(model.RawData.ContainsKey("currency"));
         Assert.Null(model.ExpiresAfterDays);
         Assert.False(model.RawData.ContainsKey("expires_after_days"));
+        Assert.Null(model.ExpiresAtRenewal);
+        Assert.False(model.RawData.ContainsKey("expires_at_renewal"));
         Assert.Null(model.LowBalanceThresholdPercent);
         Assert.False(model.RawData.ContainsKey("low_balance_threshold_percent"));
         Assert.Null(model.MaxRolloverCount);
@@ -315,6 +327,7 @@ public class AttachCreditEntitlementTest : TestBase
             AutoTopUp = null,
             Currency = null,
             ExpiresAfterDays = null,
+            ExpiresAtRenewal = null,
             LowBalanceThresholdPercent = null,
             MaxRolloverCount = null,
             OverageBehavior = null,
@@ -336,6 +349,8 @@ public class AttachCreditEntitlementTest : TestBase
         Assert.True(model.RawData.ContainsKey("currency"));
         Assert.Null(model.ExpiresAfterDays);
         Assert.True(model.RawData.ContainsKey("expires_after_days"));
+        Assert.Null(model.ExpiresAtRenewal);
+        Assert.True(model.RawData.ContainsKey("expires_at_renewal"));
         Assert.Null(model.LowBalanceThresholdPercent);
         Assert.True(model.RawData.ContainsKey("low_balance_threshold_percent"));
         Assert.Null(model.MaxRolloverCount);
@@ -375,6 +390,7 @@ public class AttachCreditEntitlementTest : TestBase
             AutoTopUp = null,
             Currency = null,
             ExpiresAfterDays = null,
+            ExpiresAtRenewal = null,
             LowBalanceThresholdPercent = null,
             MaxRolloverCount = null,
             OverageBehavior = null,
@@ -409,6 +425,7 @@ public class AttachCreditEntitlementTest : TestBase
             },
             Currency = Currency.Aed,
             ExpiresAfterDays = 0,
+            ExpiresAtRenewal = true,
             LowBalanceThresholdPercent = 0,
             MaxRolloverCount = 0,
             OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
@@ -419,7 +436,7 @@ public class AttachCreditEntitlementTest : TestBase
             RolloverEnabled = true,
             RolloverPercentage = 0,
             RolloverTimeframeCount = 0,
-            RolloverTimeframeInterval = TimeInterval.Day,
+            RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
             TrialCredits = "trial_credits",
             TrialCreditsExpireAfterTrial = true,
         };
