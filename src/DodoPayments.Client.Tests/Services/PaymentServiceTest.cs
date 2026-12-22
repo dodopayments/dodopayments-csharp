@@ -56,6 +56,17 @@ public class PaymentServiceTest : TestBase
     }
 
     [Fact]
+    public async Task Cancel_Works()
+    {
+        var payment = await this.client.Payments.Cancel(
+            "payment_id",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        payment.Validate();
+    }
+
+    [Fact]
     public async Task RetrieveLineItems_Works()
     {
         var response = await this.client.Payments.RetrieveLineItems(

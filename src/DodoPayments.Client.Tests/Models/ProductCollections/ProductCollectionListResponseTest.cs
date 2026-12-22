@@ -13,6 +13,7 @@ public class ProductCollectionListResponseTest : TestBase
         var model = new ProductCollectionListResponse
         {
             ID = "id",
+            BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Name = "name",
             ProductsCount = 0,
@@ -22,6 +23,7 @@ public class ProductCollectionListResponseTest : TestBase
         };
 
         string expectedID = "id";
+        string expectedBrandID = "brand_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedName = "name";
         long expectedProductsCount = 0;
@@ -30,6 +32,7 @@ public class ProductCollectionListResponseTest : TestBase
         string expectedImage = "image";
 
         Assert.Equal(expectedID, model.ID);
+        Assert.Equal(expectedBrandID, model.BrandID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedName, model.Name);
         Assert.Equal(expectedProductsCount, model.ProductsCount);
@@ -44,6 +47,7 @@ public class ProductCollectionListResponseTest : TestBase
         var model = new ProductCollectionListResponse
         {
             ID = "id",
+            BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Name = "name",
             ProductsCount = 0,
@@ -67,6 +71,7 @@ public class ProductCollectionListResponseTest : TestBase
         var model = new ProductCollectionListResponse
         {
             ID = "id",
+            BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Name = "name",
             ProductsCount = 0,
@@ -83,6 +88,7 @@ public class ProductCollectionListResponseTest : TestBase
         Assert.NotNull(deserialized);
 
         string expectedID = "id";
+        string expectedBrandID = "brand_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedName = "name";
         long expectedProductsCount = 0;
@@ -91,6 +97,7 @@ public class ProductCollectionListResponseTest : TestBase
         string expectedImage = "image";
 
         Assert.Equal(expectedID, deserialized.ID);
+        Assert.Equal(expectedBrandID, deserialized.BrandID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedName, deserialized.Name);
         Assert.Equal(expectedProductsCount, deserialized.ProductsCount);
@@ -105,6 +112,7 @@ public class ProductCollectionListResponseTest : TestBase
         var model = new ProductCollectionListResponse
         {
             ID = "id",
+            BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Name = "name",
             ProductsCount = 0,
@@ -122,6 +130,7 @@ public class ProductCollectionListResponseTest : TestBase
         var model = new ProductCollectionListResponse
         {
             ID = "id",
+            BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Name = "name",
             ProductsCount = 0,
@@ -140,6 +149,7 @@ public class ProductCollectionListResponseTest : TestBase
         var model = new ProductCollectionListResponse
         {
             ID = "id",
+            BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Name = "name",
             ProductsCount = 0,
@@ -155,6 +165,7 @@ public class ProductCollectionListResponseTest : TestBase
         var model = new ProductCollectionListResponse
         {
             ID = "id",
+            BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Name = "name",
             ProductsCount = 0,
@@ -176,6 +187,7 @@ public class ProductCollectionListResponseTest : TestBase
         var model = new ProductCollectionListResponse
         {
             ID = "id",
+            BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Name = "name",
             ProductsCount = 0,
@@ -194,6 +206,7 @@ public class ProductCollectionListResponseTest : TestBase
         var model = new ProductCollectionListResponse
         {
             ID = "id",
+            BrandID = "brand_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Name = "name",
             ProductsCount = 0,

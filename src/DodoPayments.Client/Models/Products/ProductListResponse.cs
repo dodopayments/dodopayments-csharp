@@ -15,6 +15,19 @@ namespace DodoPayments.Client.Models.Products;
 public sealed record class ProductListResponse : JsonModel
 {
     /// <summary>
+    /// Brand ID of the product. For the Primary Brand, this is the business ID.
+    /// </summary>
+    public required string BrandID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("brand_id");
+        }
+        init { this._rawData.Set("brand_id", value); }
+    }
+
+    /// <summary>
     /// Unique identifier for the business to which the product belongs.
     /// </summary>
     public required string BusinessID
@@ -248,6 +261,7 @@ public sealed record class ProductListResponse : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
+        _ = this.BrandID;
         _ = this.BusinessID;
         _ = this.CreatedAt;
         foreach (var item in this.Entitlements)

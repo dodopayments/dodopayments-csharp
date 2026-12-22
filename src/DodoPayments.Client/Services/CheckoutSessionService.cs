@@ -73,6 +73,30 @@ public sealed class CheckoutSessionService : ICheckoutSessionService
     }
 
     /// <inheritdoc/>
+    public async Task<CheckoutSessionStatus> Expire(
+        CheckoutSessionExpireParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Expire(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<CheckoutSessionStatus> Expire(
+        string id,
+        CheckoutSessionExpireParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Expire(parameters with { ID = id }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public async Task<CheckoutSessionPreviewResponse> Preview(
         CheckoutSessionPreviewParams parameters,
         CancellationToken cancellationToken = default
@@ -174,6 +198,51 @@ public sealed class CheckoutSessionServiceWithRawResponse : ICheckoutSessionServ
         parameters ??= new();
 
         return this.Retrieve(parameters with { ID = id }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<CheckoutSessionStatus>> Expire(
+        CheckoutSessionExpireParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.ID == null)
+        {
+            throw new DodoPaymentsInvalidDataException("'parameters.ID' cannot be null");
+        }
+
+        HttpRequest<CheckoutSessionExpireParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var checkoutSessionStatus = await response
+                    .Deserialize<CheckoutSessionStatus>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    checkoutSessionStatus.Validate();
+                }
+                return checkoutSessionStatus;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<CheckoutSessionStatus>> Expire(
+        string id,
+        CheckoutSessionExpireParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Expire(parameters with { ID = id }, cancellationToken);
     }
 
     /// <inheritdoc/>

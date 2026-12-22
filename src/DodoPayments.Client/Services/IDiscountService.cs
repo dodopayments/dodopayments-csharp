@@ -101,6 +101,21 @@ public interface IDiscountService
         DiscountRetrieveByCodeParams? parameters = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// GET /discounts/{discount_id}/reservations
+    /// </summary>
+    Task<DiscountRetrieveReservationsResponse> RetrieveReservations(
+        DiscountRetrieveReservationsParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="RetrieveReservations(DiscountRetrieveReservationsParams, CancellationToken)"/>
+    Task<DiscountRetrieveReservationsResponse> RetrieveReservations(
+        string discountID,
+        DiscountRetrieveReservationsParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
 }
 
 /// <summary>
@@ -195,6 +210,22 @@ public interface IDiscountServiceWithRawResponse
     Task<HttpResponse<Discount>> RetrieveByCode(
         string code,
         DiscountRetrieveByCodeParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>get /discounts/{discount_id}/reservations</c>, but is otherwise the
+    /// same as <see cref="IDiscountService.RetrieveReservations(DiscountRetrieveReservationsParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<DiscountRetrieveReservationsResponse>> RetrieveReservations(
+        DiscountRetrieveReservationsParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="RetrieveReservations(DiscountRetrieveReservationsParams, CancellationToken)"/>
+    Task<HttpResponse<DiscountRetrieveReservationsResponse>> RetrieveReservations(
+        string discountID,
+        DiscountRetrieveReservationsParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 }

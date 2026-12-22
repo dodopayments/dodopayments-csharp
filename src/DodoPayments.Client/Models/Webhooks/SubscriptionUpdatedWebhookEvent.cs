@@ -380,6 +380,19 @@ public sealed record class SubscriptionUpdatedWebhookEventData : JsonModel
     }
 
     /// <summary>
+    /// Indicates if the subscription will pause at the next billing date
+    /// </summary>
+    public required bool PauseAtNextBillingDate
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("pause_at_next_billing_date");
+        }
+        init { this._rawData.Set("pause_at_next_billing_date", value); }
+    }
+
+    /// <summary>
     /// Number of payment frequency intervals
     /// </summary>
     public required int PaymentFrequencyCount
@@ -761,6 +774,20 @@ public sealed record class SubscriptionUpdatedWebhookEventData : JsonModel
         init { this._rawData.Set("payment_terms_days", value); }
     }
 
+    /// <summary>
+    /// The date of the automatic resume of a paused subscription, or of a scheduled
+    /// pause. `null` when the subscription has no resume date.
+    /// </summary>
+    public DateTimeOffset? ResumesAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("resumes_at");
+        }
+        init { this._rawData.Set("resumes_at", value); }
+    }
+
     public Subscriptions::ScheduledPlanChange? ScheduledChange
     {
         get
@@ -902,6 +929,7 @@ public sealed record class SubscriptionUpdatedWebhookEventData : JsonModel
             Meters = subscriptionUpdatedWebhookEventData.Meters,
             NextBillingDate = subscriptionUpdatedWebhookEventData.NextBillingDate,
             OnDemand = subscriptionUpdatedWebhookEventData.OnDemand,
+            PauseAtNextBillingDate = subscriptionUpdatedWebhookEventData.PauseAtNextBillingDate,
             PaymentFrequencyCount = subscriptionUpdatedWebhookEventData.PaymentFrequencyCount,
             PaymentFrequencyInterval = subscriptionUpdatedWebhookEventData.PaymentFrequencyInterval,
             PreviousBillingDate = subscriptionUpdatedWebhookEventData.PreviousBillingDate,
@@ -929,6 +957,7 @@ public sealed record class SubscriptionUpdatedWebhookEventData : JsonModel
             PausedAt = subscriptionUpdatedWebhookEventData.PausedAt,
             PaymentMethodID = subscriptionUpdatedWebhookEventData.PaymentMethodID,
             PaymentTermsDays = subscriptionUpdatedWebhookEventData.PaymentTermsDays,
+            ResumesAt = subscriptionUpdatedWebhookEventData.ResumesAt,
             ScheduledChange = subscriptionUpdatedWebhookEventData.ScheduledChange,
             TaxID = subscriptionUpdatedWebhookEventData.TaxID,
             TrialAmount = subscriptionUpdatedWebhookEventData.TrialAmount,
@@ -970,6 +999,7 @@ public sealed record class SubscriptionUpdatedWebhookEventData : JsonModel
         }
         _ = this.NextBillingDate;
         _ = this.OnDemand;
+        _ = this.PauseAtNextBillingDate;
         _ = this.PaymentFrequencyCount;
         this.PaymentFrequencyInterval.Validate();
         _ = this.PreviousBillingDate;
@@ -1002,6 +1032,7 @@ public sealed record class SubscriptionUpdatedWebhookEventData : JsonModel
         _ = this.PausedAt;
         _ = this.PaymentMethodID;
         _ = this.PaymentTermsDays;
+        _ = this.ResumesAt;
         this.ScheduledChange?.Validate();
         _ = this.TaxID;
         _ = this.TrialAmount;
