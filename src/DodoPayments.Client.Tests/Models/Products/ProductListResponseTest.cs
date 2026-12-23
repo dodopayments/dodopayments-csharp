@@ -16,6 +16,7 @@ public class ProductListResponseTest : TestBase
     {
         var model = new ProductListResponse
         {
+            BrandID = "brand_id",
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Entitlements =
@@ -58,6 +59,7 @@ public class ProductListResponseTest : TestBase
             TaxInclusive = true,
         };
 
+        string expectedBrandID = "brand_id";
         string expectedBusinessID = "business_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         List<ProductEntitlementSummary> expectedEntitlements =
@@ -99,6 +101,7 @@ public class ProductListResponseTest : TestBase
         ApiEnum<string, PricingMode> expectedPricingMode = PricingMode.ByCurrency;
         bool expectedTaxInclusive = true;
 
+        Assert.Equal(expectedBrandID, model.BrandID);
         Assert.Equal(expectedBusinessID, model.BusinessID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
         Assert.Equal(expectedEntitlements.Count, model.Entitlements.Count);
@@ -132,6 +135,7 @@ public class ProductListResponseTest : TestBase
     {
         var model = new ProductListResponse
         {
+            BrandID = "brand_id",
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Entitlements =
@@ -188,6 +192,7 @@ public class ProductListResponseTest : TestBase
     {
         var model = new ProductListResponse
         {
+            BrandID = "brand_id",
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Entitlements =
@@ -237,6 +242,7 @@ public class ProductListResponseTest : TestBase
         );
         Assert.NotNull(deserialized);
 
+        string expectedBrandID = "brand_id";
         string expectedBusinessID = "business_id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         List<ProductEntitlementSummary> expectedEntitlements =
@@ -278,6 +284,7 @@ public class ProductListResponseTest : TestBase
         ApiEnum<string, PricingMode> expectedPricingMode = PricingMode.ByCurrency;
         bool expectedTaxInclusive = true;
 
+        Assert.Equal(expectedBrandID, deserialized.BrandID);
         Assert.Equal(expectedBusinessID, deserialized.BusinessID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
         Assert.Equal(expectedEntitlements.Count, deserialized.Entitlements.Count);
@@ -311,6 +318,7 @@ public class ProductListResponseTest : TestBase
     {
         var model = new ProductListResponse
         {
+            BrandID = "brand_id",
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Entitlements =
@@ -361,6 +369,7 @@ public class ProductListResponseTest : TestBase
     {
         var model = new ProductListResponse
         {
+            BrandID = "brand_id",
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Entitlements =
@@ -408,6 +417,7 @@ public class ProductListResponseTest : TestBase
     {
         var model = new ProductListResponse
         {
+            BrandID = "brand_id",
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Entitlements =
@@ -440,6 +450,7 @@ public class ProductListResponseTest : TestBase
     {
         var model = new ProductListResponse
         {
+            BrandID = "brand_id",
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Entitlements =
@@ -496,6 +507,7 @@ public class ProductListResponseTest : TestBase
     {
         var model = new ProductListResponse
         {
+            BrandID = "brand_id",
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Entitlements =
@@ -537,6 +549,7 @@ public class ProductListResponseTest : TestBase
     {
         var model = new ProductListResponse
         {
+            BrandID = "brand_id",
             BusinessID = "business_id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Entitlements =
