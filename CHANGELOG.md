@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.50.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.49.0...v6.50.0) (2026-12-21)
+
+
+### Features
+
+* **api:** list search, sort and filters, dispute and refund fees; sync spec to prod 1.128.10 ([#159](https://github.com/dodopayments/dodopayments-csharp/issues/159)) ([7e56528](https://github.com/dodopayments/dodopayments-csharp/commit/7e56528e701e91e9d96940f4ad8a08977312b913))
+
 ## [6.49.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.48.0...v6.49.0) (2026-12-18)
 
 
