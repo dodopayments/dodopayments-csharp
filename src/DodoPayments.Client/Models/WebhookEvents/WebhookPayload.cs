@@ -7,16 +7,18 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
-using DodoPayments.Client.Models.Discounts;
 using DodoPayments.Client.Models.Entitlements;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Products;
+using DodoPayments.Client.Models.Products.LocalizedPrices;
 using Balances = DodoPayments.Client.Models.CreditEntitlements.Balances;
+using Customers = DodoPayments.Client.Models.Customers;
+using Discounts = DodoPayments.Client.Models.Discounts;
 using Disputes = DodoPayments.Client.Models.Disputes;
 using Grants = DodoPayments.Client.Models.Entitlements.Grants;
 using Invoices = DodoPayments.Client.Models.Invoices;
 using LicenseKeys = DodoPayments.Client.Models.LicenseKeys;
 using Payments = DodoPayments.Client.Models.Payments;
+using Products = DodoPayments.Client.Models.Products;
 using Refunds = DodoPayments.Client.Models.Refunds;
 using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
@@ -158,7 +160,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -181,7 +187,11 @@ public record class Data : ModelBase
                 dunningAttempt: (x) => x.BrandID,
                 entitlementGrant: (x) => x.BrandID,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (x) => x.BrandID,
+                discount: (_) => null
             );
         }
     }
@@ -204,7 +214,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (x) => x.BusinessID,
                 invoice: (x) => x.BusinessID,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (x) => x.BusinessID,
+                product: (x) => x.BusinessID,
+                discount: (x) => x.BusinessID
             );
         }
     }
@@ -227,7 +241,11 @@ public record class Data : ModelBase
                 dunningAttempt: (x) => x.CreatedAt,
                 entitlementGrant: (x) => x.CreatedAt,
                 invoice: (x) => x.CreatedAt,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (x) => x.CreatedAt,
+                customer: (x) => x.CreatedAt,
+                product: (x) => x.CreatedAt,
+                discount: (x) => x.CreatedAt
             );
         }
     }
@@ -250,7 +268,11 @@ public record class Data : ModelBase
                 dunningAttempt: (x) => x.PaymentID,
                 entitlementGrant: (x) => x.PaymentID,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (x) => x.PaymentID,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -273,7 +295,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (x) => x.TotalAmount,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -296,7 +322,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (x) => x.CheckoutSessionID
+                checkoutSessionBlocked: (x) => x.CheckoutSessionID,
+                checkoutSession: (x) => x.CheckoutSessionID,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -319,7 +349,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (x) => x.DiscountID
             );
         }
     }
@@ -342,7 +376,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (x) => x.ErrorCode,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -365,7 +403,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (x) => x.ErrorMessage,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -388,7 +430,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (x) => x.InvoiceID,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -411,7 +457,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -434,7 +484,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (x) => x.PaymentMethodID,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -457,7 +511,11 @@ public record class Data : ModelBase
                 dunningAttempt: (x) => x.SubscriptionID,
                 entitlementGrant: (x) => x.SubscriptionID,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -480,7 +538,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -503,7 +565,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (x) => x.UpdatedAt,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (x) => x.UpdatedAt,
+                customer: (_) => null,
+                product: (x) => x.UpdatedAt,
+                discount: (_) => null
             );
         }
     }
@@ -526,7 +592,11 @@ public record class Data : ModelBase
                 dunningAttempt: (x) => x.PayloadType,
                 entitlementGrant: (x) => x.PayloadType,
                 invoice: (x) => x.PayloadType,
-                checkoutSessionBlocked: (x) => x.PayloadType
+                checkoutSessionBlocked: (x) => x.PayloadType,
+                checkoutSession: (x) => x.PayloadType,
+                customer: (x) => x.PayloadType,
+                product: (x) => x.PayloadType,
+                discount: (x) => x.PayloadType
             );
         }
     }
@@ -549,7 +619,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (x) => x.ProductID,
+                discount: (_) => null
             );
         }
     }
@@ -572,7 +646,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (x) => x.CollectionMethod,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -595,7 +673,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (x) => x.ExpiresAt,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (x) => x.ExpiresAt
             );
         }
     }
@@ -618,7 +700,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (x) => x.PaymentTermsDays,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -641,7 +727,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -664,7 +754,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -687,7 +781,11 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (x) => x.ID,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
             );
         }
     }
@@ -710,7 +808,38 @@ public record class Data : ModelBase
                 dunningAttempt: (x) => x.CustomerID,
                 entitlementGrant: (x) => x.CustomerID,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (x) => x.CustomerID,
+                customer: (x) => x.CustomerID,
+                product: (_) => null,
+                discount: (_) => null
+            );
+        }
+    }
+
+    public string? Name
+    {
+        get
+        {
+            return Match<string?>(
+                payment: (_) => null,
+                subscription: (_) => null,
+                refund: (_) => null,
+                dispute: (_) => null,
+                licenseKey: (_) => null,
+                payout: (x) => x.Name,
+                creditLedgerEntry: (_) => null,
+                creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
+                abandonedCheckout: (_) => null,
+                dunningAttempt: (_) => null,
+                entitlementGrant: (_) => null,
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (x) => x.Name,
+                product: (x) => x.Name,
+                discount: (x) => x.Name
             );
         }
     }
@@ -733,7 +862,38 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
+            );
+        }
+    }
+
+    public string? Description
+    {
+        get
+        {
+            return Match<string?>(
+                payment: (_) => null,
+                subscription: (_) => null,
+                refund: (_) => null,
+                dispute: (_) => null,
+                licenseKey: (_) => null,
+                payout: (_) => null,
+                creditLedgerEntry: (x) => x.Description,
+                creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
+                abandonedCheckout: (_) => null,
+                dunningAttempt: (_) => null,
+                entitlementGrant: (_) => null,
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (x) => x.Description,
+                discount: (_) => null
             );
         }
     }
@@ -756,7 +916,38 @@ public record class Data : ModelBase
                 dunningAttempt: (_) => null,
                 entitlementGrant: (_) => null,
                 invoice: (_) => null,
-                checkoutSessionBlocked: (_) => null
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (_) => null,
+                discount: (_) => null
+            );
+        }
+    }
+
+    public Products::ProductDigitalProductDelivery? DigitalProductDelivery
+    {
+        get
+        {
+            return Match<Products::ProductDigitalProductDelivery?>(
+                payment: (_) => null,
+                subscription: (_) => null,
+                refund: (_) => null,
+                dispute: (_) => null,
+                licenseKey: (_) => null,
+                payout: (_) => null,
+                creditLedgerEntry: (_) => null,
+                creditBalanceLow: (_) => null,
+                creditAutoTopUp: (_) => null,
+                abandonedCheckout: (_) => null,
+                dunningAttempt: (_) => null,
+                entitlementGrant: (x) => x.DigitalProductDelivery,
+                invoice: (_) => null,
+                checkoutSessionBlocked: (_) => null,
+                checkoutSession: (_) => null,
+                customer: (_) => null,
+                product: (x) => x.DigitalProductDelivery,
+                discount: (_) => null
             );
         }
     }
@@ -840,6 +1031,30 @@ public record class Data : ModelBase
     }
 
     public Data(CheckoutSessionBlocked value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Data(CheckoutSession value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Data(Customer value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Data(Product value, JsonElement? element = null)
+    {
+        this.Value = value;
+        this._element = element;
+    }
+
+    public Data(Discount value, JsonElement? element = null)
     {
         this.Value = value;
         this._element = element;
@@ -1145,6 +1360,90 @@ public record class Data : ModelBase
     }
 
     /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="CheckoutSession"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickCheckoutSession(out var value)) {
+    ///     // `value` is of type `CheckoutSession`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickCheckoutSession([NotNullWhen(true)] out CheckoutSession? value)
+    {
+        value = this.Value as CheckoutSession;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="Customer"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickCustomer(out var value)) {
+    ///     // `value` is of type `Customer`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickCustomer([NotNullWhen(true)] out Customer? value)
+    {
+        value = this.Value as Customer;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="Product"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickProduct(out var value)) {
+    ///     // `value` is of type `Product`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickProduct([NotNullWhen(true)] out Product? value)
+    {
+        value = this.Value as Product;
+        return value != null;
+    }
+
+    /// <summary>
+    /// Returns true and sets the <c>out</c> parameter if the instance was constructed with a variant of
+    /// type <see cref="Discount"/>.
+    ///
+    /// <para>Consider using <see cref="Switch"/> or <see cref="Match"/> if you need to handle every variant.</para>
+    ///
+    /// <example>
+    /// <code>
+    /// if (instance.TryPickDiscount(out var value)) {
+    ///     // `value` is of type `Discount`
+    ///     Console.WriteLine(value);
+    /// }
+    /// </code>
+    /// </example>
+    /// </summary>
+    public bool TryPickDiscount([NotNullWhen(true)] out Discount? value)
+    {
+        value = this.Value as Discount;
+        return value != null;
+    }
+
+    /// <summary>
     /// Calls the function parameter corresponding to the variant the instance was constructed with.
     ///
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
@@ -1171,7 +1470,11 @@ public record class Data : ModelBase
     ///     (DunningAttempt value) =&gt; {...},
     ///     (EntitlementGrant value) =&gt; {...},
     ///     (Invoice value) =&gt; {...},
-    ///     (CheckoutSessionBlocked value) =&gt; {...}
+    ///     (CheckoutSessionBlocked value) =&gt; {...},
+    ///     (CheckoutSession value) =&gt; {...},
+    ///     (Customer value) =&gt; {...},
+    ///     (Product value) =&gt; {...},
+    ///     (Discount value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1190,7 +1493,11 @@ public record class Data : ModelBase
         Action<DunningAttempt> dunningAttempt,
         Action<EntitlementGrant> entitlementGrant,
         Action<Invoice> invoice,
-        Action<CheckoutSessionBlocked> checkoutSessionBlocked
+        Action<CheckoutSessionBlocked> checkoutSessionBlocked,
+        Action<CheckoutSession> checkoutSession,
+        Action<Customer> customer,
+        Action<Product> product,
+        Action<Discount> discount
     )
     {
         switch (this.Value)
@@ -1237,6 +1544,18 @@ public record class Data : ModelBase
             case CheckoutSessionBlocked value:
                 checkoutSessionBlocked(value);
                 break;
+            case CheckoutSession value:
+                checkoutSession(value);
+                break;
+            case Customer value:
+                customer(value);
+                break;
+            case Product value:
+                product(value);
+                break;
+            case Discount value:
+                discount(value);
+                break;
             default:
                 throw new DodoPaymentsInvalidDataException(
                     "Data did not match any variant of Data"
@@ -1272,7 +1591,11 @@ public record class Data : ModelBase
     ///     (DunningAttempt value) =&gt; {...},
     ///     (EntitlementGrant value) =&gt; {...},
     ///     (Invoice value) =&gt; {...},
-    ///     (CheckoutSessionBlocked value) =&gt; {...}
+    ///     (CheckoutSessionBlocked value) =&gt; {...},
+    ///     (CheckoutSession value) =&gt; {...},
+    ///     (Customer value) =&gt; {...},
+    ///     (Product value) =&gt; {...},
+    ///     (Discount value) =&gt; {...}
     /// );
     /// </code>
     /// </example>
@@ -1291,7 +1614,11 @@ public record class Data : ModelBase
         Func<DunningAttempt, T> dunningAttempt,
         Func<EntitlementGrant, T> entitlementGrant,
         Func<Invoice, T> invoice,
-        Func<CheckoutSessionBlocked, T> checkoutSessionBlocked
+        Func<CheckoutSessionBlocked, T> checkoutSessionBlocked,
+        Func<CheckoutSession, T> checkoutSession,
+        Func<Customer, T> customer,
+        Func<Product, T> product,
+        Func<Discount, T> discount
     )
     {
         return this.Value switch
@@ -1310,6 +1637,10 @@ public record class Data : ModelBase
             EntitlementGrant value => entitlementGrant(value),
             Invoice value => invoice(value),
             CheckoutSessionBlocked value => checkoutSessionBlocked(value),
+            CheckoutSession value => checkoutSession(value),
+            Customer value => customer(value),
+            Product value => product(value),
+            Discount value => discount(value),
             _ => throw new DodoPaymentsInvalidDataException(
                 "Data did not match any variant of Data"
             ),
@@ -1344,6 +1675,14 @@ public record class Data : ModelBase
 
     public static implicit operator Data(CheckoutSessionBlocked value) => new(value);
 
+    public static implicit operator Data(CheckoutSession value) => new(value);
+
+    public static implicit operator Data(Customer value) => new(value);
+
+    public static implicit operator Data(Product value) => new(value);
+
+    public static implicit operator Data(Discount value) => new(value);
+
     /// <summary>
     /// Validates that the instance was constructed with a known variant and that this variant is valid
     /// (based on its own <c>Validate</c> method).
@@ -1374,7 +1713,11 @@ public record class Data : ModelBase
             (dunningAttempt) => dunningAttempt.Validate(),
             (entitlementGrant) => entitlementGrant.Validate(),
             (invoice) => invoice.Validate(),
-            (checkoutSessionBlocked) => checkoutSessionBlocked.Validate()
+            (checkoutSessionBlocked) => checkoutSessionBlocked.Validate(),
+            (checkoutSession) => checkoutSession.Validate(),
+            (customer) => customer.Validate(),
+            (product) => product.Validate(),
+            (discount) => discount.Validate()
         );
     }
 
@@ -1412,6 +1755,10 @@ public record class Data : ModelBase
             EntitlementGrant _ => 11,
             Invoice _ => 12,
             CheckoutSessionBlocked _ => 13,
+            CheckoutSession _ => 14,
+            Customer _ => 15,
+            Product _ => 16,
+            Discount _ => 17,
             _ => -1,
         };
     }
@@ -1682,6 +2029,77 @@ sealed class DataConverter : JsonConverter<Data>
                         element,
                         options
                     );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "CheckoutSession":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<CheckoutSession>(
+                        element,
+                        options
+                    );
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "Customer":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<Customer>(element, options);
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "Product":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<Product>(element, options);
+                    if (deserialized != null)
+                    {
+                        return new(deserialized, element);
+                    }
+                }
+                catch (JsonException)
+                {
+                    // ignore
+                }
+
+                return new(element);
+            }
+            case "Discount":
+            {
+                try
+                {
+                    var deserialized = JsonSerializer.Deserialize<Discount>(element, options);
                     if (deserialized != null)
                     {
                         return new(deserialized, element);
@@ -2263,16 +2681,18 @@ public sealed record class Payment : JsonModel
     /// <summary>
     /// All stacked discounts applied, ordered by position
     /// </summary>
-    public IReadOnlyList<DiscountDetail>? Discounts
+    public IReadOnlyList<Discounts::DiscountDetail>? Discounts
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<DiscountDetail>>("discounts");
+            return this._rawData.GetNullableStruct<ImmutableArray<Discounts::DiscountDetail>>(
+                "discounts"
+            );
         }
         init
         {
-            this._rawData.Set<ImmutableArray<DiscountDetail>?>(
+            this._rawData.Set<ImmutableArray<Discounts::DiscountDetail>?>(
                 "discounts",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -3032,6 +3452,19 @@ public sealed record class Subscription : JsonModel
     }
 
     /// <summary>
+    /// Indicates if the subscription will pause at the next billing date
+    /// </summary>
+    public required bool PauseAtNextBillingDate
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("pause_at_next_billing_date");
+        }
+        init { this._rawData.Set("pause_at_next_billing_date", value); }
+    }
+
+    /// <summary>
     /// Number of payment frequency intervals
     /// </summary>
     public required int PaymentFrequencyCount
@@ -3344,16 +3777,18 @@ public sealed record class Subscription : JsonModel
     /// <summary>
     /// All stacked discounts applied, ordered by position
     /// </summary>
-    public IReadOnlyList<DiscountDetail>? Discounts
+    public IReadOnlyList<Discounts::DiscountDetail>? Discounts
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<DiscountDetail>>("discounts");
+            return this._rawData.GetNullableStruct<ImmutableArray<Discounts::DiscountDetail>>(
+                "discounts"
+            );
         }
         init
         {
-            this._rawData.Set<ImmutableArray<DiscountDetail>?>(
+            this._rawData.Set<ImmutableArray<Discounts::DiscountDetail>?>(
                 "discounts",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
@@ -3411,6 +3846,20 @@ public sealed record class Subscription : JsonModel
             return this._rawData.GetNullableStruct<int>("payment_terms_days");
         }
         init { this._rawData.Set("payment_terms_days", value); }
+    }
+
+    /// <summary>
+    /// The date of the automatic resume of a paused subscription, or of a scheduled
+    /// pause. `null` when the subscription has no resume date.
+    /// </summary>
+    public DateTimeOffset? ResumesAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("resumes_at");
+        }
+        init { this._rawData.Set("resumes_at", value); }
     }
 
     public Subscriptions::ScheduledPlanChange? ScheduledChange
@@ -3561,6 +4010,7 @@ public sealed record class Subscription : JsonModel
             Meters = subscription.Meters,
             NextBillingDate = subscription.NextBillingDate,
             OnDemand = subscription.OnDemand,
+            PauseAtNextBillingDate = subscription.PauseAtNextBillingDate,
             PaymentFrequencyCount = subscription.PaymentFrequencyCount,
             PaymentFrequencyInterval = subscription.PaymentFrequencyInterval,
             PreviousBillingDate = subscription.PreviousBillingDate,
@@ -3587,6 +4037,7 @@ public sealed record class Subscription : JsonModel
             PausedAt = subscription.PausedAt,
             PaymentMethodID = subscription.PaymentMethodID,
             PaymentTermsDays = subscription.PaymentTermsDays,
+            ResumesAt = subscription.ResumesAt,
             ScheduledChange = subscription.ScheduledChange,
             TaxID = subscription.TaxID,
             TrialAmount = subscription.TrialAmount,
@@ -3627,6 +4078,7 @@ public sealed record class Subscription : JsonModel
         }
         _ = this.NextBillingDate;
         _ = this.OnDemand;
+        _ = this.PauseAtNextBillingDate;
         _ = this.PaymentFrequencyCount;
         this.PaymentFrequencyInterval.Validate();
         _ = this.PreviousBillingDate;
@@ -3659,6 +4111,7 @@ public sealed record class Subscription : JsonModel
         _ = this.PausedAt;
         _ = this.PaymentMethodID;
         _ = this.PaymentTermsDays;
+        _ = this.ResumesAt;
         this.ScheduledChange?.Validate();
         _ = this.TaxID;
         _ = this.TrialAmount;
@@ -6504,12 +6957,12 @@ public sealed record class EntitlementGrant : JsonModel
     /// Digital-product-delivery payload, present on grants for `digital_files` entitlements.
     /// Each file carries a short-lived presigned download URL.
     /// </summary>
-    public ProductDigitalProductDelivery? DigitalProductDelivery
+    public Products::ProductDigitalProductDelivery? DigitalProductDelivery
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableClass<ProductDigitalProductDelivery>(
+            return this._rawData.GetNullableClass<Products::ProductDigitalProductDelivery>(
                 "digital_product_delivery"
             );
         }
@@ -7621,4 +8074,1926 @@ class CheckoutSessionBlockedFromRaw : IFromRawJson<CheckoutSessionBlocked>
     public CheckoutSessionBlocked FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     ) => CheckoutSessionBlocked.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(JsonModelConverter<CheckoutSession, CheckoutSessionFromRaw>))]
+public sealed record class CheckoutSession : JsonModel
+{
+    public required BillingAddress BillingAddress
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<BillingAddress>("billing_address");
+        }
+        init { this._rawData.Set("billing_address", value); }
+    }
+
+    public required string CheckoutSessionID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("checkout_session_id");
+        }
+        init { this._rawData.Set("checkout_session_id", value); }
+    }
+
+    public required DateTimeOffset CreatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("created_at");
+        }
+        init { this._rawData.Set("created_at", value); }
+    }
+
+    public required IReadOnlyList<string> DiscountCodes
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<string>>("discount_codes");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>>(
+                "discount_codes",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    public required DateTimeOffset ExpiresAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("expires_at");
+        }
+        init { this._rawData.Set("expires_at", value); }
+    }
+
+    /// <summary>
+    /// The source of a checkout session.
+    /// </summary>
+    public required ApiEnum<string, Origin> Origin
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, Origin>>("origin");
+        }
+        init { this._rawData.Set("origin", value); }
+    }
+
+    public JsonElement PayloadType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("payload_type");
+        }
+        init { this._rawData.Set("payload_type", value); }
+    }
+
+    public required IReadOnlyList<ProductCart> ProductCart
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<ProductCart>>("product_cart");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<ProductCart>>(
+                "product_cart",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    public required ApiEnum<string, SessionType> SessionType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, SessionType>>("session_type");
+        }
+        init { this._rawData.Set("session_type", value); }
+    }
+
+    /// <summary>
+    /// The state of a checkout session for a webhook.
+    /// </summary>
+    public required ApiEnum<string, CheckoutSessionStatus> Status
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, CheckoutSessionStatus>>("status");
+        }
+        init { this._rawData.Set("status", value); }
+    }
+
+    public required DateTimeOffset UpdatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("updated_at");
+        }
+        init { this._rawData.Set("updated_at", value); }
+    }
+
+    public ApiEnum<string, Currency>? BillingCurrency
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, Currency>>("billing_currency");
+        }
+        init { this._rawData.Set("billing_currency", value); }
+    }
+
+    /// <summary>
+    /// The email that the buyer entered, else the email that the merchant set.
+    /// </summary>
+    public string? CustomerEmail
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("customer_email");
+        }
+        init { this._rawData.Set("customer_email", value); }
+    }
+
+    public string? CustomerID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("customer_id");
+        }
+        init { this._rawData.Set("customer_id", value); }
+    }
+
+    /// <summary>
+    /// The name that the buyer entered, else the name that the merchant set.
+    /// </summary>
+    public string? CustomerName
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("customer_name");
+        }
+        init { this._rawData.Set("customer_name", value); }
+    }
+
+    public JsonElement? Metadata
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<JsonElement>("metadata");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("metadata", value);
+        }
+    }
+
+    /// <summary>
+    /// The payment that decides the outcome of the session: a succeeded payment,
+    /// else the newest attempt.
+    /// </summary>
+    public string? PaymentID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("payment_id");
+        }
+        init { this._rawData.Set("payment_id", value); }
+    }
+
+    public ApiEnum<string, Payments::IntentStatus>? PaymentStatus
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, Payments::IntentStatus>>(
+                "payment_status"
+            );
+        }
+        init { this._rawData.Set("payment_status", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        this.BillingAddress.Validate();
+        _ = this.CheckoutSessionID;
+        _ = this.CreatedAt;
+        _ = this.DiscountCodes;
+        _ = this.ExpiresAt;
+        this.Origin.Validate();
+        if (
+            !JsonElement.DeepEquals(
+                this.PayloadType,
+                JsonSerializer.SerializeToElement("CheckoutSession")
+            )
+        )
+        {
+            throw new DodoPaymentsInvalidDataException("Invalid value given for constant");
+        }
+        foreach (var item in this.ProductCart)
+        {
+            item.Validate();
+        }
+        this.SessionType.Validate();
+        this.Status.Validate();
+        _ = this.UpdatedAt;
+        this.BillingCurrency?.Validate();
+        _ = this.CustomerEmail;
+        _ = this.CustomerID;
+        _ = this.CustomerName;
+        _ = this.Metadata;
+        _ = this.PaymentID;
+        this.PaymentStatus?.Validate();
+    }
+
+    public CheckoutSession()
+    {
+        this.PayloadType = JsonSerializer.SerializeToElement("CheckoutSession");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public CheckoutSession(CheckoutSession checkoutSession)
+        : base(checkoutSession) { }
+#pragma warning restore CS8618
+
+    public CheckoutSession(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.PayloadType = JsonSerializer.SerializeToElement("CheckoutSession");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    CheckoutSession(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="CheckoutSessionFromRaw.FromRawUnchecked"/>
+    public static CheckoutSession FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class CheckoutSessionFromRaw : IFromRawJson<CheckoutSession>
+{
+    /// <inheritdoc/>
+    public CheckoutSession FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        CheckoutSession.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(JsonModelConverter<BillingAddress, BillingAddressFromRaw>))]
+public sealed record class BillingAddress : JsonModel
+{
+    public string? City
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("city");
+        }
+        init { this._rawData.Set("city", value); }
+    }
+
+    /// <summary>
+    /// ISO country code alpha2 variant
+    /// </summary>
+    public ApiEnum<string, CountryCode>? Country
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, CountryCode>>("country");
+        }
+        init { this._rawData.Set("country", value); }
+    }
+
+    public string? State
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("state");
+        }
+        init { this._rawData.Set("state", value); }
+    }
+
+    public string? Street
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("street");
+        }
+        init { this._rawData.Set("street", value); }
+    }
+
+    public string? Zipcode
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("zipcode");
+        }
+        init { this._rawData.Set("zipcode", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.City;
+        this.Country?.Validate();
+        _ = this.State;
+        _ = this.Street;
+        _ = this.Zipcode;
+    }
+
+    public BillingAddress() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public BillingAddress(BillingAddress billingAddress)
+        : base(billingAddress) { }
+#pragma warning restore CS8618
+
+    public BillingAddress(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    BillingAddress(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="BillingAddressFromRaw.FromRawUnchecked"/>
+    public static BillingAddress FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class BillingAddressFromRaw : IFromRawJson<BillingAddress>
+{
+    /// <inheritdoc/>
+    public BillingAddress FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        BillingAddress.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// The source of a checkout session.
+/// </summary>
+[JsonConverter(typeof(OriginConverter))]
+public enum Origin
+{
+    Merchant,
+    Recovery,
+    Dunning,
+}
+
+sealed class OriginConverter : JsonConverter<Origin>
+{
+    public override Origin Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "merchant" => Origin.Merchant,
+            "recovery" => Origin.Recovery,
+            "dunning" => Origin.Dunning,
+            _ => (Origin)(-1),
+        };
+    }
+
+    public override void Write(Utf8JsonWriter writer, Origin value, JsonSerializerOptions options)
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                Origin.Merchant => "merchant",
+                Origin.Recovery => "recovery",
+                Origin.Dunning => "dunning",
+                _ => throw new DodoPaymentsInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// One product line of a checkout session.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<ProductCart, ProductCartFromRaw>))]
+public sealed record class ProductCart : JsonModel
+{
+    public required string ProductID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("product_id");
+        }
+        init { this._rawData.Set("product_id", value); }
+    }
+
+    public required int Quantity
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("quantity");
+        }
+        init { this._rawData.Set("quantity", value); }
+    }
+
+    /// <summary>
+    /// The amount that the merchant set for a pay-what-you-want product.
+    /// </summary>
+    public int? Amount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("amount");
+        }
+        init { this._rawData.Set("amount", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.ProductID;
+        _ = this.Quantity;
+        _ = this.Amount;
+    }
+
+    public ProductCart() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public ProductCart(ProductCart productCart)
+        : base(productCart) { }
+#pragma warning restore CS8618
+
+    public ProductCart(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    ProductCart(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="ProductCartFromRaw.FromRawUnchecked"/>
+    public static ProductCart FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class ProductCartFromRaw : IFromRawJson<ProductCart>
+{
+    /// <inheritdoc/>
+    public ProductCart FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        ProductCart.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(SessionTypeConverter))]
+public enum SessionType
+{
+    OneTime,
+    Subscription,
+}
+
+sealed class SessionTypeConverter : JsonConverter<SessionType>
+{
+    public override SessionType Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "one_time" => SessionType.OneTime,
+            "subscription" => SessionType.Subscription,
+            _ => (SessionType)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        SessionType value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                SessionType.OneTime => "one_time",
+                SessionType.Subscription => "subscription",
+                _ => throw new DodoPaymentsInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// The state of a checkout session for a webhook.
+/// </summary>
+[JsonConverter(typeof(CheckoutSessionStatusConverter))]
+public enum CheckoutSessionStatus
+{
+    Open,
+    Paid,
+    Expired,
+}
+
+sealed class CheckoutSessionStatusConverter : JsonConverter<CheckoutSessionStatus>
+{
+    public override CheckoutSessionStatus Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "open" => CheckoutSessionStatus.Open,
+            "paid" => CheckoutSessionStatus.Paid,
+            "expired" => CheckoutSessionStatus.Expired,
+            _ => (CheckoutSessionStatus)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        CheckoutSessionStatus value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                CheckoutSessionStatus.Open => "open",
+                CheckoutSessionStatus.Paid => "paid",
+                CheckoutSessionStatus.Expired => "expired",
+                _ => throw new DodoPaymentsInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+[JsonConverter(typeof(JsonModelConverter<Customer, CustomerFromRaw>))]
+public sealed record class Customer : JsonModel
+{
+    public required string BusinessID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("business_id");
+        }
+        init { this._rawData.Set("business_id", value); }
+    }
+
+    public required DateTimeOffset CreatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("created_at");
+        }
+        init { this._rawData.Set("created_at", value); }
+    }
+
+    public required string CustomerID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("customer_id");
+        }
+        init { this._rawData.Set("customer_id", value); }
+    }
+
+    public required string Email
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("email");
+        }
+        init { this._rawData.Set("email", value); }
+    }
+
+    public required string Name
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("name");
+        }
+        init { this._rawData.Set("name", value); }
+    }
+
+    /// <summary>
+    /// When the merchant blocked this customer. The dashboard shows the "Blocked"
+    /// badge and the unblock action from it. The list route leaves it empty; only
+    /// the single-customer route resolves it.
+    /// </summary>
+    public DateTimeOffset? BlockedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("blocked_at");
+        }
+        init { this._rawData.Set("blocked_at", value); }
+    }
+
+    /// <summary>
+    /// Blocklist entry behind `blocked_at`, so the dashboard can link to it.
+    /// </summary>
+    public string? BlocklistEntryID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("blocklist_entry_id");
+        }
+        init { this._rawData.Set("blocklist_entry_id", value); }
+    }
+
+    /// <summary>
+    /// Arbitrary key-value metadata. Values can be string, integer, number, or boolean.
+    /// </summary>
+    public IReadOnlyDictionary<string, MetadataItem>? Metadata
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<FrozenDictionary<string, MetadataItem>>(
+                "metadata"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<FrozenDictionary<string, MetadataItem>?>(
+                "metadata",
+                value == null ? null : FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
+    public string? PhoneNumber
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("phone_number");
+        }
+        init { this._rawData.Set("phone_number", value); }
+    }
+
+    /// <summary>
+    /// A locale that the checkout and the customer portal can show.
+    ///
+    /// <para>The codes are a copy of the checkout locales. `GET /locales` lists them.</para>
+    /// </summary>
+    public ApiEnum<string, Locale>? PreferredLocale
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, Locale>>("preferred_locale");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("preferred_locale", value);
+        }
+    }
+
+    public JsonElement PayloadType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("payload_type");
+        }
+        init { this._rawData.Set("payload_type", value); }
+    }
+
+    public static implicit operator Customers::Customer(Customer customer) =>
+        new()
+        {
+            BusinessID = customer.BusinessID,
+            CreatedAt = customer.CreatedAt,
+            CustomerID = customer.CustomerID,
+            Email = customer.Email,
+            Name = customer.Name,
+            BlockedAt = customer.BlockedAt,
+            BlocklistEntryID = customer.BlocklistEntryID,
+            Metadata = customer.Metadata,
+            PhoneNumber = customer.PhoneNumber,
+            PreferredLocale = customer.PreferredLocale,
+        };
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.BusinessID;
+        _ = this.CreatedAt;
+        _ = this.CustomerID;
+        _ = this.Email;
+        _ = this.Name;
+        _ = this.BlockedAt;
+        _ = this.BlocklistEntryID;
+        if (this.Metadata != null)
+        {
+            foreach (var item in this.Metadata.Values)
+            {
+                item.Validate();
+            }
+        }
+        _ = this.PhoneNumber;
+        this.PreferredLocale?.Validate();
+        if (
+            !JsonElement.DeepEquals(this.PayloadType, JsonSerializer.SerializeToElement("Customer"))
+        )
+        {
+            throw new DodoPaymentsInvalidDataException("Invalid value given for constant");
+        }
+    }
+
+    public Customer()
+    {
+        this.PayloadType = JsonSerializer.SerializeToElement("Customer");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public Customer(Customer customer)
+        : base(customer) { }
+#pragma warning restore CS8618
+
+    public Customer(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.PayloadType = JsonSerializer.SerializeToElement("Customer");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Customer(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="CustomerFromRaw.FromRawUnchecked"/>
+    public static Customer FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class CustomerFromRaw : IFromRawJson<Customer>
+{
+    /// <inheritdoc/>
+    public Customer FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Customer.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(JsonModelConverter<Product, ProductFromRaw>))]
+public sealed record class Product : JsonModel
+{
+    public required string BrandID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("brand_id");
+        }
+        init { this._rawData.Set("brand_id", value); }
+    }
+
+    /// <summary>
+    /// Unique identifier for the business to which the product belongs.
+    /// </summary>
+    public required string BusinessID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("business_id");
+        }
+        init { this._rawData.Set("business_id", value); }
+    }
+
+    /// <summary>
+    /// Timestamp when the product was created.
+    /// </summary>
+    public required DateTimeOffset CreatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("created_at");
+        }
+        init { this._rawData.Set("created_at", value); }
+    }
+
+    /// <summary>
+    /// Attached credit entitlements with settings
+    /// </summary>
+    public required IReadOnlyList<Products::CreditEntitlementMappingResponse> CreditEntitlements
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<Products::CreditEntitlementMappingResponse>
+            >("credit_entitlements");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<Products::CreditEntitlementMappingResponse>>(
+                "credit_entitlements",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Attached entitlements (integration-based access grants)
+    /// </summary>
+    public required IReadOnlyList<Products::ProductEntitlementSummary> Entitlements
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<
+                ImmutableArray<Products::ProductEntitlementSummary>
+            >("entitlements");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<Products::ProductEntitlementSummary>>(
+                "entitlements",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Indicates if the product is recurring (e.g., subscriptions).
+    /// </summary>
+    public required bool IsRecurring
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("is_recurring");
+        }
+        init { this._rawData.Set("is_recurring", value); }
+    }
+
+    /// <summary>
+    /// Indicates whether the product requires a license key.
+    /// </summary>
+    [Obsolete("Use the dedicated entitlements API to configure license-key delivery.")]
+    public required bool LicenseKeyEnabled
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("license_key_enabled");
+        }
+        init { this._rawData.Set("license_key_enabled", value); }
+    }
+
+    /// <summary>
+    /// Arbitrary key-value metadata. Values can be string, integer, number, or boolean.
+    /// </summary>
+    public required IReadOnlyDictionary<string, MetadataItem> Metadata
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<FrozenDictionary<string, MetadataItem>>(
+                "metadata"
+            );
+        }
+        init
+        {
+            this._rawData.Set<FrozenDictionary<string, MetadataItem>>(
+                "metadata",
+                FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// One-time price details.
+    /// </summary>
+    public required Products::Price Price
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<Products::Price>("price");
+        }
+        init { this._rawData.Set("price", value); }
+    }
+
+    /// <summary>
+    /// Unique identifier for the product.
+    /// </summary>
+    public required string ProductID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("product_id");
+        }
+        init { this._rawData.Set("product_id", value); }
+    }
+
+    /// <summary>
+    /// Represents the different categories of taxation applicable to various products
+    /// and services.
+    /// </summary>
+    public required ApiEnum<string, TaxCategory> TaxCategory
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, TaxCategory>>("tax_category");
+        }
+        init { this._rawData.Set("tax_category", value); }
+    }
+
+    /// <summary>
+    /// Timestamp when the product was last updated.
+    /// </summary>
+    public required DateTimeOffset UpdatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("updated_at");
+        }
+        init { this._rawData.Set("updated_at", value); }
+    }
+
+    /// <summary>
+    /// Available Addons for subscription products
+    /// </summary>
+    public IReadOnlyList<string>? Addons
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<string>>("addons");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>?>(
+                "addons",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Description of the product, optional.
+    /// </summary>
+    public string? Description
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("description");
+        }
+        init { this._rawData.Set("description", value); }
+    }
+
+    /// <summary>
+    /// Digital-product-delivery payload, present on grants for `digital_files` entitlements.
+    /// Each file carries a short-lived presigned download URL.
+    /// </summary>
+    public Products::ProductDigitalProductDelivery? DigitalProductDelivery
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<Products::ProductDigitalProductDelivery>(
+                "digital_product_delivery"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("digital_product_delivery", value);
+        }
+    }
+
+    /// <summary>
+    /// URL of the product image, optional.
+    /// </summary>
+    public string? Image
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("image");
+        }
+        init { this._rawData.Set("image", value); }
+    }
+
+    /// <summary>
+    /// Message sent upon license key activation, if applicable.
+    /// </summary>
+    [Obsolete("Use the dedicated entitlements API to configure license-key delivery.")]
+    public string? LicenseKeyActivationMessage
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("license_key_activation_message");
+        }
+        init { this._rawData.Set("license_key_activation_message", value); }
+    }
+
+    /// <summary>
+    /// Limit on the number of activations for the license key, if enabled.
+    /// </summary>
+    [Obsolete("Use the dedicated entitlements API to configure license-key delivery.")]
+    public int? LicenseKeyActivationsLimit
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("license_key_activations_limit");
+        }
+        init { this._rawData.Set("license_key_activations_limit", value); }
+    }
+
+    public Products::LicenseKeyDuration? LicenseKeyDuration
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<Products::LicenseKeyDuration>(
+                "license_key_duration"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("license_key_duration", value);
+        }
+    }
+
+    /// <summary>
+    /// Name of the product, optional.
+    /// </summary>
+    public string? Name
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("name");
+        }
+        init { this._rawData.Set("name", value); }
+    }
+
+    public ApiEnum<string, PricingMode>? PricingMode
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, PricingMode>>("pricing_mode");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("pricing_mode", value);
+        }
+    }
+
+    /// <summary>
+    /// The product collection ID this product belongs to, if any
+    /// </summary>
+    public string? ProductCollectionID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("product_collection_id");
+        }
+        init { this._rawData.Set("product_collection_id", value); }
+    }
+
+    /// <summary>
+    /// The note that the receipt email and the receipt PDF of a purchase show for
+    /// this product. `null` shows that the product has no note.
+    /// </summary>
+    public string? ReceiptNote
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("receipt_note");
+        }
+        init { this._rawData.Set("receipt_note", value); }
+    }
+
+    /// <summary>
+    /// `true` when the merchant archived the product.
+    /// </summary>
+    public required bool IsArchived
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("is_archived");
+        }
+        init { this._rawData.Set("is_archived", value); }
+    }
+
+    public JsonElement PayloadType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("payload_type");
+        }
+        init { this._rawData.Set("payload_type", value); }
+    }
+
+    public static implicit operator Products::Product(Product product) =>
+        new()
+        {
+            BrandID = product.BrandID,
+            BusinessID = product.BusinessID,
+            CreatedAt = product.CreatedAt,
+            CreditEntitlements = product.CreditEntitlements,
+            Entitlements = product.Entitlements,
+            IsRecurring = product.IsRecurring,
+            LicenseKeyEnabled = product.LicenseKeyEnabled,
+            Metadata = product.Metadata,
+            Price = product.Price,
+            ProductID = product.ProductID,
+            TaxCategory = product.TaxCategory,
+            UpdatedAt = product.UpdatedAt,
+            Addons = product.Addons,
+            Description = product.Description,
+            DigitalProductDelivery = product.DigitalProductDelivery,
+            Image = product.Image,
+            LicenseKeyActivationMessage = product.LicenseKeyActivationMessage,
+            LicenseKeyActivationsLimit = product.LicenseKeyActivationsLimit,
+            LicenseKeyDuration = product.LicenseKeyDuration,
+            Name = product.Name,
+            PricingMode = product.PricingMode,
+            ProductCollectionID = product.ProductCollectionID,
+            ReceiptNote = product.ReceiptNote,
+        };
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.BrandID;
+        _ = this.BusinessID;
+        _ = this.CreatedAt;
+        foreach (var item in this.CreditEntitlements)
+        {
+            item.Validate();
+        }
+        foreach (var item in this.Entitlements)
+        {
+            item.Validate();
+        }
+        _ = this.IsRecurring;
+        _ = this.LicenseKeyEnabled;
+        foreach (var item in this.Metadata.Values)
+        {
+            item.Validate();
+        }
+        this.Price.Validate();
+        _ = this.ProductID;
+        this.TaxCategory.Validate();
+        _ = this.UpdatedAt;
+        _ = this.Addons;
+        _ = this.Description;
+        this.DigitalProductDelivery?.Validate();
+        _ = this.Image;
+        _ = this.LicenseKeyActivationMessage;
+        _ = this.LicenseKeyActivationsLimit;
+        this.LicenseKeyDuration?.Validate();
+        _ = this.Name;
+        this.PricingMode?.Validate();
+        _ = this.ProductCollectionID;
+        _ = this.ReceiptNote;
+        _ = this.IsArchived;
+        if (!JsonElement.DeepEquals(this.PayloadType, JsonSerializer.SerializeToElement("Product")))
+        {
+            throw new DodoPaymentsInvalidDataException("Invalid value given for constant");
+        }
+    }
+
+    [Obsolete("Required properties are deprecated: license_key_enabled")]
+    public Product()
+    {
+        this.PayloadType = JsonSerializer.SerializeToElement("Product");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    [Obsolete("Required properties are deprecated: license_key_enabled")]
+    public Product(Product product)
+        : base(product) { }
+#pragma warning restore CS8618
+
+    [Obsolete("Required properties are deprecated: license_key_enabled")]
+    public Product(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.PayloadType = JsonSerializer.SerializeToElement("Product");
+    }
+
+#pragma warning disable CS8618
+    [Obsolete("Required properties are deprecated: license_key_enabled")]
+    [SetsRequiredMembers]
+    Product(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="ProductFromRaw.FromRawUnchecked"/>
+    public static Product FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class ProductFromRaw : IFromRawJson<Product>
+{
+    /// <inheritdoc/>
+    public Product FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Product.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(
+    typeof(JsonModelConverter<ProductIntersectionMember1, ProductIntersectionMember1FromRaw>)
+)]
+public sealed record class ProductIntersectionMember1 : JsonModel
+{
+    /// <summary>
+    /// `true` when the merchant archived the product.
+    /// </summary>
+    public required bool IsArchived
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("is_archived");
+        }
+        init { this._rawData.Set("is_archived", value); }
+    }
+
+    public JsonElement PayloadType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("payload_type");
+        }
+        init { this._rawData.Set("payload_type", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.IsArchived;
+        if (!JsonElement.DeepEquals(this.PayloadType, JsonSerializer.SerializeToElement("Product")))
+        {
+            throw new DodoPaymentsInvalidDataException("Invalid value given for constant");
+        }
+    }
+
+    public ProductIntersectionMember1()
+    {
+        this.PayloadType = JsonSerializer.SerializeToElement("Product");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public ProductIntersectionMember1(ProductIntersectionMember1 productIntersectionMember1)
+        : base(productIntersectionMember1) { }
+#pragma warning restore CS8618
+
+    public ProductIntersectionMember1(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.PayloadType = JsonSerializer.SerializeToElement("Product");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    ProductIntersectionMember1(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="ProductIntersectionMember1FromRaw.FromRawUnchecked"/>
+    public static ProductIntersectionMember1 FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+
+    [SetsRequiredMembers]
+    public ProductIntersectionMember1(bool isArchived)
+        : this()
+    {
+        this.IsArchived = isArchived;
+    }
+}
+
+class ProductIntersectionMember1FromRaw : IFromRawJson<ProductIntersectionMember1>
+{
+    /// <inheritdoc/>
+    public ProductIntersectionMember1 FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => ProductIntersectionMember1.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(typeof(JsonModelConverter<Discount, DiscountFromRaw>))]
+public sealed record class Discount : JsonModel
+{
+    /// <summary>
+    /// The discount amount in **basis points** (e.g., 540 =&gt; 5.4%).
+    /// </summary>
+    public required int Amount
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("amount");
+        }
+        init { this._rawData.Set("amount", value); }
+    }
+
+    /// <summary>
+    /// The business this discount belongs to.
+    /// </summary>
+    public required string BusinessID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("business_id");
+        }
+        init { this._rawData.Set("business_id", value); }
+    }
+
+    /// <summary>
+    /// The discount code (up to 16 chars).
+    /// </summary>
+    public required string Code
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("code");
+        }
+        init { this._rawData.Set("code", value); }
+    }
+
+    /// <summary>
+    /// Timestamp when the discount is created
+    /// </summary>
+    public required DateTimeOffset CreatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("created_at");
+        }
+        init { this._rawData.Set("created_at", value); }
+    }
+
+    /// <summary>
+    /// Who may redeem this discount code.
+    /// </summary>
+    public required ApiEnum<string, Discounts::DiscountCustomerEligibility> CustomerEligibility
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<
+                ApiEnum<string, Discounts::DiscountCustomerEligibility>
+            >("customer_eligibility");
+        }
+        init { this._rawData.Set("customer_eligibility", value); }
+    }
+
+    /// <summary>
+    /// The unique discount ID
+    /// </summary>
+    public required string DiscountID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("discount_id");
+        }
+        init { this._rawData.Set("discount_id", value); }
+    }
+
+    /// <summary>
+    /// Arbitrary key-value metadata. Values can be string, integer, number, or boolean.
+    /// </summary>
+    public required IReadOnlyDictionary<string, MetadataItem> Metadata
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<FrozenDictionary<string, MetadataItem>>(
+                "metadata"
+            );
+        }
+        init
+        {
+            this._rawData.Set<FrozenDictionary<string, MetadataItem>>(
+                "metadata",
+                FrozenDictionary.ToFrozenDictionary(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Whether this discount should be preserved when a subscription changes plans.
+    /// Default: false (discount is removed on plan change)
+    /// </summary>
+    public required bool PreserveOnPlanChange
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("preserve_on_plan_change");
+        }
+        init { this._rawData.Set("preserve_on_plan_change", value); }
+    }
+
+    /// <summary>
+    /// The product IDs and the add-on IDs that this discount covers. Empty covers
+    /// all items.
+    /// </summary>
+    public required IReadOnlyList<string> RestrictedTo
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<string>>("restricted_to");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>>(
+                "restricted_to",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// How many times this discount has been used.
+    /// </summary>
+    public required int TimesUsed
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("times_used");
+        }
+        init { this._rawData.Set("times_used", value); }
+    }
+
+    public required ApiEnum<string, Discounts::DiscountType> Type
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, Discounts::DiscountType>>("type");
+        }
+        init { this._rawData.Set("type", value); }
+    }
+
+    /// <summary>
+    /// Per-currency options (flat deduction / percentage cap + minimum subtotal).
+    /// Empty for discounts without any configured currency options.
+    /// </summary>
+    public IReadOnlyList<Discounts::DiscountCurrencyOption>? CurrencyOptions
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<
+                ImmutableArray<Discounts::DiscountCurrencyOption>
+            >("currency_options");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<Discounts::DiscountCurrencyOption>?>(
+                "currency_options",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// Optional date/time after which discount is expired.
+    /// </summary>
+    public DateTimeOffset? ExpiresAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("expires_at");
+        }
+        init { this._rawData.Set("expires_at", value); }
+    }
+
+    /// <summary>
+    /// Name for the Discount
+    /// </summary>
+    public string? Name
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("name");
+        }
+        init { this._rawData.Set("name", value); }
+    }
+
+    /// <summary>
+    /// Maximum number of times a single customer may redeem this discount, if any.
+    /// </summary>
+    public int? PerCustomerUsageLimit
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("per_customer_usage_limit");
+        }
+        init { this._rawData.Set("per_customer_usage_limit", value); }
+    }
+
+    /// <summary>
+    /// Optional date/time before which the discount is not yet active. NULL = active immediately.
+    /// </summary>
+    public DateTimeOffset? StartsAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("starts_at");
+        }
+        init { this._rawData.Set("starts_at", value); }
+    }
+
+    /// <summary>
+    /// Number of subscription billing cycles this discount is valid for. If not
+    /// provided, the discount will be applied indefinitely to all recurring payments
+    /// related to the subscription.
+    /// </summary>
+    public int? SubscriptionCycles
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("subscription_cycles");
+        }
+        init { this._rawData.Set("subscription_cycles", value); }
+    }
+
+    /// <summary>
+    /// The number of uses that unpaid payments and open invoices hold now. A held
+    /// use counts against `usage_limit` until its payment closes or the hold expires.
+    /// The discount routes fill it.
+    /// </summary>
+    public int? TimesReserved
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("times_reserved");
+        }
+        init { this._rawData.Set("times_reserved", value); }
+    }
+
+    /// <summary>
+    /// Usage limit for this discount, if any.
+    /// </summary>
+    public int? UsageLimit
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("usage_limit");
+        }
+        init { this._rawData.Set("usage_limit", value); }
+    }
+
+    public JsonElement PayloadType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("payload_type");
+        }
+        init { this._rawData.Set("payload_type", value); }
+    }
+
+    /// <summary>
+    /// The time when the merchant deleted the discount. Null for a live discount.
+    /// </summary>
+    public DateTimeOffset? DeletedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("deleted_at");
+        }
+        init { this._rawData.Set("deleted_at", value); }
+    }
+
+    public static implicit operator Discounts::Discount(Discount discount) =>
+        new()
+        {
+            Amount = discount.Amount,
+            BusinessID = discount.BusinessID,
+            Code = discount.Code,
+            CreatedAt = discount.CreatedAt,
+            CustomerEligibility = discount.CustomerEligibility,
+            DiscountID = discount.DiscountID,
+            Metadata = discount.Metadata,
+            PreserveOnPlanChange = discount.PreserveOnPlanChange,
+            RestrictedTo = discount.RestrictedTo,
+            TimesUsed = discount.TimesUsed,
+            Type = discount.Type,
+            CurrencyOptions = discount.CurrencyOptions,
+            ExpiresAt = discount.ExpiresAt,
+            Name = discount.Name,
+            PerCustomerUsageLimit = discount.PerCustomerUsageLimit,
+            StartsAt = discount.StartsAt,
+            SubscriptionCycles = discount.SubscriptionCycles,
+            TimesReserved = discount.TimesReserved,
+            UsageLimit = discount.UsageLimit,
+        };
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Amount;
+        _ = this.BusinessID;
+        _ = this.Code;
+        _ = this.CreatedAt;
+        this.CustomerEligibility.Validate();
+        _ = this.DiscountID;
+        foreach (var item in this.Metadata.Values)
+        {
+            item.Validate();
+        }
+        _ = this.PreserveOnPlanChange;
+        _ = this.RestrictedTo;
+        _ = this.TimesUsed;
+        this.Type.Validate();
+        foreach (var item in this.CurrencyOptions ?? [])
+        {
+            item.Validate();
+        }
+        _ = this.ExpiresAt;
+        _ = this.Name;
+        _ = this.PerCustomerUsageLimit;
+        _ = this.StartsAt;
+        _ = this.SubscriptionCycles;
+        _ = this.TimesReserved;
+        _ = this.UsageLimit;
+        if (
+            !JsonElement.DeepEquals(this.PayloadType, JsonSerializer.SerializeToElement("Discount"))
+        )
+        {
+            throw new DodoPaymentsInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.DeletedAt;
+    }
+
+    public Discount()
+    {
+        this.PayloadType = JsonSerializer.SerializeToElement("Discount");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public Discount(Discount discount)
+        : base(discount) { }
+#pragma warning restore CS8618
+
+    public Discount(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.PayloadType = JsonSerializer.SerializeToElement("Discount");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    Discount(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="DiscountFromRaw.FromRawUnchecked"/>
+    public static Discount FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class DiscountFromRaw : IFromRawJson<Discount>
+{
+    /// <inheritdoc/>
+    public Discount FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        Discount.FromRawUnchecked(rawData);
+}
+
+[JsonConverter(
+    typeof(JsonModelConverter<DiscountIntersectionMember1, DiscountIntersectionMember1FromRaw>)
+)]
+public sealed record class DiscountIntersectionMember1 : JsonModel
+{
+    public JsonElement PayloadType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<JsonElement>("payload_type");
+        }
+        init { this._rawData.Set("payload_type", value); }
+    }
+
+    /// <summary>
+    /// The time when the merchant deleted the discount. Null for a live discount.
+    /// </summary>
+    public DateTimeOffset? DeletedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("deleted_at");
+        }
+        init { this._rawData.Set("deleted_at", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        if (
+            !JsonElement.DeepEquals(this.PayloadType, JsonSerializer.SerializeToElement("Discount"))
+        )
+        {
+            throw new DodoPaymentsInvalidDataException("Invalid value given for constant");
+        }
+        _ = this.DeletedAt;
+    }
+
+    public DiscountIntersectionMember1()
+    {
+        this.PayloadType = JsonSerializer.SerializeToElement("Discount");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public DiscountIntersectionMember1(DiscountIntersectionMember1 discountIntersectionMember1)
+        : base(discountIntersectionMember1) { }
+#pragma warning restore CS8618
+
+    public DiscountIntersectionMember1(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+
+        this.PayloadType = JsonSerializer.SerializeToElement("Discount");
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    DiscountIntersectionMember1(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="DiscountIntersectionMember1FromRaw.FromRawUnchecked"/>
+    public static DiscountIntersectionMember1 FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class DiscountIntersectionMember1FromRaw : IFromRawJson<DiscountIntersectionMember1>
+{
+    /// <inheritdoc/>
+    public DiscountIntersectionMember1 FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => DiscountIntersectionMember1.FromRawUnchecked(rawData);
 }

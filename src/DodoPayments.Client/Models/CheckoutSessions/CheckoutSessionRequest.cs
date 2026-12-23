@@ -359,6 +359,23 @@ public sealed record class CheckoutSessionRequest : JsonModel
     }
 
     /// <summary>
+    /// The time in minutes from creation until the checkout session expires. The
+    /// minimum is 15 and the maximum is 1440 (24 hours). The default is 1440. Omit
+    /// this field when `confirm` is true. It does not change the payment deadline.
+    /// A payment can finish after `checkout_session.expired`. Always treat `payment.succeeded`
+    /// as proof of payment.
+    /// </summary>
+    public int? SessionExpiresInMinutes
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("session_expires_in_minutes");
+        }
+        init { this._rawData.Set("session_expires_in_minutes", value); }
+    }
+
+    /// <summary>
     /// If true, returns a shortened checkout URL. Defaults to false if not specified.
     /// </summary>
     public bool? ShortLink
@@ -461,6 +478,7 @@ public sealed record class CheckoutSessionRequest : JsonModel
         _ = this.PaymentMethodID;
         _ = this.ProductCollectionID;
         _ = this.ReturnUrl;
+        _ = this.SessionExpiresInMinutes;
         _ = this.ShortLink;
         _ = this.ShowSavedPaymentMethods;
         this.SubscriptionData?.Validate();

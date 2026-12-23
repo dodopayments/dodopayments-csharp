@@ -141,6 +141,17 @@ public class CheckoutSessionPreviewResponseTest : TestBase
             ],
             TotalPrice = 0,
             DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+            DiscountHolds =
+            [
+                new()
+                {
+                    Code = "code",
+                    DiscountID = "discount_id",
+                    TimesReserved = 0,
+                    TimesUsed = 0,
+                    UsageLimit = 0,
+                },
+            ],
             FuturePayments =
             [
                 new()
@@ -318,6 +329,17 @@ public class CheckoutSessionPreviewResponseTest : TestBase
         [
             new() { Code = "code", Covers = Covers.All },
         ];
+        List<DiscountHold> expectedDiscountHolds =
+        [
+            new()
+            {
+                Code = "code",
+                DiscountID = "discount_id",
+                TimesReserved = 0,
+                TimesUsed = 0,
+                UsageLimit = 0,
+            },
+        ];
         List<Subscriptions::FuturePayment> expectedFuturePayments =
         [
             new()
@@ -383,6 +405,12 @@ public class CheckoutSessionPreviewResponseTest : TestBase
         for (int i = 0; i < expectedDiscountCoverage.Count; i++)
         {
             Assert.Equal(expectedDiscountCoverage[i], model.DiscountCoverage[i]);
+        }
+        Assert.NotNull(model.DiscountHolds);
+        Assert.Equal(expectedDiscountHolds.Count, model.DiscountHolds.Count);
+        for (int i = 0; i < expectedDiscountHolds.Count; i++)
+        {
+            Assert.Equal(expectedDiscountHolds[i], model.DiscountHolds[i]);
         }
         Assert.NotNull(model.FuturePayments);
         Assert.Equal(expectedFuturePayments.Count, model.FuturePayments.Count);
@@ -535,6 +563,17 @@ public class CheckoutSessionPreviewResponseTest : TestBase
             ],
             TotalPrice = 0,
             DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+            DiscountHolds =
+            [
+                new()
+                {
+                    Code = "code",
+                    DiscountID = "discount_id",
+                    TimesReserved = 0,
+                    TimesUsed = 0,
+                    UsageLimit = 0,
+                },
+            ],
             FuturePayments =
             [
                 new()
@@ -723,6 +762,17 @@ public class CheckoutSessionPreviewResponseTest : TestBase
             ],
             TotalPrice = 0,
             DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+            DiscountHolds =
+            [
+                new()
+                {
+                    Code = "code",
+                    DiscountID = "discount_id",
+                    TimesReserved = 0,
+                    TimesUsed = 0,
+                    UsageLimit = 0,
+                },
+            ],
             FuturePayments =
             [
                 new()
@@ -907,6 +957,17 @@ public class CheckoutSessionPreviewResponseTest : TestBase
         [
             new() { Code = "code", Covers = Covers.All },
         ];
+        List<DiscountHold> expectedDiscountHolds =
+        [
+            new()
+            {
+                Code = "code",
+                DiscountID = "discount_id",
+                TimesReserved = 0,
+                TimesUsed = 0,
+                UsageLimit = 0,
+            },
+        ];
         List<Subscriptions::FuturePayment> expectedFuturePayments =
         [
             new()
@@ -973,6 +1034,12 @@ public class CheckoutSessionPreviewResponseTest : TestBase
         {
             Assert.Equal(expectedDiscountCoverage[i], deserialized.DiscountCoverage[i]);
         }
+        Assert.NotNull(deserialized.DiscountHolds);
+        Assert.Equal(expectedDiscountHolds.Count, deserialized.DiscountHolds.Count);
+        for (int i = 0; i < expectedDiscountHolds.Count; i++)
+        {
+            Assert.Equal(expectedDiscountHolds[i], deserialized.DiscountHolds[i]);
+        }
         Assert.NotNull(deserialized.FuturePayments);
         Assert.Equal(expectedFuturePayments.Count, deserialized.FuturePayments.Count);
         for (int i = 0; i < expectedFuturePayments.Count; i++)
@@ -997,6 +1064,382 @@ public class CheckoutSessionPreviewResponseTest : TestBase
 
     [Fact]
     public void Validation_Works()
+    {
+        var model = new CheckoutSessionPreviewResponse
+        {
+            BillingCountry = CountryCode.Af,
+            Currency = Currency.Aed,
+            CurrentBreakup = new()
+            {
+                Discount = 0,
+                Subtotal = 0,
+                TotalAmount = 0,
+                Tax = 0,
+            },
+            IsByop = true,
+            PaymentMethodRequired = true,
+            ProductCart =
+            [
+                new()
+                {
+                    CreditEntitlements =
+                    [
+                        new()
+                        {
+                            CreditEntitlementID = "credit_entitlement_id",
+                            CreditEntitlementName = "credit_entitlement_name",
+                            CreditEntitlementUnit = "credit_entitlement_unit",
+                            CreditsAmount = "credits_amount",
+                            Overage = new() { Currency = Currency.Aed, PricePerUnit = "2" },
+                        },
+                    ],
+                    Currency = Currency.Aed,
+                    DiscountedPrice = 0,
+                    IsSubscription = true,
+                    IsUsageBased = true,
+                    Meters =
+                    [
+                        new()
+                        {
+                            MeasurementUnit = "measurement_unit",
+                            Name = "name",
+                            PricePerUnit = "10.50",
+                            CreditEntitlementID = "credit_entitlement_id",
+                            Description = "description",
+                            FreeThreshold = 0,
+                            MeterUnitsPerCredit = "1",
+                        },
+                    ],
+                    OgCurrency = Currency.Aed,
+                    OgPrice = 0,
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    TaxCategory = TaxCategory.DigitalProducts,
+                    TaxInclusive = true,
+                    TaxRate = 0,
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Currency = Currency.Aed,
+                            DiscountedPrice = 0,
+                            MaxQuantityReached = true,
+                            Name = "name",
+                            OgCurrency = Currency.Aed,
+                            OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
+                            Quantity = 0,
+                            SingleQuantityPrice = 0,
+                            TaxCategory = TaxCategory.DigitalProducts,
+                            TaxInclusive = true,
+                            TaxRate = 0,
+                            AppliedDiscounts =
+                            [
+                                new()
+                                {
+                                    Amount = 0,
+                                    AmountSaved = 0,
+                                    Code = "code",
+                                    DiscountID = "discount_id",
+                                    Type = DiscountType.Flat,
+                                    Cycles = 0,
+                                },
+                            ],
+                            BillingStartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            Description = "description",
+                            DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
+                            Tax = 0,
+                        },
+                    ],
+                    AppliedDiscounts =
+                    [
+                        new()
+                        {
+                            Amount = 0,
+                            AmountSaved = 0,
+                            Code = "code",
+                            DiscountID = "discount_id",
+                            Type = DiscountType.Flat,
+                            Cycles = 0,
+                        },
+                    ],
+                    Description = "description",
+                    DiscountAmount = 0,
+                    DiscountCycle = 0,
+                    MonthlyEquivalent = 0,
+                    Name = "name",
+                    StackedDiscountBps = 0,
+                    Tax = 0,
+                },
+            ],
+            TotalPrice = 0,
+            DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+            DiscountHolds =
+            [
+                new()
+                {
+                    Code = "code",
+                    DiscountID = "discount_id",
+                    TimesReserved = 0,
+                    TimesUsed = 0,
+                    UsageLimit = 0,
+                },
+            ],
+            FuturePayments =
+            [
+                new()
+                {
+                    Amount = 0,
+                    StartsAt = "2026-11-22",
+                    Tax = 0,
+                    Cycles = 0,
+                },
+            ],
+            NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            RecurringBreakup = new()
+            {
+                Discount = 0,
+                Subtotal = 0,
+                TotalAmount = 0,
+                Tax = 0,
+            },
+            Subscriptions =
+            [
+                new()
+                {
+                    AmountDueNow = 0,
+                    ProductID = "product_id",
+                    RecurringAmount = 0,
+                    DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+                    FuturePayments =
+                    [
+                        new()
+                        {
+                            Amount = 0,
+                            StartsAt = "2026-11-22",
+                            Tax = 0,
+                            Cycles = 0,
+                        },
+                    ],
+                    NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RecurringTax = 0,
+                    TaxDueNow = 0,
+                    TrialPeriodDays = 0,
+                },
+            ],
+            TaxIDBusinessName = "tax_id_business_name",
+            TaxIDErrMsg = "tax_id_err_msg",
+            TaxIDFormatName = "tax_id_format_name",
+            TotalTax = 0,
+            TrialAmount = 0,
+            TrialPeriodDays = 0,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new CheckoutSessionPreviewResponse
+        {
+            BillingCountry = CountryCode.Af,
+            Currency = Currency.Aed,
+            CurrentBreakup = new()
+            {
+                Discount = 0,
+                Subtotal = 0,
+                TotalAmount = 0,
+                Tax = 0,
+            },
+            IsByop = true,
+            PaymentMethodRequired = true,
+            ProductCart =
+            [
+                new()
+                {
+                    CreditEntitlements =
+                    [
+                        new()
+                        {
+                            CreditEntitlementID = "credit_entitlement_id",
+                            CreditEntitlementName = "credit_entitlement_name",
+                            CreditEntitlementUnit = "credit_entitlement_unit",
+                            CreditsAmount = "credits_amount",
+                            Overage = new() { Currency = Currency.Aed, PricePerUnit = "2" },
+                        },
+                    ],
+                    Currency = Currency.Aed,
+                    DiscountedPrice = 0,
+                    IsSubscription = true,
+                    IsUsageBased = true,
+                    Meters =
+                    [
+                        new()
+                        {
+                            MeasurementUnit = "measurement_unit",
+                            Name = "name",
+                            PricePerUnit = "10.50",
+                            CreditEntitlementID = "credit_entitlement_id",
+                            Description = "description",
+                            FreeThreshold = 0,
+                            MeterUnitsPerCredit = "1",
+                        },
+                    ],
+                    OgCurrency = Currency.Aed,
+                    OgPrice = 0,
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    TaxCategory = TaxCategory.DigitalProducts,
+                    TaxInclusive = true,
+                    TaxRate = 0,
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Currency = Currency.Aed,
+                            DiscountedPrice = 0,
+                            MaxQuantityReached = true,
+                            Name = "name",
+                            OgCurrency = Currency.Aed,
+                            OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
+                            Quantity = 0,
+                            SingleQuantityPrice = 0,
+                            TaxCategory = TaxCategory.DigitalProducts,
+                            TaxInclusive = true,
+                            TaxRate = 0,
+                            AppliedDiscounts =
+                            [
+                                new()
+                                {
+                                    Amount = 0,
+                                    AmountSaved = 0,
+                                    Code = "code",
+                                    DiscountID = "discount_id",
+                                    Type = DiscountType.Flat,
+                                    Cycles = 0,
+                                },
+                            ],
+                            BillingStartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            Description = "description",
+                            DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
+                            Tax = 0,
+                        },
+                    ],
+                    AppliedDiscounts =
+                    [
+                        new()
+                        {
+                            Amount = 0,
+                            AmountSaved = 0,
+                            Code = "code",
+                            DiscountID = "discount_id",
+                            Type = DiscountType.Flat,
+                            Cycles = 0,
+                        },
+                    ],
+                    Description = "description",
+                    DiscountAmount = 0,
+                    DiscountCycle = 0,
+                    MonthlyEquivalent = 0,
+                    Name = "name",
+                    StackedDiscountBps = 0,
+                    Tax = 0,
+                },
+            ],
+            TotalPrice = 0,
+            DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+            FuturePayments =
+            [
+                new()
+                {
+                    Amount = 0,
+                    StartsAt = "2026-11-22",
+                    Tax = 0,
+                    Cycles = 0,
+                },
+            ],
+            NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            RecurringBreakup = new()
+            {
+                Discount = 0,
+                Subtotal = 0,
+                TotalAmount = 0,
+                Tax = 0,
+            },
+            Subscriptions =
+            [
+                new()
+                {
+                    AmountDueNow = 0,
+                    ProductID = "product_id",
+                    RecurringAmount = 0,
+                    DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+                    FuturePayments =
+                    [
+                        new()
+                        {
+                            Amount = 0,
+                            StartsAt = "2026-11-22",
+                            Tax = 0,
+                            Cycles = 0,
+                        },
+                    ],
+                    NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RecurringTax = 0,
+                    TaxDueNow = 0,
+                    TrialPeriodDays = 0,
+                },
+            ],
+            TaxIDBusinessName = "tax_id_business_name",
+            TaxIDErrMsg = "tax_id_err_msg",
+            TaxIDFormatName = "tax_id_format_name",
+            TotalTax = 0,
+            TrialAmount = 0,
+            TrialPeriodDays = 0,
+        };
+
+        Assert.Null(model.DiscountHolds);
+        Assert.False(model.RawData.ContainsKey("discount_holds"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
     {
         var model = new CheckoutSessionPreviewResponse
         {
@@ -1178,6 +1621,377 @@ public class CheckoutSessionPreviewResponseTest : TestBase
     }
 
     [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new CheckoutSessionPreviewResponse
+        {
+            BillingCountry = CountryCode.Af,
+            Currency = Currency.Aed,
+            CurrentBreakup = new()
+            {
+                Discount = 0,
+                Subtotal = 0,
+                TotalAmount = 0,
+                Tax = 0,
+            },
+            IsByop = true,
+            PaymentMethodRequired = true,
+            ProductCart =
+            [
+                new()
+                {
+                    CreditEntitlements =
+                    [
+                        new()
+                        {
+                            CreditEntitlementID = "credit_entitlement_id",
+                            CreditEntitlementName = "credit_entitlement_name",
+                            CreditEntitlementUnit = "credit_entitlement_unit",
+                            CreditsAmount = "credits_amount",
+                            Overage = new() { Currency = Currency.Aed, PricePerUnit = "2" },
+                        },
+                    ],
+                    Currency = Currency.Aed,
+                    DiscountedPrice = 0,
+                    IsSubscription = true,
+                    IsUsageBased = true,
+                    Meters =
+                    [
+                        new()
+                        {
+                            MeasurementUnit = "measurement_unit",
+                            Name = "name",
+                            PricePerUnit = "10.50",
+                            CreditEntitlementID = "credit_entitlement_id",
+                            Description = "description",
+                            FreeThreshold = 0,
+                            MeterUnitsPerCredit = "1",
+                        },
+                    ],
+                    OgCurrency = Currency.Aed,
+                    OgPrice = 0,
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    TaxCategory = TaxCategory.DigitalProducts,
+                    TaxInclusive = true,
+                    TaxRate = 0,
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Currency = Currency.Aed,
+                            DiscountedPrice = 0,
+                            MaxQuantityReached = true,
+                            Name = "name",
+                            OgCurrency = Currency.Aed,
+                            OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
+                            Quantity = 0,
+                            SingleQuantityPrice = 0,
+                            TaxCategory = TaxCategory.DigitalProducts,
+                            TaxInclusive = true,
+                            TaxRate = 0,
+                            AppliedDiscounts =
+                            [
+                                new()
+                                {
+                                    Amount = 0,
+                                    AmountSaved = 0,
+                                    Code = "code",
+                                    DiscountID = "discount_id",
+                                    Type = DiscountType.Flat,
+                                    Cycles = 0,
+                                },
+                            ],
+                            BillingStartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            Description = "description",
+                            DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
+                            Tax = 0,
+                        },
+                    ],
+                    AppliedDiscounts =
+                    [
+                        new()
+                        {
+                            Amount = 0,
+                            AmountSaved = 0,
+                            Code = "code",
+                            DiscountID = "discount_id",
+                            Type = DiscountType.Flat,
+                            Cycles = 0,
+                        },
+                    ],
+                    Description = "description",
+                    DiscountAmount = 0,
+                    DiscountCycle = 0,
+                    MonthlyEquivalent = 0,
+                    Name = "name",
+                    StackedDiscountBps = 0,
+                    Tax = 0,
+                },
+            ],
+            TotalPrice = 0,
+            DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+            FuturePayments =
+            [
+                new()
+                {
+                    Amount = 0,
+                    StartsAt = "2026-11-22",
+                    Tax = 0,
+                    Cycles = 0,
+                },
+            ],
+            NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            RecurringBreakup = new()
+            {
+                Discount = 0,
+                Subtotal = 0,
+                TotalAmount = 0,
+                Tax = 0,
+            },
+            Subscriptions =
+            [
+                new()
+                {
+                    AmountDueNow = 0,
+                    ProductID = "product_id",
+                    RecurringAmount = 0,
+                    DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+                    FuturePayments =
+                    [
+                        new()
+                        {
+                            Amount = 0,
+                            StartsAt = "2026-11-22",
+                            Tax = 0,
+                            Cycles = 0,
+                        },
+                    ],
+                    NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RecurringTax = 0,
+                    TaxDueNow = 0,
+                    TrialPeriodDays = 0,
+                },
+            ],
+            TaxIDBusinessName = "tax_id_business_name",
+            TaxIDErrMsg = "tax_id_err_msg",
+            TaxIDFormatName = "tax_id_format_name",
+            TotalTax = 0,
+            TrialAmount = 0,
+            TrialPeriodDays = 0,
+
+            // Null should be interpreted as omitted for these properties
+            DiscountHolds = null,
+        };
+
+        Assert.Null(model.DiscountHolds);
+        Assert.False(model.RawData.ContainsKey("discount_holds"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new CheckoutSessionPreviewResponse
+        {
+            BillingCountry = CountryCode.Af,
+            Currency = Currency.Aed,
+            CurrentBreakup = new()
+            {
+                Discount = 0,
+                Subtotal = 0,
+                TotalAmount = 0,
+                Tax = 0,
+            },
+            IsByop = true,
+            PaymentMethodRequired = true,
+            ProductCart =
+            [
+                new()
+                {
+                    CreditEntitlements =
+                    [
+                        new()
+                        {
+                            CreditEntitlementID = "credit_entitlement_id",
+                            CreditEntitlementName = "credit_entitlement_name",
+                            CreditEntitlementUnit = "credit_entitlement_unit",
+                            CreditsAmount = "credits_amount",
+                            Overage = new() { Currency = Currency.Aed, PricePerUnit = "2" },
+                        },
+                    ],
+                    Currency = Currency.Aed,
+                    DiscountedPrice = 0,
+                    IsSubscription = true,
+                    IsUsageBased = true,
+                    Meters =
+                    [
+                        new()
+                        {
+                            MeasurementUnit = "measurement_unit",
+                            Name = "name",
+                            PricePerUnit = "10.50",
+                            CreditEntitlementID = "credit_entitlement_id",
+                            Description = "description",
+                            FreeThreshold = 0,
+                            MeterUnitsPerCredit = "1",
+                        },
+                    ],
+                    OgCurrency = Currency.Aed,
+                    OgPrice = 0,
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    TaxCategory = TaxCategory.DigitalProducts,
+                    TaxInclusive = true,
+                    TaxRate = 0,
+                    Addons =
+                    [
+                        new()
+                        {
+                            AddonID = "addon_id",
+                            Currency = Currency.Aed,
+                            DiscountedPrice = 0,
+                            MaxQuantityReached = true,
+                            Name = "name",
+                            OgCurrency = Currency.Aed,
+                            OgPrice = 0,
+                            PricingModel = AddonPricingModel.Flat,
+                            Quantity = 0,
+                            SingleQuantityPrice = 0,
+                            TaxCategory = TaxCategory.DigitalProducts,
+                            TaxInclusive = true,
+                            TaxRate = 0,
+                            AppliedDiscounts =
+                            [
+                                new()
+                                {
+                                    Amount = 0,
+                                    AmountSaved = 0,
+                                    Code = "code",
+                                    DiscountID = "discount_id",
+                                    Type = DiscountType.Flat,
+                                    Cycles = 0,
+                                },
+                            ],
+                            BillingStartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                            Description = "description",
+                            DiscountAmount = 0,
+                            PriceBreakdown = new()
+                            {
+                                Currency = Currency.Aed,
+                                Model = AddonPricingModel.Flat,
+                                Tiers =
+                                [
+                                    new()
+                                    {
+                                        Amount = 0,
+                                        Min = 0,
+                                        Quantity = 0,
+                                        UnitPrice = 0,
+                                        Max = 0,
+                                    },
+                                ],
+                            },
+                            Tax = 0,
+                        },
+                    ],
+                    AppliedDiscounts =
+                    [
+                        new()
+                        {
+                            Amount = 0,
+                            AmountSaved = 0,
+                            Code = "code",
+                            DiscountID = "discount_id",
+                            Type = DiscountType.Flat,
+                            Cycles = 0,
+                        },
+                    ],
+                    Description = "description",
+                    DiscountAmount = 0,
+                    DiscountCycle = 0,
+                    MonthlyEquivalent = 0,
+                    Name = "name",
+                    StackedDiscountBps = 0,
+                    Tax = 0,
+                },
+            ],
+            TotalPrice = 0,
+            DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+            FuturePayments =
+            [
+                new()
+                {
+                    Amount = 0,
+                    StartsAt = "2026-11-22",
+                    Tax = 0,
+                    Cycles = 0,
+                },
+            ],
+            NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            RecurringBreakup = new()
+            {
+                Discount = 0,
+                Subtotal = 0,
+                TotalAmount = 0,
+                Tax = 0,
+            },
+            Subscriptions =
+            [
+                new()
+                {
+                    AmountDueNow = 0,
+                    ProductID = "product_id",
+                    RecurringAmount = 0,
+                    DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+                    FuturePayments =
+                    [
+                        new()
+                        {
+                            Amount = 0,
+                            StartsAt = "2026-11-22",
+                            Tax = 0,
+                            Cycles = 0,
+                        },
+                    ],
+                    NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    RecurringTax = 0,
+                    TaxDueNow = 0,
+                    TrialPeriodDays = 0,
+                },
+            ],
+            TaxIDBusinessName = "tax_id_business_name",
+            TaxIDErrMsg = "tax_id_err_msg",
+            TaxIDFormatName = "tax_id_format_name",
+            TotalTax = 0,
+            TrialAmount = 0,
+            TrialPeriodDays = 0,
+
+            // Null should be interpreted as omitted for these properties
+            DiscountHolds = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
         var model = new CheckoutSessionPreviewResponse
@@ -1305,6 +2119,17 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                 },
             ],
             TotalPrice = 0,
+            DiscountHolds =
+            [
+                new()
+                {
+                    Code = "code",
+                    DiscountID = "discount_id",
+                    TimesReserved = 0,
+                    TimesUsed = 0,
+                    UsageLimit = 0,
+                },
+            ],
         };
 
         Assert.Null(model.DiscountCoverage);
@@ -1459,6 +2284,17 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                 },
             ],
             TotalPrice = 0,
+            DiscountHolds =
+            [
+                new()
+                {
+                    Code = "code",
+                    DiscountID = "discount_id",
+                    TimesReserved = 0,
+                    TimesUsed = 0,
+                    UsageLimit = 0,
+                },
+            ],
         };
 
         model.Validate();
@@ -1592,6 +2428,17 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                 },
             ],
             TotalPrice = 0,
+            DiscountHolds =
+            [
+                new()
+                {
+                    Code = "code",
+                    DiscountID = "discount_id",
+                    TimesReserved = 0,
+                    TimesUsed = 0,
+                    UsageLimit = 0,
+                },
+            ],
 
             DiscountCoverage = null,
             FuturePayments = null,
@@ -1758,6 +2605,17 @@ public class CheckoutSessionPreviewResponseTest : TestBase
                 },
             ],
             TotalPrice = 0,
+            DiscountHolds =
+            [
+                new()
+                {
+                    Code = "code",
+                    DiscountID = "discount_id",
+                    TimesReserved = 0,
+                    TimesUsed = 0,
+                    UsageLimit = 0,
+                },
+            ],
 
             DiscountCoverage = null,
             FuturePayments = null,
@@ -1904,6 +2762,17 @@ public class CheckoutSessionPreviewResponseTest : TestBase
             ],
             TotalPrice = 0,
             DiscountCoverage = [new() { Code = "code", Covers = Covers.All }],
+            DiscountHolds =
+            [
+                new()
+                {
+                    Code = "code",
+                    DiscountID = "discount_id",
+                    TimesReserved = 0,
+                    TimesUsed = 0,
+                    UsageLimit = 0,
+                },
+            ],
             FuturePayments =
             [
                 new()
@@ -4226,6 +5095,119 @@ public class AddonTest : TestBase
         };
 
         Addon copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class DiscountHoldTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new DiscountHold
+        {
+            Code = "code",
+            DiscountID = "discount_id",
+            TimesReserved = 0,
+            TimesUsed = 0,
+            UsageLimit = 0,
+        };
+
+        string expectedCode = "code";
+        string expectedDiscountID = "discount_id";
+        int expectedTimesReserved = 0;
+        int expectedTimesUsed = 0;
+        int expectedUsageLimit = 0;
+
+        Assert.Equal(expectedCode, model.Code);
+        Assert.Equal(expectedDiscountID, model.DiscountID);
+        Assert.Equal(expectedTimesReserved, model.TimesReserved);
+        Assert.Equal(expectedTimesUsed, model.TimesUsed);
+        Assert.Equal(expectedUsageLimit, model.UsageLimit);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new DiscountHold
+        {
+            Code = "code",
+            DiscountID = "discount_id",
+            TimesReserved = 0,
+            TimesUsed = 0,
+            UsageLimit = 0,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<DiscountHold>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new DiscountHold
+        {
+            Code = "code",
+            DiscountID = "discount_id",
+            TimesReserved = 0,
+            TimesUsed = 0,
+            UsageLimit = 0,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<DiscountHold>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedCode = "code";
+        string expectedDiscountID = "discount_id";
+        int expectedTimesReserved = 0;
+        int expectedTimesUsed = 0;
+        int expectedUsageLimit = 0;
+
+        Assert.Equal(expectedCode, deserialized.Code);
+        Assert.Equal(expectedDiscountID, deserialized.DiscountID);
+        Assert.Equal(expectedTimesReserved, deserialized.TimesReserved);
+        Assert.Equal(expectedTimesUsed, deserialized.TimesUsed);
+        Assert.Equal(expectedUsageLimit, deserialized.UsageLimit);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new DiscountHold
+        {
+            Code = "code",
+            DiscountID = "discount_id",
+            TimesReserved = 0,
+            TimesUsed = 0,
+            UsageLimit = 0,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new DiscountHold
+        {
+            Code = "code",
+            DiscountID = "discount_id",
+            TimesReserved = 0,
+            TimesUsed = 0,
+            UsageLimit = 0,
+        };
+
+        DiscountHold copied = new(model);
 
         Assert.Equal(model, copied);
     }
