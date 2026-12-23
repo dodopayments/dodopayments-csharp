@@ -60,6 +60,8 @@ public class SubscriptionUpdateParamsTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Pause = true,
+            PauseAtNextBillingDate = true,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionStatus.Pending,
             SubscriptionPeriodCount = 0,
             SubscriptionPeriodInterval = TimeInterval.Day,
@@ -114,6 +116,8 @@ public class SubscriptionUpdateParamsTest : TestBase
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         DateTimeOffset expectedNextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedPause = true;
+        bool expectedPauseAtNextBillingDate = true;
+        DateTimeOffset expectedResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, SubscriptionStatus> expectedStatus = SubscriptionStatus.Pending;
         int expectedSubscriptionPeriodCount = 0;
         ApiEnum<string, TimeInterval> expectedSubscriptionPeriodInterval = TimeInterval.Day;
@@ -147,6 +151,8 @@ public class SubscriptionUpdateParamsTest : TestBase
         }
         Assert.Equal(expectedNextBillingDate, parameters.NextBillingDate);
         Assert.Equal(expectedPause, parameters.Pause);
+        Assert.Equal(expectedPauseAtNextBillingDate, parameters.PauseAtNextBillingDate);
+        Assert.Equal(expectedResumesAt, parameters.ResumesAt);
         Assert.Equal(expectedStatus, parameters.Status);
         Assert.Equal(expectedSubscriptionPeriodCount, parameters.SubscriptionPeriodCount);
         Assert.Equal(expectedSubscriptionPeriodInterval, parameters.SubscriptionPeriodInterval);
@@ -187,6 +193,10 @@ public class SubscriptionUpdateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("next_billing_date"));
         Assert.Null(parameters.Pause);
         Assert.False(parameters.RawBodyData.ContainsKey("pause"));
+        Assert.Null(parameters.PauseAtNextBillingDate);
+        Assert.False(parameters.RawBodyData.ContainsKey("pause_at_next_billing_date"));
+        Assert.Null(parameters.ResumesAt);
+        Assert.False(parameters.RawBodyData.ContainsKey("resumes_at"));
         Assert.Null(parameters.Status);
         Assert.False(parameters.RawBodyData.ContainsKey("status"));
         Assert.Null(parameters.SubscriptionPeriodCount);
@@ -220,6 +230,8 @@ public class SubscriptionUpdateParamsTest : TestBase
             Metadata = null,
             NextBillingDate = null,
             Pause = null,
+            PauseAtNextBillingDate = null,
+            ResumesAt = null,
             Status = null,
             SubscriptionPeriodCount = null,
             SubscriptionPeriodInterval = null,
@@ -252,6 +264,10 @@ public class SubscriptionUpdateParamsTest : TestBase
         Assert.True(parameters.RawBodyData.ContainsKey("next_billing_date"));
         Assert.Null(parameters.Pause);
         Assert.True(parameters.RawBodyData.ContainsKey("pause"));
+        Assert.Null(parameters.PauseAtNextBillingDate);
+        Assert.True(parameters.RawBodyData.ContainsKey("pause_at_next_billing_date"));
+        Assert.Null(parameters.ResumesAt);
+        Assert.True(parameters.RawBodyData.ContainsKey("resumes_at"));
         Assert.Null(parameters.Status);
         Assert.True(parameters.RawBodyData.ContainsKey("status"));
         Assert.Null(parameters.SubscriptionPeriodCount);
@@ -332,6 +348,8 @@ public class SubscriptionUpdateParamsTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Pause = true,
+            PauseAtNextBillingDate = true,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Status = SubscriptionStatus.Pending,
             SubscriptionPeriodCount = 0,
             SubscriptionPeriodInterval = TimeInterval.Day,

@@ -84,6 +84,30 @@ public sealed class PaymentService : IPaymentService
     }
 
     /// <inheritdoc/>
+    public async Task<Payment> Cancel(
+        PaymentCancelParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.Cancel(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<Payment> Cancel(
+        string paymentID,
+        PaymentCancelParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Cancel(parameters with { PaymentID = paymentID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public async Task<PaymentRetrieveLineItemsResponse> RetrieveLineItems(
         PaymentRetrieveLineItemsParams parameters,
         CancellationToken cancellationToken = default
@@ -278,6 +302,49 @@ public sealed class PaymentServiceWithRawResponse : IPaymentServiceWithRawRespon
                 return new PaymentListPage(this, parameters, page);
             }
         );
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<Payment>> Cancel(
+        PaymentCancelParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.PaymentID == null)
+        {
+            throw new DodoPaymentsInvalidDataException("'parameters.PaymentID' cannot be null");
+        }
+
+        HttpRequest<PaymentCancelParams> request = new()
+        {
+            Method = HttpMethod.Post,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var payment = await response.Deserialize<Payment>(token).ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    payment.Validate();
+                }
+                return payment;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<Payment>> Cancel(
+        string paymentID,
+        PaymentCancelParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.Cancel(parameters with { PaymentID = paymentID }, cancellationToken);
     }
 
     /// <inheritdoc/>

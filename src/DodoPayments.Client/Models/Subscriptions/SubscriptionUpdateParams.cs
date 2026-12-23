@@ -197,6 +197,39 @@ public record class SubscriptionUpdateParams : ParamsBase
     }
 
     /// <summary>
+    /// `true` pauses the subscription at `next_billing_date`, the end of the paid
+    /// period. `false` removes the scheduled pause and its resume date. Send it alone,
+    /// or with `resumes_at`.
+    /// </summary>
+    public bool? PauseAtNextBillingDate
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<bool>("pause_at_next_billing_date");
+        }
+        init { this._rawBodyData.Set("pause_at_next_billing_date", value); }
+    }
+
+    /// <summary>
+    /// The date of the automatic resume. On the resume date, the subscription becomes
+    /// `active` again and starts a new period. `null` removes the date. No field
+    /// keeps the current value.
+    ///
+    /// <para>Send it with `pause_at_next_billing_date: true`, with `status: paused`,
+    /// or alone for a subscription that is paused or has a scheduled pause.</para>
+    /// </summary>
+    public DateTimeOffset? ResumesAt
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<DateTimeOffset>("resumes_at");
+        }
+        init { this._rawBodyData.Set("resumes_at", value); }
+    }
+
+    /// <summary>
     /// Set to `cancelled` to cancel the subscription. See `cancel_reason`, `cancellation_feedback`,
     /// `cancellation_comment`, and `cancel_at_next_billing_date` for cancellation options.
     ///

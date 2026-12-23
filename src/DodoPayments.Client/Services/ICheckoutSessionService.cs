@@ -50,6 +50,21 @@ public interface ICheckoutSessionService
     );
 
     /// <summary>
+    /// Sends a request to <c>post /checkouts/{id}/expire</c>.
+    /// </summary>
+    Task<CheckoutSessionStatus> Expire(
+        CheckoutSessionExpireParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Expire(CheckoutSessionExpireParams, CancellationToken)"/>
+    Task<CheckoutSessionStatus> Expire(
+        string id,
+        CheckoutSessionExpireParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Sends a request to <c>post /checkouts/preview</c>.
     /// </summary>
     Task<CheckoutSessionPreviewResponse> Preview(
@@ -93,6 +108,22 @@ public interface ICheckoutSessionServiceWithRawResponse
     Task<HttpResponse<CheckoutSessionStatus>> Retrieve(
         string id,
         CheckoutSessionRetrieveParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /checkouts/{id}/expire</c>, but is otherwise the
+    /// same as <see cref="ICheckoutSessionService.Expire(CheckoutSessionExpireParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<CheckoutSessionStatus>> Expire(
+        CheckoutSessionExpireParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Expire(CheckoutSessionExpireParams, CancellationToken)"/>
+    Task<HttpResponse<CheckoutSessionStatus>> Expire(
+        string id,
+        CheckoutSessionExpireParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 
