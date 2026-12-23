@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.51.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.50.0...v6.51.0) (2026-12-23)
+
+
+### Features
+
+* **api:** object change webhooks, payment cancel, discount reservations and session expire; sync spec to prod 1.128.19 ([34673c2](https://github.com/dodopayments/dodopayments-csharp/commit/34673c2660e6c4761aa363087807ce24ae896027))
+* **api:** object change webhooks, payment cancel, discount reservations and session expire; sync spec to prod 1.128.19 ([018f919](https://github.com/dodopayments/dodopayments-csharp/commit/018f919627d6ac71915bc47159c164755e2a9515))
+
 ## [6.50.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.49.0...v6.50.0) (2026-12-21)
 
 
