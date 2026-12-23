@@ -105,6 +105,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -157,6 +158,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -276,6 +278,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -328,6 +331,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -458,6 +462,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -510,6 +515,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -643,6 +649,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -695,6 +702,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -821,6 +829,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -873,6 +882,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -1003,6 +1013,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1055,6 +1066,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -1182,6 +1194,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1234,6 +1247,7 @@ public class SubscriptionActiveWebhookEventTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -1363,6 +1377,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1415,6 +1430,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -1533,6 +1549,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
         ];
         DateTimeOffset expectedNextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedOnDemand = true;
+        bool expectedPauseAtNextBillingDate = true;
         int expectedPaymentFrequencyCount = 0;
         ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
             Subscriptions::TimeInterval.Day;
@@ -1595,6 +1612,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
         DateTimeOffset expectedPausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentMethodID = "payment_method_id";
         int expectedPaymentTermsDays = 0;
+        DateTimeOffset expectedResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Subscriptions::ScheduledPlanChange expectedScheduledChange = new()
         {
             ID = "id",
@@ -1671,6 +1689,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
         }
         Assert.Equal(expectedNextBillingDate, model.NextBillingDate);
         Assert.Equal(expectedOnDemand, model.OnDemand);
+        Assert.Equal(expectedPauseAtNextBillingDate, model.PauseAtNextBillingDate);
         Assert.Equal(expectedPaymentFrequencyCount, model.PaymentFrequencyCount);
         Assert.Equal(expectedPaymentFrequencyInterval, model.PaymentFrequencyInterval);
         Assert.Equal(expectedPreviousBillingDate, model.PreviousBillingDate);
@@ -1707,6 +1726,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
         Assert.Equal(expectedPausedAt, model.PausedAt);
         Assert.Equal(expectedPaymentMethodID, model.PaymentMethodID);
         Assert.Equal(expectedPaymentTermsDays, model.PaymentTermsDays);
+        Assert.Equal(expectedResumesAt, model.ResumesAt);
         Assert.Equal(expectedScheduledChange, model.ScheduledChange);
         Assert.Equal(expectedTaxID, model.TaxID);
         Assert.Equal(expectedTrialAmount, model.TrialAmount);
@@ -1804,6 +1824,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1856,6 +1877,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -1984,6 +2006,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2036,6 +2059,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -2161,6 +2185,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
         ];
         DateTimeOffset expectedNextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedOnDemand = true;
+        bool expectedPauseAtNextBillingDate = true;
         int expectedPaymentFrequencyCount = 0;
         ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
             Subscriptions::TimeInterval.Day;
@@ -2223,6 +2248,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
         DateTimeOffset expectedPausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentMethodID = "payment_method_id";
         int expectedPaymentTermsDays = 0;
+        DateTimeOffset expectedResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Subscriptions::ScheduledPlanChange expectedScheduledChange = new()
         {
             ID = "id",
@@ -2299,6 +2325,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
         }
         Assert.Equal(expectedNextBillingDate, deserialized.NextBillingDate);
         Assert.Equal(expectedOnDemand, deserialized.OnDemand);
+        Assert.Equal(expectedPauseAtNextBillingDate, deserialized.PauseAtNextBillingDate);
         Assert.Equal(expectedPaymentFrequencyCount, deserialized.PaymentFrequencyCount);
         Assert.Equal(expectedPaymentFrequencyInterval, deserialized.PaymentFrequencyInterval);
         Assert.Equal(expectedPreviousBillingDate, deserialized.PreviousBillingDate);
@@ -2335,6 +2362,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
         Assert.Equal(expectedPausedAt, deserialized.PausedAt);
         Assert.Equal(expectedPaymentMethodID, deserialized.PaymentMethodID);
         Assert.Equal(expectedPaymentTermsDays, deserialized.PaymentTermsDays);
+        Assert.Equal(expectedResumesAt, deserialized.ResumesAt);
         Assert.Equal(expectedScheduledChange, deserialized.ScheduledChange);
         Assert.Equal(expectedTaxID, deserialized.TaxID);
         Assert.Equal(expectedTrialAmount, deserialized.TrialAmount);
@@ -2432,6 +2460,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2484,6 +2513,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -2606,6 +2636,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2650,6 +2681,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
@@ -2757,6 +2789,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2801,6 +2834,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
@@ -2899,6 +2933,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2943,6 +2978,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
@@ -3057,6 +3093,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3101,6 +3138,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
@@ -3206,6 +3244,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3274,6 +3313,8 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
         Assert.False(model.RawData.ContainsKey("payment_method_id"));
         Assert.Null(model.PaymentTermsDays);
         Assert.False(model.RawData.ContainsKey("payment_terms_days"));
+        Assert.Null(model.ResumesAt);
+        Assert.False(model.RawData.ContainsKey("resumes_at"));
         Assert.Null(model.TaxID);
         Assert.False(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
@@ -3374,6 +3415,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3511,6 +3553,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3567,6 +3610,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             PausedAt = null,
             PaymentMethodID = null,
             PaymentTermsDays = null,
+            ResumesAt = null,
             TaxID = null,
             TrialAmount = null,
             UsageThresholdAmount = null,
@@ -3596,6 +3640,8 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
         Assert.True(model.RawData.ContainsKey("payment_method_id"));
         Assert.Null(model.PaymentTermsDays);
         Assert.True(model.RawData.ContainsKey("payment_terms_days"));
+        Assert.Null(model.ResumesAt);
+        Assert.True(model.RawData.ContainsKey("resumes_at"));
         Assert.Null(model.TaxID);
         Assert.True(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
@@ -3696,6 +3742,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3752,6 +3799,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             PausedAt = null,
             PaymentMethodID = null,
             PaymentTermsDays = null,
+            ResumesAt = null,
             TaxID = null,
             TrialAmount = null,
             UsageThresholdAmount = null,
@@ -3850,6 +3898,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -3902,6 +3951,7 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -3939,12 +3989,12 @@ public class SubscriptionActiveWebhookEventDataTest : TestBase
     }
 }
 
-public class IntersectionMember1Test : TestBase
+public class SubscriptionActiveWebhookEventDataIntersectionMember1Test : TestBase
 {
     [Fact]
     public void FieldRoundtrip_Works()
     {
-        var model = new IntersectionMember1
+        var model = new SubscriptionActiveWebhookEventDataIntersectionMember1
         {
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
@@ -3960,17 +4010,18 @@ public class IntersectionMember1Test : TestBase
     [Fact]
     public void SerializationRoundtrip_Works()
     {
-        var model = new IntersectionMember1
+        var model = new SubscriptionActiveWebhookEventDataIntersectionMember1
         {
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<IntersectionMember1>(
-            json,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<SubscriptionActiveWebhookEventDataIntersectionMember1>(
+                json,
+                ModelBase.SerializerOptions
+            );
 
         Assert.Equal(model, deserialized);
     }
@@ -3978,17 +4029,18 @@ public class IntersectionMember1Test : TestBase
     [Fact]
     public void FieldRoundtripThroughSerialization_Works()
     {
-        var model = new IntersectionMember1
+        var model = new SubscriptionActiveWebhookEventDataIntersectionMember1
         {
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<IntersectionMember1>(
-            element,
-            ModelBase.SerializerOptions
-        );
+        var deserialized =
+            JsonSerializer.Deserialize<SubscriptionActiveWebhookEventDataIntersectionMember1>(
+                element,
+                ModelBase.SerializerOptions
+            );
         Assert.NotNull(deserialized);
 
         DateTimeOffset expectedPastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
@@ -4001,7 +4053,7 @@ public class IntersectionMember1Test : TestBase
     [Fact]
     public void Validation_Works()
     {
-        var model = new IntersectionMember1
+        var model = new SubscriptionActiveWebhookEventDataIntersectionMember1
         {
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
@@ -4013,7 +4065,7 @@ public class IntersectionMember1Test : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetAreNotSet_Works()
     {
-        var model = new IntersectionMember1 { };
+        var model = new SubscriptionActiveWebhookEventDataIntersectionMember1 { };
 
         Assert.Null(model.PastDueEndsAt);
         Assert.False(model.RawData.ContainsKey("past_due_ends_at"));
@@ -4024,7 +4076,7 @@ public class IntersectionMember1Test : TestBase
     [Fact]
     public void OptionalNullablePropertiesUnsetValidation_Works()
     {
-        var model = new IntersectionMember1 { };
+        var model = new SubscriptionActiveWebhookEventDataIntersectionMember1 { };
 
         model.Validate();
     }
@@ -4032,7 +4084,11 @@ public class IntersectionMember1Test : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
     {
-        var model = new IntersectionMember1 { PastDueEndsAt = null, PaymentID = null };
+        var model = new SubscriptionActiveWebhookEventDataIntersectionMember1
+        {
+            PastDueEndsAt = null,
+            PaymentID = null,
+        };
 
         Assert.Null(model.PastDueEndsAt);
         Assert.True(model.RawData.ContainsKey("past_due_ends_at"));
@@ -4043,7 +4099,11 @@ public class IntersectionMember1Test : TestBase
     [Fact]
     public void OptionalNullablePropertiesSetToNullValidation_Works()
     {
-        var model = new IntersectionMember1 { PastDueEndsAt = null, PaymentID = null };
+        var model = new SubscriptionActiveWebhookEventDataIntersectionMember1
+        {
+            PastDueEndsAt = null,
+            PaymentID = null,
+        };
 
         model.Validate();
     }
@@ -4051,13 +4111,13 @@ public class IntersectionMember1Test : TestBase
     [Fact]
     public void CopyConstructor_Works()
     {
-        var model = new IntersectionMember1
+        var model = new SubscriptionActiveWebhookEventDataIntersectionMember1
         {
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
         };
 
-        IntersectionMember1 copied = new(model);
+        SubscriptionActiveWebhookEventDataIntersectionMember1 copied = new(model);
 
         Assert.Equal(model, copied);
     }

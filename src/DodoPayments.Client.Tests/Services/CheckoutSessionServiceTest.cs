@@ -55,6 +55,17 @@ public class CheckoutSessionServiceTest : TestBase
     }
 
     [Fact]
+    public async Task Expire_Works()
+    {
+        var checkoutSessionStatus = await this.client.CheckoutSessions.Expire(
+            "cks_n010SZaY4NXc7F1ck3Tq1",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        checkoutSessionStatus.Validate();
+    }
+
+    [Fact]
     public async Task Preview_Works()
     {
         var response = await this.client.CheckoutSessions.Preview(

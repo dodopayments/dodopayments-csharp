@@ -42,6 +42,7 @@ public class SubscriptionListResponseTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -69,6 +70,7 @@ public class SubscriptionListResponseTest : TestBase
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
             ProductName = "product_name",
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -127,6 +129,7 @@ public class SubscriptionListResponseTest : TestBase
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         DateTimeOffset expectedNextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedOnDemand = true;
+        bool expectedPauseAtNextBillingDate = true;
         int expectedPaymentFrequencyCount = 0;
         ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
             Subscriptions::TimeInterval.Day;
@@ -160,6 +163,7 @@ public class SubscriptionListResponseTest : TestBase
         string expectedPaymentMethodID = "payment_method_id";
         int expectedPaymentTermsDays = 0;
         string expectedProductName = "product_name";
+        DateTimeOffset expectedResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Subscriptions::ScheduledPlanChange expectedScheduledChange = new()
         {
             ID = "id",
@@ -212,6 +216,7 @@ public class SubscriptionListResponseTest : TestBase
         }
         Assert.Equal(expectedNextBillingDate, model.NextBillingDate);
         Assert.Equal(expectedOnDemand, model.OnDemand);
+        Assert.Equal(expectedPauseAtNextBillingDate, model.PauseAtNextBillingDate);
         Assert.Equal(expectedPaymentFrequencyCount, model.PaymentFrequencyCount);
         Assert.Equal(expectedPaymentFrequencyInterval, model.PaymentFrequencyInterval);
         Assert.Equal(expectedPreviousBillingDate, model.PreviousBillingDate);
@@ -234,6 +239,7 @@ public class SubscriptionListResponseTest : TestBase
         Assert.Equal(expectedPaymentMethodID, model.PaymentMethodID);
         Assert.Equal(expectedPaymentTermsDays, model.PaymentTermsDays);
         Assert.Equal(expectedProductName, model.ProductName);
+        Assert.Equal(expectedResumesAt, model.ResumesAt);
         Assert.Equal(expectedScheduledChange, model.ScheduledChange);
         Assert.Equal(expectedTaxID, model.TaxID);
         Assert.Equal(expectedTrialAmount, model.TrialAmount);
@@ -271,6 +277,7 @@ public class SubscriptionListResponseTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -298,6 +305,7 @@ public class SubscriptionListResponseTest : TestBase
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
             ProductName = "product_name",
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -366,6 +374,7 @@ public class SubscriptionListResponseTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -393,6 +402,7 @@ public class SubscriptionListResponseTest : TestBase
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
             ProductName = "product_name",
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -458,6 +468,7 @@ public class SubscriptionListResponseTest : TestBase
         Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
         DateTimeOffset expectedNextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedOnDemand = true;
+        bool expectedPauseAtNextBillingDate = true;
         int expectedPaymentFrequencyCount = 0;
         ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
             Subscriptions::TimeInterval.Day;
@@ -491,6 +502,7 @@ public class SubscriptionListResponseTest : TestBase
         string expectedPaymentMethodID = "payment_method_id";
         int expectedPaymentTermsDays = 0;
         string expectedProductName = "product_name";
+        DateTimeOffset expectedResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Subscriptions::ScheduledPlanChange expectedScheduledChange = new()
         {
             ID = "id",
@@ -543,6 +555,7 @@ public class SubscriptionListResponseTest : TestBase
         }
         Assert.Equal(expectedNextBillingDate, deserialized.NextBillingDate);
         Assert.Equal(expectedOnDemand, deserialized.OnDemand);
+        Assert.Equal(expectedPauseAtNextBillingDate, deserialized.PauseAtNextBillingDate);
         Assert.Equal(expectedPaymentFrequencyCount, deserialized.PaymentFrequencyCount);
         Assert.Equal(expectedPaymentFrequencyInterval, deserialized.PaymentFrequencyInterval);
         Assert.Equal(expectedPreviousBillingDate, deserialized.PreviousBillingDate);
@@ -565,6 +578,7 @@ public class SubscriptionListResponseTest : TestBase
         Assert.Equal(expectedPaymentMethodID, deserialized.PaymentMethodID);
         Assert.Equal(expectedPaymentTermsDays, deserialized.PaymentTermsDays);
         Assert.Equal(expectedProductName, deserialized.ProductName);
+        Assert.Equal(expectedResumesAt, deserialized.ResumesAt);
         Assert.Equal(expectedScheduledChange, deserialized.ScheduledChange);
         Assert.Equal(expectedTaxID, deserialized.TaxID);
         Assert.Equal(expectedTrialAmount, deserialized.TrialAmount);
@@ -602,6 +616,7 @@ public class SubscriptionListResponseTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -629,6 +644,7 @@ public class SubscriptionListResponseTest : TestBase
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
             ProductName = "product_name",
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -691,6 +707,7 @@ public class SubscriptionListResponseTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -725,6 +742,8 @@ public class SubscriptionListResponseTest : TestBase
         Assert.False(model.RawData.ContainsKey("payment_terms_days"));
         Assert.Null(model.ProductName);
         Assert.False(model.RawData.ContainsKey("product_name"));
+        Assert.Null(model.ResumesAt);
+        Assert.False(model.RawData.ContainsKey("resumes_at"));
         Assert.Null(model.ScheduledChange);
         Assert.False(model.RawData.ContainsKey("scheduled_change"));
         Assert.Null(model.TaxID);
@@ -767,6 +786,7 @@ public class SubscriptionListResponseTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -814,6 +834,7 @@ public class SubscriptionListResponseTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -837,6 +858,7 @@ public class SubscriptionListResponseTest : TestBase
             PaymentMethodID = null,
             PaymentTermsDays = null,
             ProductName = null,
+            ResumesAt = null,
             ScheduledChange = null,
             TaxID = null,
             TrialAmount = null,
@@ -864,6 +886,8 @@ public class SubscriptionListResponseTest : TestBase
         Assert.True(model.RawData.ContainsKey("payment_terms_days"));
         Assert.Null(model.ProductName);
         Assert.True(model.RawData.ContainsKey("product_name"));
+        Assert.Null(model.ResumesAt);
+        Assert.True(model.RawData.ContainsKey("resumes_at"));
         Assert.Null(model.ScheduledChange);
         Assert.True(model.RawData.ContainsKey("scheduled_change"));
         Assert.Null(model.TaxID);
@@ -906,6 +930,7 @@ public class SubscriptionListResponseTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -929,6 +954,7 @@ public class SubscriptionListResponseTest : TestBase
             PaymentMethodID = null,
             PaymentTermsDays = null,
             ProductName = null,
+            ResumesAt = null,
             ScheduledChange = null,
             TaxID = null,
             TrialAmount = null,
@@ -969,6 +995,7 @@ public class SubscriptionListResponseTest : TestBase
             Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -996,6 +1023,7 @@ public class SubscriptionListResponseTest : TestBase
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
             ProductName = "product_name",
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
