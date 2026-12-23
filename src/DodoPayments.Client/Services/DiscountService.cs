@@ -151,6 +151,36 @@ public sealed class DiscountService : IDiscountService
 
         return this.RetrieveByCode(parameters with { Code = code }, cancellationToken);
     }
+
+    /// <inheritdoc/>
+    public async Task<DiscountRetrieveReservationsResponse> RetrieveReservations(
+        DiscountRetrieveReservationsParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        using var response = await this
+            .WithRawResponse.RetrieveReservations(parameters, cancellationToken)
+            .ConfigureAwait(false);
+        return await response.Deserialize(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc/>
+    public Task<DiscountRetrieveReservationsResponse> RetrieveReservations(
+        string discountID,
+        DiscountRetrieveReservationsParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.RetrieveReservations(
+            parameters with
+            {
+                DiscountID = discountID,
+            },
+            cancellationToken
+        );
+    }
 }
 
 /// <inheritdoc/>
@@ -383,5 +413,56 @@ public sealed class DiscountServiceWithRawResponse : IDiscountServiceWithRawResp
         parameters ??= new();
 
         return this.RetrieveByCode(parameters with { Code = code }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public async Task<HttpResponse<DiscountRetrieveReservationsResponse>> RetrieveReservations(
+        DiscountRetrieveReservationsParams parameters,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (parameters.DiscountID == null)
+        {
+            throw new DodoPaymentsInvalidDataException("'parameters.DiscountID' cannot be null");
+        }
+
+        HttpRequest<DiscountRetrieveReservationsParams> request = new()
+        {
+            Method = HttpMethod.Get,
+            Params = parameters,
+        };
+        var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
+        return new(
+            response,
+            async (token) =>
+            {
+                var deserializedResponse = await response
+                    .Deserialize<DiscountRetrieveReservationsResponse>(token)
+                    .ConfigureAwait(false);
+                if (this._client.ResponseValidation)
+                {
+                    deserializedResponse.Validate();
+                }
+                return deserializedResponse;
+            }
+        );
+    }
+
+    /// <inheritdoc/>
+    public Task<HttpResponse<DiscountRetrieveReservationsResponse>> RetrieveReservations(
+        string discountID,
+        DiscountRetrieveReservationsParams? parameters = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        parameters ??= new();
+
+        return this.RetrieveReservations(
+            parameters with
+            {
+                DiscountID = discountID,
+            },
+            cancellationToken
+        );
     }
 }

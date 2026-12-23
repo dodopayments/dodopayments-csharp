@@ -39,6 +39,20 @@ public sealed record class CheckoutSessionStatus : JsonModel
     }
 
     /// <summary>
+    /// The session deadline does not cancel a payment. `payment.succeeded` takes
+    /// precedence over `checkout_session.expired`.
+    /// </summary>
+    public required DateTimeOffset ExpiresAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("expires_at");
+        }
+        init { this._rawData.Set("expires_at", value); }
+    }
+
+    /// <summary>
     /// Customer email: prefers payment's customer, falls back to session
     /// </summary>
     public string? CustomerEmail
@@ -99,6 +113,7 @@ public sealed record class CheckoutSessionStatus : JsonModel
     {
         _ = this.ID;
         _ = this.CreatedAt;
+        _ = this.ExpiresAt;
         _ = this.CustomerEmail;
         _ = this.CustomerName;
         _ = this.PaymentID;

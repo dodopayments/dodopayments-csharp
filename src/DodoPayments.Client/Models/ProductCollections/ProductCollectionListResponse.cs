@@ -27,6 +27,19 @@ public sealed record class ProductCollectionListResponse : JsonModel
     }
 
     /// <summary>
+    /// Brand ID of the collection. For the Primary Brand, this is the business ID.
+    /// </summary>
+    public required string BrandID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("brand_id");
+        }
+        init { this._rawData.Set("brand_id", value); }
+    }
+
+    /// <summary>
     /// Timestamp when created
     /// </summary>
     public required DateTimeOffset CreatedAt
@@ -108,6 +121,7 @@ public sealed record class ProductCollectionListResponse : JsonModel
     public override void Validate()
     {
         _ = this.ID;
+        _ = this.BrandID;
         _ = this.CreatedAt;
         _ = this.Name;
         _ = this.ProductsCount;

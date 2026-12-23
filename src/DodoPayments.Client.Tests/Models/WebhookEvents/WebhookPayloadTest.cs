@@ -5,17 +5,18 @@ using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Addons;
 using DodoPayments.Client.Models.CreditEntitlements;
-using DodoPayments.Client.Models.Discounts;
 using DodoPayments.Client.Models.Entitlements;
 using DodoPayments.Client.Models.Misc;
-using DodoPayments.Client.Models.Products;
+using DodoPayments.Client.Models.Products.LocalizedPrices;
 using DodoPayments.Client.Models.WebhookEvents;
 using Balances = DodoPayments.Client.Models.CreditEntitlements.Balances;
+using Discounts = DodoPayments.Client.Models.Discounts;
 using Disputes = DodoPayments.Client.Models.Disputes;
 using Grants = DodoPayments.Client.Models.Entitlements.Grants;
 using Invoices = DodoPayments.Client.Models.Invoices;
 using LicenseKeys = DodoPayments.Client.Models.LicenseKeys;
 using Payments = DodoPayments.Client.Models.Payments;
+using Products = DodoPayments.Client.Models.Products;
 using Refunds = DodoPayments.Client.Models.Refunds;
 using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 
@@ -149,7 +150,7 @@ public class WebhookPayloadTest : TestBase
                         PreserveOnPlanChange = true,
                         RestrictedTo = ["string"],
                         TimesUsed = 0,
-                        Type = DiscountType.Flat,
+                        Type = Discounts::DiscountType.Flat,
                         CyclesRemaining = 0,
                         ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Name = "name",
@@ -309,7 +310,7 @@ public class WebhookPayloadTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -481,7 +482,7 @@ public class WebhookPayloadTest : TestBase
                         PreserveOnPlanChange = true,
                         RestrictedTo = ["string"],
                         TimesUsed = 0,
-                        Type = DiscountType.Flat,
+                        Type = Discounts::DiscountType.Flat,
                         CyclesRemaining = 0,
                         ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Name = "name",
@@ -657,7 +658,7 @@ public class WebhookPayloadTest : TestBase
                         PreserveOnPlanChange = true,
                         RestrictedTo = ["string"],
                         TimesUsed = 0,
-                        Type = DiscountType.Flat,
+                        Type = Discounts::DiscountType.Flat,
                         CyclesRemaining = 0,
                         ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Name = "name",
@@ -824,7 +825,7 @@ public class WebhookPayloadTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -996,7 +997,7 @@ public class WebhookPayloadTest : TestBase
                         PreserveOnPlanChange = true,
                         RestrictedTo = ["string"],
                         TimesUsed = 0,
-                        Type = DiscountType.Flat,
+                        Type = Discounts::DiscountType.Flat,
                         CyclesRemaining = 0,
                         ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Name = "name",
@@ -1166,7 +1167,7 @@ public class WebhookPayloadTest : TestBase
                         PreserveOnPlanChange = true,
                         RestrictedTo = ["string"],
                         TimesUsed = 0,
-                        Type = DiscountType.Flat,
+                        Type = Discounts::DiscountType.Flat,
                         CyclesRemaining = 0,
                         ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Name = "name",
@@ -1336,7 +1337,7 @@ public class DataTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -1464,6 +1465,7 @@ public class DataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1504,7 +1506,7 @@ public class DataTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -1516,6 +1518,7 @@ public class DataTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -1938,6 +1941,210 @@ public class DataTest : TestBase
     }
 
     [Fact]
+    public void CheckoutSessionValidationWorks()
+    {
+        Data value = new CheckoutSession()
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BillingCurrency = Currency.Aed,
+            CustomerEmail = "customer_email",
+            CustomerID = "customer_id",
+            CustomerName = "customer_name",
+            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
+            PaymentID = "payment_id",
+            PaymentStatus = Payments::IntentStatus.Succeeded,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void CustomerValidationWorks()
+    {
+        Data value = new Customer()
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            BlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BlocklistEntryID = "blocklist_entry_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PhoneNumber = "phone_number",
+            PreferredLocale = Locale.Ar,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void ProductValidationWorks()
+    {
+        Data value = new Product()
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Addons = ["string"],
+            Description = "description",
+            DigitalProductDelivery = new()
+            {
+                Files =
+                [
+                    new()
+                    {
+                        DownloadUrl = "download_url",
+                        ExpiresIn = 0,
+                        FileID = "file_id",
+                        Filename = "filename",
+                        ContentType = "content_type",
+                        FileSize = 0,
+                    },
+                ],
+                ExternalUrl = "external_url",
+                Instructions = "instructions",
+            },
+            Image = "image",
+            LicenseKeyActivationMessage = "license_key_activation_message",
+            LicenseKeyActivationsLimit = 0,
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
+            Name = "name",
+            PricingMode = PricingMode.ByCurrency,
+            ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
+            IsArchived = true,
+        };
+        value.Validate();
+    }
+
+    [Fact]
+    public void DiscountValidationWorks()
+    {
+        Data value = new Discount()
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            CurrencyOptions =
+            [
+                new()
+                {
+                    Currency = Currency.Aed,
+                    IsDefault = true,
+                    MinimumSubtotal = 0,
+                    MaxAmountPossible = 0,
+                },
+            ],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            PerCustomerUsageLimit = 0,
+            StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SubscriptionCycles = 0,
+            TimesReserved = 0,
+            UsageLimit = 0,
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+        value.Validate();
+    }
+
+    [Fact]
     public void PaymentSerializationRoundtripWorks()
     {
         Data value = new Payment()
@@ -2058,7 +2265,7 @@ public class DataTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -2189,6 +2396,7 @@ public class DataTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2229,7 +2437,7 @@ public class DataTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -2241,6 +2449,7 @@ public class DataTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -2700,6 +2909,222 @@ public class DataTest : TestBase
 
         Assert.Equal(value, deserialized);
     }
+
+    [Fact]
+    public void CheckoutSessionSerializationRoundtripWorks()
+    {
+        Data value = new CheckoutSession()
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BillingCurrency = Currency.Aed,
+            CustomerEmail = "customer_email",
+            CustomerID = "customer_id",
+            CustomerName = "customer_name",
+            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
+            PaymentID = "payment_id",
+            PaymentStatus = Payments::IntentStatus.Succeeded,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void CustomerSerializationRoundtripWorks()
+    {
+        Data value = new Customer()
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            BlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BlocklistEntryID = "blocklist_entry_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PhoneNumber = "phone_number",
+            PreferredLocale = Locale.Ar,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void ProductSerializationRoundtripWorks()
+    {
+        Data value = new Product()
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Addons = ["string"],
+            Description = "description",
+            DigitalProductDelivery = new()
+            {
+                Files =
+                [
+                    new()
+                    {
+                        DownloadUrl = "download_url",
+                        ExpiresIn = 0,
+                        FileID = "file_id",
+                        Filename = "filename",
+                        ContentType = "content_type",
+                        FileSize = 0,
+                    },
+                ],
+                ExternalUrl = "external_url",
+                Instructions = "instructions",
+            },
+            Image = "image",
+            LicenseKeyActivationMessage = "license_key_activation_message",
+            LicenseKeyActivationsLimit = 0,
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
+            Name = "name",
+            PricingMode = PricingMode.ByCurrency,
+            ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
+            IsArchived = true,
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void DiscountSerializationRoundtripWorks()
+    {
+        Data value = new Discount()
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            CurrencyOptions =
+            [
+                new()
+                {
+                    Currency = Currency.Aed,
+                    IsDefault = true,
+                    MinimumSubtotal = 0,
+                    MaxAmountPossible = 0,
+                },
+            ],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            PerCustomerUsageLimit = 0,
+            StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SubscriptionCycles = 0,
+            TimesReserved = 0,
+            UsageLimit = 0,
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+        string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Data>(element, ModelBase.SerializerOptions);
+
+        Assert.Equal(value, deserialized);
+    }
 }
 
 public class PaymentTest : TestBase
@@ -2825,7 +3250,7 @@ public class PaymentTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -2968,7 +3393,7 @@ public class PaymentTest : TestBase
             new() { Key = "key", Value = "value" },
         ];
         string expectedDiscountID = "discount_id";
-        List<DiscountDetail> expectedDiscounts =
+        List<Discounts::DiscountDetail> expectedDiscounts =
         [
             new()
             {
@@ -2982,7 +3407,7 @@ public class PaymentTest : TestBase
                 PreserveOnPlanChange = true,
                 RestrictedTo = ["string"],
                 TimesUsed = 0,
-                Type = DiscountType.Flat,
+                Type = Discounts::DiscountType.Flat,
                 CyclesRemaining = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Name = "name",
@@ -3243,7 +3668,7 @@ public class PaymentTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -3408,7 +3833,7 @@ public class PaymentTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -3558,7 +3983,7 @@ public class PaymentTest : TestBase
             new() { Key = "key", Value = "value" },
         ];
         string expectedDiscountID = "discount_id";
-        List<DiscountDetail> expectedDiscounts =
+        List<Discounts::DiscountDetail> expectedDiscounts =
         [
             new()
             {
@@ -3572,7 +3997,7 @@ public class PaymentTest : TestBase
                 PreserveOnPlanChange = true,
                 RestrictedTo = ["string"],
                 TimesUsed = 0,
-                Type = DiscountType.Flat,
+                Type = Discounts::DiscountType.Flat,
                 CyclesRemaining = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Name = "name",
@@ -3833,7 +4258,7 @@ public class PaymentTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -3993,7 +4418,7 @@ public class PaymentTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -4160,7 +4585,7 @@ public class PaymentTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -4316,7 +4741,7 @@ public class PaymentTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -4491,7 +4916,7 @@ public class PaymentTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -5241,7 +5666,7 @@ public class PaymentTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -5375,6 +5800,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -5415,7 +5841,7 @@ public class SubscriptionTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -5427,6 +5853,7 @@ public class SubscriptionTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -5545,6 +5972,7 @@ public class SubscriptionTest : TestBase
         ];
         DateTimeOffset expectedNextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedOnDemand = true;
+        bool expectedPauseAtNextBillingDate = true;
         int expectedPaymentFrequencyCount = 0;
         ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
             Subscriptions::TimeInterval.Day;
@@ -5581,7 +6009,7 @@ public class SubscriptionTest : TestBase
         string expectedCustomerBusinessName = "customer_business_name";
         int expectedDiscountCyclesRemaining = 0;
         string expectedDiscountID = "discount_id";
-        List<DiscountDetail> expectedDiscounts =
+        List<Discounts::DiscountDetail> expectedDiscounts =
         [
             new()
             {
@@ -5595,7 +6023,7 @@ public class SubscriptionTest : TestBase
                 PreserveOnPlanChange = true,
                 RestrictedTo = ["string"],
                 TimesUsed = 0,
-                Type = DiscountType.Flat,
+                Type = Discounts::DiscountType.Flat,
                 CyclesRemaining = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Name = "name",
@@ -5607,6 +6035,7 @@ public class SubscriptionTest : TestBase
         DateTimeOffset expectedPausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentMethodID = "payment_method_id";
         int expectedPaymentTermsDays = 0;
+        DateTimeOffset expectedResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Subscriptions::ScheduledPlanChange expectedScheduledChange = new()
         {
             ID = "id",
@@ -5684,6 +6113,7 @@ public class SubscriptionTest : TestBase
         }
         Assert.Equal(expectedNextBillingDate, model.NextBillingDate);
         Assert.Equal(expectedOnDemand, model.OnDemand);
+        Assert.Equal(expectedPauseAtNextBillingDate, model.PauseAtNextBillingDate);
         Assert.Equal(expectedPaymentFrequencyCount, model.PaymentFrequencyCount);
         Assert.Equal(expectedPaymentFrequencyInterval, model.PaymentFrequencyInterval);
         Assert.Equal(expectedPreviousBillingDate, model.PreviousBillingDate);
@@ -5720,6 +6150,7 @@ public class SubscriptionTest : TestBase
         Assert.Equal(expectedPausedAt, model.PausedAt);
         Assert.Equal(expectedPaymentMethodID, model.PaymentMethodID);
         Assert.Equal(expectedPaymentTermsDays, model.PaymentTermsDays);
+        Assert.Equal(expectedResumesAt, model.ResumesAt);
         Assert.Equal(expectedScheduledChange, model.ScheduledChange);
         Assert.Equal(expectedTaxID, model.TaxID);
         Assert.Equal(expectedTrialAmount, model.TrialAmount);
@@ -5818,6 +6249,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -5858,7 +6290,7 @@ public class SubscriptionTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -5870,6 +6302,7 @@ public class SubscriptionTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -5998,6 +6431,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -6038,7 +6472,7 @@ public class SubscriptionTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -6050,6 +6484,7 @@ public class SubscriptionTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -6175,6 +6610,7 @@ public class SubscriptionTest : TestBase
         ];
         DateTimeOffset expectedNextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedOnDemand = true;
+        bool expectedPauseAtNextBillingDate = true;
         int expectedPaymentFrequencyCount = 0;
         ApiEnum<string, Subscriptions::TimeInterval> expectedPaymentFrequencyInterval =
             Subscriptions::TimeInterval.Day;
@@ -6211,7 +6647,7 @@ public class SubscriptionTest : TestBase
         string expectedCustomerBusinessName = "customer_business_name";
         int expectedDiscountCyclesRemaining = 0;
         string expectedDiscountID = "discount_id";
-        List<DiscountDetail> expectedDiscounts =
+        List<Discounts::DiscountDetail> expectedDiscounts =
         [
             new()
             {
@@ -6225,7 +6661,7 @@ public class SubscriptionTest : TestBase
                 PreserveOnPlanChange = true,
                 RestrictedTo = ["string"],
                 TimesUsed = 0,
-                Type = DiscountType.Flat,
+                Type = Discounts::DiscountType.Flat,
                 CyclesRemaining = 0,
                 ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Name = "name",
@@ -6237,6 +6673,7 @@ public class SubscriptionTest : TestBase
         DateTimeOffset expectedPausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedPaymentMethodID = "payment_method_id";
         int expectedPaymentTermsDays = 0;
+        DateTimeOffset expectedResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Subscriptions::ScheduledPlanChange expectedScheduledChange = new()
         {
             ID = "id",
@@ -6314,6 +6751,7 @@ public class SubscriptionTest : TestBase
         }
         Assert.Equal(expectedNextBillingDate, deserialized.NextBillingDate);
         Assert.Equal(expectedOnDemand, deserialized.OnDemand);
+        Assert.Equal(expectedPauseAtNextBillingDate, deserialized.PauseAtNextBillingDate);
         Assert.Equal(expectedPaymentFrequencyCount, deserialized.PaymentFrequencyCount);
         Assert.Equal(expectedPaymentFrequencyInterval, deserialized.PaymentFrequencyInterval);
         Assert.Equal(expectedPreviousBillingDate, deserialized.PreviousBillingDate);
@@ -6350,6 +6788,7 @@ public class SubscriptionTest : TestBase
         Assert.Equal(expectedPausedAt, deserialized.PausedAt);
         Assert.Equal(expectedPaymentMethodID, deserialized.PaymentMethodID);
         Assert.Equal(expectedPaymentTermsDays, deserialized.PaymentTermsDays);
+        Assert.Equal(expectedResumesAt, deserialized.ResumesAt);
         Assert.Equal(expectedScheduledChange, deserialized.ScheduledChange);
         Assert.Equal(expectedTaxID, deserialized.TaxID);
         Assert.Equal(expectedTrialAmount, deserialized.TrialAmount);
@@ -6448,6 +6887,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -6488,7 +6928,7 @@ public class SubscriptionTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -6500,6 +6940,7 @@ public class SubscriptionTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -6622,6 +7063,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -6654,7 +7096,7 @@ public class SubscriptionTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -6666,6 +7108,7 @@ public class SubscriptionTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
@@ -6773,6 +7216,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -6805,7 +7249,7 @@ public class SubscriptionTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -6817,6 +7261,7 @@ public class SubscriptionTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
@@ -6915,6 +7360,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -6947,7 +7393,7 @@ public class SubscriptionTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -6959,6 +7405,7 @@ public class SubscriptionTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
@@ -7073,6 +7520,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -7105,7 +7553,7 @@ public class SubscriptionTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -7117,6 +7565,7 @@ public class SubscriptionTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
             UsageThresholdAmount = 0,
@@ -7222,6 +7671,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -7290,6 +7740,8 @@ public class SubscriptionTest : TestBase
         Assert.False(model.RawData.ContainsKey("payment_method_id"));
         Assert.Null(model.PaymentTermsDays);
         Assert.False(model.RawData.ContainsKey("payment_terms_days"));
+        Assert.Null(model.ResumesAt);
+        Assert.False(model.RawData.ContainsKey("resumes_at"));
         Assert.Null(model.TaxID);
         Assert.False(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
@@ -7390,6 +7842,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -7527,6 +7980,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -7583,6 +8037,7 @@ public class SubscriptionTest : TestBase
             PausedAt = null,
             PaymentMethodID = null,
             PaymentTermsDays = null,
+            ResumesAt = null,
             TaxID = null,
             TrialAmount = null,
             UsageThresholdAmount = null,
@@ -7612,6 +8067,8 @@ public class SubscriptionTest : TestBase
         Assert.True(model.RawData.ContainsKey("payment_method_id"));
         Assert.Null(model.PaymentTermsDays);
         Assert.True(model.RawData.ContainsKey("payment_terms_days"));
+        Assert.Null(model.ResumesAt);
+        Assert.True(model.RawData.ContainsKey("resumes_at"));
         Assert.Null(model.TaxID);
         Assert.True(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
@@ -7712,6 +8169,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -7768,6 +8226,7 @@ public class SubscriptionTest : TestBase
             PausedAt = null,
             PaymentMethodID = null,
             PaymentTermsDays = null,
+            ResumesAt = null,
             TaxID = null,
             TrialAmount = null,
             UsageThresholdAmount = null,
@@ -7866,6 +8325,7 @@ public class SubscriptionTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -7906,7 +8366,7 @@ public class SubscriptionTest : TestBase
                     PreserveOnPlanChange = true,
                     RestrictedTo = ["string"],
                     TimesUsed = 0,
-                    Type = DiscountType.Flat,
+                    Type = Discounts::DiscountType.Flat,
                     CyclesRemaining = 0,
                     ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
@@ -7918,6 +8378,7 @@ public class SubscriptionTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -11581,7 +12042,7 @@ public class EntitlementGrantTest : TestBase
             Grants::EntitlementGrantStatus.Pending;
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedDeliveredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        ProductDigitalProductDelivery expectedDigitalProductDelivery = new()
+        Products::ProductDigitalProductDelivery expectedDigitalProductDelivery = new()
         {
             Files =
             [
@@ -11791,7 +12252,7 @@ public class EntitlementGrantTest : TestBase
             Grants::EntitlementGrantStatus.Pending;
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         DateTimeOffset expectedDeliveredAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        ProductDigitalProductDelivery expectedDigitalProductDelivery = new()
+        Products::ProductDigitalProductDelivery expectedDigitalProductDelivery = new()
         {
             Files =
             [
@@ -14068,6 +14529,4028 @@ public class CheckoutSessionBlockedTest : TestBase
         };
 
         CheckoutSessionBlocked copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class CheckoutSessionTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BillingCurrency = Currency.Aed,
+            CustomerEmail = "customer_email",
+            CustomerID = "customer_id",
+            CustomerName = "customer_name",
+            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
+            PaymentID = "payment_id",
+            PaymentStatus = Payments::IntentStatus.Succeeded,
+        };
+
+        BillingAddress expectedBillingAddress = new()
+        {
+            City = "city",
+            Country = CountryCode.Af,
+            State = "state",
+            Street = "street",
+            Zipcode = "zipcode",
+        };
+        string expectedCheckoutSessionID = "checkout_session_id";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        List<string> expectedDiscountCodes = ["string"];
+        DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, Origin> expectedOrigin = Origin.Merchant;
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("CheckoutSession");
+        List<ProductCart> expectedProductCart =
+        [
+            new()
+            {
+                ProductID = "product_id",
+                Quantity = 0,
+                Amount = 0,
+            },
+        ];
+        ApiEnum<string, SessionType> expectedSessionType = SessionType.OneTime;
+        ApiEnum<string, CheckoutSessionStatus> expectedStatus = CheckoutSessionStatus.Open;
+        DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, Currency> expectedBillingCurrency = Currency.Aed;
+        string expectedCustomerEmail = "customer_email";
+        string expectedCustomerID = "customer_id";
+        string expectedCustomerName = "customer_name";
+        JsonElement expectedMetadata = JsonSerializer.Deserialize<JsonElement>("{}");
+        string expectedPaymentID = "payment_id";
+        ApiEnum<string, Payments::IntentStatus> expectedPaymentStatus =
+            Payments::IntentStatus.Succeeded;
+
+        Assert.Equal(expectedBillingAddress, model.BillingAddress);
+        Assert.Equal(expectedCheckoutSessionID, model.CheckoutSessionID);
+        Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedDiscountCodes.Count, model.DiscountCodes.Count);
+        for (int i = 0; i < expectedDiscountCodes.Count; i++)
+        {
+            Assert.Equal(expectedDiscountCodes[i], model.DiscountCodes[i]);
+        }
+        Assert.Equal(expectedExpiresAt, model.ExpiresAt);
+        Assert.Equal(expectedOrigin, model.Origin);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
+        Assert.Equal(expectedProductCart.Count, model.ProductCart.Count);
+        for (int i = 0; i < expectedProductCart.Count; i++)
+        {
+            Assert.Equal(expectedProductCart[i], model.ProductCart[i]);
+        }
+        Assert.Equal(expectedSessionType, model.SessionType);
+        Assert.Equal(expectedStatus, model.Status);
+        Assert.Equal(expectedUpdatedAt, model.UpdatedAt);
+        Assert.Equal(expectedBillingCurrency, model.BillingCurrency);
+        Assert.Equal(expectedCustomerEmail, model.CustomerEmail);
+        Assert.Equal(expectedCustomerID, model.CustomerID);
+        Assert.Equal(expectedCustomerName, model.CustomerName);
+        Assert.NotNull(model.Metadata);
+        Assert.True(JsonElement.DeepEquals(expectedMetadata, model.Metadata.Value));
+        Assert.Equal(expectedPaymentID, model.PaymentID);
+        Assert.Equal(expectedPaymentStatus, model.PaymentStatus);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BillingCurrency = Currency.Aed,
+            CustomerEmail = "customer_email",
+            CustomerID = "customer_id",
+            CustomerName = "customer_name",
+            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
+            PaymentID = "payment_id",
+            PaymentStatus = Payments::IntentStatus.Succeeded,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CheckoutSession>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BillingCurrency = Currency.Aed,
+            CustomerEmail = "customer_email",
+            CustomerID = "customer_id",
+            CustomerName = "customer_name",
+            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
+            PaymentID = "payment_id",
+            PaymentStatus = Payments::IntentStatus.Succeeded,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<CheckoutSession>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        BillingAddress expectedBillingAddress = new()
+        {
+            City = "city",
+            Country = CountryCode.Af,
+            State = "state",
+            Street = "street",
+            Zipcode = "zipcode",
+        };
+        string expectedCheckoutSessionID = "checkout_session_id";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        List<string> expectedDiscountCodes = ["string"];
+        DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, Origin> expectedOrigin = Origin.Merchant;
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("CheckoutSession");
+        List<ProductCart> expectedProductCart =
+        [
+            new()
+            {
+                ProductID = "product_id",
+                Quantity = 0,
+                Amount = 0,
+            },
+        ];
+        ApiEnum<string, SessionType> expectedSessionType = SessionType.OneTime;
+        ApiEnum<string, CheckoutSessionStatus> expectedStatus = CheckoutSessionStatus.Open;
+        DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, Currency> expectedBillingCurrency = Currency.Aed;
+        string expectedCustomerEmail = "customer_email";
+        string expectedCustomerID = "customer_id";
+        string expectedCustomerName = "customer_name";
+        JsonElement expectedMetadata = JsonSerializer.Deserialize<JsonElement>("{}");
+        string expectedPaymentID = "payment_id";
+        ApiEnum<string, Payments::IntentStatus> expectedPaymentStatus =
+            Payments::IntentStatus.Succeeded;
+
+        Assert.Equal(expectedBillingAddress, deserialized.BillingAddress);
+        Assert.Equal(expectedCheckoutSessionID, deserialized.CheckoutSessionID);
+        Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedDiscountCodes.Count, deserialized.DiscountCodes.Count);
+        for (int i = 0; i < expectedDiscountCodes.Count; i++)
+        {
+            Assert.Equal(expectedDiscountCodes[i], deserialized.DiscountCodes[i]);
+        }
+        Assert.Equal(expectedExpiresAt, deserialized.ExpiresAt);
+        Assert.Equal(expectedOrigin, deserialized.Origin);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
+        Assert.Equal(expectedProductCart.Count, deserialized.ProductCart.Count);
+        for (int i = 0; i < expectedProductCart.Count; i++)
+        {
+            Assert.Equal(expectedProductCart[i], deserialized.ProductCart[i]);
+        }
+        Assert.Equal(expectedSessionType, deserialized.SessionType);
+        Assert.Equal(expectedStatus, deserialized.Status);
+        Assert.Equal(expectedUpdatedAt, deserialized.UpdatedAt);
+        Assert.Equal(expectedBillingCurrency, deserialized.BillingCurrency);
+        Assert.Equal(expectedCustomerEmail, deserialized.CustomerEmail);
+        Assert.Equal(expectedCustomerID, deserialized.CustomerID);
+        Assert.Equal(expectedCustomerName, deserialized.CustomerName);
+        Assert.NotNull(deserialized.Metadata);
+        Assert.True(JsonElement.DeepEquals(expectedMetadata, deserialized.Metadata.Value));
+        Assert.Equal(expectedPaymentID, deserialized.PaymentID);
+        Assert.Equal(expectedPaymentStatus, deserialized.PaymentStatus);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BillingCurrency = Currency.Aed,
+            CustomerEmail = "customer_email",
+            CustomerID = "customer_id",
+            CustomerName = "customer_name",
+            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
+            PaymentID = "payment_id",
+            PaymentStatus = Payments::IntentStatus.Succeeded,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BillingCurrency = Currency.Aed,
+            CustomerEmail = "customer_email",
+            CustomerID = "customer_id",
+            CustomerName = "customer_name",
+            PaymentID = "payment_id",
+            PaymentStatus = Payments::IntentStatus.Succeeded,
+        };
+
+        Assert.Null(model.Metadata);
+        Assert.False(model.RawData.ContainsKey("metadata"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BillingCurrency = Currency.Aed,
+            CustomerEmail = "customer_email",
+            CustomerID = "customer_id",
+            CustomerName = "customer_name",
+            PaymentID = "payment_id",
+            PaymentStatus = Payments::IntentStatus.Succeeded,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BillingCurrency = Currency.Aed,
+            CustomerEmail = "customer_email",
+            CustomerID = "customer_id",
+            CustomerName = "customer_name",
+            PaymentID = "payment_id",
+            PaymentStatus = Payments::IntentStatus.Succeeded,
+
+            // Null should be interpreted as omitted for these properties
+            Metadata = null,
+        };
+
+        Assert.Null(model.Metadata);
+        Assert.False(model.RawData.ContainsKey("metadata"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BillingCurrency = Currency.Aed,
+            CustomerEmail = "customer_email",
+            CustomerID = "customer_id",
+            CustomerName = "customer_name",
+            PaymentID = "payment_id",
+            PaymentStatus = Payments::IntentStatus.Succeeded,
+
+            // Null should be interpreted as omitted for these properties
+            Metadata = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
+        };
+
+        Assert.Null(model.BillingCurrency);
+        Assert.False(model.RawData.ContainsKey("billing_currency"));
+        Assert.Null(model.CustomerEmail);
+        Assert.False(model.RawData.ContainsKey("customer_email"));
+        Assert.Null(model.CustomerID);
+        Assert.False(model.RawData.ContainsKey("customer_id"));
+        Assert.Null(model.CustomerName);
+        Assert.False(model.RawData.ContainsKey("customer_name"));
+        Assert.Null(model.PaymentID);
+        Assert.False(model.RawData.ContainsKey("payment_id"));
+        Assert.Null(model.PaymentStatus);
+        Assert.False(model.RawData.ContainsKey("payment_status"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
+
+            BillingCurrency = null,
+            CustomerEmail = null,
+            CustomerID = null,
+            CustomerName = null,
+            PaymentID = null,
+            PaymentStatus = null,
+        };
+
+        Assert.Null(model.BillingCurrency);
+        Assert.True(model.RawData.ContainsKey("billing_currency"));
+        Assert.Null(model.CustomerEmail);
+        Assert.True(model.RawData.ContainsKey("customer_email"));
+        Assert.Null(model.CustomerID);
+        Assert.True(model.RawData.ContainsKey("customer_id"));
+        Assert.Null(model.CustomerName);
+        Assert.True(model.RawData.ContainsKey("customer_name"));
+        Assert.Null(model.PaymentID);
+        Assert.True(model.RawData.ContainsKey("payment_id"));
+        Assert.Null(model.PaymentStatus);
+        Assert.True(model.RawData.ContainsKey("payment_status"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
+
+            BillingCurrency = null,
+            CustomerEmail = null,
+            CustomerID = null,
+            CustomerName = null,
+            PaymentID = null,
+            PaymentStatus = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new CheckoutSession
+        {
+            BillingAddress = new()
+            {
+                City = "city",
+                Country = CountryCode.Af,
+                State = "state",
+                Street = "street",
+                Zipcode = "zipcode",
+            },
+            CheckoutSessionID = "checkout_session_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DiscountCodes = ["string"],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Origin = Origin.Merchant,
+            ProductCart =
+            [
+                new()
+                {
+                    ProductID = "product_id",
+                    Quantity = 0,
+                    Amount = 0,
+                },
+            ],
+            SessionType = SessionType.OneTime,
+            Status = CheckoutSessionStatus.Open,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BillingCurrency = Currency.Aed,
+            CustomerEmail = "customer_email",
+            CustomerID = "customer_id",
+            CustomerName = "customer_name",
+            Metadata = JsonSerializer.Deserialize<JsonElement>("{}"),
+            PaymentID = "payment_id",
+            PaymentStatus = Payments::IntentStatus.Succeeded,
+        };
+
+        CheckoutSession copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class BillingAddressTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new BillingAddress
+        {
+            City = "city",
+            Country = CountryCode.Af,
+            State = "state",
+            Street = "street",
+            Zipcode = "zipcode",
+        };
+
+        string expectedCity = "city";
+        ApiEnum<string, CountryCode> expectedCountry = CountryCode.Af;
+        string expectedState = "state";
+        string expectedStreet = "street";
+        string expectedZipcode = "zipcode";
+
+        Assert.Equal(expectedCity, model.City);
+        Assert.Equal(expectedCountry, model.Country);
+        Assert.Equal(expectedState, model.State);
+        Assert.Equal(expectedStreet, model.Street);
+        Assert.Equal(expectedZipcode, model.Zipcode);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new BillingAddress
+        {
+            City = "city",
+            Country = CountryCode.Af,
+            State = "state",
+            Street = "street",
+            Zipcode = "zipcode",
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BillingAddress>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new BillingAddress
+        {
+            City = "city",
+            Country = CountryCode.Af,
+            State = "state",
+            Street = "street",
+            Zipcode = "zipcode",
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<BillingAddress>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedCity = "city";
+        ApiEnum<string, CountryCode> expectedCountry = CountryCode.Af;
+        string expectedState = "state";
+        string expectedStreet = "street";
+        string expectedZipcode = "zipcode";
+
+        Assert.Equal(expectedCity, deserialized.City);
+        Assert.Equal(expectedCountry, deserialized.Country);
+        Assert.Equal(expectedState, deserialized.State);
+        Assert.Equal(expectedStreet, deserialized.Street);
+        Assert.Equal(expectedZipcode, deserialized.Zipcode);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new BillingAddress
+        {
+            City = "city",
+            Country = CountryCode.Af,
+            State = "state",
+            Street = "street",
+            Zipcode = "zipcode",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new BillingAddress { };
+
+        Assert.Null(model.City);
+        Assert.False(model.RawData.ContainsKey("city"));
+        Assert.Null(model.Country);
+        Assert.False(model.RawData.ContainsKey("country"));
+        Assert.Null(model.State);
+        Assert.False(model.RawData.ContainsKey("state"));
+        Assert.Null(model.Street);
+        Assert.False(model.RawData.ContainsKey("street"));
+        Assert.Null(model.Zipcode);
+        Assert.False(model.RawData.ContainsKey("zipcode"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new BillingAddress { };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new BillingAddress
+        {
+            City = null,
+            Country = null,
+            State = null,
+            Street = null,
+            Zipcode = null,
+        };
+
+        Assert.Null(model.City);
+        Assert.True(model.RawData.ContainsKey("city"));
+        Assert.Null(model.Country);
+        Assert.True(model.RawData.ContainsKey("country"));
+        Assert.Null(model.State);
+        Assert.True(model.RawData.ContainsKey("state"));
+        Assert.Null(model.Street);
+        Assert.True(model.RawData.ContainsKey("street"));
+        Assert.Null(model.Zipcode);
+        Assert.True(model.RawData.ContainsKey("zipcode"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new BillingAddress
+        {
+            City = null,
+            Country = null,
+            State = null,
+            Street = null,
+            Zipcode = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new BillingAddress
+        {
+            City = "city",
+            Country = CountryCode.Af,
+            State = "state",
+            Street = "street",
+            Zipcode = "zipcode",
+        };
+
+        BillingAddress copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class OriginTest : TestBase
+{
+    [Theory]
+    [InlineData(Origin.Merchant)]
+    [InlineData(Origin.Recovery)]
+    [InlineData(Origin.Dunning)]
+    public void Validation_Works(Origin rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, Origin> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Origin>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<DodoPaymentsInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(Origin.Merchant)]
+    [InlineData(Origin.Recovery)]
+    [InlineData(Origin.Dunning)]
+    public void SerializationRoundtrip_Works(Origin rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, Origin> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Origin>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, Origin>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, Origin>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class ProductCartTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new ProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+            Amount = 0,
+        };
+
+        string expectedProductID = "product_id";
+        int expectedQuantity = 0;
+        int expectedAmount = 0;
+
+        Assert.Equal(expectedProductID, model.ProductID);
+        Assert.Equal(expectedQuantity, model.Quantity);
+        Assert.Equal(expectedAmount, model.Amount);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new ProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+            Amount = 0,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ProductCart>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new ProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+            Amount = 0,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ProductCart>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedProductID = "product_id";
+        int expectedQuantity = 0;
+        int expectedAmount = 0;
+
+        Assert.Equal(expectedProductID, deserialized.ProductID);
+        Assert.Equal(expectedQuantity, deserialized.Quantity);
+        Assert.Equal(expectedAmount, deserialized.Amount);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new ProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+            Amount = 0,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new ProductCart { ProductID = "product_id", Quantity = 0 };
+
+        Assert.Null(model.Amount);
+        Assert.False(model.RawData.ContainsKey("amount"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new ProductCart { ProductID = "product_id", Quantity = 0 };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new ProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+
+            Amount = null,
+        };
+
+        Assert.Null(model.Amount);
+        Assert.True(model.RawData.ContainsKey("amount"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new ProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+
+            Amount = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new ProductCart
+        {
+            ProductID = "product_id",
+            Quantity = 0,
+            Amount = 0,
+        };
+
+        ProductCart copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class SessionTypeTest : TestBase
+{
+    [Theory]
+    [InlineData(SessionType.OneTime)]
+    [InlineData(SessionType.Subscription)]
+    public void Validation_Works(SessionType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SessionType> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, SessionType>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<DodoPaymentsInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(SessionType.OneTime)]
+    [InlineData(SessionType.Subscription)]
+    public void SerializationRoundtrip_Works(SessionType rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, SessionType> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, SessionType>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, SessionType>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, SessionType>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class CheckoutSessionStatusTest : TestBase
+{
+    [Theory]
+    [InlineData(CheckoutSessionStatus.Open)]
+    [InlineData(CheckoutSessionStatus.Paid)]
+    [InlineData(CheckoutSessionStatus.Expired)]
+    public void Validation_Works(CheckoutSessionStatus rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CheckoutSessionStatus> value = rawValue;
+        value.Validate();
+    }
+
+    [Fact]
+    public void InvalidEnumValidationThrows_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, CheckoutSessionStatus>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+
+        Assert.NotNull(value);
+        Assert.Throws<DodoPaymentsInvalidDataException>(() => value.Validate());
+    }
+
+    [Theory]
+    [InlineData(CheckoutSessionStatus.Open)]
+    [InlineData(CheckoutSessionStatus.Paid)]
+    [InlineData(CheckoutSessionStatus.Expired)]
+    public void SerializationRoundtrip_Works(CheckoutSessionStatus rawValue)
+    {
+        // force implicit conversion because Theory can't do that for us
+        ApiEnum<string, CheckoutSessionStatus> value = rawValue;
+
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, CheckoutSessionStatus>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+
+    [Fact]
+    public void InvalidEnumSerializationRoundtrip_Works()
+    {
+        var value = JsonSerializer.Deserialize<ApiEnum<string, CheckoutSessionStatus>>(
+            JsonSerializer.SerializeToElement("invalid value"),
+            ModelBase.SerializerOptions
+        );
+        string json = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ApiEnum<string, CheckoutSessionStatus>>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(value, deserialized);
+    }
+}
+
+public class CustomerTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            BlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BlocklistEntryID = "blocklist_entry_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PhoneNumber = "phone_number",
+            PreferredLocale = Locale.Ar,
+        };
+
+        string expectedBusinessID = "business_id";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCustomerID = "customer_id";
+        string expectedEmail = "email";
+        string expectedName = "name";
+        DateTimeOffset expectedBlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedBlocklistEntryID = "blocklist_entry_id";
+        Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
+        string expectedPhoneNumber = "phone_number";
+        ApiEnum<string, Locale> expectedPreferredLocale = Locale.Ar;
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Customer");
+
+        Assert.Equal(expectedBusinessID, model.BusinessID);
+        Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedCustomerID, model.CustomerID);
+        Assert.Equal(expectedEmail, model.Email);
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedBlockedAt, model.BlockedAt);
+        Assert.Equal(expectedBlocklistEntryID, model.BlocklistEntryID);
+        Assert.NotNull(model.Metadata);
+        Assert.Equal(expectedMetadata.Count, model.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, model.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedPhoneNumber, model.PhoneNumber);
+        Assert.Equal(expectedPreferredLocale, model.PreferredLocale);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            BlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BlocklistEntryID = "blocklist_entry_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PhoneNumber = "phone_number",
+            PreferredLocale = Locale.Ar,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Customer>(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            BlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BlocklistEntryID = "blocklist_entry_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PhoneNumber = "phone_number",
+            PreferredLocale = Locale.Ar,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Customer>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedBusinessID = "business_id";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCustomerID = "customer_id";
+        string expectedEmail = "email";
+        string expectedName = "name";
+        DateTimeOffset expectedBlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedBlocklistEntryID = "blocklist_entry_id";
+        Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
+        string expectedPhoneNumber = "phone_number";
+        ApiEnum<string, Locale> expectedPreferredLocale = Locale.Ar;
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Customer");
+
+        Assert.Equal(expectedBusinessID, deserialized.BusinessID);
+        Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedCustomerID, deserialized.CustomerID);
+        Assert.Equal(expectedEmail, deserialized.Email);
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedBlockedAt, deserialized.BlockedAt);
+        Assert.Equal(expectedBlocklistEntryID, deserialized.BlocklistEntryID);
+        Assert.NotNull(deserialized.Metadata);
+        Assert.Equal(expectedMetadata.Count, deserialized.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, deserialized.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedPhoneNumber, deserialized.PhoneNumber);
+        Assert.Equal(expectedPreferredLocale, deserialized.PreferredLocale);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            BlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BlocklistEntryID = "blocklist_entry_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PhoneNumber = "phone_number",
+            PreferredLocale = Locale.Ar,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            BlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BlocklistEntryID = "blocklist_entry_id",
+            PhoneNumber = "phone_number",
+        };
+
+        Assert.Null(model.Metadata);
+        Assert.False(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.PreferredLocale);
+        Assert.False(model.RawData.ContainsKey("preferred_locale"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            BlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BlocklistEntryID = "blocklist_entry_id",
+            PhoneNumber = "phone_number",
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            BlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BlocklistEntryID = "blocklist_entry_id",
+            PhoneNumber = "phone_number",
+
+            // Null should be interpreted as omitted for these properties
+            Metadata = null,
+            PreferredLocale = null,
+        };
+
+        Assert.Null(model.Metadata);
+        Assert.False(model.RawData.ContainsKey("metadata"));
+        Assert.Null(model.PreferredLocale);
+        Assert.False(model.RawData.ContainsKey("preferred_locale"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            BlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BlocklistEntryID = "blocklist_entry_id",
+            PhoneNumber = "phone_number",
+
+            // Null should be interpreted as omitted for these properties
+            Metadata = null,
+            PreferredLocale = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreferredLocale = Locale.Ar,
+        };
+
+        Assert.Null(model.BlockedAt);
+        Assert.False(model.RawData.ContainsKey("blocked_at"));
+        Assert.Null(model.BlocklistEntryID);
+        Assert.False(model.RawData.ContainsKey("blocklist_entry_id"));
+        Assert.Null(model.PhoneNumber);
+        Assert.False(model.RawData.ContainsKey("phone_number"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreferredLocale = Locale.Ar,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreferredLocale = Locale.Ar,
+
+            BlockedAt = null,
+            BlocklistEntryID = null,
+            PhoneNumber = null,
+        };
+
+        Assert.Null(model.BlockedAt);
+        Assert.True(model.RawData.ContainsKey("blocked_at"));
+        Assert.Null(model.BlocklistEntryID);
+        Assert.True(model.RawData.ContainsKey("blocklist_entry_id"));
+        Assert.Null(model.PhoneNumber);
+        Assert.True(model.RawData.ContainsKey("phone_number"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreferredLocale = Locale.Ar,
+
+            BlockedAt = null,
+            BlocklistEntryID = null,
+            PhoneNumber = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new Customer
+        {
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerID = "customer_id",
+            Email = "email",
+            Name = "name",
+            BlockedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            BlocklistEntryID = "blocklist_entry_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PhoneNumber = "phone_number",
+            PreferredLocale = Locale.Ar,
+        };
+
+        Customer copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class ProductTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Addons = ["string"],
+            Description = "description",
+            DigitalProductDelivery = new()
+            {
+                Files =
+                [
+                    new()
+                    {
+                        DownloadUrl = "download_url",
+                        ExpiresIn = 0,
+                        FileID = "file_id",
+                        Filename = "filename",
+                        ContentType = "content_type",
+                        FileSize = 0,
+                    },
+                ],
+                ExternalUrl = "external_url",
+                Instructions = "instructions",
+            },
+            Image = "image",
+            LicenseKeyActivationMessage = "license_key_activation_message",
+            LicenseKeyActivationsLimit = 0,
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
+            Name = "name",
+            PricingMode = PricingMode.ByCurrency,
+            ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
+            IsArchived = true,
+        };
+
+        string expectedBrandID = "brand_id";
+        string expectedBusinessID = "business_id";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        List<Products::CreditEntitlementMappingResponse> expectedCreditEntitlements =
+        [
+            new()
+            {
+                ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                AutoTopUp = new()
+                {
+                    Enabled = true,
+                    Credits = "credits",
+                    MaxRefillsPerPeriod = 0,
+                    Threshold = "threshold",
+                },
+                CreditEntitlementID = "credit_entitlement_id",
+                CreditEntitlementName = "credit_entitlement_name",
+                CreditEntitlementUnit = "credit_entitlement_unit",
+                CreditsAmount = "credits_amount",
+                ExpiresAtRenewal = true,
+                OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                OverageEnabled = true,
+                ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                RolloverEnabled = true,
+                TrialCreditsExpireAfterTrial = true,
+                Currency = Currency.Aed,
+                ExpiresAfterDays = 0,
+                LowBalanceThresholdPercent = 0,
+                MaxRolloverCount = 0,
+                OverageLimit = "overage_limit",
+                PricePerUnit = "price_per_unit",
+                RolloverPercentage = 0,
+                RolloverTimeframeCount = 0,
+                RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                TrialCredits = "trial_credits",
+            },
+        ];
+        List<Products::ProductEntitlementSummary> expectedEntitlements =
+        [
+            new()
+            {
+                ID = "id",
+                IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                {
+                    FeatureID = "feature_id",
+                    FeatureType = FeatureType.Boolean,
+                },
+                IntegrationType = EntitlementIntegrationType.Discord,
+                Name = "name",
+                Description = "description",
+            },
+        ];
+        bool expectedIsRecurring = true;
+        bool expectedLicenseKeyEnabled = true;
+        Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
+        Products::Price expectedPrice = new Products::OneTimePrice()
+        {
+            Currency = Currency.Aed,
+            PriceValue = 0,
+            Discount = 0,
+            DiscountBps = 0,
+            PayWhatYouWant = true,
+            PurchasingPowerParity = true,
+            SuggestedPrice = 0,
+            TaxInclusive = true,
+        };
+        string expectedProductID = "product_id";
+        ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
+        DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        List<string> expectedAddons = ["string"];
+        string expectedDescription = "description";
+        Products::ProductDigitalProductDelivery expectedDigitalProductDelivery = new()
+        {
+            Files =
+            [
+                new()
+                {
+                    DownloadUrl = "download_url",
+                    ExpiresIn = 0,
+                    FileID = "file_id",
+                    Filename = "filename",
+                    ContentType = "content_type",
+                    FileSize = 0,
+                },
+            ],
+            ExternalUrl = "external_url",
+            Instructions = "instructions",
+        };
+        string expectedImage = "image";
+        string expectedLicenseKeyActivationMessage = "license_key_activation_message";
+        int expectedLicenseKeyActivationsLimit = 0;
+        Products::LicenseKeyDuration expectedLicenseKeyDuration = new()
+        {
+            Count = 0,
+            Interval = Subscriptions::TimeInterval.Day,
+        };
+        string expectedName = "name";
+        ApiEnum<string, PricingMode> expectedPricingMode = PricingMode.ByCurrency;
+        string expectedProductCollectionID = "product_collection_id";
+        string expectedReceiptNote = "receipt_note";
+        bool expectedIsArchived = true;
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Product");
+
+        Assert.Equal(expectedBrandID, model.BrandID);
+        Assert.Equal(expectedBusinessID, model.BusinessID);
+        Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedCreditEntitlements.Count, model.CreditEntitlements.Count);
+        for (int i = 0; i < expectedCreditEntitlements.Count; i++)
+        {
+            Assert.Equal(expectedCreditEntitlements[i], model.CreditEntitlements[i]);
+        }
+        Assert.Equal(expectedEntitlements.Count, model.Entitlements.Count);
+        for (int i = 0; i < expectedEntitlements.Count; i++)
+        {
+            Assert.Equal(expectedEntitlements[i], model.Entitlements[i]);
+        }
+        Assert.Equal(expectedIsRecurring, model.IsRecurring);
+        Assert.Equal(expectedLicenseKeyEnabled, model.LicenseKeyEnabled);
+        Assert.Equal(expectedMetadata.Count, model.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, model.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedPrice, model.Price);
+        Assert.Equal(expectedProductID, model.ProductID);
+        Assert.Equal(expectedTaxCategory, model.TaxCategory);
+        Assert.Equal(expectedUpdatedAt, model.UpdatedAt);
+        Assert.NotNull(model.Addons);
+        Assert.Equal(expectedAddons.Count, model.Addons.Count);
+        for (int i = 0; i < expectedAddons.Count; i++)
+        {
+            Assert.Equal(expectedAddons[i], model.Addons[i]);
+        }
+        Assert.Equal(expectedDescription, model.Description);
+        Assert.Equal(expectedDigitalProductDelivery, model.DigitalProductDelivery);
+        Assert.Equal(expectedImage, model.Image);
+        Assert.Equal(expectedLicenseKeyActivationMessage, model.LicenseKeyActivationMessage);
+        Assert.Equal(expectedLicenseKeyActivationsLimit, model.LicenseKeyActivationsLimit);
+        Assert.Equal(expectedLicenseKeyDuration, model.LicenseKeyDuration);
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedPricingMode, model.PricingMode);
+        Assert.Equal(expectedProductCollectionID, model.ProductCollectionID);
+        Assert.Equal(expectedReceiptNote, model.ReceiptNote);
+        Assert.Equal(expectedIsArchived, model.IsArchived);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Addons = ["string"],
+            Description = "description",
+            DigitalProductDelivery = new()
+            {
+                Files =
+                [
+                    new()
+                    {
+                        DownloadUrl = "download_url",
+                        ExpiresIn = 0,
+                        FileID = "file_id",
+                        Filename = "filename",
+                        ContentType = "content_type",
+                        FileSize = 0,
+                    },
+                ],
+                ExternalUrl = "external_url",
+                Instructions = "instructions",
+            },
+            Image = "image",
+            LicenseKeyActivationMessage = "license_key_activation_message",
+            LicenseKeyActivationsLimit = 0,
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
+            Name = "name",
+            PricingMode = PricingMode.ByCurrency,
+            ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
+            IsArchived = true,
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Product>(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Addons = ["string"],
+            Description = "description",
+            DigitalProductDelivery = new()
+            {
+                Files =
+                [
+                    new()
+                    {
+                        DownloadUrl = "download_url",
+                        ExpiresIn = 0,
+                        FileID = "file_id",
+                        Filename = "filename",
+                        ContentType = "content_type",
+                        FileSize = 0,
+                    },
+                ],
+                ExternalUrl = "external_url",
+                Instructions = "instructions",
+            },
+            Image = "image",
+            LicenseKeyActivationMessage = "license_key_activation_message",
+            LicenseKeyActivationsLimit = 0,
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
+            Name = "name",
+            PricingMode = PricingMode.ByCurrency,
+            ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
+            IsArchived = true,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Product>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        string expectedBrandID = "brand_id";
+        string expectedBusinessID = "business_id";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        List<Products::CreditEntitlementMappingResponse> expectedCreditEntitlements =
+        [
+            new()
+            {
+                ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                AutoTopUp = new()
+                {
+                    Enabled = true,
+                    Credits = "credits",
+                    MaxRefillsPerPeriod = 0,
+                    Threshold = "threshold",
+                },
+                CreditEntitlementID = "credit_entitlement_id",
+                CreditEntitlementName = "credit_entitlement_name",
+                CreditEntitlementUnit = "credit_entitlement_unit",
+                CreditsAmount = "credits_amount",
+                ExpiresAtRenewal = true,
+                OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                OverageEnabled = true,
+                ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                RolloverEnabled = true,
+                TrialCreditsExpireAfterTrial = true,
+                Currency = Currency.Aed,
+                ExpiresAfterDays = 0,
+                LowBalanceThresholdPercent = 0,
+                MaxRolloverCount = 0,
+                OverageLimit = "overage_limit",
+                PricePerUnit = "price_per_unit",
+                RolloverPercentage = 0,
+                RolloverTimeframeCount = 0,
+                RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                TrialCredits = "trial_credits",
+            },
+        ];
+        List<Products::ProductEntitlementSummary> expectedEntitlements =
+        [
+            new()
+            {
+                ID = "id",
+                IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                {
+                    FeatureID = "feature_id",
+                    FeatureType = FeatureType.Boolean,
+                },
+                IntegrationType = EntitlementIntegrationType.Discord,
+                Name = "name",
+                Description = "description",
+            },
+        ];
+        bool expectedIsRecurring = true;
+        bool expectedLicenseKeyEnabled = true;
+        Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
+        Products::Price expectedPrice = new Products::OneTimePrice()
+        {
+            Currency = Currency.Aed,
+            PriceValue = 0,
+            Discount = 0,
+            DiscountBps = 0,
+            PayWhatYouWant = true,
+            PurchasingPowerParity = true,
+            SuggestedPrice = 0,
+            TaxInclusive = true,
+        };
+        string expectedProductID = "product_id";
+        ApiEnum<string, TaxCategory> expectedTaxCategory = TaxCategory.DigitalProducts;
+        DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        List<string> expectedAddons = ["string"];
+        string expectedDescription = "description";
+        Products::ProductDigitalProductDelivery expectedDigitalProductDelivery = new()
+        {
+            Files =
+            [
+                new()
+                {
+                    DownloadUrl = "download_url",
+                    ExpiresIn = 0,
+                    FileID = "file_id",
+                    Filename = "filename",
+                    ContentType = "content_type",
+                    FileSize = 0,
+                },
+            ],
+            ExternalUrl = "external_url",
+            Instructions = "instructions",
+        };
+        string expectedImage = "image";
+        string expectedLicenseKeyActivationMessage = "license_key_activation_message";
+        int expectedLicenseKeyActivationsLimit = 0;
+        Products::LicenseKeyDuration expectedLicenseKeyDuration = new()
+        {
+            Count = 0,
+            Interval = Subscriptions::TimeInterval.Day,
+        };
+        string expectedName = "name";
+        ApiEnum<string, PricingMode> expectedPricingMode = PricingMode.ByCurrency;
+        string expectedProductCollectionID = "product_collection_id";
+        string expectedReceiptNote = "receipt_note";
+        bool expectedIsArchived = true;
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Product");
+
+        Assert.Equal(expectedBrandID, deserialized.BrandID);
+        Assert.Equal(expectedBusinessID, deserialized.BusinessID);
+        Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedCreditEntitlements.Count, deserialized.CreditEntitlements.Count);
+        for (int i = 0; i < expectedCreditEntitlements.Count; i++)
+        {
+            Assert.Equal(expectedCreditEntitlements[i], deserialized.CreditEntitlements[i]);
+        }
+        Assert.Equal(expectedEntitlements.Count, deserialized.Entitlements.Count);
+        for (int i = 0; i < expectedEntitlements.Count; i++)
+        {
+            Assert.Equal(expectedEntitlements[i], deserialized.Entitlements[i]);
+        }
+        Assert.Equal(expectedIsRecurring, deserialized.IsRecurring);
+        Assert.Equal(expectedLicenseKeyEnabled, deserialized.LicenseKeyEnabled);
+        Assert.Equal(expectedMetadata.Count, deserialized.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, deserialized.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedPrice, deserialized.Price);
+        Assert.Equal(expectedProductID, deserialized.ProductID);
+        Assert.Equal(expectedTaxCategory, deserialized.TaxCategory);
+        Assert.Equal(expectedUpdatedAt, deserialized.UpdatedAt);
+        Assert.NotNull(deserialized.Addons);
+        Assert.Equal(expectedAddons.Count, deserialized.Addons.Count);
+        for (int i = 0; i < expectedAddons.Count; i++)
+        {
+            Assert.Equal(expectedAddons[i], deserialized.Addons[i]);
+        }
+        Assert.Equal(expectedDescription, deserialized.Description);
+        Assert.Equal(expectedDigitalProductDelivery, deserialized.DigitalProductDelivery);
+        Assert.Equal(expectedImage, deserialized.Image);
+        Assert.Equal(expectedLicenseKeyActivationMessage, deserialized.LicenseKeyActivationMessage);
+        Assert.Equal(expectedLicenseKeyActivationsLimit, deserialized.LicenseKeyActivationsLimit);
+        Assert.Equal(expectedLicenseKeyDuration, deserialized.LicenseKeyDuration);
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedPricingMode, deserialized.PricingMode);
+        Assert.Equal(expectedProductCollectionID, deserialized.ProductCollectionID);
+        Assert.Equal(expectedReceiptNote, deserialized.ReceiptNote);
+        Assert.Equal(expectedIsArchived, deserialized.IsArchived);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Addons = ["string"],
+            Description = "description",
+            DigitalProductDelivery = new()
+            {
+                Files =
+                [
+                    new()
+                    {
+                        DownloadUrl = "download_url",
+                        ExpiresIn = 0,
+                        FileID = "file_id",
+                        Filename = "filename",
+                        ContentType = "content_type",
+                        FileSize = 0,
+                    },
+                ],
+                ExternalUrl = "external_url",
+                Instructions = "instructions",
+            },
+            Image = "image",
+            LicenseKeyActivationMessage = "license_key_activation_message",
+            LicenseKeyActivationsLimit = 0,
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
+            Name = "name",
+            PricingMode = PricingMode.ByCurrency,
+            ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
+            IsArchived = true,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Addons = ["string"],
+            Description = "description",
+            Image = "image",
+            LicenseKeyActivationMessage = "license_key_activation_message",
+            LicenseKeyActivationsLimit = 0,
+            Name = "name",
+            ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
+            IsArchived = true,
+        };
+
+        Assert.Null(model.DigitalProductDelivery);
+        Assert.False(model.RawData.ContainsKey("digital_product_delivery"));
+        Assert.Null(model.LicenseKeyDuration);
+        Assert.False(model.RawData.ContainsKey("license_key_duration"));
+        Assert.Null(model.PricingMode);
+        Assert.False(model.RawData.ContainsKey("pricing_mode"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Addons = ["string"],
+            Description = "description",
+            Image = "image",
+            LicenseKeyActivationMessage = "license_key_activation_message",
+            LicenseKeyActivationsLimit = 0,
+            Name = "name",
+            ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
+            IsArchived = true,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Addons = ["string"],
+            Description = "description",
+            Image = "image",
+            LicenseKeyActivationMessage = "license_key_activation_message",
+            LicenseKeyActivationsLimit = 0,
+            Name = "name",
+            ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
+            IsArchived = true,
+
+            // Null should be interpreted as omitted for these properties
+            DigitalProductDelivery = null,
+            LicenseKeyDuration = null,
+            PricingMode = null,
+        };
+
+        Assert.Null(model.DigitalProductDelivery);
+        Assert.False(model.RawData.ContainsKey("digital_product_delivery"));
+        Assert.Null(model.LicenseKeyDuration);
+        Assert.False(model.RawData.ContainsKey("license_key_duration"));
+        Assert.Null(model.PricingMode);
+        Assert.False(model.RawData.ContainsKey("pricing_mode"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Addons = ["string"],
+            Description = "description",
+            Image = "image",
+            LicenseKeyActivationMessage = "license_key_activation_message",
+            LicenseKeyActivationsLimit = 0,
+            Name = "name",
+            ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
+            IsArchived = true,
+
+            // Null should be interpreted as omitted for these properties
+            DigitalProductDelivery = null,
+            LicenseKeyDuration = null,
+            PricingMode = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DigitalProductDelivery = new()
+            {
+                Files =
+                [
+                    new()
+                    {
+                        DownloadUrl = "download_url",
+                        ExpiresIn = 0,
+                        FileID = "file_id",
+                        Filename = "filename",
+                        ContentType = "content_type",
+                        FileSize = 0,
+                    },
+                ],
+                ExternalUrl = "external_url",
+                Instructions = "instructions",
+            },
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
+            PricingMode = PricingMode.ByCurrency,
+            IsArchived = true,
+        };
+
+        Assert.Null(model.Addons);
+        Assert.False(model.RawData.ContainsKey("addons"));
+        Assert.Null(model.Description);
+        Assert.False(model.RawData.ContainsKey("description"));
+        Assert.Null(model.Image);
+        Assert.False(model.RawData.ContainsKey("image"));
+        Assert.Null(model.LicenseKeyActivationMessage);
+        Assert.False(model.RawData.ContainsKey("license_key_activation_message"));
+        Assert.Null(model.LicenseKeyActivationsLimit);
+        Assert.False(model.RawData.ContainsKey("license_key_activations_limit"));
+        Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("name"));
+        Assert.Null(model.ProductCollectionID);
+        Assert.False(model.RawData.ContainsKey("product_collection_id"));
+        Assert.Null(model.ReceiptNote);
+        Assert.False(model.RawData.ContainsKey("receipt_note"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DigitalProductDelivery = new()
+            {
+                Files =
+                [
+                    new()
+                    {
+                        DownloadUrl = "download_url",
+                        ExpiresIn = 0,
+                        FileID = "file_id",
+                        Filename = "filename",
+                        ContentType = "content_type",
+                        FileSize = 0,
+                    },
+                ],
+                ExternalUrl = "external_url",
+                Instructions = "instructions",
+            },
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
+            PricingMode = PricingMode.ByCurrency,
+            IsArchived = true,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DigitalProductDelivery = new()
+            {
+                Files =
+                [
+                    new()
+                    {
+                        DownloadUrl = "download_url",
+                        ExpiresIn = 0,
+                        FileID = "file_id",
+                        Filename = "filename",
+                        ContentType = "content_type",
+                        FileSize = 0,
+                    },
+                ],
+                ExternalUrl = "external_url",
+                Instructions = "instructions",
+            },
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
+            PricingMode = PricingMode.ByCurrency,
+            IsArchived = true,
+
+            Addons = null,
+            Description = null,
+            Image = null,
+            LicenseKeyActivationMessage = null,
+            LicenseKeyActivationsLimit = null,
+            Name = null,
+            ProductCollectionID = null,
+            ReceiptNote = null,
+        };
+
+        Assert.Null(model.Addons);
+        Assert.True(model.RawData.ContainsKey("addons"));
+        Assert.Null(model.Description);
+        Assert.True(model.RawData.ContainsKey("description"));
+        Assert.Null(model.Image);
+        Assert.True(model.RawData.ContainsKey("image"));
+        Assert.Null(model.LicenseKeyActivationMessage);
+        Assert.True(model.RawData.ContainsKey("license_key_activation_message"));
+        Assert.Null(model.LicenseKeyActivationsLimit);
+        Assert.True(model.RawData.ContainsKey("license_key_activations_limit"));
+        Assert.Null(model.Name);
+        Assert.True(model.RawData.ContainsKey("name"));
+        Assert.Null(model.ProductCollectionID);
+        Assert.True(model.RawData.ContainsKey("product_collection_id"));
+        Assert.Null(model.ReceiptNote);
+        Assert.True(model.RawData.ContainsKey("receipt_note"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DigitalProductDelivery = new()
+            {
+                Files =
+                [
+                    new()
+                    {
+                        DownloadUrl = "download_url",
+                        ExpiresIn = 0,
+                        FileID = "file_id",
+                        Filename = "filename",
+                        ContentType = "content_type",
+                        FileSize = 0,
+                    },
+                ],
+                ExternalUrl = "external_url",
+                Instructions = "instructions",
+            },
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
+            PricingMode = PricingMode.ByCurrency,
+            IsArchived = true,
+
+            Addons = null,
+            Description = null,
+            Image = null,
+            LicenseKeyActivationMessage = null,
+            LicenseKeyActivationsLimit = null,
+            Name = null,
+            ProductCollectionID = null,
+            ReceiptNote = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new Product
+        {
+            BrandID = "brand_id",
+            BusinessID = "business_id",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CreditEntitlements =
+            [
+                new()
+                {
+                    ID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    AutoTopUp = new()
+                    {
+                        Enabled = true,
+                        Credits = "credits",
+                        MaxRefillsPerPeriod = 0,
+                        Threshold = "threshold",
+                    },
+                    CreditEntitlementID = "credit_entitlement_id",
+                    CreditEntitlementName = "credit_entitlement_name",
+                    CreditEntitlementUnit = "credit_entitlement_unit",
+                    CreditsAmount = "credits_amount",
+                    ExpiresAtRenewal = true,
+                    OverageBehavior = CbbOverageBehavior.ForgiveAtReset,
+                    OverageEnabled = true,
+                    ProrationBehavior = Products::CbbProrationBehavior.Prorate,
+                    RolloverEnabled = true,
+                    TrialCreditsExpireAfterTrial = true,
+                    Currency = Currency.Aed,
+                    ExpiresAfterDays = 0,
+                    LowBalanceThresholdPercent = 0,
+                    MaxRolloverCount = 0,
+                    OverageLimit = "overage_limit",
+                    PricePerUnit = "price_per_unit",
+                    RolloverPercentage = 0,
+                    RolloverTimeframeCount = 0,
+                    RolloverTimeframeInterval = Subscriptions::TimeInterval.Day,
+                    TrialCredits = "trial_credits",
+                },
+            ],
+            Entitlements =
+            [
+                new()
+                {
+                    ID = "id",
+                    IntegrationConfig = new IntegrationConfigResponseFeatureFlagConfig()
+                    {
+                        FeatureID = "feature_id",
+                        FeatureType = FeatureType.Boolean,
+                    },
+                    IntegrationType = EntitlementIntegrationType.Discord,
+                    Name = "name",
+                    Description = "description",
+                },
+            ],
+            IsRecurring = true,
+            LicenseKeyEnabled = true,
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            Price = new Products::OneTimePrice()
+            {
+                Currency = Currency.Aed,
+                PriceValue = 0,
+                Discount = 0,
+                DiscountBps = 0,
+                PayWhatYouWant = true,
+                PurchasingPowerParity = true,
+                SuggestedPrice = 0,
+                TaxInclusive = true,
+            },
+            ProductID = "product_id",
+            TaxCategory = TaxCategory.DigitalProducts,
+            UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Addons = ["string"],
+            Description = "description",
+            DigitalProductDelivery = new()
+            {
+                Files =
+                [
+                    new()
+                    {
+                        DownloadUrl = "download_url",
+                        ExpiresIn = 0,
+                        FileID = "file_id",
+                        Filename = "filename",
+                        ContentType = "content_type",
+                        FileSize = 0,
+                    },
+                ],
+                ExternalUrl = "external_url",
+                Instructions = "instructions",
+            },
+            Image = "image",
+            LicenseKeyActivationMessage = "license_key_activation_message",
+            LicenseKeyActivationsLimit = 0,
+            LicenseKeyDuration = new() { Count = 0, Interval = Subscriptions::TimeInterval.Day },
+            Name = "name",
+            PricingMode = PricingMode.ByCurrency,
+            ProductCollectionID = "product_collection_id",
+            ReceiptNote = "receipt_note",
+            IsArchived = true,
+        };
+
+        Product copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class ProductIntersectionMember1Test : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new ProductIntersectionMember1 { IsArchived = true };
+
+        bool expectedIsArchived = true;
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Product");
+
+        Assert.Equal(expectedIsArchived, model.IsArchived);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new ProductIntersectionMember1 { IsArchived = true };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ProductIntersectionMember1>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new ProductIntersectionMember1 { IsArchived = true };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<ProductIntersectionMember1>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        bool expectedIsArchived = true;
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Product");
+
+        Assert.Equal(expectedIsArchived, deserialized.IsArchived);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new ProductIntersectionMember1 { IsArchived = true };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new ProductIntersectionMember1 { IsArchived = true };
+
+        ProductIntersectionMember1 copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class DiscountTest : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            CurrencyOptions =
+            [
+                new()
+                {
+                    Currency = Currency.Aed,
+                    IsDefault = true,
+                    MinimumSubtotal = 0,
+                    MaxAmountPossible = 0,
+                },
+            ],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            PerCustomerUsageLimit = 0,
+            StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SubscriptionCycles = 0,
+            TimesReserved = 0,
+            UsageLimit = 0,
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        int expectedAmount = 0;
+        string expectedBusinessID = "business_id";
+        string expectedCode = "code";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, Discounts::DiscountCustomerEligibility> expectedCustomerEligibility =
+            Discounts::DiscountCustomerEligibility.Any;
+        string expectedDiscountID = "discount_id";
+        Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
+        bool expectedPreserveOnPlanChange = true;
+        List<string> expectedRestrictedTo = ["string"];
+        int expectedTimesUsed = 0;
+        ApiEnum<string, Discounts::DiscountType> expectedType = Discounts::DiscountType.Flat;
+        List<Discounts::DiscountCurrencyOption> expectedCurrencyOptions =
+        [
+            new()
+            {
+                Currency = Currency.Aed,
+                IsDefault = true,
+                MinimumSubtotal = 0,
+                MaxAmountPossible = 0,
+            },
+        ];
+        DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedName = "name";
+        int expectedPerCustomerUsageLimit = 0;
+        DateTimeOffset expectedStartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        int expectedSubscriptionCycles = 0;
+        int expectedTimesReserved = 0;
+        int expectedUsageLimit = 0;
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Discount");
+        DateTimeOffset expectedDeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+
+        Assert.Equal(expectedAmount, model.Amount);
+        Assert.Equal(expectedBusinessID, model.BusinessID);
+        Assert.Equal(expectedCode, model.Code);
+        Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedCustomerEligibility, model.CustomerEligibility);
+        Assert.Equal(expectedDiscountID, model.DiscountID);
+        Assert.Equal(expectedMetadata.Count, model.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(model.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, model.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedPreserveOnPlanChange, model.PreserveOnPlanChange);
+        Assert.Equal(expectedRestrictedTo.Count, model.RestrictedTo.Count);
+        for (int i = 0; i < expectedRestrictedTo.Count; i++)
+        {
+            Assert.Equal(expectedRestrictedTo[i], model.RestrictedTo[i]);
+        }
+        Assert.Equal(expectedTimesUsed, model.TimesUsed);
+        Assert.Equal(expectedType, model.Type);
+        Assert.NotNull(model.CurrencyOptions);
+        Assert.Equal(expectedCurrencyOptions.Count, model.CurrencyOptions.Count);
+        for (int i = 0; i < expectedCurrencyOptions.Count; i++)
+        {
+            Assert.Equal(expectedCurrencyOptions[i], model.CurrencyOptions[i]);
+        }
+        Assert.Equal(expectedExpiresAt, model.ExpiresAt);
+        Assert.Equal(expectedName, model.Name);
+        Assert.Equal(expectedPerCustomerUsageLimit, model.PerCustomerUsageLimit);
+        Assert.Equal(expectedStartsAt, model.StartsAt);
+        Assert.Equal(expectedSubscriptionCycles, model.SubscriptionCycles);
+        Assert.Equal(expectedTimesReserved, model.TimesReserved);
+        Assert.Equal(expectedUsageLimit, model.UsageLimit);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
+        Assert.Equal(expectedDeletedAt, model.DeletedAt);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            CurrencyOptions =
+            [
+                new()
+                {
+                    Currency = Currency.Aed,
+                    IsDefault = true,
+                    MinimumSubtotal = 0,
+                    MaxAmountPossible = 0,
+                },
+            ],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            PerCustomerUsageLimit = 0,
+            StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SubscriptionCycles = 0,
+            TimesReserved = 0,
+            UsageLimit = 0,
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Discount>(json, ModelBase.SerializerOptions);
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            CurrencyOptions =
+            [
+                new()
+                {
+                    Currency = Currency.Aed,
+                    IsDefault = true,
+                    MinimumSubtotal = 0,
+                    MaxAmountPossible = 0,
+                },
+            ],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            PerCustomerUsageLimit = 0,
+            StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SubscriptionCycles = 0,
+            TimesReserved = 0,
+            UsageLimit = 0,
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<Discount>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        int expectedAmount = 0;
+        string expectedBusinessID = "business_id";
+        string expectedCode = "code";
+        DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        ApiEnum<string, Discounts::DiscountCustomerEligibility> expectedCustomerEligibility =
+            Discounts::DiscountCustomerEligibility.Any;
+        string expectedDiscountID = "discount_id";
+        Dictionary<string, MetadataItem> expectedMetadata = new() { { "foo", "string" } };
+        bool expectedPreserveOnPlanChange = true;
+        List<string> expectedRestrictedTo = ["string"];
+        int expectedTimesUsed = 0;
+        ApiEnum<string, Discounts::DiscountType> expectedType = Discounts::DiscountType.Flat;
+        List<Discounts::DiscountCurrencyOption> expectedCurrencyOptions =
+        [
+            new()
+            {
+                Currency = Currency.Aed,
+                IsDefault = true,
+                MinimumSubtotal = 0,
+                MaxAmountPossible = 0,
+            },
+        ];
+        DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedName = "name";
+        int expectedPerCustomerUsageLimit = 0;
+        DateTimeOffset expectedStartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        int expectedSubscriptionCycles = 0;
+        int expectedTimesReserved = 0;
+        int expectedUsageLimit = 0;
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Discount");
+        DateTimeOffset expectedDeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+
+        Assert.Equal(expectedAmount, deserialized.Amount);
+        Assert.Equal(expectedBusinessID, deserialized.BusinessID);
+        Assert.Equal(expectedCode, deserialized.Code);
+        Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedCustomerEligibility, deserialized.CustomerEligibility);
+        Assert.Equal(expectedDiscountID, deserialized.DiscountID);
+        Assert.Equal(expectedMetadata.Count, deserialized.Metadata.Count);
+        foreach (var item in expectedMetadata)
+        {
+            Assert.True(deserialized.Metadata.TryGetValue(item.Key, out var value));
+
+            Assert.Equal(value, deserialized.Metadata[item.Key]);
+        }
+        Assert.Equal(expectedPreserveOnPlanChange, deserialized.PreserveOnPlanChange);
+        Assert.Equal(expectedRestrictedTo.Count, deserialized.RestrictedTo.Count);
+        for (int i = 0; i < expectedRestrictedTo.Count; i++)
+        {
+            Assert.Equal(expectedRestrictedTo[i], deserialized.RestrictedTo[i]);
+        }
+        Assert.Equal(expectedTimesUsed, deserialized.TimesUsed);
+        Assert.Equal(expectedType, deserialized.Type);
+        Assert.NotNull(deserialized.CurrencyOptions);
+        Assert.Equal(expectedCurrencyOptions.Count, deserialized.CurrencyOptions.Count);
+        for (int i = 0; i < expectedCurrencyOptions.Count; i++)
+        {
+            Assert.Equal(expectedCurrencyOptions[i], deserialized.CurrencyOptions[i]);
+        }
+        Assert.Equal(expectedExpiresAt, deserialized.ExpiresAt);
+        Assert.Equal(expectedName, deserialized.Name);
+        Assert.Equal(expectedPerCustomerUsageLimit, deserialized.PerCustomerUsageLimit);
+        Assert.Equal(expectedStartsAt, deserialized.StartsAt);
+        Assert.Equal(expectedSubscriptionCycles, deserialized.SubscriptionCycles);
+        Assert.Equal(expectedTimesReserved, deserialized.TimesReserved);
+        Assert.Equal(expectedUsageLimit, deserialized.UsageLimit);
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
+        Assert.Equal(expectedDeletedAt, deserialized.DeletedAt);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            CurrencyOptions =
+            [
+                new()
+                {
+                    Currency = Currency.Aed,
+                    IsDefault = true,
+                    MinimumSubtotal = 0,
+                    MaxAmountPossible = 0,
+                },
+            ],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            PerCustomerUsageLimit = 0,
+            StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SubscriptionCycles = 0,
+            TimesReserved = 0,
+            UsageLimit = 0,
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            PerCustomerUsageLimit = 0,
+            StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SubscriptionCycles = 0,
+            TimesReserved = 0,
+            UsageLimit = 0,
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        Assert.Null(model.CurrencyOptions);
+        Assert.False(model.RawData.ContainsKey("currency_options"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            PerCustomerUsageLimit = 0,
+            StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SubscriptionCycles = 0,
+            TimesReserved = 0,
+            UsageLimit = 0,
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullAreNotSet_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            PerCustomerUsageLimit = 0,
+            StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SubscriptionCycles = 0,
+            TimesReserved = 0,
+            UsageLimit = 0,
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+
+            // Null should be interpreted as omitted for these properties
+            CurrencyOptions = null,
+        };
+
+        Assert.Null(model.CurrencyOptions);
+        Assert.False(model.RawData.ContainsKey("currency_options"));
+    }
+
+    [Fact]
+    public void OptionalNonNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            PerCustomerUsageLimit = 0,
+            StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SubscriptionCycles = 0,
+            TimesReserved = 0,
+            UsageLimit = 0,
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+
+            // Null should be interpreted as omitted for these properties
+            CurrencyOptions = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            CurrencyOptions =
+            [
+                new()
+                {
+                    Currency = Currency.Aed,
+                    IsDefault = true,
+                    MinimumSubtotal = 0,
+                    MaxAmountPossible = 0,
+                },
+            ],
+        };
+
+        Assert.Null(model.ExpiresAt);
+        Assert.False(model.RawData.ContainsKey("expires_at"));
+        Assert.Null(model.Name);
+        Assert.False(model.RawData.ContainsKey("name"));
+        Assert.Null(model.PerCustomerUsageLimit);
+        Assert.False(model.RawData.ContainsKey("per_customer_usage_limit"));
+        Assert.Null(model.StartsAt);
+        Assert.False(model.RawData.ContainsKey("starts_at"));
+        Assert.Null(model.SubscriptionCycles);
+        Assert.False(model.RawData.ContainsKey("subscription_cycles"));
+        Assert.Null(model.TimesReserved);
+        Assert.False(model.RawData.ContainsKey("times_reserved"));
+        Assert.Null(model.UsageLimit);
+        Assert.False(model.RawData.ContainsKey("usage_limit"));
+        Assert.Null(model.DeletedAt);
+        Assert.False(model.RawData.ContainsKey("deleted_at"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            CurrencyOptions =
+            [
+                new()
+                {
+                    Currency = Currency.Aed,
+                    IsDefault = true,
+                    MinimumSubtotal = 0,
+                    MaxAmountPossible = 0,
+                },
+            ],
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            CurrencyOptions =
+            [
+                new()
+                {
+                    Currency = Currency.Aed,
+                    IsDefault = true,
+                    MinimumSubtotal = 0,
+                    MaxAmountPossible = 0,
+                },
+            ],
+
+            ExpiresAt = null,
+            Name = null,
+            PerCustomerUsageLimit = null,
+            StartsAt = null,
+            SubscriptionCycles = null,
+            TimesReserved = null,
+            UsageLimit = null,
+            DeletedAt = null,
+        };
+
+        Assert.Null(model.ExpiresAt);
+        Assert.True(model.RawData.ContainsKey("expires_at"));
+        Assert.Null(model.Name);
+        Assert.True(model.RawData.ContainsKey("name"));
+        Assert.Null(model.PerCustomerUsageLimit);
+        Assert.True(model.RawData.ContainsKey("per_customer_usage_limit"));
+        Assert.Null(model.StartsAt);
+        Assert.True(model.RawData.ContainsKey("starts_at"));
+        Assert.Null(model.SubscriptionCycles);
+        Assert.True(model.RawData.ContainsKey("subscription_cycles"));
+        Assert.Null(model.TimesReserved);
+        Assert.True(model.RawData.ContainsKey("times_reserved"));
+        Assert.Null(model.UsageLimit);
+        Assert.True(model.RawData.ContainsKey("usage_limit"));
+        Assert.Null(model.DeletedAt);
+        Assert.True(model.RawData.ContainsKey("deleted_at"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            CurrencyOptions =
+            [
+                new()
+                {
+                    Currency = Currency.Aed,
+                    IsDefault = true,
+                    MinimumSubtotal = 0,
+                    MaxAmountPossible = 0,
+                },
+            ],
+
+            ExpiresAt = null,
+            Name = null,
+            PerCustomerUsageLimit = null,
+            StartsAt = null,
+            SubscriptionCycles = null,
+            TimesReserved = null,
+            UsageLimit = null,
+            DeletedAt = null,
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new Discount
+        {
+            Amount = 0,
+            BusinessID = "business_id",
+            Code = "code",
+            CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEligibility = Discounts::DiscountCustomerEligibility.Any,
+            DiscountID = "discount_id",
+            Metadata = new Dictionary<string, MetadataItem>() { { "foo", "string" } },
+            PreserveOnPlanChange = true,
+            RestrictedTo = ["string"],
+            TimesUsed = 0,
+            Type = Discounts::DiscountType.Flat,
+            CurrencyOptions =
+            [
+                new()
+                {
+                    Currency = Currency.Aed,
+                    IsDefault = true,
+                    MinimumSubtotal = 0,
+                    MaxAmountPossible = 0,
+                },
+            ],
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            Name = "name",
+            PerCustomerUsageLimit = 0,
+            StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            SubscriptionCycles = 0,
+            TimesReserved = 0,
+            UsageLimit = 0,
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        Discount copied = new(model);
+
+        Assert.Equal(model, copied);
+    }
+}
+
+public class DiscountIntersectionMember1Test : TestBase
+{
+    [Fact]
+    public void FieldRoundtrip_Works()
+    {
+        var model = new DiscountIntersectionMember1
+        {
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Discount");
+        DateTimeOffset expectedDeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
+        Assert.Equal(expectedDeletedAt, model.DeletedAt);
+    }
+
+    [Fact]
+    public void SerializationRoundtrip_Works()
+    {
+        var model = new DiscountIntersectionMember1
+        {
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<DiscountIntersectionMember1>(
+            json,
+            ModelBase.SerializerOptions
+        );
+
+        Assert.Equal(model, deserialized);
+    }
+
+    [Fact]
+    public void FieldRoundtripThroughSerialization_Works()
+    {
+        var model = new DiscountIntersectionMember1
+        {
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<DiscountIntersectionMember1>(
+            element,
+            ModelBase.SerializerOptions
+        );
+        Assert.NotNull(deserialized);
+
+        JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Discount");
+        DateTimeOffset expectedDeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+
+        Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
+        Assert.Equal(expectedDeletedAt, deserialized.DeletedAt);
+    }
+
+    [Fact]
+    public void Validation_Works()
+    {
+        var model = new DiscountIntersectionMember1
+        {
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetAreNotSet_Works()
+    {
+        var model = new DiscountIntersectionMember1 { };
+
+        Assert.Null(model.DeletedAt);
+        Assert.False(model.RawData.ContainsKey("deleted_at"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesUnsetValidation_Works()
+    {
+        var model = new DiscountIntersectionMember1 { };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullAreSetToNull_Works()
+    {
+        var model = new DiscountIntersectionMember1 { DeletedAt = null };
+
+        Assert.Null(model.DeletedAt);
+        Assert.True(model.RawData.ContainsKey("deleted_at"));
+    }
+
+    [Fact]
+    public void OptionalNullablePropertiesSetToNullValidation_Works()
+    {
+        var model = new DiscountIntersectionMember1 { DeletedAt = null };
+
+        model.Validate();
+    }
+
+    [Fact]
+    public void CopyConstructor_Works()
+    {
+        var model = new DiscountIntersectionMember1
+        {
+            DeletedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+        };
+
+        DiscountIntersectionMember1 copied = new(model);
 
         Assert.Equal(model, copied);
     }

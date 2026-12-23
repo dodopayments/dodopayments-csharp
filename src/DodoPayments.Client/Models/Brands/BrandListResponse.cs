@@ -224,6 +224,27 @@ public sealed record class WebsiteDomain : JsonModel
         init { this._rawData.Set("status", value); }
     }
 
+    /// <summary>
+    /// The pages that the merchant sent, the oldest first, for example `https://cakecoco.com/pricing`.
+    /// The review is for the full host. Empty for a domain that Dodo Payments found
+    /// in earlier payments, and for a domain that is older than this field.
+    /// </summary>
+    public required IReadOnlyList<string> SubmittedUrls
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<ImmutableArray<string>>("submitted_urls");
+        }
+        init
+        {
+            this._rawData.Set<ImmutableArray<string>>(
+                "submitted_urls",
+                ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
     public required string WebsiteDomainID
     {
         get
@@ -284,6 +305,7 @@ public sealed record class WebsiteDomain : JsonModel
         _ = this.DomainName;
         _ = this.SharedHost;
         this.Status.Validate();
+        _ = this.SubmittedUrls;
         _ = this.WebsiteDomainID;
         this.Appeal?.Validate();
         _ = this.FailureReason;
