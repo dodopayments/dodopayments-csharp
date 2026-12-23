@@ -64,4 +64,15 @@ public class DiscountServiceTest : TestBase
         );
         discount.Validate();
     }
+
+    [Fact]
+    public async Task RetrieveReservations_Works()
+    {
+        var response = await this.client.Discounts.RetrieveReservations(
+            "dsc_qxxEmg5PuM1uNTE0LgkP9",
+            new(),
+            TestContext.Current.CancellationToken
+        );
+        response.Validate();
+    }
 }

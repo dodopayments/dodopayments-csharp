@@ -13,7 +13,7 @@ using Subscriptions = DodoPayments.Client.Models.Subscriptions;
 namespace DodoPayments.Client.Models.CheckoutSessions;
 
 /// <summary>
-/// Data returned by the calculate checkout session API
+/// The quote of a session, and the merchant data that only the preview shows.
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<
@@ -141,6 +141,31 @@ public sealed record class CheckoutSessionPreviewResponse : JsonModel
         {
             this._rawData.Set<ImmutableArray<DiscountCoverage>?>(
                 "discount_coverage",
+                value == null ? null : ImmutableArray.ToImmutableArray(value)
+            );
+        }
+    }
+
+    /// <summary>
+    /// The codes that reached `usage_limit` only because unpaid payments hold uses
+    /// of them. A new customer cannot redeem such a code.
+    /// </summary>
+    public IReadOnlyList<DiscountHold>? DiscountHolds
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<ImmutableArray<DiscountHold>>("discount_holds");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set<ImmutableArray<DiscountHold>?>(
+                "discount_holds",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
         }
@@ -318,6 +343,10 @@ public sealed record class CheckoutSessionPreviewResponse : JsonModel
         }
         _ = this.TotalPrice;
         foreach (var item in this.DiscountCoverage ?? [])
+        {
+            item.Validate();
+        }
+        foreach (var item in this.DiscountHolds ?? [])
         {
             item.Validate();
         }
@@ -1482,6 +1511,110 @@ class AddonFromRaw : IFromRawJson<Addon>
     /// <inheritdoc/>
     public Addon FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Addon.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// A discount code that holds of unpaid payments fill.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<DiscountHold, DiscountHoldFromRaw>))]
+public sealed record class DiscountHold : JsonModel
+{
+    public required string Code
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("code");
+        }
+        init { this._rawData.Set("code", value); }
+    }
+
+    public required string DiscountID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<string>("discount_id");
+        }
+        init { this._rawData.Set("discount_id", value); }
+    }
+
+    /// <summary>
+    /// The uses that unpaid payments and open invoices hold now.
+    /// </summary>
+    public required int TimesReserved
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("times_reserved");
+        }
+        init { this._rawData.Set("times_reserved", value); }
+    }
+
+    public required int TimesUsed
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("times_used");
+        }
+        init { this._rawData.Set("times_used", value); }
+    }
+
+    public required int UsageLimit
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("usage_limit");
+        }
+        init { this._rawData.Set("usage_limit", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Code;
+        _ = this.DiscountID;
+        _ = this.TimesReserved;
+        _ = this.TimesUsed;
+        _ = this.UsageLimit;
+    }
+
+    public DiscountHold() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public DiscountHold(DiscountHold discountHold)
+        : base(discountHold) { }
+#pragma warning restore CS8618
+
+    public DiscountHold(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    DiscountHold(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="DiscountHoldFromRaw.FromRawUnchecked"/>
+    public static DiscountHold FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class DiscountHoldFromRaw : IFromRawJson<DiscountHold>
+{
+    /// <inheritdoc/>
+    public DiscountHold FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        DiscountHold.FromRawUnchecked(rawData);
 }
 
 /// <summary>
