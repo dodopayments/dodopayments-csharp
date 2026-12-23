@@ -270,6 +270,21 @@ public sealed record class Discount : JsonModel
     }
 
     /// <summary>
+    /// The number of uses that unpaid payments and open invoices hold now. A held
+    /// use counts against `usage_limit` until its payment closes or the hold expires.
+    /// The discount routes fill it.
+    /// </summary>
+    public int? TimesReserved
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<int>("times_reserved");
+        }
+        init { this._rawData.Set("times_reserved", value); }
+    }
+
+    /// <summary>
     /// Usage limit for this discount, if any.
     /// </summary>
     public int? UsageLimit
@@ -308,6 +323,7 @@ public sealed record class Discount : JsonModel
         _ = this.PerCustomerUsageLimit;
         _ = this.StartsAt;
         _ = this.SubscriptionCycles;
+        _ = this.TimesReserved;
         _ = this.UsageLimit;
     }
 

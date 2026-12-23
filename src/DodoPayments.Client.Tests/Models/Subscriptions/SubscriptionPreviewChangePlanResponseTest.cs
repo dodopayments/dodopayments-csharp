@@ -135,6 +135,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -187,6 +188,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -344,6 +346,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -396,6 +399,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -567,6 +571,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -619,6 +624,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -791,6 +797,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -843,6 +850,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -1008,6 +1016,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             ],
             NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             OnDemand = true,
+            PauseAtNextBillingDate = true,
             PaymentFrequencyCount = 0,
             PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
             PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1060,6 +1069,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
             PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentMethodID = "payment_method_id",
             PaymentTermsDays = 0,
+            ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             ScheduledChange = new()
             {
                 ID = "id",
@@ -1231,6 +1241,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1283,6 +1294,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -1448,6 +1460,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1500,6 +1513,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -1656,6 +1670,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1708,6 +1723,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -1863,6 +1879,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1915,6 +1932,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -2073,6 +2091,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2125,6 +2144,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",
@@ -2282,6 +2302,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 ],
                 NextBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 OnDemand = true,
+                PauseAtNextBillingDate = true,
                 PaymentFrequencyCount = 0,
                 PaymentFrequencyInterval = Subscriptions::TimeInterval.Day,
                 PreviousBillingDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2334,6 +2355,7 @@ public class SubscriptionPreviewChangePlanResponseTest : TestBase
                 PausedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 PaymentMethodID = "payment_method_id",
                 PaymentTermsDays = 0,
+                ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 ScheduledChange = new()
                 {
                     ID = "id",

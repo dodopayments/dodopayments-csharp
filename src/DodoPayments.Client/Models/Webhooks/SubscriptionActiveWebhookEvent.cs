@@ -380,6 +380,19 @@ public sealed record class SubscriptionActiveWebhookEventData : JsonModel
     }
 
     /// <summary>
+    /// Indicates if the subscription will pause at the next billing date
+    /// </summary>
+    public required bool PauseAtNextBillingDate
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("pause_at_next_billing_date");
+        }
+        init { this._rawData.Set("pause_at_next_billing_date", value); }
+    }
+
+    /// <summary>
     /// Number of payment frequency intervals
     /// </summary>
     public required int PaymentFrequencyCount
@@ -761,6 +774,20 @@ public sealed record class SubscriptionActiveWebhookEventData : JsonModel
         init { this._rawData.Set("payment_terms_days", value); }
     }
 
+    /// <summary>
+    /// The date of the automatic resume of a paused subscription, or of a scheduled
+    /// pause. `null` when the subscription has no resume date.
+    /// </summary>
+    public DateTimeOffset? ResumesAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("resumes_at");
+        }
+        init { this._rawData.Set("resumes_at", value); }
+    }
+
     public Subscriptions::ScheduledPlanChange? ScheduledChange
     {
         get
@@ -902,6 +929,7 @@ public sealed record class SubscriptionActiveWebhookEventData : JsonModel
             Meters = subscriptionActiveWebhookEventData.Meters,
             NextBillingDate = subscriptionActiveWebhookEventData.NextBillingDate,
             OnDemand = subscriptionActiveWebhookEventData.OnDemand,
+            PauseAtNextBillingDate = subscriptionActiveWebhookEventData.PauseAtNextBillingDate,
             PaymentFrequencyCount = subscriptionActiveWebhookEventData.PaymentFrequencyCount,
             PaymentFrequencyInterval = subscriptionActiveWebhookEventData.PaymentFrequencyInterval,
             PreviousBillingDate = subscriptionActiveWebhookEventData.PreviousBillingDate,
@@ -929,6 +957,7 @@ public sealed record class SubscriptionActiveWebhookEventData : JsonModel
             PausedAt = subscriptionActiveWebhookEventData.PausedAt,
             PaymentMethodID = subscriptionActiveWebhookEventData.PaymentMethodID,
             PaymentTermsDays = subscriptionActiveWebhookEventData.PaymentTermsDays,
+            ResumesAt = subscriptionActiveWebhookEventData.ResumesAt,
             ScheduledChange = subscriptionActiveWebhookEventData.ScheduledChange,
             TaxID = subscriptionActiveWebhookEventData.TaxID,
             TrialAmount = subscriptionActiveWebhookEventData.TrialAmount,
@@ -970,6 +999,7 @@ public sealed record class SubscriptionActiveWebhookEventData : JsonModel
         }
         _ = this.NextBillingDate;
         _ = this.OnDemand;
+        _ = this.PauseAtNextBillingDate;
         _ = this.PaymentFrequencyCount;
         this.PaymentFrequencyInterval.Validate();
         _ = this.PreviousBillingDate;
@@ -1002,6 +1032,7 @@ public sealed record class SubscriptionActiveWebhookEventData : JsonModel
         _ = this.PausedAt;
         _ = this.PaymentMethodID;
         _ = this.PaymentTermsDays;
+        _ = this.ResumesAt;
         this.ScheduledChange?.Validate();
         _ = this.TaxID;
         _ = this.TrialAmount;
@@ -1051,8 +1082,13 @@ class SubscriptionActiveWebhookEventDataFromRaw : IFromRawJson<SubscriptionActiv
     ) => SubscriptionActiveWebhookEventData.FromRawUnchecked(rawData);
 }
 
-[JsonConverter(typeof(JsonModelConverter<IntersectionMember1, IntersectionMember1FromRaw>))]
-public sealed record class IntersectionMember1 : JsonModel
+[JsonConverter(
+    typeof(JsonModelConverter<
+        SubscriptionActiveWebhookEventDataIntersectionMember1,
+        SubscriptionActiveWebhookEventDataIntersectionMember1FromRaw
+    >)
+)]
+public sealed record class SubscriptionActiveWebhookEventDataIntersectionMember1 : JsonModel
 {
     /// <summary>
     /// Time when the grace period ends. The subscription moves to `on_hold` or to
@@ -1094,29 +1130,35 @@ public sealed record class IntersectionMember1 : JsonModel
         _ = this.PaymentID;
     }
 
-    public IntersectionMember1() { }
+    public SubscriptionActiveWebhookEventDataIntersectionMember1() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public IntersectionMember1(IntersectionMember1 intersectionMember1)
-        : base(intersectionMember1) { }
+    public SubscriptionActiveWebhookEventDataIntersectionMember1(
+        SubscriptionActiveWebhookEventDataIntersectionMember1 subscriptionActiveWebhookEventDataIntersectionMember1
+    )
+        : base(subscriptionActiveWebhookEventDataIntersectionMember1) { }
 #pragma warning restore CS8618
 
-    public IntersectionMember1(IReadOnlyDictionary<string, JsonElement> rawData)
+    public SubscriptionActiveWebhookEventDataIntersectionMember1(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    IntersectionMember1(FrozenDictionary<string, JsonElement> rawData)
+    SubscriptionActiveWebhookEventDataIntersectionMember1(
+        FrozenDictionary<string, JsonElement> rawData
+    )
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="IntersectionMember1FromRaw.FromRawUnchecked"/>
-    public static IntersectionMember1 FromRawUnchecked(
+    /// <inheritdoc cref="SubscriptionActiveWebhookEventDataIntersectionMember1FromRaw.FromRawUnchecked"/>
+    public static SubscriptionActiveWebhookEventDataIntersectionMember1 FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -1124,9 +1166,11 @@ public sealed record class IntersectionMember1 : JsonModel
     }
 }
 
-class IntersectionMember1FromRaw : IFromRawJson<IntersectionMember1>
+class SubscriptionActiveWebhookEventDataIntersectionMember1FromRaw
+    : IFromRawJson<SubscriptionActiveWebhookEventDataIntersectionMember1>
 {
     /// <inheritdoc/>
-    public IntersectionMember1 FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
-        IntersectionMember1.FromRawUnchecked(rawData);
+    public SubscriptionActiveWebhookEventDataIntersectionMember1 FromRawUnchecked(
+        IReadOnlyDictionary<string, JsonElement> rawData
+    ) => SubscriptionActiveWebhookEventDataIntersectionMember1.FromRawUnchecked(rawData);
 }

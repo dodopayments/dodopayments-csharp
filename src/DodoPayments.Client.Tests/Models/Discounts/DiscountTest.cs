@@ -41,6 +41,7 @@ public class DiscountTest : TestBase
             PerCustomerUsageLimit = 0,
             StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SubscriptionCycles = 0,
+            TimesReserved = 0,
             UsageLimit = 0,
         };
 
@@ -71,6 +72,7 @@ public class DiscountTest : TestBase
         int expectedPerCustomerUsageLimit = 0;
         DateTimeOffset expectedStartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         int expectedSubscriptionCycles = 0;
+        int expectedTimesReserved = 0;
         int expectedUsageLimit = 0;
 
         Assert.Equal(expectedAmount, model.Amount);
@@ -105,6 +107,7 @@ public class DiscountTest : TestBase
         Assert.Equal(expectedPerCustomerUsageLimit, model.PerCustomerUsageLimit);
         Assert.Equal(expectedStartsAt, model.StartsAt);
         Assert.Equal(expectedSubscriptionCycles, model.SubscriptionCycles);
+        Assert.Equal(expectedTimesReserved, model.TimesReserved);
         Assert.Equal(expectedUsageLimit, model.UsageLimit);
     }
 
@@ -139,6 +142,7 @@ public class DiscountTest : TestBase
             PerCustomerUsageLimit = 0,
             StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SubscriptionCycles = 0,
+            TimesReserved = 0,
             UsageLimit = 0,
         };
 
@@ -179,6 +183,7 @@ public class DiscountTest : TestBase
             PerCustomerUsageLimit = 0,
             StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SubscriptionCycles = 0,
+            TimesReserved = 0,
             UsageLimit = 0,
         };
 
@@ -216,6 +221,7 @@ public class DiscountTest : TestBase
         int expectedPerCustomerUsageLimit = 0;
         DateTimeOffset expectedStartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         int expectedSubscriptionCycles = 0;
+        int expectedTimesReserved = 0;
         int expectedUsageLimit = 0;
 
         Assert.Equal(expectedAmount, deserialized.Amount);
@@ -250,6 +256,7 @@ public class DiscountTest : TestBase
         Assert.Equal(expectedPerCustomerUsageLimit, deserialized.PerCustomerUsageLimit);
         Assert.Equal(expectedStartsAt, deserialized.StartsAt);
         Assert.Equal(expectedSubscriptionCycles, deserialized.SubscriptionCycles);
+        Assert.Equal(expectedTimesReserved, deserialized.TimesReserved);
         Assert.Equal(expectedUsageLimit, deserialized.UsageLimit);
     }
 
@@ -284,6 +291,7 @@ public class DiscountTest : TestBase
             PerCustomerUsageLimit = 0,
             StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SubscriptionCycles = 0,
+            TimesReserved = 0,
             UsageLimit = 0,
         };
 
@@ -311,6 +319,7 @@ public class DiscountTest : TestBase
             PerCustomerUsageLimit = 0,
             StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SubscriptionCycles = 0,
+            TimesReserved = 0,
             UsageLimit = 0,
         };
 
@@ -339,6 +348,7 @@ public class DiscountTest : TestBase
             PerCustomerUsageLimit = 0,
             StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SubscriptionCycles = 0,
+            TimesReserved = 0,
             UsageLimit = 0,
         };
 
@@ -366,6 +376,7 @@ public class DiscountTest : TestBase
             PerCustomerUsageLimit = 0,
             StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SubscriptionCycles = 0,
+            TimesReserved = 0,
             UsageLimit = 0,
 
             // Null should be interpreted as omitted for these properties
@@ -397,6 +408,7 @@ public class DiscountTest : TestBase
             PerCustomerUsageLimit = 0,
             StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SubscriptionCycles = 0,
+            TimesReserved = 0,
             UsageLimit = 0,
 
             // Null should be interpreted as omitted for these properties
@@ -444,6 +456,8 @@ public class DiscountTest : TestBase
         Assert.False(model.RawData.ContainsKey("starts_at"));
         Assert.Null(model.SubscriptionCycles);
         Assert.False(model.RawData.ContainsKey("subscription_cycles"));
+        Assert.Null(model.TimesReserved);
+        Assert.False(model.RawData.ContainsKey("times_reserved"));
         Assert.Null(model.UsageLimit);
         Assert.False(model.RawData.ContainsKey("usage_limit"));
     }
@@ -511,6 +525,7 @@ public class DiscountTest : TestBase
             PerCustomerUsageLimit = null,
             StartsAt = null,
             SubscriptionCycles = null,
+            TimesReserved = null,
             UsageLimit = null,
         };
 
@@ -524,6 +539,8 @@ public class DiscountTest : TestBase
         Assert.True(model.RawData.ContainsKey("starts_at"));
         Assert.Null(model.SubscriptionCycles);
         Assert.True(model.RawData.ContainsKey("subscription_cycles"));
+        Assert.Null(model.TimesReserved);
+        Assert.True(model.RawData.ContainsKey("times_reserved"));
         Assert.Null(model.UsageLimit);
         Assert.True(model.RawData.ContainsKey("usage_limit"));
     }
@@ -560,6 +577,7 @@ public class DiscountTest : TestBase
             PerCustomerUsageLimit = null,
             StartsAt = null,
             SubscriptionCycles = null,
+            TimesReserved = null,
             UsageLimit = null,
         };
 
@@ -597,6 +615,7 @@ public class DiscountTest : TestBase
             PerCustomerUsageLimit = 0,
             StartsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             SubscriptionCycles = 0,
+            TimesReserved = 0,
             UsageLimit = 0,
         };
 
