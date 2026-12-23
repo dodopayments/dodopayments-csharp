@@ -59,6 +59,21 @@ public interface IPaymentService
     );
 
     /// <summary>
+    /// Sends a request to <c>post /payments/{payment_id}/cancel</c>.
+    /// </summary>
+    Task<Payment> Cancel(
+        PaymentCancelParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Cancel(PaymentCancelParams, CancellationToken)"/>
+    Task<Payment> Cancel(
+        string paymentID,
+        PaymentCancelParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Sends a request to <c>get /payments/{payment_id}/line-items</c>.
     /// </summary>
     Task<PaymentRetrieveLineItemsResponse> RetrieveLineItems(
@@ -149,6 +164,22 @@ public interface IPaymentServiceWithRawResponse
     /// </summary>
     Task<HttpResponse<PaymentListPage>> List(
         PaymentListParams? parameters = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Returns a raw HTTP response for <c>post /payments/{payment_id}/cancel</c>, but is otherwise the
+    /// same as <see cref="IPaymentService.Cancel(PaymentCancelParams, CancellationToken)"/>.
+    /// </summary>
+    Task<HttpResponse<Payment>> Cancel(
+        PaymentCancelParams parameters,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <inheritdoc cref="Cancel(PaymentCancelParams, CancellationToken)"/>
+    Task<HttpResponse<Payment>> Cancel(
+        string paymentID,
+        PaymentCancelParams? parameters = null,
         CancellationToken cancellationToken = default
     );
 

@@ -15,6 +15,7 @@ public class CheckoutSessionStatusTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CustomerEmail = "customer_email",
             CustomerName = "customer_name",
             PaymentID = "payment_id",
@@ -23,6 +24,7 @@ public class CheckoutSessionStatusTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCustomerEmail = "customer_email";
         string expectedCustomerName = "customer_name";
         string expectedPaymentID = "payment_id";
@@ -30,6 +32,7 @@ public class CheckoutSessionStatusTest : TestBase
 
         Assert.Equal(expectedID, model.ID);
         Assert.Equal(expectedCreatedAt, model.CreatedAt);
+        Assert.Equal(expectedExpiresAt, model.ExpiresAt);
         Assert.Equal(expectedCustomerEmail, model.CustomerEmail);
         Assert.Equal(expectedCustomerName, model.CustomerName);
         Assert.Equal(expectedPaymentID, model.PaymentID);
@@ -43,6 +46,7 @@ public class CheckoutSessionStatusTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CustomerEmail = "customer_email",
             CustomerName = "customer_name",
             PaymentID = "payment_id",
@@ -65,6 +69,7 @@ public class CheckoutSessionStatusTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CustomerEmail = "customer_email",
             CustomerName = "customer_name",
             PaymentID = "payment_id",
@@ -80,6 +85,7 @@ public class CheckoutSessionStatusTest : TestBase
 
         string expectedID = "id";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         string expectedCustomerEmail = "customer_email";
         string expectedCustomerName = "customer_name";
         string expectedPaymentID = "payment_id";
@@ -87,6 +93,7 @@ public class CheckoutSessionStatusTest : TestBase
 
         Assert.Equal(expectedID, deserialized.ID);
         Assert.Equal(expectedCreatedAt, deserialized.CreatedAt);
+        Assert.Equal(expectedExpiresAt, deserialized.ExpiresAt);
         Assert.Equal(expectedCustomerEmail, deserialized.CustomerEmail);
         Assert.Equal(expectedCustomerName, deserialized.CustomerName);
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
@@ -100,6 +107,7 @@ public class CheckoutSessionStatusTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CustomerEmail = "customer_email",
             CustomerName = "customer_name",
             PaymentID = "payment_id",
@@ -116,6 +124,7 @@ public class CheckoutSessionStatusTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         Assert.Null(model.CustomerEmail);
@@ -135,6 +144,7 @@ public class CheckoutSessionStatusTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
         model.Validate();
@@ -147,6 +157,7 @@ public class CheckoutSessionStatusTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             CustomerEmail = null,
             CustomerName = null,
@@ -171,6 +182,7 @@ public class CheckoutSessionStatusTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
             CustomerEmail = null,
             CustomerName = null,
@@ -188,6 +200,7 @@ public class CheckoutSessionStatusTest : TestBase
         {
             ID = "id",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            ExpiresAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CustomerEmail = "customer_email",
             CustomerName = "customer_name",
             PaymentID = "payment_id",

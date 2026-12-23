@@ -45,6 +45,7 @@ public class BrandListResponseTest : TestBase
                     DomainName = "domain_name",
                     SharedHost = true,
                     Status = Status.Draft,
+                    SubmittedUrls = ["string"],
                     WebsiteDomainID = "website_domain_id",
                     Appeal = new()
                     {
@@ -91,6 +92,7 @@ public class BrandListResponseTest : TestBase
                 DomainName = "domain_name",
                 SharedHost = true,
                 Status = Status.Draft,
+                SubmittedUrls = ["string"],
                 WebsiteDomainID = "website_domain_id",
                 Appeal = new()
                 {
@@ -154,6 +156,7 @@ public class BrandListResponseTest : TestBase
                     DomainName = "domain_name",
                     SharedHost = true,
                     Status = Status.Draft,
+                    SubmittedUrls = ["string"],
                     WebsiteDomainID = "website_domain_id",
                     Appeal = new()
                     {
@@ -214,6 +217,7 @@ public class BrandListResponseTest : TestBase
                     DomainName = "domain_name",
                     SharedHost = true,
                     Status = Status.Draft,
+                    SubmittedUrls = ["string"],
                     WebsiteDomainID = "website_domain_id",
                     Appeal = new()
                     {
@@ -267,6 +271,7 @@ public class BrandListResponseTest : TestBase
                 DomainName = "domain_name",
                 SharedHost = true,
                 Status = Status.Draft,
+                SubmittedUrls = ["string"],
                 WebsiteDomainID = "website_domain_id",
                 Appeal = new()
                 {
@@ -330,6 +335,7 @@ public class BrandListResponseTest : TestBase
                     DomainName = "domain_name",
                     SharedHost = true,
                     Status = Status.Draft,
+                    SubmittedUrls = ["string"],
                     WebsiteDomainID = "website_domain_id",
                     Appeal = new()
                     {
@@ -508,6 +514,7 @@ public class BrandListResponseTest : TestBase
                     DomainName = "domain_name",
                     SharedHost = true,
                     Status = Status.Draft,
+                    SubmittedUrls = ["string"],
                     WebsiteDomainID = "website_domain_id",
                     Appeal = new()
                     {
@@ -544,6 +551,7 @@ public class WebsiteDomainTest : TestBase
             DomainName = "domain_name",
             SharedHost = true,
             Status = Status.Draft,
+            SubmittedUrls = ["string"],
             WebsiteDomainID = "website_domain_id",
             Appeal = new()
             {
@@ -565,6 +573,7 @@ public class WebsiteDomainTest : TestBase
         string expectedDomainName = "domain_name";
         bool expectedSharedHost = true;
         ApiEnum<string, Status> expectedStatus = Status.Draft;
+        List<string> expectedSubmittedUrls = ["string"];
         string expectedWebsiteDomainID = "website_domain_id";
         Appeal expectedAppeal = new()
         {
@@ -585,6 +594,11 @@ public class WebsiteDomainTest : TestBase
         Assert.Equal(expectedDomainName, model.DomainName);
         Assert.Equal(expectedSharedHost, model.SharedHost);
         Assert.Equal(expectedStatus, model.Status);
+        Assert.Equal(expectedSubmittedUrls.Count, model.SubmittedUrls.Count);
+        for (int i = 0; i < expectedSubmittedUrls.Count; i++)
+        {
+            Assert.Equal(expectedSubmittedUrls[i], model.SubmittedUrls[i]);
+        }
         Assert.Equal(expectedWebsiteDomainID, model.WebsiteDomainID);
         Assert.Equal(expectedAppeal, model.Appeal);
         Assert.Equal(expectedFailureReason, model.FailureReason);
@@ -604,6 +618,7 @@ public class WebsiteDomainTest : TestBase
             DomainName = "domain_name",
             SharedHost = true,
             Status = Status.Draft,
+            SubmittedUrls = ["string"],
             WebsiteDomainID = "website_domain_id",
             Appeal = new()
             {
@@ -639,6 +654,7 @@ public class WebsiteDomainTest : TestBase
             DomainName = "domain_name",
             SharedHost = true,
             Status = Status.Draft,
+            SubmittedUrls = ["string"],
             WebsiteDomainID = "website_domain_id",
             Appeal = new()
             {
@@ -667,6 +683,7 @@ public class WebsiteDomainTest : TestBase
         string expectedDomainName = "domain_name";
         bool expectedSharedHost = true;
         ApiEnum<string, Status> expectedStatus = Status.Draft;
+        List<string> expectedSubmittedUrls = ["string"];
         string expectedWebsiteDomainID = "website_domain_id";
         Appeal expectedAppeal = new()
         {
@@ -687,6 +704,11 @@ public class WebsiteDomainTest : TestBase
         Assert.Equal(expectedDomainName, deserialized.DomainName);
         Assert.Equal(expectedSharedHost, deserialized.SharedHost);
         Assert.Equal(expectedStatus, deserialized.Status);
+        Assert.Equal(expectedSubmittedUrls.Count, deserialized.SubmittedUrls.Count);
+        for (int i = 0; i < expectedSubmittedUrls.Count; i++)
+        {
+            Assert.Equal(expectedSubmittedUrls[i], deserialized.SubmittedUrls[i]);
+        }
         Assert.Equal(expectedWebsiteDomainID, deserialized.WebsiteDomainID);
         Assert.Equal(expectedAppeal, deserialized.Appeal);
         Assert.Equal(expectedFailureReason, deserialized.FailureReason);
@@ -706,6 +728,7 @@ public class WebsiteDomainTest : TestBase
             DomainName = "domain_name",
             SharedHost = true,
             Status = Status.Draft,
+            SubmittedUrls = ["string"],
             WebsiteDomainID = "website_domain_id",
             Appeal = new()
             {
@@ -735,6 +758,7 @@ public class WebsiteDomainTest : TestBase
             DomainName = "domain_name",
             SharedHost = true,
             Status = Status.Draft,
+            SubmittedUrls = ["string"],
             WebsiteDomainID = "website_domain_id",
         };
 
@@ -759,6 +783,7 @@ public class WebsiteDomainTest : TestBase
             DomainName = "domain_name",
             SharedHost = true,
             Status = Status.Draft,
+            SubmittedUrls = ["string"],
             WebsiteDomainID = "website_domain_id",
         };
 
@@ -778,6 +803,7 @@ public class WebsiteDomainTest : TestBase
             DomainName = "domain_name",
             SharedHost = true,
             Status = Status.Draft,
+            SubmittedUrls = ["string"],
             WebsiteDomainID = "website_domain_id",
 
             Appeal = null,
@@ -806,6 +832,7 @@ public class WebsiteDomainTest : TestBase
             DomainName = "domain_name",
             SharedHost = true,
             Status = Status.Draft,
+            SubmittedUrls = ["string"],
             WebsiteDomainID = "website_domain_id",
 
             Appeal = null,
@@ -829,6 +856,7 @@ public class WebsiteDomainTest : TestBase
             DomainName = "domain_name",
             SharedHost = true,
             Status = Status.Draft,
+            SubmittedUrls = ["string"],
             WebsiteDomainID = "website_domain_id",
             Appeal = new()
             {
