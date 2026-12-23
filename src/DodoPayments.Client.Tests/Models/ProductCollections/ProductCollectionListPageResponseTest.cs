@@ -18,6 +18,7 @@ public class ProductCollectionListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    BrandID = "brand_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
                     ProductsCount = 0,
@@ -33,6 +34,7 @@ public class ProductCollectionListPageResponseTest : TestBase
             new()
             {
                 ID = "id",
+                BrandID = "brand_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Name = "name",
                 ProductsCount = 0,
@@ -59,6 +61,7 @@ public class ProductCollectionListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    BrandID = "brand_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
                     ProductsCount = 0,
@@ -88,6 +91,7 @@ public class ProductCollectionListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    BrandID = "brand_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
                     ProductsCount = 0,
@@ -110,6 +114,7 @@ public class ProductCollectionListPageResponseTest : TestBase
             new()
             {
                 ID = "id",
+                BrandID = "brand_id",
                 CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 Name = "name",
                 ProductsCount = 0,
@@ -136,6 +141,7 @@ public class ProductCollectionListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    BrandID = "brand_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
                     ProductsCount = 0,
@@ -159,6 +165,7 @@ public class ProductCollectionListPageResponseTest : TestBase
                 new()
                 {
                     ID = "id",
+                    BrandID = "brand_id",
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Name = "name",
                     ProductsCount = 0,

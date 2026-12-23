@@ -120,6 +120,11 @@ public enum PaymentMethodTypes
     Satispay,
     Splitit,
     StripeLink,
+    RabbitLinePay,
+    Payu,
+    Mybank,
+    Skrill,
+    Spei,
 }
 
 sealed class PaymentMethodTypesConverter : JsonConverter<PaymentMethodTypes>
@@ -239,6 +244,11 @@ sealed class PaymentMethodTypesConverter : JsonConverter<PaymentMethodTypes>
             "satispay" => PaymentMethodTypes.Satispay,
             "splitit" => PaymentMethodTypes.Splitit,
             "stripe_link" => PaymentMethodTypes.StripeLink,
+            "rabbit_line_pay" => PaymentMethodTypes.RabbitLinePay,
+            "payu" => PaymentMethodTypes.Payu,
+            "mybank" => PaymentMethodTypes.Mybank,
+            "skrill" => PaymentMethodTypes.Skrill,
+            "spei" => PaymentMethodTypes.Spei,
             _ => (PaymentMethodTypes)(-1),
         };
     }
@@ -360,6 +370,11 @@ sealed class PaymentMethodTypesConverter : JsonConverter<PaymentMethodTypes>
                 PaymentMethodTypes.Satispay => "satispay",
                 PaymentMethodTypes.Splitit => "splitit",
                 PaymentMethodTypes.StripeLink => "stripe_link",
+                PaymentMethodTypes.RabbitLinePay => "rabbit_line_pay",
+                PaymentMethodTypes.Payu => "payu",
+                PaymentMethodTypes.Mybank => "mybank",
+                PaymentMethodTypes.Skrill => "skrill",
+                PaymentMethodTypes.Spei => "spei",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

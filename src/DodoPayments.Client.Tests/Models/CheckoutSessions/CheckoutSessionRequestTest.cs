@@ -158,6 +158,7 @@ public class CheckoutSessionRequestTest : TestBase
             PaymentMethodID = "payment_method_id",
             ProductCollectionID = "product_collection_id",
             ReturnUrl = "return_url",
+            SessionExpiresInMinutes = 15,
             ShortLink = true,
             ShowSavedPaymentMethods = true,
             SubscriptionData = new()
@@ -324,6 +325,7 @@ public class CheckoutSessionRequestTest : TestBase
         string expectedPaymentMethodID = "payment_method_id";
         string expectedProductCollectionID = "product_collection_id";
         string expectedReturnUrl = "return_url";
+        int expectedSessionExpiresInMinutes = 15;
         bool expectedShortLink = true;
         bool expectedShowSavedPaymentMethods = true;
         SubscriptionData expectedSubscriptionData = new()
@@ -389,6 +391,7 @@ public class CheckoutSessionRequestTest : TestBase
         Assert.Equal(expectedPaymentMethodID, model.PaymentMethodID);
         Assert.Equal(expectedProductCollectionID, model.ProductCollectionID);
         Assert.Equal(expectedReturnUrl, model.ReturnUrl);
+        Assert.Equal(expectedSessionExpiresInMinutes, model.SessionExpiresInMinutes);
         Assert.Equal(expectedShortLink, model.ShortLink);
         Assert.Equal(expectedShowSavedPaymentMethods, model.ShowSavedPaymentMethods);
         Assert.Equal(expectedSubscriptionData, model.SubscriptionData);
@@ -544,6 +547,7 @@ public class CheckoutSessionRequestTest : TestBase
             PaymentMethodID = "payment_method_id",
             ProductCollectionID = "product_collection_id",
             ReturnUrl = "return_url",
+            SessionExpiresInMinutes = 15,
             ShortLink = true,
             ShowSavedPaymentMethods = true,
             SubscriptionData = new()
@@ -719,6 +723,7 @@ public class CheckoutSessionRequestTest : TestBase
             PaymentMethodID = "payment_method_id",
             ProductCollectionID = "product_collection_id",
             ReturnUrl = "return_url",
+            SessionExpiresInMinutes = 15,
             ShortLink = true,
             ShowSavedPaymentMethods = true,
             SubscriptionData = new()
@@ -892,6 +897,7 @@ public class CheckoutSessionRequestTest : TestBase
         string expectedPaymentMethodID = "payment_method_id";
         string expectedProductCollectionID = "product_collection_id";
         string expectedReturnUrl = "return_url";
+        int expectedSessionExpiresInMinutes = 15;
         bool expectedShortLink = true;
         bool expectedShowSavedPaymentMethods = true;
         SubscriptionData expectedSubscriptionData = new()
@@ -960,6 +966,7 @@ public class CheckoutSessionRequestTest : TestBase
         Assert.Equal(expectedPaymentMethodID, deserialized.PaymentMethodID);
         Assert.Equal(expectedProductCollectionID, deserialized.ProductCollectionID);
         Assert.Equal(expectedReturnUrl, deserialized.ReturnUrl);
+        Assert.Equal(expectedSessionExpiresInMinutes, deserialized.SessionExpiresInMinutes);
         Assert.Equal(expectedShortLink, deserialized.ShortLink);
         Assert.Equal(expectedShowSavedPaymentMethods, deserialized.ShowSavedPaymentMethods);
         Assert.Equal(expectedSubscriptionData, deserialized.SubscriptionData);
@@ -1115,6 +1122,7 @@ public class CheckoutSessionRequestTest : TestBase
             PaymentMethodID = "payment_method_id",
             ProductCollectionID = "product_collection_id",
             ReturnUrl = "return_url",
+            SessionExpiresInMinutes = 15,
             ShortLink = true,
             ShowSavedPaymentMethods = true,
             SubscriptionData = new()
@@ -1201,6 +1209,7 @@ public class CheckoutSessionRequestTest : TestBase
             PaymentMethodID = "payment_method_id",
             ProductCollectionID = "product_collection_id",
             ReturnUrl = "return_url",
+            SessionExpiresInMinutes = 15,
             SubscriptionData = new()
             {
                 OnDemand = new()
@@ -1294,6 +1303,7 @@ public class CheckoutSessionRequestTest : TestBase
             PaymentMethodID = "payment_method_id",
             ProductCollectionID = "product_collection_id",
             ReturnUrl = "return_url",
+            SessionExpiresInMinutes = 15,
             SubscriptionData = new()
             {
                 OnDemand = new()
@@ -1378,6 +1388,7 @@ public class CheckoutSessionRequestTest : TestBase
             PaymentMethodID = "payment_method_id",
             ProductCollectionID = "product_collection_id",
             ReturnUrl = "return_url",
+            SessionExpiresInMinutes = 15,
             SubscriptionData = new()
             {
                 OnDemand = new()
@@ -1478,6 +1489,7 @@ public class CheckoutSessionRequestTest : TestBase
             PaymentMethodID = "payment_method_id",
             ProductCollectionID = "product_collection_id",
             ReturnUrl = "return_url",
+            SessionExpiresInMinutes = 15,
             SubscriptionData = new()
             {
                 OnDemand = new()
@@ -1654,6 +1666,8 @@ public class CheckoutSessionRequestTest : TestBase
         Assert.False(model.RawData.ContainsKey("product_collection_id"));
         Assert.Null(model.ReturnUrl);
         Assert.False(model.RawData.ContainsKey("return_url"));
+        Assert.Null(model.SessionExpiresInMinutes);
+        Assert.False(model.RawData.ContainsKey("session_expires_in_minutes"));
         Assert.Null(model.SubscriptionData);
         Assert.False(model.RawData.ContainsKey("subscription_data"));
         Assert.Null(model.TaxID);
@@ -1916,6 +1930,7 @@ public class CheckoutSessionRequestTest : TestBase
             PaymentMethodID = null,
             ProductCollectionID = null,
             ReturnUrl = null,
+            SessionExpiresInMinutes = null,
             SubscriptionData = null,
             TaxID = null,
         };
@@ -1952,6 +1967,8 @@ public class CheckoutSessionRequestTest : TestBase
         Assert.True(model.RawData.ContainsKey("product_collection_id"));
         Assert.Null(model.ReturnUrl);
         Assert.True(model.RawData.ContainsKey("return_url"));
+        Assert.Null(model.SessionExpiresInMinutes);
+        Assert.True(model.RawData.ContainsKey("session_expires_in_minutes"));
         Assert.Null(model.SubscriptionData);
         Assert.True(model.RawData.ContainsKey("subscription_data"));
         Assert.Null(model.TaxID);
@@ -2092,6 +2109,7 @@ public class CheckoutSessionRequestTest : TestBase
             PaymentMethodID = null,
             ProductCollectionID = null,
             ReturnUrl = null,
+            SessionExpiresInMinutes = null,
             SubscriptionData = null,
             TaxID = null,
         };
@@ -2248,6 +2266,7 @@ public class CheckoutSessionRequestTest : TestBase
             PaymentMethodID = "payment_method_id",
             ProductCollectionID = "product_collection_id",
             ReturnUrl = "return_url",
+            SessionExpiresInMinutes = 15,
             ShortLink = true,
             ShowSavedPaymentMethods = true,
             SubscriptionData = new()
