@@ -7,6 +7,7 @@ using DodoPayments.Client.Models.Customers.Emails;
 using DodoPayments.Client.Models.Customers.Wallets.LedgerEntries;
 using DodoPayments.Client.Models.Discounts;
 using DodoPayments.Client.Models.Disputes;
+using DodoPayments.Client.Models.Disputes.Evidences;
 using DodoPayments.Client.Models.Entitlements;
 using DodoPayments.Client.Models.Invoices;
 using DodoPayments.Client.Models.Me;
@@ -117,6 +118,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, DisputeDisputeStatus>(),
             new ApiEnumConverter<string, DisputeStage>(),
             new ApiEnumConverter<string, DisputeStatus>(),
+            new ApiEnumConverter<string, EvidenceFileType>(),
             new ApiEnumConverter<string, CbbProrationBehavior>(),
             new ApiEnumConverter<string, TaxCategory>(),
             new ApiEnumConverter<string, PricingMode>(),
