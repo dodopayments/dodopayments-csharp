@@ -37,7 +37,7 @@ public sealed class BalanceRetrieveLedgerPage(
     /// <inheritdoc cref="IPage{T}.Next"/>
     public async Task<BalanceRetrieveLedgerPage> Next(CancellationToken cancellationToken = default)
     {
-        var currentPageNumber = parameters.PageNumber ?? 1;
+        var currentPageNumber = parameters.PageNumber ?? 0;
         using var nextResponse = await service
             .RetrieveLedger(
                 parameters with

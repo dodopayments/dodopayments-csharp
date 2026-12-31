@@ -40,7 +40,7 @@ public sealed class SubscriptionRetrieveUsageHistoryPage(
         CancellationToken cancellationToken = default
     )
     {
-        var currentPageNumber = parameters.PageNumber ?? 1;
+        var currentPageNumber = parameters.PageNumber ?? 0;
         using var nextResponse = await service
             .RetrieveUsageHistory(
                 parameters with

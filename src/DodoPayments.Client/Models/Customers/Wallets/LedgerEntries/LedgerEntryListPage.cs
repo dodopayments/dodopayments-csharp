@@ -37,7 +37,7 @@ public sealed class LedgerEntryListPage(
     /// <inheritdoc cref="IPage{T}.Next"/>
     public async Task<LedgerEntryListPage> Next(CancellationToken cancellationToken = default)
     {
-        var currentPageNumber = parameters.PageNumber ?? 1;
+        var currentPageNumber = parameters.PageNumber ?? 0;
         using var nextResponse = await service
             .List(parameters with { PageNumber = currentPageNumber + 1 }, cancellationToken)
             .ConfigureAwait(false);
