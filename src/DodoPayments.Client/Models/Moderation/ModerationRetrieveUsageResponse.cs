@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -55,6 +56,20 @@ public sealed record class ModerationRetrieveUsageResponse : JsonModel
     }
 
     /// <summary>
+    /// Your real test-mode screens for this week. Null in live mode, and when test
+    /// mode has no real screens at this time.
+    /// </summary>
+    public required TestScreens? TestScreens
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<TestScreens>("test_screens");
+        }
+        init { this._rawData.Set("test_screens", value); }
+    }
+
+    /// <summary>
     /// Billable screens that Dodo Payments has not charged for yet.
     /// </summary>
     public required long UnbilledScreens
@@ -75,6 +90,7 @@ public sealed record class ModerationRetrieveUsageResponse : JsonModel
             item.Validate();
         }
         _ = this.ScreensToNextBlock;
+        this.TestScreens?.Validate();
         _ = this.UnbilledScreens;
     }
 
@@ -187,4 +203,108 @@ class DailyFromRaw : IFromRawJson<Daily>
     /// <inheritdoc/>
     public Daily FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
         Daily.FromRawUnchecked(rawData);
+}
+
+/// <summary>
+/// Your real test-mode screens for this week. Null in live mode, and when test mode
+/// has no real screens at this time.
+/// </summary>
+[JsonConverter(typeof(JsonModelConverter<TestScreens, TestScreensFromRaw>))]
+public sealed record class TestScreens : JsonModel
+{
+    /// <summary>
+    /// The real test-mode screens that remain this week.
+    /// </summary>
+    public required int Remaining
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("remaining");
+        }
+        init { this._rawData.Set("remaining", value); }
+    }
+
+    /// <summary>
+    /// The start of the next week, Monday at 00:00 UTC. `used` then starts at 0 again.
+    /// </summary>
+    public required DateTimeOffset ResetsAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<DateTimeOffset>("resets_at");
+        }
+        init { this._rawData.Set("resets_at", value); }
+    }
+
+    /// <summary>
+    /// The real test-mode screens that you used this week. A screen in progress also
+    /// counts. A screen that returns an error does not count.
+    /// </summary>
+    public required int Used
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("used");
+        }
+        init { this._rawData.Set("used", value); }
+    }
+
+    /// <summary>
+    /// The number of real test-mode screens for each week.
+    /// </summary>
+    public required int WeeklyLimit
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<int>("weekly_limit");
+        }
+        init { this._rawData.Set("weekly_limit", value); }
+    }
+
+    /// <inheritdoc/>
+    public override void Validate()
+    {
+        _ = this.Remaining;
+        _ = this.ResetsAt;
+        _ = this.Used;
+        _ = this.WeeklyLimit;
+    }
+
+    public TestScreens() { }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    public TestScreens(TestScreens testScreens)
+        : base(testScreens) { }
+#pragma warning restore CS8618
+
+    public TestScreens(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+
+#pragma warning disable CS8618
+    [SetsRequiredMembers]
+    TestScreens(FrozenDictionary<string, JsonElement> rawData)
+    {
+        this._rawData = new(rawData);
+    }
+#pragma warning restore CS8618
+
+    /// <inheritdoc cref="TestScreensFromRaw.FromRawUnchecked"/>
+    public static TestScreens FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData)
+    {
+        return new(FrozenDictionary.ToFrozenDictionary(rawData));
+    }
+}
+
+class TestScreensFromRaw : IFromRawJson<TestScreens>
+{
+    /// <inheritdoc/>
+    public TestScreens FromRawUnchecked(IReadOnlyDictionary<string, JsonElement> rawData) =>
+        TestScreens.FromRawUnchecked(rawData);
 }

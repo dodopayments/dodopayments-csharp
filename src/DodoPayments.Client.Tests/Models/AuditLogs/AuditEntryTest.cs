@@ -927,6 +927,7 @@ public class TypeTest : TestBase
     [InlineData(AuditLogs::Type.Customer)]
     [InlineData(AuditLogs::Type.DodoTeam)]
     [InlineData(AuditLogs::Type.System)]
+    [InlineData(AuditLogs::Type.ConnectedAccount)]
     public void Validation_Works(AuditLogs::Type rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -953,6 +954,7 @@ public class TypeTest : TestBase
     [InlineData(AuditLogs::Type.Customer)]
     [InlineData(AuditLogs::Type.DodoTeam)]
     [InlineData(AuditLogs::Type.System)]
+    [InlineData(AuditLogs::Type.ConnectedAccount)]
     public void SerializationRoundtrip_Works(AuditLogs::Type rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -1732,6 +1734,7 @@ public class AuditEntrySurfaceTest : TestBase
     [InlineData(AuditLogs::AuditEntrySurface.CustomerPortal)]
     [InlineData(AuditLogs::AuditEntrySurface.DodoInternal)]
     [InlineData(AuditLogs::AuditEntrySurface.System)]
+    [InlineData(AuditLogs::AuditEntrySurface.ConnectedAccountPortal)]
     public void Validation_Works(AuditLogs::AuditEntrySurface rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -1759,6 +1762,7 @@ public class AuditEntrySurfaceTest : TestBase
     [InlineData(AuditLogs::AuditEntrySurface.CustomerPortal)]
     [InlineData(AuditLogs::AuditEntrySurface.DodoInternal)]
     [InlineData(AuditLogs::AuditEntrySurface.System)]
+    [InlineData(AuditLogs::AuditEntrySurface.ConnectedAccountPortal)]
     public void SerializationRoundtrip_Works(AuditLogs::AuditEntrySurface rawValue)
     {
         // force implicit conversion because Theory can't do that for us

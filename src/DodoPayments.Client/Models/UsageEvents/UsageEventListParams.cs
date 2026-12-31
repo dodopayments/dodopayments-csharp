@@ -145,7 +145,7 @@ public record class UsageEventListParams : ParamsBase
     }
 
     /// <summary>
-    /// Number of events to return per page (default: 10)
+    /// Number of events to return per page (default: 10, max: 1000)
     /// </summary>
     public int? PageSize
     {

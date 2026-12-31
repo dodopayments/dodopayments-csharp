@@ -1478,6 +1478,7 @@ public class DataTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationComment = "cancellation_comment",
             CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1544,6 +1545,8 @@ public class DataTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -1619,9 +1622,13 @@ public class DataTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
             Reason = "reason",
+            ReasonTitle = "reason_title",
             Remarks = "remarks",
             TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -2409,6 +2416,7 @@ public class DataTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationComment = "cancellation_comment",
             CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2475,6 +2483,8 @@ public class DataTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -2556,9 +2566,13 @@ public class DataTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
             Reason = "reason",
+            ReasonTitle = "reason_title",
             Remarks = "remarks",
             TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -5813,6 +5827,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationComment = "cancellation_comment",
             CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -5879,6 +5894,8 @@ public class SubscriptionTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -5990,6 +6007,7 @@ public class SubscriptionTest : TestBase
             Subscriptions::TimeInterval.Day;
         bool expectedTaxInclusive = true;
         int expectedTrialPeriodDays = 0;
+        ApiEnum<string, Subscriptions::TrialType> expectedTrialType = Subscriptions::TrialType.None;
         string expectedCancellationComment = "cancellation_comment";
         ApiEnum<string, Subscriptions::CancellationFeedback> expectedCancellationFeedback =
             Subscriptions::CancellationFeedback.TooExpensive;
@@ -6061,6 +6079,8 @@ public class SubscriptionTest : TestBase
         };
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
+        DateTimeOffset expectedTrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedTrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         long expectedUsageThresholdAmount = 0;
         ApiEnum<
             string,
@@ -6126,6 +6146,7 @@ public class SubscriptionTest : TestBase
         Assert.Equal(expectedSubscriptionPeriodInterval, model.SubscriptionPeriodInterval);
         Assert.Equal(expectedTaxInclusive, model.TaxInclusive);
         Assert.Equal(expectedTrialPeriodDays, model.TrialPeriodDays);
+        Assert.Equal(expectedTrialType, model.TrialType);
         Assert.Equal(expectedCancellationComment, model.CancellationComment);
         Assert.Equal(expectedCancellationFeedback, model.CancellationFeedback);
         Assert.Equal(expectedCancelledAt, model.CancelledAt);
@@ -6154,6 +6175,8 @@ public class SubscriptionTest : TestBase
         Assert.Equal(expectedScheduledChange, model.ScheduledChange);
         Assert.Equal(expectedTaxID, model.TaxID);
         Assert.Equal(expectedTrialAmount, model.TrialAmount);
+        Assert.Equal(expectedTrialEnd, model.TrialEnd);
+        Assert.Equal(expectedTrialStart, model.TrialStart);
         Assert.Equal(expectedUsageThresholdAmount, model.UsageThresholdAmount);
         Assert.Equal(expectedUsageThresholdFailureAction, model.UsageThresholdFailureAction);
         Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
@@ -6262,6 +6285,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationComment = "cancellation_comment",
             CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -6328,6 +6352,8 @@ public class SubscriptionTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -6444,6 +6470,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationComment = "cancellation_comment",
             CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -6510,6 +6537,8 @@ public class SubscriptionTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -6628,6 +6657,7 @@ public class SubscriptionTest : TestBase
             Subscriptions::TimeInterval.Day;
         bool expectedTaxInclusive = true;
         int expectedTrialPeriodDays = 0;
+        ApiEnum<string, Subscriptions::TrialType> expectedTrialType = Subscriptions::TrialType.None;
         string expectedCancellationComment = "cancellation_comment";
         ApiEnum<string, Subscriptions::CancellationFeedback> expectedCancellationFeedback =
             Subscriptions::CancellationFeedback.TooExpensive;
@@ -6699,6 +6729,8 @@ public class SubscriptionTest : TestBase
         };
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
+        DateTimeOffset expectedTrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedTrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         long expectedUsageThresholdAmount = 0;
         ApiEnum<
             string,
@@ -6764,6 +6796,7 @@ public class SubscriptionTest : TestBase
         Assert.Equal(expectedSubscriptionPeriodInterval, deserialized.SubscriptionPeriodInterval);
         Assert.Equal(expectedTaxInclusive, deserialized.TaxInclusive);
         Assert.Equal(expectedTrialPeriodDays, deserialized.TrialPeriodDays);
+        Assert.Equal(expectedTrialType, deserialized.TrialType);
         Assert.Equal(expectedCancellationComment, deserialized.CancellationComment);
         Assert.Equal(expectedCancellationFeedback, deserialized.CancellationFeedback);
         Assert.Equal(expectedCancelledAt, deserialized.CancelledAt);
@@ -6792,6 +6825,8 @@ public class SubscriptionTest : TestBase
         Assert.Equal(expectedScheduledChange, deserialized.ScheduledChange);
         Assert.Equal(expectedTaxID, deserialized.TaxID);
         Assert.Equal(expectedTrialAmount, deserialized.TrialAmount);
+        Assert.Equal(expectedTrialEnd, deserialized.TrialEnd);
+        Assert.Equal(expectedTrialStart, deserialized.TrialStart);
         Assert.Equal(expectedUsageThresholdAmount, deserialized.UsageThresholdAmount);
         Assert.Equal(expectedUsageThresholdFailureAction, deserialized.UsageThresholdFailureAction);
         Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
@@ -6900,6 +6935,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationComment = "cancellation_comment",
             CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -6966,6 +7002,8 @@ public class SubscriptionTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -7076,6 +7114,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationComment = "cancellation_comment",
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
@@ -7111,6 +7150,8 @@ public class SubscriptionTest : TestBase
             ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
@@ -7229,6 +7270,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationComment = "cancellation_comment",
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
@@ -7264,6 +7306,8 @@ public class SubscriptionTest : TestBase
             ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
@@ -7373,6 +7417,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationComment = "cancellation_comment",
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
@@ -7408,6 +7453,8 @@ public class SubscriptionTest : TestBase
             ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
@@ -7533,6 +7580,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationComment = "cancellation_comment",
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CustomFieldResponses = [new() { Key = "key", Value = "value" }],
@@ -7568,6 +7616,8 @@ public class SubscriptionTest : TestBase
             ResumesAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             PaymentID = "payment_id",
@@ -7684,6 +7734,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledBy = new()
             {
@@ -7746,6 +7797,10 @@ public class SubscriptionTest : TestBase
         Assert.False(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
         Assert.False(model.RawData.ContainsKey("trial_amount"));
+        Assert.Null(model.TrialEnd);
+        Assert.False(model.RawData.ContainsKey("trial_end"));
+        Assert.Null(model.TrialStart);
+        Assert.False(model.RawData.ContainsKey("trial_start"));
         Assert.Null(model.UsageThresholdAmount);
         Assert.False(model.RawData.ContainsKey("usage_threshold_amount"));
         Assert.Null(model.PastDueEndsAt);
@@ -7855,6 +7910,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledBy = new()
             {
@@ -7993,6 +8049,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledBy = new()
             {
@@ -8040,6 +8097,8 @@ public class SubscriptionTest : TestBase
             ResumesAt = null,
             TaxID = null,
             TrialAmount = null,
+            TrialEnd = null,
+            TrialStart = null,
             UsageThresholdAmount = null,
             PastDueEndsAt = null,
             PaymentID = null,
@@ -8073,6 +8132,10 @@ public class SubscriptionTest : TestBase
         Assert.True(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
         Assert.True(model.RawData.ContainsKey("trial_amount"));
+        Assert.Null(model.TrialEnd);
+        Assert.True(model.RawData.ContainsKey("trial_end"));
+        Assert.Null(model.TrialStart);
+        Assert.True(model.RawData.ContainsKey("trial_start"));
         Assert.Null(model.UsageThresholdAmount);
         Assert.True(model.RawData.ContainsKey("usage_threshold_amount"));
         Assert.Null(model.PastDueEndsAt);
@@ -8182,6 +8245,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledBy = new()
             {
@@ -8229,6 +8293,8 @@ public class SubscriptionTest : TestBase
             ResumesAt = null,
             TaxID = null,
             TrialAmount = null,
+            TrialEnd = null,
+            TrialStart = null,
             UsageThresholdAmount = null,
             PastDueEndsAt = null,
             PaymentID = null,
@@ -8338,6 +8404,7 @@ public class SubscriptionTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancellationComment = "cancellation_comment",
             CancellationFeedback = Subscriptions::CancellationFeedback.TooExpensive,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -8404,6 +8471,8 @@ public class SubscriptionTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             PastDueEndsAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -9154,9 +9223,13 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
             Reason = "reason",
+            ReasonTitle = "reason_title",
             Remarks = "remarks",
             TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -9193,9 +9266,13 @@ public class DisputeTest : TestBase
         ApiEnum<string, Disputes::PaymentProvider> expectedPaymentProvider =
             Disputes::PaymentProvider.Stripe;
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedDraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         bool expectedIsResolvedByRdr = true;
+        string expectedNetwork = "network";
+        string expectedNetworkReasonCode = "network_reason_code";
         string expectedReason = "reason";
+        string expectedReasonTitle = "reason_title";
         string expectedRemarks = "remarks";
         DateTimeOffset expectedTermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Dispute");
@@ -9217,9 +9294,13 @@ public class DisputeTest : TestBase
         Assert.Equal(expectedPaymentID, model.PaymentID);
         Assert.Equal(expectedPaymentProvider, model.PaymentProvider);
         Assert.Equal(expectedRespondBy, model.RespondBy);
+        Assert.Equal(expectedDraftUpdatedAt, model.DraftUpdatedAt);
         Assert.Equal(expectedFee, model.Fee);
         Assert.Equal(expectedIsResolvedByRdr, model.IsResolvedByRdr);
+        Assert.Equal(expectedNetwork, model.Network);
+        Assert.Equal(expectedNetworkReasonCode, model.NetworkReasonCode);
         Assert.Equal(expectedReason, model.Reason);
+        Assert.Equal(expectedReasonTitle, model.ReasonTitle);
         Assert.Equal(expectedRemarks, model.Remarks);
         Assert.Equal(expectedTermsAcceptedAt, model.TermsAcceptedAt);
         Assert.True(JsonElement.DeepEquals(expectedPayloadType, model.PayloadType));
@@ -9259,9 +9340,13 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
             Reason = "reason",
+            ReasonTitle = "reason_title",
             Remarks = "remarks",
             TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -9306,9 +9391,13 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
             Reason = "reason",
+            ReasonTitle = "reason_title",
             Remarks = "remarks",
             TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -9352,9 +9441,13 @@ public class DisputeTest : TestBase
         ApiEnum<string, Disputes::PaymentProvider> expectedPaymentProvider =
             Disputes::PaymentProvider.Stripe;
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedDraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
         bool expectedIsResolvedByRdr = true;
+        string expectedNetwork = "network";
+        string expectedNetworkReasonCode = "network_reason_code";
         string expectedReason = "reason";
+        string expectedReasonTitle = "reason_title";
         string expectedRemarks = "remarks";
         DateTimeOffset expectedTermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedPayloadType = JsonSerializer.SerializeToElement("Dispute");
@@ -9376,9 +9469,13 @@ public class DisputeTest : TestBase
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
         Assert.Equal(expectedPaymentProvider, deserialized.PaymentProvider);
         Assert.Equal(expectedRespondBy, deserialized.RespondBy);
+        Assert.Equal(expectedDraftUpdatedAt, deserialized.DraftUpdatedAt);
         Assert.Equal(expectedFee, deserialized.Fee);
         Assert.Equal(expectedIsResolvedByRdr, deserialized.IsResolvedByRdr);
+        Assert.Equal(expectedNetwork, deserialized.Network);
+        Assert.Equal(expectedNetworkReasonCode, deserialized.NetworkReasonCode);
         Assert.Equal(expectedReason, deserialized.Reason);
+        Assert.Equal(expectedReasonTitle, deserialized.ReasonTitle);
         Assert.Equal(expectedRemarks, deserialized.Remarks);
         Assert.Equal(expectedTermsAcceptedAt, deserialized.TermsAcceptedAt);
         Assert.True(JsonElement.DeepEquals(expectedPayloadType, deserialized.PayloadType));
@@ -9418,9 +9515,13 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
             Reason = "reason",
+            ReasonTitle = "reason_title",
             Remarks = "remarks",
             TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -9462,8 +9563,12 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
             Reason = "reason",
+            ReasonTitle = "reason_title",
             Remarks = "remarks",
             TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -9506,8 +9611,12 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
             Reason = "reason",
+            ReasonTitle = "reason_title",
             Remarks = "remarks",
             TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -9549,8 +9658,12 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
             Reason = "reason",
+            ReasonTitle = "reason_title",
             Remarks = "remarks",
             TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
@@ -9596,8 +9709,12 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
             Reason = "reason",
+            ReasonTitle = "reason_title",
             Remarks = "remarks",
             TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
@@ -9645,10 +9762,18 @@ public class DisputeTest : TestBase
             Fee = new() { Amount = 0, Currency = Currency.Aed },
         };
 
+        Assert.Null(model.DraftUpdatedAt);
+        Assert.False(model.RawData.ContainsKey("draft_updated_at"));
         Assert.Null(model.IsResolvedByRdr);
         Assert.False(model.RawData.ContainsKey("is_resolved_by_rdr"));
+        Assert.Null(model.Network);
+        Assert.False(model.RawData.ContainsKey("network"));
+        Assert.Null(model.NetworkReasonCode);
+        Assert.False(model.RawData.ContainsKey("network_reason_code"));
         Assert.Null(model.Reason);
         Assert.False(model.RawData.ContainsKey("reason"));
+        Assert.Null(model.ReasonTitle);
+        Assert.False(model.RawData.ContainsKey("reason_title"));
         Assert.Null(model.Remarks);
         Assert.False(model.RawData.ContainsKey("remarks"));
         Assert.Null(model.TermsAcceptedAt);
@@ -9731,16 +9856,28 @@ public class DisputeTest : TestBase
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Fee = new() { Amount = 0, Currency = Currency.Aed },
 
+            DraftUpdatedAt = null,
             IsResolvedByRdr = null,
+            Network = null,
+            NetworkReasonCode = null,
             Reason = null,
+            ReasonTitle = null,
             Remarks = null,
             TermsAcceptedAt = null,
         };
 
+        Assert.Null(model.DraftUpdatedAt);
+        Assert.True(model.RawData.ContainsKey("draft_updated_at"));
         Assert.Null(model.IsResolvedByRdr);
         Assert.True(model.RawData.ContainsKey("is_resolved_by_rdr"));
+        Assert.Null(model.Network);
+        Assert.True(model.RawData.ContainsKey("network"));
+        Assert.Null(model.NetworkReasonCode);
+        Assert.True(model.RawData.ContainsKey("network_reason_code"));
         Assert.Null(model.Reason);
         Assert.True(model.RawData.ContainsKey("reason"));
+        Assert.Null(model.ReasonTitle);
+        Assert.True(model.RawData.ContainsKey("reason_title"));
         Assert.Null(model.Remarks);
         Assert.True(model.RawData.ContainsKey("remarks"));
         Assert.Null(model.TermsAcceptedAt);
@@ -9783,8 +9920,12 @@ public class DisputeTest : TestBase
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Fee = new() { Amount = 0, Currency = Currency.Aed },
 
+            DraftUpdatedAt = null,
             IsResolvedByRdr = null,
+            Network = null,
+            NetworkReasonCode = null,
             Reason = null,
+            ReasonTitle = null,
             Remarks = null,
             TermsAcceptedAt = null,
         };
@@ -9826,9 +9967,13 @@ public class DisputeTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = Disputes::PaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Fee = new() { Amount = 0, Currency = Currency.Aed },
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
             Reason = "reason",
+            ReasonTitle = "reason_title",
             Remarks = "remarks",
             TermsAcceptedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
