@@ -789,6 +789,11 @@ public enum EventType
     SchemeFee,
     OpeningBalance,
     FeeCredit,
+    ConnectedAccountTransfer,
+    ConnectedAccountTransferReversal,
+    ConnectedAccountFee,
+    ConnectedAccountFeeReversal,
+    ConnectedAccountOnboardingFee,
 }
 
 sealed class EventTypeConverter : JsonConverter<EventType>
@@ -837,6 +842,11 @@ sealed class EventTypeConverter : JsonConverter<EventType>
             "scheme_fee" => EventType.SchemeFee,
             "opening_balance" => EventType.OpeningBalance,
             "fee_credit" => EventType.FeeCredit,
+            "connected_account_transfer" => EventType.ConnectedAccountTransfer,
+            "connected_account_transfer_reversal" => EventType.ConnectedAccountTransferReversal,
+            "connected_account_fee" => EventType.ConnectedAccountFee,
+            "connected_account_fee_reversal" => EventType.ConnectedAccountFeeReversal,
+            "connected_account_onboarding_fee" => EventType.ConnectedAccountOnboardingFee,
             _ => (EventType)(-1),
         };
     }
@@ -887,6 +897,11 @@ sealed class EventTypeConverter : JsonConverter<EventType>
                 EventType.SchemeFee => "scheme_fee",
                 EventType.OpeningBalance => "opening_balance",
                 EventType.FeeCredit => "fee_credit",
+                EventType.ConnectedAccountTransfer => "connected_account_transfer",
+                EventType.ConnectedAccountTransferReversal => "connected_account_transfer_reversal",
+                EventType.ConnectedAccountFee => "connected_account_fee",
+                EventType.ConnectedAccountFeeReversal => "connected_account_fee_reversal",
+                EventType.ConnectedAccountOnboardingFee => "connected_account_onboarding_fee",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

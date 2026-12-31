@@ -71,6 +71,7 @@ public class CheckoutSessionRequestTest : TestBase
             {
                 CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
+                GooglePayButtonStyle = GooglePayButtonStyle.Standard,
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
                 ShowInlineDiscountInput = true,
                 ShowNonExpressPaymentMethods = true,
@@ -238,6 +239,7 @@ public class CheckoutSessionRequestTest : TestBase
         {
             CheckoutVariant = CheckoutVariant.Standard,
             ForceLanguage = "force_language",
+            GooglePayButtonStyle = GooglePayButtonStyle.Standard,
             PaymentMethodLayout = PaymentMethodLayout.Accordion,
             ShowInlineDiscountInput = true,
             ShowNonExpressPaymentMethods = true,
@@ -460,6 +462,7 @@ public class CheckoutSessionRequestTest : TestBase
             {
                 CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
+                GooglePayButtonStyle = GooglePayButtonStyle.Standard,
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
                 ShowInlineDiscountInput = true,
                 ShowNonExpressPaymentMethods = true,
@@ -636,6 +639,7 @@ public class CheckoutSessionRequestTest : TestBase
             {
                 CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
+                GooglePayButtonStyle = GooglePayButtonStyle.Standard,
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
                 ShowInlineDiscountInput = true,
                 ShowNonExpressPaymentMethods = true,
@@ -810,6 +814,7 @@ public class CheckoutSessionRequestTest : TestBase
         {
             CheckoutVariant = CheckoutVariant.Standard,
             ForceLanguage = "force_language",
+            GooglePayButtonStyle = GooglePayButtonStyle.Standard,
             PaymentMethodLayout = PaymentMethodLayout.Accordion,
             ShowInlineDiscountInput = true,
             ShowNonExpressPaymentMethods = true,
@@ -1035,6 +1040,7 @@ public class CheckoutSessionRequestTest : TestBase
             {
                 CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
+                GooglePayButtonStyle = GooglePayButtonStyle.Standard,
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
                 ShowInlineDiscountInput = true,
                 ShowNonExpressPaymentMethods = true,
@@ -1552,6 +1558,7 @@ public class CheckoutSessionRequestTest : TestBase
             {
                 CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
+                GooglePayButtonStyle = GooglePayButtonStyle.Standard,
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
                 ShowInlineDiscountInput = true,
                 ShowNonExpressPaymentMethods = true,
@@ -1711,6 +1718,7 @@ public class CheckoutSessionRequestTest : TestBase
             {
                 CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
+                GooglePayButtonStyle = GooglePayButtonStyle.Standard,
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
                 ShowInlineDiscountInput = true,
                 ShowNonExpressPaymentMethods = true,
@@ -1833,6 +1841,7 @@ public class CheckoutSessionRequestTest : TestBase
             {
                 CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
+                GooglePayButtonStyle = GooglePayButtonStyle.Standard,
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
                 ShowInlineDiscountInput = true,
                 ShowNonExpressPaymentMethods = true,
@@ -2012,6 +2021,7 @@ public class CheckoutSessionRequestTest : TestBase
             {
                 CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
+                GooglePayButtonStyle = GooglePayButtonStyle.Standard,
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
                 ShowInlineDiscountInput = true,
                 ShowNonExpressPaymentMethods = true,
@@ -2179,6 +2189,7 @@ public class CheckoutSessionRequestTest : TestBase
             {
                 CheckoutVariant = CheckoutVariant.Standard,
                 ForceLanguage = "force_language",
+                GooglePayButtonStyle = GooglePayButtonStyle.Standard,
                 PaymentMethodLayout = PaymentMethodLayout.Accordion,
                 ShowInlineDiscountInput = true,
                 ShowNonExpressPaymentMethods = true,

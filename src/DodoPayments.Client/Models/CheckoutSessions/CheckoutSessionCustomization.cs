@@ -54,6 +54,32 @@ public sealed record class CheckoutSessionCustomization : JsonModel
     }
 
     /// <summary>
+    /// How the Google Pay button looks in a single-page checkout. `logo_only` hides
+    /// the saved cards that Google can show on the button. It does not change the payment.
+    ///
+    /// <para>Default is `standard`</para>
+    /// </summary>
+    public ApiEnum<string, GooglePayButtonStyle>? GooglePayButtonStyle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<ApiEnum<string, GooglePayButtonStyle>>(
+                "google_pay_button_style"
+            );
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("google_pay_button_style", value);
+        }
+    }
+
+    /// <summary>
     /// How a single-page checkout shows the payment methods. Set it only with `feature_flags.single_page:
     /// true`. Otherwise, Dodo Payments can ignore it or refuse the request.
     ///
@@ -123,6 +149,8 @@ public sealed record class CheckoutSessionCustomization : JsonModel
 
     /// <summary>
     /// Show on demand tag
+    ///
+    /// <para>This field has no effect, because the checkout does not show the on-demand tag.</para>
     ///
     /// <para>Default is true</para>
     /// </summary>
@@ -200,6 +228,7 @@ public sealed record class CheckoutSessionCustomization : JsonModel
     {
         this.CheckoutVariant?.Validate();
         _ = this.ForceLanguage;
+        this.GooglePayButtonStyle?.Validate();
         this.PaymentMethodLayout?.Validate();
         _ = this.ShowInlineDiscountInput;
         _ = this.ShowNonExpressPaymentMethods;
@@ -288,6 +317,56 @@ sealed class CheckoutVariantConverter : JsonConverter<CheckoutVariant>
             {
                 CheckoutVariant.Standard => "standard",
                 CheckoutVariant.Express => "express",
+                _ => throw new DodoPaymentsInvalidDataException(
+                    string.Format("Invalid value '{0}' in {1}", value, nameof(value))
+                ),
+            },
+            options
+        );
+    }
+}
+
+/// <summary>
+/// How the Google Pay button looks in a single-page checkout. `logo_only` hides
+/// the saved cards that Google can show on the button. It does not change the payment.
+///
+/// <para>Default is `standard`</para>
+/// </summary>
+[JsonConverter(typeof(GooglePayButtonStyleConverter))]
+public enum GooglePayButtonStyle
+{
+    Standard,
+    LogoOnly,
+}
+
+sealed class GooglePayButtonStyleConverter : JsonConverter<GooglePayButtonStyle>
+{
+    public override GooglePayButtonStyle Read(
+        ref Utf8JsonReader reader,
+        Type typeToConvert,
+        JsonSerializerOptions options
+    )
+    {
+        return JsonSerializer.Deserialize<string>(ref reader, options) switch
+        {
+            "standard" => GooglePayButtonStyle.Standard,
+            "logo_only" => GooglePayButtonStyle.LogoOnly,
+            _ => (GooglePayButtonStyle)(-1),
+        };
+    }
+
+    public override void Write(
+        Utf8JsonWriter writer,
+        GooglePayButtonStyle value,
+        JsonSerializerOptions options
+    )
+    {
+        JsonSerializer.Serialize(
+            writer,
+            value switch
+            {
+                GooglePayButtonStyle.Standard => "standard",
+                GooglePayButtonStyle.LogoOnly => "logo_only",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

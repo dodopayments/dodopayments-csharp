@@ -27,6 +27,9 @@ public record class EntitlementUpdateParams : ParamsBase
 
     public string? ID { get; init; }
 
+    /// <summary>
+    /// Send `null` to clear the description. Leave the field out to keep it.
+    /// </summary>
     public string? Description
     {
         get
