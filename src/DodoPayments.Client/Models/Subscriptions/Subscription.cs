@@ -427,6 +427,20 @@ public sealed record class Subscription : JsonModel
     }
 
     /// <summary>
+    /// The type of the trial. `none` when the subscription has no trial. An imported
+    /// subscription shows `none`.
+    /// </summary>
+    public required ApiEnum<string, TrialType> TrialType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, TrialType>>("trial_type");
+        }
+        init { this._rawData.Set("trial_type", value); }
+    }
+
+    /// <summary>
     /// Free-text cancellation comment, if any
     /// </summary>
     public string? CancellationComment
@@ -685,6 +699,36 @@ public sealed record class Subscription : JsonModel
     }
 
     /// <summary>
+    /// The time when the trial ends. While the trial runs, it is equal to `next_billing_date`.
+    /// After the trial, it is the start of the first paid billing period, and it
+    /// does not change. `null` when the subscription has no trial. A trial runs when
+    /// `status` is `active` and `trial_end` is after the current time.
+    /// </summary>
+    public DateTimeOffset? TrialEnd
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("trial_end");
+        }
+        init { this._rawData.Set("trial_end", value); }
+    }
+
+    /// <summary>
+    /// The time when the trial started. This is the activation time of the subscription.
+    /// `null` when the subscription has no trial.
+    /// </summary>
+    public DateTimeOffset? TrialStart
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("trial_start");
+        }
+        init { this._rawData.Set("trial_start", value); }
+    }
+
+    /// <summary>
     /// When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
     /// usage at once. Represented in the lowest denomination of the subscription
     /// currency. `null` when the subscription has no usage threshold.
@@ -761,6 +805,7 @@ public sealed record class Subscription : JsonModel
         this.SubscriptionPeriodInterval.Validate();
         _ = this.TaxInclusive;
         _ = this.TrialPeriodDays;
+        this.TrialType.Validate();
         _ = this.CancellationComment;
         this.CancellationFeedback?.Validate();
         _ = this.CancelledAt;
@@ -785,6 +830,8 @@ public sealed record class Subscription : JsonModel
         this.ScheduledChange?.Validate();
         _ = this.TaxID;
         _ = this.TrialAmount;
+        _ = this.TrialEnd;
+        _ = this.TrialStart;
         _ = this.UsageThresholdAmount;
         this.UsageThresholdFailureAction?.Validate();
     }

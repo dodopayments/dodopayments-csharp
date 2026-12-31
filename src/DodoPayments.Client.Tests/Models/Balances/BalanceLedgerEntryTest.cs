@@ -335,6 +335,11 @@ public class BalanceLedgerEntryEventTypeTest : TestBase
     [InlineData(BalanceLedgerEntryEventType.SchemeFee)]
     [InlineData(BalanceLedgerEntryEventType.OpeningBalance)]
     [InlineData(BalanceLedgerEntryEventType.FeeCredit)]
+    [InlineData(BalanceLedgerEntryEventType.ConnectedAccountTransfer)]
+    [InlineData(BalanceLedgerEntryEventType.ConnectedAccountTransferReversal)]
+    [InlineData(BalanceLedgerEntryEventType.ConnectedAccountFee)]
+    [InlineData(BalanceLedgerEntryEventType.ConnectedAccountFeeReversal)]
+    [InlineData(BalanceLedgerEntryEventType.ConnectedAccountOnboardingFee)]
     public void Validation_Works(BalanceLedgerEntryEventType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -391,6 +396,11 @@ public class BalanceLedgerEntryEventTypeTest : TestBase
     [InlineData(BalanceLedgerEntryEventType.SchemeFee)]
     [InlineData(BalanceLedgerEntryEventType.OpeningBalance)]
     [InlineData(BalanceLedgerEntryEventType.FeeCredit)]
+    [InlineData(BalanceLedgerEntryEventType.ConnectedAccountTransfer)]
+    [InlineData(BalanceLedgerEntryEventType.ConnectedAccountTransferReversal)]
+    [InlineData(BalanceLedgerEntryEventType.ConnectedAccountFee)]
+    [InlineData(BalanceLedgerEntryEventType.ConnectedAccountFeeReversal)]
+    [InlineData(BalanceLedgerEntryEventType.ConnectedAccountOnboardingFee)]
     public void SerializationRoundtrip_Works(BalanceLedgerEntryEventType rawValue)
     {
         // force implicit conversion because Theory can't do that for us

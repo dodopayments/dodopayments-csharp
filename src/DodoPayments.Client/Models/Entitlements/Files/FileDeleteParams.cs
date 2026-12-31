@@ -9,7 +9,8 @@ using DodoPayments.Client.Core;
 namespace DodoPayments.Client.Models.Entitlements.Files;
 
 /// <summary>
-/// Detach a previously-attached file from a `digital_files` entitlement.
+/// Detach a previously-attached file from a `digital_files` entitlement. You can
+/// also use this endpoint after you delete the entitlement.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
