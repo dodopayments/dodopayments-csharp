@@ -171,6 +171,31 @@ public record class SubscriptionListParams : ParamsBase
     }
 
     /// <summary>
+    /// Filter by the trial. `true` gives the subscriptions with a trial that runs
+    /// now: `status` is `active` and `trial_end` is after the current time. `false`
+    /// gives all other subscriptions. For a business with a very large number of
+    /// subscriptions, `false` can use all of the time of a list query. Then add
+    /// a filter, for example `created_at_gte`.
+    /// </summary>
+    public bool? InTrial
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableStruct<bool>("in_trial");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawQueryData.Set("in_trial", value);
+        }
+    }
+
+    /// <summary>
     /// Shows the translated name, description and unit of the catalog entities in
     /// this locale. The value must be a code from `GET /locales`, for example `fr`.
     /// A field with no translation, an unknown code, or no code shows the base text.

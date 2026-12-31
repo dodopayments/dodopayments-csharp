@@ -432,6 +432,7 @@ public enum Type
     Customer,
     DodoTeam,
     System,
+    ConnectedAccount,
 }
 
 sealed class TypeConverter : JsonConverter<global::DodoPayments.Client.Models.AuditLogs.Type>
@@ -450,6 +451,12 @@ sealed class TypeConverter : JsonConverter<global::DodoPayments.Client.Models.Au
             "customer" => global::DodoPayments.Client.Models.AuditLogs.Type.Customer,
             "dodo_team" => global::DodoPayments.Client.Models.AuditLogs.Type.DodoTeam,
             "system" => global::DodoPayments.Client.Models.AuditLogs.Type.System,
+            "connected_account" => global::DodoPayments
+                .Client
+                .Models
+                .AuditLogs
+                .Type
+                .ConnectedAccount,
             _ => (global::DodoPayments.Client.Models.AuditLogs.Type)(-1),
         };
     }
@@ -470,6 +477,8 @@ sealed class TypeConverter : JsonConverter<global::DodoPayments.Client.Models.Au
                 global::DodoPayments.Client.Models.AuditLogs.Type.Customer => "customer",
                 global::DodoPayments.Client.Models.AuditLogs.Type.DodoTeam => "dodo_team",
                 global::DodoPayments.Client.Models.AuditLogs.Type.System => "system",
+                global::DodoPayments.Client.Models.AuditLogs.Type.ConnectedAccount =>
+                    "connected_account",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -974,6 +983,7 @@ public enum AuditEntrySurface
     CustomerPortal,
     DodoInternal,
     System,
+    ConnectedAccountPortal,
 }
 
 sealed class AuditEntrySurfaceConverter : JsonConverter<AuditEntrySurface>
@@ -993,6 +1003,7 @@ sealed class AuditEntrySurfaceConverter : JsonConverter<AuditEntrySurface>
             "customer_portal" => AuditEntrySurface.CustomerPortal,
             "dodo_internal" => AuditEntrySurface.DodoInternal,
             "system" => AuditEntrySurface.System,
+            "connected_account_portal" => AuditEntrySurface.ConnectedAccountPortal,
             _ => (AuditEntrySurface)(-1),
         };
     }
@@ -1014,6 +1025,7 @@ sealed class AuditEntrySurfaceConverter : JsonConverter<AuditEntrySurface>
                 AuditEntrySurface.CustomerPortal => "customer_portal",
                 AuditEntrySurface.DodoInternal => "dodo_internal",
                 AuditEntrySurface.System => "system",
+                AuditEntrySurface.ConnectedAccountPortal => "connected_account_portal",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

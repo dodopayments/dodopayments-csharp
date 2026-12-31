@@ -6,7 +6,6 @@ using DodoPayments.Client.Models.CreditEntitlements;
 using DodoPayments.Client.Models.Customers.Emails;
 using DodoPayments.Client.Models.Customers.Wallets.LedgerEntries;
 using DodoPayments.Client.Models.Discounts;
-using DodoPayments.Client.Models.Disputes;
 using DodoPayments.Client.Models.Disputes.Evidences;
 using DodoPayments.Client.Models.Entitlements;
 using DodoPayments.Client.Models.Invoices;
@@ -22,6 +21,7 @@ using DodoPayments.Client.Models.WebhookEvents;
 using Balances = DodoPayments.Client.Models.Balances;
 using CreditEntitlementsBalances = DodoPayments.Client.Models.CreditEntitlements.Balances;
 using Customers = DodoPayments.Client.Models.Customers;
+using Disputes = DodoPayments.Client.Models.Disputes;
 using Grants = DodoPayments.Client.Models.Entitlements.Grants;
 using LicenseKeys = DodoPayments.Client.Models.LicenseKeys;
 using Payments = DodoPayments.Client.Models.Payments;
@@ -62,6 +62,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Subscriptions::CancellationFeedback>(),
             new ApiEnumConverter<string, Subscriptions::SubscriptionStatus>(),
             new ApiEnumConverter<string, Subscriptions::TimeInterval>(),
+            new ApiEnumConverter<string, Subscriptions::TrialType>(),
             new ApiEnumConverter<string, Subscriptions::UsageThresholdFailureAction>(),
             new ApiEnumConverter<string, Subscriptions::CancelReason>(),
             new ApiEnumConverter<string, Subscriptions::Currency>(),
@@ -114,10 +115,13 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Refunds::SortBy>(),
             new ApiEnumConverter<string, Refunds::SortOrder>(),
             new ApiEnumConverter<string, Refunds::Status>(),
-            new ApiEnumConverter<string, DisputeDisputeStage>(),
-            new ApiEnumConverter<string, DisputeDisputeStatus>(),
-            new ApiEnumConverter<string, DisputeStage>(),
-            new ApiEnumConverter<string, DisputeStatus>(),
+            new ApiEnumConverter<string, Disputes::DisputeDisputeStage>(),
+            new ApiEnumConverter<string, Disputes::DisputeDisputeStatus>(),
+            new ApiEnumConverter<string, Disputes::Currency>(),
+            new ApiEnumConverter<string, Disputes::DisputeStage>(),
+            new ApiEnumConverter<string, Disputes::DisputeStatus>(),
+            new ApiEnumConverter<string, Disputes::SortBy>(),
+            new ApiEnumConverter<string, Disputes::SortOrder>(),
             new ApiEnumConverter<string, EvidenceFileType>(),
             new ApiEnumConverter<string, CbbProrationBehavior>(),
             new ApiEnumConverter<string, TaxCategory>(),
