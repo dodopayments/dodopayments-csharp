@@ -42,6 +42,10 @@ public record class SubscriptionUpdateParams : ParamsBase
 
     /// <summary>
     /// When set, the subscription will remain active until the end of billing period
+    ///
+    /// <para>An on-demand subscription has no next billing date. For it, `true` fails
+    /// with 400, unless the same request sends `disable_on_demand`. `false` removes
+    /// a scheduled cancel. To cancel an on-demand subscription now, send `status: cancelled`.</para>
     /// </summary>
     public bool? CancelAtNextBillingDate
     {

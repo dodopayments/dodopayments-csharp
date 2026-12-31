@@ -17,6 +17,9 @@ namespace DodoPayments.Client.Models.Moderation;
 /// that do not fill a block stay unbilled until they do. Errors and test-mode screens
 /// are free and are not counted.</para>
 ///
+/// <para>**Test mode.** `test_screens` shows how many of your 100 real test-mode
+/// screens remain this week.</para>
+///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
 /// cause existing derived classes to break.</para>

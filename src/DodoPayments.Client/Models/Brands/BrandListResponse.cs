@@ -256,7 +256,8 @@ public sealed record class WebsiteDomain : JsonModel
     }
 
     /// <summary>
-    /// The last appeal of the domain. Null when the domain has no appeal.
+    /// The last appeal of the domain. Null when the domain has no appeal, and after
+    /// a reviewer reopened the domain.
     /// </summary>
     public Appeal? Appeal
     {
@@ -400,7 +401,8 @@ sealed class StatusConverter : JsonConverter<Status>
 }
 
 /// <summary>
-/// The last appeal of the domain. Null when the domain has no appeal.
+/// The last appeal of the domain. Null when the domain has no appeal, and after a
+/// reviewer reopened the domain.
 /// </summary>
 [JsonConverter(typeof(JsonModelConverter<Appeal, AppealFromRaw>))]
 public sealed record class Appeal : JsonModel
