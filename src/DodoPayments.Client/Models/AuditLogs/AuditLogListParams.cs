@@ -467,6 +467,7 @@ public enum ActorType
     Customer,
     DodoTeam,
     System,
+    ConnectedAccount,
 }
 
 sealed class ActorTypeConverter : JsonConverter<ActorType>
@@ -485,6 +486,7 @@ sealed class ActorTypeConverter : JsonConverter<ActorType>
             "customer" => ActorType.Customer,
             "dodo_team" => ActorType.DodoTeam,
             "system" => ActorType.System,
+            "connected_account" => ActorType.ConnectedAccount,
             _ => (ActorType)(-1),
         };
     }
@@ -505,6 +507,7 @@ sealed class ActorTypeConverter : JsonConverter<ActorType>
                 ActorType.Customer => "customer",
                 ActorType.DodoTeam => "dodo_team",
                 ActorType.System => "system",
+                ActorType.ConnectedAccount => "connected_account",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
@@ -576,6 +579,7 @@ public enum Surface
     CustomerPortal,
     DodoInternal,
     System,
+    ConnectedAccountPortal,
 }
 
 sealed class SurfaceConverter : JsonConverter<Surface>
@@ -595,6 +599,7 @@ sealed class SurfaceConverter : JsonConverter<Surface>
             "customer_portal" => Surface.CustomerPortal,
             "dodo_internal" => Surface.DodoInternal,
             "system" => Surface.System,
+            "connected_account_portal" => Surface.ConnectedAccountPortal,
             _ => (Surface)(-1),
         };
     }
@@ -612,6 +617,7 @@ sealed class SurfaceConverter : JsonConverter<Surface>
                 Surface.CustomerPortal => "customer_portal",
                 Surface.DodoInternal => "dodo_internal",
                 Surface.System => "system",
+                Surface.ConnectedAccountPortal => "connected_account_portal",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

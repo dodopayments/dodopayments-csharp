@@ -267,6 +267,7 @@ public class ActorTypeTest : TestBase
     [InlineData(ActorType.Customer)]
     [InlineData(ActorType.DodoTeam)]
     [InlineData(ActorType.System)]
+    [InlineData(ActorType.ConnectedAccount)]
     public void Validation_Works(ActorType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -293,6 +294,7 @@ public class ActorTypeTest : TestBase
     [InlineData(ActorType.Customer)]
     [InlineData(ActorType.DodoTeam)]
     [InlineData(ActorType.System)]
+    [InlineData(ActorType.ConnectedAccount)]
     public void SerializationRoundtrip_Works(ActorType rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -396,6 +398,7 @@ public class SurfaceTest : TestBase
     [InlineData(Surface.CustomerPortal)]
     [InlineData(Surface.DodoInternal)]
     [InlineData(Surface.System)]
+    [InlineData(Surface.ConnectedAccountPortal)]
     public void Validation_Works(Surface rawValue)
     {
         // force implicit conversion because Theory can't do that for us
@@ -423,6 +426,7 @@ public class SurfaceTest : TestBase
     [InlineData(Surface.CustomerPortal)]
     [InlineData(Surface.DodoInternal)]
     [InlineData(Surface.System)]
+    [InlineData(Surface.ConnectedAccountPortal)]
     public void SerializationRoundtrip_Works(Surface rawValue)
     {
         // force implicit conversion because Theory can't do that for us

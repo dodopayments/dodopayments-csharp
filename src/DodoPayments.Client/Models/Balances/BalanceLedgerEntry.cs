@@ -239,6 +239,11 @@ public enum BalanceLedgerEntryEventType
     SchemeFee,
     OpeningBalance,
     FeeCredit,
+    ConnectedAccountTransfer,
+    ConnectedAccountTransferReversal,
+    ConnectedAccountFee,
+    ConnectedAccountFeeReversal,
+    ConnectedAccountOnboardingFee,
 }
 
 sealed class BalanceLedgerEntryEventTypeConverter : JsonConverter<BalanceLedgerEntryEventType>
@@ -287,6 +292,14 @@ sealed class BalanceLedgerEntryEventTypeConverter : JsonConverter<BalanceLedgerE
             "scheme_fee" => BalanceLedgerEntryEventType.SchemeFee,
             "opening_balance" => BalanceLedgerEntryEventType.OpeningBalance,
             "fee_credit" => BalanceLedgerEntryEventType.FeeCredit,
+            "connected_account_transfer" => BalanceLedgerEntryEventType.ConnectedAccountTransfer,
+            "connected_account_transfer_reversal" =>
+                BalanceLedgerEntryEventType.ConnectedAccountTransferReversal,
+            "connected_account_fee" => BalanceLedgerEntryEventType.ConnectedAccountFee,
+            "connected_account_fee_reversal" =>
+                BalanceLedgerEntryEventType.ConnectedAccountFeeReversal,
+            "connected_account_onboarding_fee" =>
+                BalanceLedgerEntryEventType.ConnectedAccountOnboardingFee,
             _ => (BalanceLedgerEntryEventType)(-1),
         };
     }
@@ -338,6 +351,15 @@ sealed class BalanceLedgerEntryEventTypeConverter : JsonConverter<BalanceLedgerE
                 BalanceLedgerEntryEventType.SchemeFee => "scheme_fee",
                 BalanceLedgerEntryEventType.OpeningBalance => "opening_balance",
                 BalanceLedgerEntryEventType.FeeCredit => "fee_credit",
+                BalanceLedgerEntryEventType.ConnectedAccountTransfer =>
+                    "connected_account_transfer",
+                BalanceLedgerEntryEventType.ConnectedAccountTransferReversal =>
+                    "connected_account_transfer_reversal",
+                BalanceLedgerEntryEventType.ConnectedAccountFee => "connected_account_fee",
+                BalanceLedgerEntryEventType.ConnectedAccountFeeReversal =>
+                    "connected_account_fee_reversal",
+                BalanceLedgerEntryEventType.ConnectedAccountOnboardingFee =>
+                    "connected_account_onboarding_fee",
                 _ => throw new DodoPaymentsInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),

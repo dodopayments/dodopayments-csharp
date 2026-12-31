@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Discounts;
-using DodoPayments.Client.Models.Disputes;
 using DodoPayments.Client.Models.Misc;
 using DodoPayments.Client.Models.Webhooks;
+using Disputes = DodoPayments.Client.Models.Disputes;
 using Payments = DodoPayments.Client.Models.Payments;
 using Refunds = DodoPayments.Client.Models.Refunds;
 
@@ -61,8 +61,8 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DisputeID = "dispute_id",
-                        DisputeStage = DisputeDisputeStage.PreDispute,
-                        DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                        DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
+                        DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Fee = new() { Amount = 0, Currency = Currency.Aed },
@@ -222,8 +222,8 @@ public class PaymentProcessingWebhookEventTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DisputeID = "dispute_id",
-                    DisputeStage = DisputeDisputeStage.PreDispute,
-                    DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                    DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
+                    DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Fee = new() { Amount = 0, Currency = Currency.Aed },
@@ -392,8 +392,8 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DisputeID = "dispute_id",
-                        DisputeStage = DisputeDisputeStage.PreDispute,
-                        DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                        DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
+                        DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Fee = new() { Amount = 0, Currency = Currency.Aed },
@@ -567,8 +567,8 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DisputeID = "dispute_id",
-                        DisputeStage = DisputeDisputeStage.PreDispute,
-                        DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                        DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
+                        DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Fee = new() { Amount = 0, Currency = Currency.Aed },
@@ -735,8 +735,8 @@ public class PaymentProcessingWebhookEventTest : TestBase
                     CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Currency = "currency",
                     DisputeID = "dispute_id",
-                    DisputeStage = DisputeDisputeStage.PreDispute,
-                    DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                    DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
+                    DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     PaymentID = "payment_id",
                     RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     Fee = new() { Amount = 0, Currency = Currency.Aed },
@@ -905,8 +905,8 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DisputeID = "dispute_id",
-                        DisputeStage = DisputeDisputeStage.PreDispute,
-                        DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                        DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
+                        DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Fee = new() { Amount = 0, Currency = Currency.Aed },
@@ -1074,8 +1074,8 @@ public class PaymentProcessingWebhookEventTest : TestBase
                         CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Currency = "currency",
                         DisputeID = "dispute_id",
-                        DisputeStage = DisputeDisputeStage.PreDispute,
-                        DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                        DisputeStage = Disputes::DisputeDisputeStage.PreDispute,
+                        DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                         PaymentID = "payment_id",
                         RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                         Fee = new() { Amount = 0, Currency = Currency.Aed },

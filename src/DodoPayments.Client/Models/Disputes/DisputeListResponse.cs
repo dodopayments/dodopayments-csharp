@@ -152,6 +152,34 @@ public sealed record class DisputeListResponse : JsonModel
     }
 
     /// <summary>
+    /// The email of the customer who filed the dispute. Null when the dispute has
+    /// no customer.
+    /// </summary>
+    public string? CustomerEmail
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("customer_email");
+        }
+        init { this._rawData.Set("customer_email", value); }
+    }
+
+    /// <summary>
+    /// The last save of the draft evidence of the merchant. Null when the dispute
+    /// has no draft.
+    /// </summary>
+    public DateTimeOffset? DraftUpdatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("draft_updated_at");
+        }
+        init { this._rawData.Set("draft_updated_at", value); }
+    }
+
+    /// <summary>
     /// Whether the dispute was resolved by Rapid Dispute Resolution
     /// </summary>
     public bool? IsResolvedByRdr
@@ -162,6 +190,46 @@ public sealed record class DisputeListResponse : JsonModel
             return this._rawData.GetNullableStruct<bool>("is_resolved_by_rdr");
         }
         init { this._rawData.Set("is_resolved_by_rdr", value); }
+    }
+
+    /// <summary>
+    /// The card network that has the reason code in its code list, for example `visa`
+    /// or `upi`. If no list has the code, this is the network of the payment.
+    /// </summary>
+    public string? Network
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("network");
+        }
+        init { this._rawData.Set("network", value); }
+    }
+
+    /// <summary>
+    /// The reason code that the card network gave to the dispute, for example `10.4`.
+    /// </summary>
+    public string? NetworkReasonCode
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("network_reason_code");
+        }
+        init { this._rawData.Set("network_reason_code", value); }
+    }
+
+    /// <summary>
+    /// A short name for the dispute reason, for example "Fraud: card-absent transaction".
+    /// </summary>
+    public string? ReasonTitle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("reason_title");
+        }
+        init { this._rawData.Set("reason_title", value); }
     }
 
     /// <inheritdoc/>
@@ -177,7 +245,12 @@ public sealed record class DisputeListResponse : JsonModel
         _ = this.PaymentID;
         this.PaymentProvider.Validate();
         _ = this.RespondBy;
+        _ = this.CustomerEmail;
+        _ = this.DraftUpdatedAt;
         _ = this.IsResolvedByRdr;
+        _ = this.Network;
+        _ = this.NetworkReasonCode;
+        _ = this.ReasonTitle;
     }
 
     public DisputeListResponse() { }
