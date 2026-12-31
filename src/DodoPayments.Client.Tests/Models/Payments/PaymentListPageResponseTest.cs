@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Core;
-using DodoPayments.Client.Models.Disputes;
 using DodoPayments.Client.Models.Misc;
+using Disputes = DodoPayments.Client.Models.Disputes;
 using Payments = DodoPayments.Client.Models.Payments;
 
 namespace DodoPayments.Client.Tests.Models.Payments;
@@ -58,7 +58,7 @@ public class PaymentListPageResponseTest : TestBase
                     CardType = "card_type",
                     ChargeType = Payments::ChargeType.New,
                     CheckoutSessionID = "checkout_session_id",
-                    DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                    DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     InvoiceID = "invoice_id",
                     InvoiceUrl = "invoice_url",
                     PaymentMethod = "payment_method",
@@ -116,7 +116,7 @@ public class PaymentListPageResponseTest : TestBase
                 CardType = "card_type",
                 ChargeType = Payments::ChargeType.New,
                 CheckoutSessionID = "checkout_session_id",
-                DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                 InvoiceID = "invoice_id",
                 InvoiceUrl = "invoice_url",
                 PaymentMethod = "payment_method",
@@ -185,7 +185,7 @@ public class PaymentListPageResponseTest : TestBase
                     CardType = "card_type",
                     ChargeType = Payments::ChargeType.New,
                     CheckoutSessionID = "checkout_session_id",
-                    DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                    DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     InvoiceID = "invoice_id",
                     InvoiceUrl = "invoice_url",
                     PaymentMethod = "payment_method",
@@ -257,7 +257,7 @@ public class PaymentListPageResponseTest : TestBase
                     CardType = "card_type",
                     ChargeType = Payments::ChargeType.New,
                     CheckoutSessionID = "checkout_session_id",
-                    DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                    DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     InvoiceID = "invoice_id",
                     InvoiceUrl = "invoice_url",
                     PaymentMethod = "payment_method",
@@ -322,7 +322,7 @@ public class PaymentListPageResponseTest : TestBase
                 CardType = "card_type",
                 ChargeType = Payments::ChargeType.New,
                 CheckoutSessionID = "checkout_session_id",
-                DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                 InvoiceID = "invoice_id",
                 InvoiceUrl = "invoice_url",
                 PaymentMethod = "payment_method",
@@ -391,7 +391,7 @@ public class PaymentListPageResponseTest : TestBase
                     CardType = "card_type",
                     ChargeType = Payments::ChargeType.New,
                     CheckoutSessionID = "checkout_session_id",
-                    DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                    DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     InvoiceID = "invoice_id",
                     InvoiceUrl = "invoice_url",
                     PaymentMethod = "payment_method",
@@ -457,7 +457,7 @@ public class PaymentListPageResponseTest : TestBase
                     CardType = "card_type",
                     ChargeType = Payments::ChargeType.New,
                     CheckoutSessionID = "checkout_session_id",
-                    DisputeStatus = DisputeDisputeStatus.DisputeOpened,
+                    DisputeStatus = Disputes::DisputeDisputeStatus.DisputeOpened,
                     InvoiceID = "invoice_id",
                     InvoiceUrl = "invoice_url",
                     PaymentMethod = "payment_method",

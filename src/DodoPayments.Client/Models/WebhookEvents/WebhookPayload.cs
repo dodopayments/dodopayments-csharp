@@ -3625,6 +3625,21 @@ public sealed record class Subscription : JsonModel
     }
 
     /// <summary>
+    /// The type of a trial: no trial, a free trial or a paid trial.
+    /// </summary>
+    public required ApiEnum<string, Subscriptions::TrialType> TrialType
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullClass<ApiEnum<string, Subscriptions::TrialType>>(
+                "trial_type"
+            );
+        }
+        init { this._rawData.Set("trial_type", value); }
+    }
+
+    /// <summary>
     /// Free-text cancellation comment, if any
     /// </summary>
     public string? CancellationComment
@@ -3911,6 +3926,36 @@ public sealed record class Subscription : JsonModel
     }
 
     /// <summary>
+    /// The time when the trial ends. While the trial runs, it is equal to `next_billing_date`.
+    /// After the trial, it is the start of the first paid billing period, and it
+    /// does not change. `null` when the subscription has no trial. A trial runs when
+    /// `status` is `active` and `trial_end` is after the current time.
+    /// </summary>
+    public DateTimeOffset? TrialEnd
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("trial_end");
+        }
+        init { this._rawData.Set("trial_end", value); }
+    }
+
+    /// <summary>
+    /// The time when the trial started. This is the activation time of the subscription.
+    /// `null` when the subscription has no trial.
+    /// </summary>
+    public DateTimeOffset? TrialStart
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("trial_start");
+        }
+        init { this._rawData.Set("trial_start", value); }
+    }
+
+    /// <summary>
     /// When the unbilled usage reaches this amount, Dodo Payments charges the unbilled
     /// usage at once. Represented in the lowest denomination of the subscription
     /// currency. `null` when the subscription has no usage threshold.
@@ -4023,6 +4068,7 @@ public sealed record class Subscription : JsonModel
             SubscriptionPeriodInterval = subscription.SubscriptionPeriodInterval,
             TaxInclusive = subscription.TaxInclusive,
             TrialPeriodDays = subscription.TrialPeriodDays,
+            TrialType = subscription.TrialType,
             CancellationComment = subscription.CancellationComment,
             CancellationFeedback = subscription.CancellationFeedback,
             CancelledAt = subscription.CancelledAt,
@@ -4041,6 +4087,8 @@ public sealed record class Subscription : JsonModel
             ScheduledChange = subscription.ScheduledChange,
             TaxID = subscription.TaxID,
             TrialAmount = subscription.TrialAmount,
+            TrialEnd = subscription.TrialEnd,
+            TrialStart = subscription.TrialStart,
             UsageThresholdAmount = subscription.UsageThresholdAmount,
             UsageThresholdFailureAction = subscription.UsageThresholdFailureAction,
         };
@@ -4091,6 +4139,7 @@ public sealed record class Subscription : JsonModel
         this.SubscriptionPeriodInterval.Validate();
         _ = this.TaxInclusive;
         _ = this.TrialPeriodDays;
+        this.TrialType.Validate();
         _ = this.CancellationComment;
         this.CancellationFeedback?.Validate();
         _ = this.CancelledAt;
@@ -4115,6 +4164,8 @@ public sealed record class Subscription : JsonModel
         this.ScheduledChange?.Validate();
         _ = this.TaxID;
         _ = this.TrialAmount;
+        _ = this.TrialEnd;
+        _ = this.TrialStart;
         _ = this.UsageThresholdAmount;
         this.UsageThresholdFailureAction?.Validate();
         if (
@@ -4809,6 +4860,20 @@ public sealed record class Dispute : JsonModel
     }
 
     /// <summary>
+    /// The last save of the draft evidence of the merchant. Null when the dispute
+    /// has no draft.
+    /// </summary>
+    public DateTimeOffset? DraftUpdatedAt
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<DateTimeOffset>("draft_updated_at");
+        }
+        init { this._rawData.Set("draft_updated_at", value); }
+    }
+
+    /// <summary>
     /// A fee that Dodo takes, net of its reversals.
     /// </summary>
     public FeeAmount? Fee
@@ -4843,6 +4908,33 @@ public sealed record class Dispute : JsonModel
     }
 
     /// <summary>
+    /// The card network that has the reason code in its code list, for example `visa`
+    /// or `upi`. If no list has the code, this is the network of the payment.
+    /// </summary>
+    public string? Network
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("network");
+        }
+        init { this._rawData.Set("network", value); }
+    }
+
+    /// <summary>
+    /// The reason code that the card network gave to the dispute, for example `10.4`.
+    /// </summary>
+    public string? NetworkReasonCode
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("network_reason_code");
+        }
+        init { this._rawData.Set("network_reason_code", value); }
+    }
+
+    /// <summary>
     /// Reason for the dispute
     /// </summary>
     public string? Reason
@@ -4853,6 +4945,19 @@ public sealed record class Dispute : JsonModel
             return this._rawData.GetNullableClass<string>("reason");
         }
         init { this._rawData.Set("reason", value); }
+    }
+
+    /// <summary>
+    /// A short name for the dispute reason, for example "Fraud: card-absent transaction".
+    /// </summary>
+    public string? ReasonTitle
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("reason_title");
+        }
+        init { this._rawData.Set("reason_title", value); }
     }
 
     /// <summary>
@@ -4909,9 +5014,13 @@ public sealed record class Dispute : JsonModel
             PaymentID = dispute.PaymentID,
             PaymentProvider = dispute.PaymentProvider,
             RespondBy = dispute.RespondBy,
+            DraftUpdatedAt = dispute.DraftUpdatedAt,
             Fee = dispute.Fee,
             IsResolvedByRdr = dispute.IsResolvedByRdr,
+            Network = dispute.Network,
+            NetworkReasonCode = dispute.NetworkReasonCode,
             Reason = dispute.Reason,
+            ReasonTitle = dispute.ReasonTitle,
             Remarks = dispute.Remarks,
             TermsAcceptedAt = dispute.TermsAcceptedAt,
         };
@@ -4935,9 +5044,13 @@ public sealed record class Dispute : JsonModel
         _ = this.PaymentID;
         this.PaymentProvider.Validate();
         _ = this.RespondBy;
+        _ = this.DraftUpdatedAt;
         this.Fee?.Validate();
         _ = this.IsResolvedByRdr;
+        _ = this.Network;
+        _ = this.NetworkReasonCode;
         _ = this.Reason;
+        _ = this.ReasonTitle;
         _ = this.Remarks;
         _ = this.TermsAcceptedAt;
         if (!JsonElement.DeepEquals(this.PayloadType, JsonSerializer.SerializeToElement("Dispute")))

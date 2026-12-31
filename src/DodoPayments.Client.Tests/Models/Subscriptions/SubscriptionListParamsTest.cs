@@ -21,6 +21,7 @@ public class SubscriptionListParamsTest : TestBase
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
             CustomerID = "customer_id",
+            InTrial = true,
             Locale = "locale",
             NextBillingDateGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             NextBillingDateLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
@@ -44,6 +45,7 @@ public class SubscriptionListParamsTest : TestBase
         DateTimeOffset expectedCreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         ApiEnum<string, Currency> expectedCurrency = Currency.Aed;
         string expectedCustomerID = "customer_id";
+        bool expectedInTrial = true;
         string expectedLocale = "locale";
         DateTimeOffset expectedNextBillingDateGte = DateTimeOffset.Parse(
             "2019-12-27T18:11:19.117Z"
@@ -78,6 +80,7 @@ public class SubscriptionListParamsTest : TestBase
         Assert.Equal(expectedCreatedAtLte, parameters.CreatedAtLte);
         Assert.Equal(expectedCurrency, parameters.Currency);
         Assert.Equal(expectedCustomerID, parameters.CustomerID);
+        Assert.Equal(expectedInTrial, parameters.InTrial);
         Assert.Equal(expectedLocale, parameters.Locale);
         Assert.Equal(expectedNextBillingDateGte, parameters.NextBillingDateGte);
         Assert.Equal(expectedNextBillingDateLte, parameters.NextBillingDateLte);
@@ -129,6 +132,8 @@ public class SubscriptionListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("currency"));
         Assert.Null(parameters.CustomerID);
         Assert.False(parameters.RawQueryData.ContainsKey("customer_id"));
+        Assert.Null(parameters.InTrial);
+        Assert.False(parameters.RawQueryData.ContainsKey("in_trial"));
         Assert.Null(parameters.Locale);
         Assert.False(parameters.RawQueryData.ContainsKey("locale"));
         Assert.Null(parameters.NextBillingDateGte);
@@ -172,6 +177,7 @@ public class SubscriptionListParamsTest : TestBase
             CreatedAtLte = null,
             Currency = null,
             CustomerID = null,
+            InTrial = null,
             Locale = null,
             NextBillingDateGte = null,
             NextBillingDateLte = null,
@@ -202,6 +208,8 @@ public class SubscriptionListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("currency"));
         Assert.Null(parameters.CustomerID);
         Assert.False(parameters.RawQueryData.ContainsKey("customer_id"));
+        Assert.Null(parameters.InTrial);
+        Assert.False(parameters.RawQueryData.ContainsKey("in_trial"));
         Assert.Null(parameters.Locale);
         Assert.False(parameters.RawQueryData.ContainsKey("locale"));
         Assert.Null(parameters.NextBillingDateGte);
@@ -244,6 +252,7 @@ public class SubscriptionListParamsTest : TestBase
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             Currency = Currency.Aed,
             CustomerID = "customer_id",
+            InTrial = true,
             Locale = "locale",
             NextBillingDateGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
             NextBillingDateLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
@@ -265,7 +274,7 @@ public class SubscriptionListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://live.dodopayments.com/subscriptions?billing_country=AF&brand_id=brand_id&cancel_at_next_billing_date=true&created_at_gte=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at_lte=2019-12-27T18%3a11%3a19.117%2b00%3a00&currency=AED&customer_id=customer_id&locale=locale&next_billing_date_gte=2019-12-27T18%3a11%3a19.117%2b00%3a00&next_billing_date_lte=2019-12-27T18%3a11%3a19.117%2b00%3a00&page_number=0&page_size=0&payment_frequency_interval=Day&product_id=product_id&q=q&recurring_pre_tax_amount_gte=0&recurring_pre_tax_amount_lte=0&sort_by=created_at&sort_order=asc&status=pending&statuses=pending"
+                    "https://live.dodopayments.com/subscriptions?billing_country=AF&brand_id=brand_id&cancel_at_next_billing_date=true&created_at_gte=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at_lte=2019-12-27T18%3a11%3a19.117%2b00%3a00&currency=AED&customer_id=customer_id&in_trial=true&locale=locale&next_billing_date_gte=2019-12-27T18%3a11%3a19.117%2b00%3a00&next_billing_date_lte=2019-12-27T18%3a11%3a19.117%2b00%3a00&page_number=0&page_size=0&payment_frequency_interval=Day&product_id=product_id&q=q&recurring_pre_tax_amount_gte=0&recurring_pre_tax_amount_lte=0&sort_by=created_at&sort_order=asc&status=pending&statuses=pending"
                 ),
                 url
             )
@@ -284,6 +293,7 @@ public class SubscriptionListParamsTest : TestBase
             CreatedAtLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Currency = Currency.Aed,
             CustomerID = "customer_id",
+            InTrial = true,
             Locale = "locale",
             NextBillingDateGte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             NextBillingDateLte = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
