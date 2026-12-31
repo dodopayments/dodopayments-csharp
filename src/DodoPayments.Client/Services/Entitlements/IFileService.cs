@@ -27,7 +27,8 @@ public interface IFileService
     IFileService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-    /// Detach a previously-attached file from a `digital_files` entitlement.
+    /// Detach a previously-attached file from a `digital_files` entitlement. You can
+    /// also use this endpoint after you delete the entitlement.
     /// </summary>
     Task Delete(FileDeleteParams parameters, CancellationToken cancellationToken = default);
 

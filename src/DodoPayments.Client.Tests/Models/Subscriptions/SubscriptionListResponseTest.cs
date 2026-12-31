@@ -55,6 +55,7 @@ public class SubscriptionListResponseTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
@@ -96,6 +97,8 @@ public class SubscriptionListResponseTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
@@ -147,6 +150,7 @@ public class SubscriptionListResponseTest : TestBase
             Subscriptions::TimeInterval.Day;
         bool expectedTaxInclusive = true;
         int expectedTrialPeriodDays = 0;
+        ApiEnum<string, Subscriptions::TrialType> expectedTrialType = Subscriptions::TrialType.None;
         DateTimeOffset expectedCancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Subscriptions::SubscriptionCancelledBy expectedCancelledBy = new()
         {
@@ -189,6 +193,8 @@ public class SubscriptionListResponseTest : TestBase
         };
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
+        DateTimeOffset expectedTrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedTrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         long expectedUsageThresholdAmount = 0;
         ApiEnum<
             string,
@@ -229,6 +235,7 @@ public class SubscriptionListResponseTest : TestBase
         Assert.Equal(expectedSubscriptionPeriodInterval, model.SubscriptionPeriodInterval);
         Assert.Equal(expectedTaxInclusive, model.TaxInclusive);
         Assert.Equal(expectedTrialPeriodDays, model.TrialPeriodDays);
+        Assert.Equal(expectedTrialType, model.TrialType);
         Assert.Equal(expectedCancelledAt, model.CancelledAt);
         Assert.Equal(expectedCancelledBy, model.CancelledBy);
         Assert.Equal(expectedCollectionMethod, model.CollectionMethod);
@@ -243,6 +250,8 @@ public class SubscriptionListResponseTest : TestBase
         Assert.Equal(expectedScheduledChange, model.ScheduledChange);
         Assert.Equal(expectedTaxID, model.TaxID);
         Assert.Equal(expectedTrialAmount, model.TrialAmount);
+        Assert.Equal(expectedTrialEnd, model.TrialEnd);
+        Assert.Equal(expectedTrialStart, model.TrialStart);
         Assert.Equal(expectedUsageThresholdAmount, model.UsageThresholdAmount);
         Assert.Equal(expectedUsageThresholdFailureAction, model.UsageThresholdFailureAction);
     }
@@ -290,6 +299,7 @@ public class SubscriptionListResponseTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
@@ -331,6 +341,8 @@ public class SubscriptionListResponseTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
@@ -387,6 +399,7 @@ public class SubscriptionListResponseTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
@@ -428,6 +441,8 @@ public class SubscriptionListResponseTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
@@ -486,6 +501,7 @@ public class SubscriptionListResponseTest : TestBase
             Subscriptions::TimeInterval.Day;
         bool expectedTaxInclusive = true;
         int expectedTrialPeriodDays = 0;
+        ApiEnum<string, Subscriptions::TrialType> expectedTrialType = Subscriptions::TrialType.None;
         DateTimeOffset expectedCancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Subscriptions::SubscriptionCancelledBy expectedCancelledBy = new()
         {
@@ -528,6 +544,8 @@ public class SubscriptionListResponseTest : TestBase
         };
         string expectedTaxID = "tax_id";
         int expectedTrialAmount = 0;
+        DateTimeOffset expectedTrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        DateTimeOffset expectedTrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         long expectedUsageThresholdAmount = 0;
         ApiEnum<
             string,
@@ -568,6 +586,7 @@ public class SubscriptionListResponseTest : TestBase
         Assert.Equal(expectedSubscriptionPeriodInterval, deserialized.SubscriptionPeriodInterval);
         Assert.Equal(expectedTaxInclusive, deserialized.TaxInclusive);
         Assert.Equal(expectedTrialPeriodDays, deserialized.TrialPeriodDays);
+        Assert.Equal(expectedTrialType, deserialized.TrialType);
         Assert.Equal(expectedCancelledAt, deserialized.CancelledAt);
         Assert.Equal(expectedCancelledBy, deserialized.CancelledBy);
         Assert.Equal(expectedCollectionMethod, deserialized.CollectionMethod);
@@ -582,6 +601,8 @@ public class SubscriptionListResponseTest : TestBase
         Assert.Equal(expectedScheduledChange, deserialized.ScheduledChange);
         Assert.Equal(expectedTaxID, deserialized.TaxID);
         Assert.Equal(expectedTrialAmount, deserialized.TrialAmount);
+        Assert.Equal(expectedTrialEnd, deserialized.TrialEnd);
+        Assert.Equal(expectedTrialStart, deserialized.TrialStart);
         Assert.Equal(expectedUsageThresholdAmount, deserialized.UsageThresholdAmount);
         Assert.Equal(expectedUsageThresholdFailureAction, deserialized.UsageThresholdFailureAction);
     }
@@ -629,6 +650,7 @@ public class SubscriptionListResponseTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
@@ -670,6 +692,8 @@ public class SubscriptionListResponseTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };
@@ -720,6 +744,7 @@ public class SubscriptionListResponseTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
         };
 
         Assert.Null(model.CancelledAt);
@@ -750,6 +775,10 @@ public class SubscriptionListResponseTest : TestBase
         Assert.False(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
         Assert.False(model.RawData.ContainsKey("trial_amount"));
+        Assert.Null(model.TrialEnd);
+        Assert.False(model.RawData.ContainsKey("trial_end"));
+        Assert.Null(model.TrialStart);
+        Assert.False(model.RawData.ContainsKey("trial_start"));
         Assert.Null(model.UsageThresholdAmount);
         Assert.False(model.RawData.ContainsKey("usage_threshold_amount"));
         Assert.Null(model.UsageThresholdFailureAction);
@@ -799,6 +828,7 @@ public class SubscriptionListResponseTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
         };
 
         model.Validate();
@@ -847,6 +877,7 @@ public class SubscriptionListResponseTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
 
             CancelledAt = null,
             CancelledBy = null,
@@ -862,6 +893,8 @@ public class SubscriptionListResponseTest : TestBase
             ScheduledChange = null,
             TaxID = null,
             TrialAmount = null,
+            TrialEnd = null,
+            TrialStart = null,
             UsageThresholdAmount = null,
             UsageThresholdFailureAction = null,
         };
@@ -894,6 +927,10 @@ public class SubscriptionListResponseTest : TestBase
         Assert.True(model.RawData.ContainsKey("tax_id"));
         Assert.Null(model.TrialAmount);
         Assert.True(model.RawData.ContainsKey("trial_amount"));
+        Assert.Null(model.TrialEnd);
+        Assert.True(model.RawData.ContainsKey("trial_end"));
+        Assert.Null(model.TrialStart);
+        Assert.True(model.RawData.ContainsKey("trial_start"));
         Assert.Null(model.UsageThresholdAmount);
         Assert.True(model.RawData.ContainsKey("usage_threshold_amount"));
         Assert.Null(model.UsageThresholdFailureAction);
@@ -943,6 +980,7 @@ public class SubscriptionListResponseTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
 
             CancelledAt = null,
             CancelledBy = null,
@@ -958,6 +996,8 @@ public class SubscriptionListResponseTest : TestBase
             ScheduledChange = null,
             TaxID = null,
             TrialAmount = null,
+            TrialEnd = null,
+            TrialStart = null,
             UsageThresholdAmount = null,
             UsageThresholdFailureAction = null,
         };
@@ -1008,6 +1048,7 @@ public class SubscriptionListResponseTest : TestBase
             SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
             TaxInclusive = true,
             TrialPeriodDays = 0,
+            TrialType = Subscriptions::TrialType.None,
             CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             CancelledBy = new()
             {
@@ -1049,6 +1090,8 @@ public class SubscriptionListResponseTest : TestBase
             },
             TaxID = "tax_id",
             TrialAmount = 0,
+            TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             UsageThresholdAmount = 0,
             UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
         };

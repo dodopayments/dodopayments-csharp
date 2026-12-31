@@ -57,6 +57,7 @@ public class SubscriptionListPageResponseTest : TestBase
                     SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                     TaxInclusive = true,
                     TrialPeriodDays = 0,
+                    TrialType = Subscriptions::TrialType.None,
                     CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CancelledBy = new()
                     {
@@ -98,6 +99,8 @@ public class SubscriptionListPageResponseTest : TestBase
                     },
                     TaxID = "tax_id",
                     TrialAmount = 0,
+                    TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     UsageThresholdAmount = 0,
                     UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 },
@@ -146,6 +149,7 @@ public class SubscriptionListPageResponseTest : TestBase
                 SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
+                TrialType = Subscriptions::TrialType.None,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
@@ -187,6 +191,8 @@ public class SubscriptionListPageResponseTest : TestBase
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 UsageThresholdAmount = 0,
                 UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
@@ -246,6 +252,7 @@ public class SubscriptionListPageResponseTest : TestBase
                     SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                     TaxInclusive = true,
                     TrialPeriodDays = 0,
+                    TrialType = Subscriptions::TrialType.None,
                     CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CancelledBy = new()
                     {
@@ -287,6 +294,8 @@ public class SubscriptionListPageResponseTest : TestBase
                     },
                     TaxID = "tax_id",
                     TrialAmount = 0,
+                    TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     UsageThresholdAmount = 0,
                     UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 },
@@ -349,6 +358,7 @@ public class SubscriptionListPageResponseTest : TestBase
                     SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                     TaxInclusive = true,
                     TrialPeriodDays = 0,
+                    TrialType = Subscriptions::TrialType.None,
                     CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CancelledBy = new()
                     {
@@ -390,6 +400,8 @@ public class SubscriptionListPageResponseTest : TestBase
                     },
                     TaxID = "tax_id",
                     TrialAmount = 0,
+                    TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     UsageThresholdAmount = 0,
                     UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 },
@@ -445,6 +457,7 @@ public class SubscriptionListPageResponseTest : TestBase
                 SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                 TaxInclusive = true,
                 TrialPeriodDays = 0,
+                TrialType = Subscriptions::TrialType.None,
                 CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 CancelledBy = new()
                 {
@@ -486,6 +499,8 @@ public class SubscriptionListPageResponseTest : TestBase
                 },
                 TaxID = "tax_id",
                 TrialAmount = 0,
+                TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                 UsageThresholdAmount = 0,
                 UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
             },
@@ -545,6 +560,7 @@ public class SubscriptionListPageResponseTest : TestBase
                     SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                     TaxInclusive = true,
                     TrialPeriodDays = 0,
+                    TrialType = Subscriptions::TrialType.None,
                     CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CancelledBy = new()
                     {
@@ -586,6 +602,8 @@ public class SubscriptionListPageResponseTest : TestBase
                     },
                     TaxID = "tax_id",
                     TrialAmount = 0,
+                    TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     UsageThresholdAmount = 0,
                     UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 },
@@ -642,6 +660,7 @@ public class SubscriptionListPageResponseTest : TestBase
                     SubscriptionPeriodInterval = Subscriptions::TimeInterval.Day,
                     TaxInclusive = true,
                     TrialPeriodDays = 0,
+                    TrialType = Subscriptions::TrialType.None,
                     CancelledAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     CancelledBy = new()
                     {
@@ -683,6 +702,8 @@ public class SubscriptionListPageResponseTest : TestBase
                     },
                     TaxID = "tax_id",
                     TrialAmount = 0,
+                    TrialEnd = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                    TrialStart = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
                     UsageThresholdAmount = 0,
                     UsageThresholdFailureAction = Subscriptions::UsageThresholdFailureAction.Hold,
                 },

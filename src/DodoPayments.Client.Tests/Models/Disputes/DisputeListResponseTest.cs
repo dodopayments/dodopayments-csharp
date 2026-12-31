@@ -23,7 +23,12 @@ public class DisputeListResponseTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEmail = "customer_email",
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
+            ReasonTitle = "reason_title",
         };
 
         string expectedAmount = "amount";
@@ -38,7 +43,12 @@ public class DisputeListResponseTest : TestBase
         ApiEnum<string, DisputeListResponsePaymentProvider> expectedPaymentProvider =
             DisputeListResponsePaymentProvider.Stripe;
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCustomerEmail = "customer_email";
+        DateTimeOffset expectedDraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsResolvedByRdr = true;
+        string expectedNetwork = "network";
+        string expectedNetworkReasonCode = "network_reason_code";
+        string expectedReasonTitle = "reason_title";
 
         Assert.Equal(expectedAmount, model.Amount);
         Assert.Equal(expectedBusinessID, model.BusinessID);
@@ -50,7 +60,12 @@ public class DisputeListResponseTest : TestBase
         Assert.Equal(expectedPaymentID, model.PaymentID);
         Assert.Equal(expectedPaymentProvider, model.PaymentProvider);
         Assert.Equal(expectedRespondBy, model.RespondBy);
+        Assert.Equal(expectedCustomerEmail, model.CustomerEmail);
+        Assert.Equal(expectedDraftUpdatedAt, model.DraftUpdatedAt);
         Assert.Equal(expectedIsResolvedByRdr, model.IsResolvedByRdr);
+        Assert.Equal(expectedNetwork, model.Network);
+        Assert.Equal(expectedNetworkReasonCode, model.NetworkReasonCode);
+        Assert.Equal(expectedReasonTitle, model.ReasonTitle);
     }
 
     [Fact]
@@ -68,7 +83,12 @@ public class DisputeListResponseTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEmail = "customer_email",
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
+            ReasonTitle = "reason_title",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -95,7 +115,12 @@ public class DisputeListResponseTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEmail = "customer_email",
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
+            ReasonTitle = "reason_title",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -117,7 +142,12 @@ public class DisputeListResponseTest : TestBase
         ApiEnum<string, DisputeListResponsePaymentProvider> expectedPaymentProvider =
             DisputeListResponsePaymentProvider.Stripe;
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedCustomerEmail = "customer_email";
+        DateTimeOffset expectedDraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         bool expectedIsResolvedByRdr = true;
+        string expectedNetwork = "network";
+        string expectedNetworkReasonCode = "network_reason_code";
+        string expectedReasonTitle = "reason_title";
 
         Assert.Equal(expectedAmount, deserialized.Amount);
         Assert.Equal(expectedBusinessID, deserialized.BusinessID);
@@ -129,7 +159,12 @@ public class DisputeListResponseTest : TestBase
         Assert.Equal(expectedPaymentID, deserialized.PaymentID);
         Assert.Equal(expectedPaymentProvider, deserialized.PaymentProvider);
         Assert.Equal(expectedRespondBy, deserialized.RespondBy);
+        Assert.Equal(expectedCustomerEmail, deserialized.CustomerEmail);
+        Assert.Equal(expectedDraftUpdatedAt, deserialized.DraftUpdatedAt);
         Assert.Equal(expectedIsResolvedByRdr, deserialized.IsResolvedByRdr);
+        Assert.Equal(expectedNetwork, deserialized.Network);
+        Assert.Equal(expectedNetworkReasonCode, deserialized.NetworkReasonCode);
+        Assert.Equal(expectedReasonTitle, deserialized.ReasonTitle);
     }
 
     [Fact]
@@ -147,7 +182,12 @@ public class DisputeListResponseTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEmail = "customer_email",
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
+            ReasonTitle = "reason_title",
         };
 
         model.Validate();
@@ -170,8 +210,18 @@ public class DisputeListResponseTest : TestBase
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
 
+        Assert.Null(model.CustomerEmail);
+        Assert.False(model.RawData.ContainsKey("customer_email"));
+        Assert.Null(model.DraftUpdatedAt);
+        Assert.False(model.RawData.ContainsKey("draft_updated_at"));
         Assert.Null(model.IsResolvedByRdr);
         Assert.False(model.RawData.ContainsKey("is_resolved_by_rdr"));
+        Assert.Null(model.Network);
+        Assert.False(model.RawData.ContainsKey("network"));
+        Assert.Null(model.NetworkReasonCode);
+        Assert.False(model.RawData.ContainsKey("network_reason_code"));
+        Assert.Null(model.ReasonTitle);
+        Assert.False(model.RawData.ContainsKey("reason_title"));
     }
 
     [Fact]
@@ -210,11 +260,26 @@ public class DisputeListResponseTest : TestBase
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
+            CustomerEmail = null,
+            DraftUpdatedAt = null,
             IsResolvedByRdr = null,
+            Network = null,
+            NetworkReasonCode = null,
+            ReasonTitle = null,
         };
 
+        Assert.Null(model.CustomerEmail);
+        Assert.True(model.RawData.ContainsKey("customer_email"));
+        Assert.Null(model.DraftUpdatedAt);
+        Assert.True(model.RawData.ContainsKey("draft_updated_at"));
         Assert.Null(model.IsResolvedByRdr);
         Assert.True(model.RawData.ContainsKey("is_resolved_by_rdr"));
+        Assert.Null(model.Network);
+        Assert.True(model.RawData.ContainsKey("network"));
+        Assert.Null(model.NetworkReasonCode);
+        Assert.True(model.RawData.ContainsKey("network_reason_code"));
+        Assert.Null(model.ReasonTitle);
+        Assert.True(model.RawData.ContainsKey("reason_title"));
     }
 
     [Fact]
@@ -233,7 +298,12 @@ public class DisputeListResponseTest : TestBase
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
 
+            CustomerEmail = null,
+            DraftUpdatedAt = null,
             IsResolvedByRdr = null,
+            Network = null,
+            NetworkReasonCode = null,
+            ReasonTitle = null,
         };
 
         model.Validate();
@@ -254,7 +324,12 @@ public class DisputeListResponseTest : TestBase
             PaymentID = "payment_id",
             PaymentProvider = DisputeListResponsePaymentProvider.Stripe,
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            CustomerEmail = "customer_email",
+            DraftUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             IsResolvedByRdr = true,
+            Network = "network",
+            NetworkReasonCode = "network_reason_code",
+            ReasonTitle = "reason_title",
         };
 
         DisputeListResponse copied = new(model);

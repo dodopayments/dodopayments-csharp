@@ -2,7 +2,7 @@ using System;
 using System.Text.Json;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Disputes;
-using DodoPayments.Client.Models.Misc;
+using Misc = DodoPayments.Client.Models.Misc;
 
 namespace DodoPayments.Client.Tests.Models.Disputes;
 
@@ -22,7 +22,7 @@ public class DisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fee = new() { Amount = 0, Currency = Currency.Aed },
+            Fee = new() { Amount = 0, Currency = Misc::Currency.Aed },
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -37,7 +37,7 @@ public class DisputeTest : TestBase
             DisputeDisputeStatus.DisputeOpened;
         string expectedPaymentID = "payment_id";
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
+        Misc::FeeAmount expectedFee = new() { Amount = 0, Currency = Misc::Currency.Aed };
         bool expectedIsResolvedByRdr = true;
         string expectedRemarks = "remarks";
 
@@ -69,7 +69,7 @@ public class DisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fee = new() { Amount = 0, Currency = Currency.Aed },
+            Fee = new() { Amount = 0, Currency = Misc::Currency.Aed },
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -94,7 +94,7 @@ public class DisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fee = new() { Amount = 0, Currency = Currency.Aed },
+            Fee = new() { Amount = 0, Currency = Misc::Currency.Aed },
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -116,7 +116,7 @@ public class DisputeTest : TestBase
             DisputeDisputeStatus.DisputeOpened;
         string expectedPaymentID = "payment_id";
         DateTimeOffset expectedRespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
-        FeeAmount expectedFee = new() { Amount = 0, Currency = Currency.Aed };
+        Misc::FeeAmount expectedFee = new() { Amount = 0, Currency = Misc::Currency.Aed };
         bool expectedIsResolvedByRdr = true;
         string expectedRemarks = "remarks";
 
@@ -148,7 +148,7 @@ public class DisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fee = new() { Amount = 0, Currency = Currency.Aed },
+            Fee = new() { Amount = 0, Currency = Misc::Currency.Aed },
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };
@@ -264,7 +264,7 @@ public class DisputeTest : TestBase
             DisputeStatus = DisputeDisputeStatus.DisputeOpened,
             PaymentID = "payment_id",
             RespondBy = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
-            Fee = new() { Amount = 0, Currency = Currency.Aed },
+            Fee = new() { Amount = 0, Currency = Misc::Currency.Aed },
             IsResolvedByRdr = true,
             Remarks = "remarks",
         };

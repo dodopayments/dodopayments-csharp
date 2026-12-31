@@ -35,6 +35,7 @@ public class ModerationScreenResponseTest : TestBase
             CompoundTriggered = true,
             Decision = ModerationDecision.Allow,
             LatencyMs = 0,
+            Mock = true,
             NormalizedApplied = true,
             Notes = ["string"],
             Passes = 0,
@@ -85,6 +86,7 @@ public class ModerationScreenResponseTest : TestBase
         bool expectedCompoundTriggered = true;
         ApiEnum<string, ModerationDecision> expectedDecision = ModerationDecision.Allow;
         long expectedLatencyMs = 0;
+        bool expectedMock = true;
         bool expectedNormalizedApplied = true;
         List<string> expectedNotes = ["string"];
         long expectedPasses = 0;
@@ -118,6 +120,7 @@ public class ModerationScreenResponseTest : TestBase
         Assert.Equal(expectedCompoundTriggered, model.CompoundTriggered);
         Assert.Equal(expectedDecision, model.Decision);
         Assert.Equal(expectedLatencyMs, model.LatencyMs);
+        Assert.Equal(expectedMock, model.Mock);
         Assert.Equal(expectedNormalizedApplied, model.NormalizedApplied);
         Assert.Equal(expectedNotes.Count, model.Notes.Count);
         for (int i = 0; i < expectedNotes.Count; i++)
@@ -162,6 +165,7 @@ public class ModerationScreenResponseTest : TestBase
             CompoundTriggered = true,
             Decision = ModerationDecision.Allow,
             LatencyMs = 0,
+            Mock = true,
             NormalizedApplied = true,
             Notes = ["string"],
             Passes = 0,
@@ -226,6 +230,7 @@ public class ModerationScreenResponseTest : TestBase
             CompoundTriggered = true,
             Decision = ModerationDecision.Allow,
             LatencyMs = 0,
+            Mock = true,
             NormalizedApplied = true,
             Notes = ["string"],
             Passes = 0,
@@ -283,6 +288,7 @@ public class ModerationScreenResponseTest : TestBase
         bool expectedCompoundTriggered = true;
         ApiEnum<string, ModerationDecision> expectedDecision = ModerationDecision.Allow;
         long expectedLatencyMs = 0;
+        bool expectedMock = true;
         bool expectedNormalizedApplied = true;
         List<string> expectedNotes = ["string"];
         long expectedPasses = 0;
@@ -316,6 +322,7 @@ public class ModerationScreenResponseTest : TestBase
         Assert.Equal(expectedCompoundTriggered, deserialized.CompoundTriggered);
         Assert.Equal(expectedDecision, deserialized.Decision);
         Assert.Equal(expectedLatencyMs, deserialized.LatencyMs);
+        Assert.Equal(expectedMock, deserialized.Mock);
         Assert.Equal(expectedNormalizedApplied, deserialized.NormalizedApplied);
         Assert.Equal(expectedNotes.Count, deserialized.Notes.Count);
         for (int i = 0; i < expectedNotes.Count; i++)
@@ -360,6 +367,7 @@ public class ModerationScreenResponseTest : TestBase
             CompoundTriggered = true,
             Decision = ModerationDecision.Allow,
             LatencyMs = 0,
+            Mock = true,
             NormalizedApplied = true,
             Notes = ["string"],
             Passes = 0,
@@ -418,6 +426,7 @@ public class ModerationScreenResponseTest : TestBase
             CompoundTriggered = true,
             Decision = ModerationDecision.Allow,
             LatencyMs = 0,
+            Mock = true,
             NormalizedApplied = true,
             Notes = ["string"],
             Passes = 0,
