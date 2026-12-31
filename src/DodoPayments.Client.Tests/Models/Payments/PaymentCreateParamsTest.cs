@@ -33,6 +33,7 @@ public class PaymentCreateParamsTest : TestBase
                 },
             ],
             AdaptiveCurrencyFeesInclusive = true,
+            AllowUpsell = true,
             AllowedPaymentMethodTypes = [PaymentMethodTypes.Ach],
             BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",
@@ -70,6 +71,7 @@ public class PaymentCreateParamsTest : TestBase
             },
         ];
         bool expectedAdaptiveCurrencyFeesInclusive = true;
+        bool expectedAllowUpsell = true;
         List<ApiEnum<string, PaymentMethodTypes>> expectedAllowedPaymentMethodTypes =
         [
             PaymentMethodTypes.Ach,
@@ -100,6 +102,7 @@ public class PaymentCreateParamsTest : TestBase
             expectedAdaptiveCurrencyFeesInclusive,
             parameters.AdaptiveCurrencyFeesInclusive
         );
+        Assert.Equal(expectedAllowUpsell, parameters.AllowUpsell);
         Assert.NotNull(parameters.AllowedPaymentMethodTypes);
         Assert.Equal(
             expectedAllowedPaymentMethodTypes.Count,
@@ -165,6 +168,7 @@ public class PaymentCreateParamsTest : TestBase
                 },
             ],
             AdaptiveCurrencyFeesInclusive = true,
+            AllowUpsell = true,
             AllowedPaymentMethodTypes = [PaymentMethodTypes.Ach],
             BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",
@@ -213,6 +217,7 @@ public class PaymentCreateParamsTest : TestBase
                 },
             ],
             AdaptiveCurrencyFeesInclusive = true,
+            AllowUpsell = true,
             AllowedPaymentMethodTypes = [PaymentMethodTypes.Ach],
             BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",
@@ -274,6 +279,8 @@ public class PaymentCreateParamsTest : TestBase
 
         Assert.Null(parameters.AdaptiveCurrencyFeesInclusive);
         Assert.False(parameters.RawBodyData.ContainsKey("adaptive_currency_fees_inclusive"));
+        Assert.Null(parameters.AllowUpsell);
+        Assert.False(parameters.RawBodyData.ContainsKey("allow_upsell"));
         Assert.Null(parameters.AllowedPaymentMethodTypes);
         Assert.False(parameters.RawBodyData.ContainsKey("allowed_payment_method_types"));
         Assert.Null(parameters.BillingCurrency);
@@ -328,6 +335,7 @@ public class PaymentCreateParamsTest : TestBase
             ShowSavedPaymentMethods = true,
 
             AdaptiveCurrencyFeesInclusive = null,
+            AllowUpsell = null,
             AllowedPaymentMethodTypes = null,
             BillingCurrency = null,
             CustomerBusinessName = null,
@@ -343,6 +351,8 @@ public class PaymentCreateParamsTest : TestBase
 
         Assert.Null(parameters.AdaptiveCurrencyFeesInclusive);
         Assert.True(parameters.RawBodyData.ContainsKey("adaptive_currency_fees_inclusive"));
+        Assert.Null(parameters.AllowUpsell);
+        Assert.True(parameters.RawBodyData.ContainsKey("allow_upsell"));
         Assert.Null(parameters.AllowedPaymentMethodTypes);
         Assert.True(parameters.RawBodyData.ContainsKey("allowed_payment_method_types"));
         Assert.Null(parameters.BillingCurrency);
@@ -423,6 +433,7 @@ public class PaymentCreateParamsTest : TestBase
                 },
             ],
             AdaptiveCurrencyFeesInclusive = true,
+            AllowUpsell = true,
             AllowedPaymentMethodTypes = [PaymentMethodTypes.Ach],
             BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",

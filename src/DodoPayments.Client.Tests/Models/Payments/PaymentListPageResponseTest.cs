@@ -69,6 +69,7 @@ public class PaymentListPageResponseTest : TestBase
                     ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                     ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                     ThreeDSVersion = "three_ds_version",
+                    UpsellJourneyID = "upsell_journey_id",
                 },
             ],
         };
@@ -127,6 +128,7 @@ public class PaymentListPageResponseTest : TestBase
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
+                UpsellJourneyID = "upsell_journey_id",
             },
         ];
 
@@ -196,6 +198,7 @@ public class PaymentListPageResponseTest : TestBase
                     ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                     ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                     ThreeDSVersion = "three_ds_version",
+                    UpsellJourneyID = "upsell_journey_id",
                 },
             ],
         };
@@ -268,6 +271,7 @@ public class PaymentListPageResponseTest : TestBase
                     ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                     ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                     ThreeDSVersion = "three_ds_version",
+                    UpsellJourneyID = "upsell_journey_id",
                 },
             ],
         };
@@ -333,6 +337,7 @@ public class PaymentListPageResponseTest : TestBase
                 ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
+                UpsellJourneyID = "upsell_journey_id",
             },
         ];
 
@@ -402,6 +407,7 @@ public class PaymentListPageResponseTest : TestBase
                     ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                     ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                     ThreeDSVersion = "three_ds_version",
+                    UpsellJourneyID = "upsell_journey_id",
                 },
             ],
         };
@@ -468,6 +474,7 @@ public class PaymentListPageResponseTest : TestBase
                     ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
                     ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                     ThreeDSVersion = "three_ds_version",
+                    UpsellJourneyID = "upsell_journey_id",
                 },
             ],
         };

@@ -96,6 +96,10 @@ public interface IDodoPaymentsClient : IDisposable
 
     IDiscountService Discounts { get; }
 
+    IUpsellFunnelService UpsellFunnels { get; }
+
+    IUpsellJourneyService UpsellJourneys { get; }
+
     IAddonService Addons { get; }
 
     IBrandService Brands { get; }
@@ -193,6 +197,10 @@ public interface IDodoPaymentsClientWithRawResponse : IDisposable
     IMiscServiceWithRawResponse Misc { get; }
 
     IDiscountServiceWithRawResponse Discounts { get; }
+
+    IUpsellFunnelServiceWithRawResponse UpsellFunnels { get; }
+
+    IUpsellJourneyServiceWithRawResponse UpsellJourneys { get; }
 
     IAddonServiceWithRawResponse Addons { get; }
 

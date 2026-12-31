@@ -98,6 +98,23 @@ public record class SubscriptionCreateParams : ParamsBase
     }
 
     /// <summary>
+    /// If false, the customer gets no upsell offers after this purchase. The offers
+    /// come from the live upsell funnel of a product in the cart. You must also
+    /// set `payment_link` to true.
+    ///
+    /// <para>Default is true</para>
+    /// </summary>
+    public bool? AllowUpsell
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableStruct<bool>("allow_upsell");
+        }
+        init { this._rawBodyData.Set("allow_upsell", value); }
+    }
+
+    /// <summary>
     /// List of payment methods allowed during checkout.
     ///
     /// <para>Customers will **never** see payment methods that are **not** in this

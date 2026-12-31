@@ -25,6 +25,7 @@ public class CheckoutSessionFlagsTest : TestBase
             AllowEditingAddons = true,
             AllowPhoneNumberCollection = true,
             AllowTaxID = true,
+            AllowUpsell = true,
             AlwaysCreateNewCustomer = true,
             RedirectImmediately = true,
             RequireCardholderName = true,
@@ -48,6 +49,7 @@ public class CheckoutSessionFlagsTest : TestBase
         bool expectedAllowEditingAddons = true;
         bool expectedAllowPhoneNumberCollection = true;
         bool expectedAllowTaxID = true;
+        bool expectedAllowUpsell = true;
         bool expectedAlwaysCreateNewCustomer = true;
         bool expectedRedirectImmediately = true;
         bool expectedRequireCardholderName = true;
@@ -73,6 +75,7 @@ public class CheckoutSessionFlagsTest : TestBase
         Assert.Equal(expectedAllowEditingAddons, model.AllowEditingAddons);
         Assert.Equal(expectedAllowPhoneNumberCollection, model.AllowPhoneNumberCollection);
         Assert.Equal(expectedAllowTaxID, model.AllowTaxID);
+        Assert.Equal(expectedAllowUpsell, model.AllowUpsell);
         Assert.Equal(expectedAlwaysCreateNewCustomer, model.AlwaysCreateNewCustomer);
         Assert.Equal(expectedRedirectImmediately, model.RedirectImmediately);
         Assert.Equal(expectedRequireCardholderName, model.RequireCardholderName);
@@ -101,6 +104,7 @@ public class CheckoutSessionFlagsTest : TestBase
             AllowEditingAddons = true,
             AllowPhoneNumberCollection = true,
             AllowTaxID = true,
+            AllowUpsell = true,
             AlwaysCreateNewCustomer = true,
             RedirectImmediately = true,
             RequireCardholderName = true,
@@ -138,6 +142,7 @@ public class CheckoutSessionFlagsTest : TestBase
             AllowEditingAddons = true,
             AllowPhoneNumberCollection = true,
             AllowTaxID = true,
+            AllowUpsell = true,
             AlwaysCreateNewCustomer = true,
             RedirectImmediately = true,
             RequireCardholderName = true,
@@ -168,6 +173,7 @@ public class CheckoutSessionFlagsTest : TestBase
         bool expectedAllowEditingAddons = true;
         bool expectedAllowPhoneNumberCollection = true;
         bool expectedAllowTaxID = true;
+        bool expectedAllowUpsell = true;
         bool expectedAlwaysCreateNewCustomer = true;
         bool expectedRedirectImmediately = true;
         bool expectedRequireCardholderName = true;
@@ -193,6 +199,7 @@ public class CheckoutSessionFlagsTest : TestBase
         Assert.Equal(expectedAllowEditingAddons, deserialized.AllowEditingAddons);
         Assert.Equal(expectedAllowPhoneNumberCollection, deserialized.AllowPhoneNumberCollection);
         Assert.Equal(expectedAllowTaxID, deserialized.AllowTaxID);
+        Assert.Equal(expectedAllowUpsell, deserialized.AllowUpsell);
         Assert.Equal(expectedAlwaysCreateNewCustomer, deserialized.AlwaysCreateNewCustomer);
         Assert.Equal(expectedRedirectImmediately, deserialized.RedirectImmediately);
         Assert.Equal(expectedRequireCardholderName, deserialized.RequireCardholderName);
@@ -221,6 +228,7 @@ public class CheckoutSessionFlagsTest : TestBase
             AllowEditingAddons = true,
             AllowPhoneNumberCollection = true,
             AllowTaxID = true,
+            AllowUpsell = true,
             AlwaysCreateNewCustomer = true,
             RedirectImmediately = true,
             RequireCardholderName = true,
@@ -266,6 +274,8 @@ public class CheckoutSessionFlagsTest : TestBase
         Assert.False(model.RawData.ContainsKey("allow_phone_number_collection"));
         Assert.Null(model.AllowTaxID);
         Assert.False(model.RawData.ContainsKey("allow_tax_id"));
+        Assert.Null(model.AllowUpsell);
+        Assert.False(model.RawData.ContainsKey("allow_upsell"));
         Assert.Null(model.AlwaysCreateNewCustomer);
         Assert.False(model.RawData.ContainsKey("always_create_new_customer"));
         Assert.Null(model.RedirectImmediately);
@@ -310,6 +320,7 @@ public class CheckoutSessionFlagsTest : TestBase
             AllowEditingAddons = null,
             AllowPhoneNumberCollection = null,
             AllowTaxID = null,
+            AllowUpsell = null,
             AlwaysCreateNewCustomer = null,
             RedirectImmediately = null,
             RequireCardholderName = null,
@@ -347,6 +358,8 @@ public class CheckoutSessionFlagsTest : TestBase
         Assert.False(model.RawData.ContainsKey("allow_phone_number_collection"));
         Assert.Null(model.AllowTaxID);
         Assert.False(model.RawData.ContainsKey("allow_tax_id"));
+        Assert.Null(model.AllowUpsell);
+        Assert.False(model.RawData.ContainsKey("allow_upsell"));
         Assert.Null(model.AlwaysCreateNewCustomer);
         Assert.False(model.RawData.ContainsKey("always_create_new_customer"));
         Assert.Null(model.RedirectImmediately);
@@ -383,6 +396,7 @@ public class CheckoutSessionFlagsTest : TestBase
             AllowEditingAddons = null,
             AllowPhoneNumberCollection = null,
             AllowTaxID = null,
+            AllowUpsell = null,
             AlwaysCreateNewCustomer = null,
             RedirectImmediately = null,
             RequireCardholderName = null,
@@ -414,6 +428,7 @@ public class CheckoutSessionFlagsTest : TestBase
             AllowEditingAddons = true,
             AllowPhoneNumberCollection = true,
             AllowTaxID = true,
+            AllowUpsell = true,
             AlwaysCreateNewCustomer = true,
             RedirectImmediately = true,
             RequireCardholderName = true,
