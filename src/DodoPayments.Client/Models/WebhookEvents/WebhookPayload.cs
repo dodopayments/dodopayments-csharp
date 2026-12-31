@@ -3018,6 +3018,21 @@ public sealed record class Payment : JsonModel
         init { this._rawData.Set("updated_at", value); }
     }
 
+    /// <summary>
+    /// The upsell journey, when the payment is for an upsell offer. The value is
+    /// null for each other payment, also for the first payment of the journey. Refer
+    /// to `GET /upsell-journeys/{id}`.
+    /// </summary>
+    public string? UpsellJourneyID
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableClass<string>("upsell_journey_id");
+        }
+        init { this._rawData.Set("upsell_journey_id", value); }
+    }
+
     public JsonElement PayloadType
     {
         get
@@ -3086,6 +3101,7 @@ public sealed record class Payment : JsonModel
             ThreeDSStatus = payment.ThreeDSStatus,
             ThreeDSVersion = payment.ThreeDSVersion,
             UpdatedAt = payment.UpdatedAt,
+            UpsellJourneyID = payment.UpsellJourneyID,
         };
 
     /// <inheritdoc/>
@@ -3170,6 +3186,7 @@ public sealed record class Payment : JsonModel
         this.ThreeDSStatus?.Validate();
         _ = this.ThreeDSVersion;
         _ = this.UpdatedAt;
+        _ = this.UpsellJourneyID;
         if (!JsonElement.DeepEquals(this.PayloadType, JsonSerializer.SerializeToElement("Payment")))
         {
             throw new DodoPaymentsInvalidDataException("Invalid value given for constant");

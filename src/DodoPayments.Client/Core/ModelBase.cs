@@ -7,6 +7,7 @@ using DodoPayments.Client.Models.Customers.Emails;
 using DodoPayments.Client.Models.Customers.Wallets.LedgerEntries;
 using DodoPayments.Client.Models.Discounts;
 using DodoPayments.Client.Models.Disputes;
+using DodoPayments.Client.Models.Disputes.Evidences;
 using DodoPayments.Client.Models.Entitlements;
 using DodoPayments.Client.Models.Invoices;
 using DodoPayments.Client.Models.Me;
@@ -17,6 +18,8 @@ using DodoPayments.Client.Models.ProductCollections;
 using DodoPayments.Client.Models.Products;
 using DodoPayments.Client.Models.Products.LocalizedPrices;
 using DodoPayments.Client.Models.SecurityHistory;
+using DodoPayments.Client.Models.UpsellFunnels;
+using DodoPayments.Client.Models.UpsellJourneys;
 using DodoPayments.Client.Models.WebhookEvents;
 using Balances = DodoPayments.Client.Models.Balances;
 using CreditEntitlementsBalances = DodoPayments.Client.Models.CreditEntitlements.Balances;
@@ -117,12 +120,19 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, DisputeDisputeStatus>(),
             new ApiEnumConverter<string, DisputeStage>(),
             new ApiEnumConverter<string, DisputeStatus>(),
+            new ApiEnumConverter<string, EvidenceFileType>(),
             new ApiEnumConverter<string, CbbProrationBehavior>(),
             new ApiEnumConverter<string, TaxCategory>(),
             new ApiEnumConverter<string, PricingMode>(),
             new ApiEnumConverter<string, DiscountType>(),
             new ApiEnumConverter<string, CustomerEligibility>(),
             new ApiEnumConverter<string, DiscountUpdateParamsCustomerEligibility>(),
+            new ApiEnumConverter<string, UpsellFunnelStatus>(),
+            new ApiEnumConverter<string, UpsellOfferKind>(),
+            new ApiEnumConverter<string, UpsellTriggerScope>(),
+            new ApiEnumConverter<string, UpsellJourneyStatus>(),
+            new ApiEnumConverter<string, UpsellPayMode>(),
+            new ApiEnumConverter<string, UpsellStepOutcome>(),
             new ApiEnumConverter<string, AddonPricingModel>(),
             new ApiEnumConverter<string, AddonTrialBilling>(),
             new ApiEnumConverter<string, WebhookEventType>(),

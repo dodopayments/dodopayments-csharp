@@ -493,6 +493,50 @@ public record class PaymentListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// With `true`, the list has only the payments of accepted upsell offers. With
+    /// `false`, the list has only the other payments.
+    /// </summary>
+    public bool? Upsell
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableStruct<bool>("upsell");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawQueryData.Set("upsell", value);
+        }
+    }
+
+    /// <summary>
+    /// Filter by the upsell journey. The list has each payment of its offers, also
+    /// a failed one. It does not have the first payment of the journey.
+    /// </summary>
+    public string? UpsellJourneyID
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<string>("upsell_journey_id");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawQueryData.Set("upsell_journey_id", value);
+        }
+    }
+
     public PaymentListParams() { }
 
 #pragma warning disable CS8618

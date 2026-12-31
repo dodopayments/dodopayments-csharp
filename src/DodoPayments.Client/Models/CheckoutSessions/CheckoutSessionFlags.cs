@@ -299,6 +299,31 @@ public sealed record class CheckoutSessionFlags : JsonModel
     }
 
     /// <summary>
+    /// If false, the customer gets no upsell offers after this purchase.
+    ///
+    /// <para>The offers come from the live upsell funnel of a product in the cart.</para>
+    ///
+    /// <para>Default is true</para>
+    /// </summary>
+    public bool? AllowUpsell
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNullableStruct<bool>("allow_upsell");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawData.Set("allow_upsell", value);
+        }
+    }
+
+    /// <summary>
     /// Set to true if a new customer object should be created. By default email
     /// is used to find an existing customer to attach the session to
     ///
@@ -498,6 +523,7 @@ public sealed record class CheckoutSessionFlags : JsonModel
         _ = this.AllowEditingAddons;
         _ = this.AllowPhoneNumberCollection;
         _ = this.AllowTaxID;
+        _ = this.AllowUpsell;
         _ = this.AlwaysCreateNewCustomer;
         _ = this.RedirectImmediately;
         _ = this.RequireCardholderName;

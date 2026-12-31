@@ -35,6 +35,8 @@ public class PaymentListParamsTest : TestBase
             SubscriptionID = "subscription_id",
             TotalAmountGte = 0,
             TotalAmountLte = 0,
+            Upsell = true,
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         List<ApiEnum<string, BillingCountry>> expectedBillingCountry = [BillingCountry.Af];
@@ -58,6 +60,8 @@ public class PaymentListParamsTest : TestBase
         string expectedSubscriptionID = "subscription_id";
         long expectedTotalAmountGte = 0;
         long expectedTotalAmountLte = 0;
+        bool expectedUpsell = true;
+        string expectedUpsellJourneyID = "upsell_journey_id";
 
         Assert.NotNull(parameters.BillingCountry);
         Assert.Equal(expectedBillingCountry.Count, parameters.BillingCountry.Count);
@@ -100,6 +104,8 @@ public class PaymentListParamsTest : TestBase
         Assert.Equal(expectedSubscriptionID, parameters.SubscriptionID);
         Assert.Equal(expectedTotalAmountGte, parameters.TotalAmountGte);
         Assert.Equal(expectedTotalAmountLte, parameters.TotalAmountLte);
+        Assert.Equal(expectedUpsell, parameters.Upsell);
+        Assert.Equal(expectedUpsellJourneyID, parameters.UpsellJourneyID);
     }
 
     [Fact]
@@ -149,6 +155,10 @@ public class PaymentListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("total_amount_gte"));
         Assert.Null(parameters.TotalAmountLte);
         Assert.False(parameters.RawQueryData.ContainsKey("total_amount_lte"));
+        Assert.Null(parameters.Upsell);
+        Assert.False(parameters.RawQueryData.ContainsKey("upsell"));
+        Assert.Null(parameters.UpsellJourneyID);
+        Assert.False(parameters.RawQueryData.ContainsKey("upsell_journey_id"));
     }
 
     [Fact]
@@ -178,6 +188,8 @@ public class PaymentListParamsTest : TestBase
             SubscriptionID = null,
             TotalAmountGte = null,
             TotalAmountLte = null,
+            Upsell = null,
+            UpsellJourneyID = null,
         };
 
         Assert.Null(parameters.BillingCountry);
@@ -222,6 +234,10 @@ public class PaymentListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("total_amount_gte"));
         Assert.Null(parameters.TotalAmountLte);
         Assert.False(parameters.RawQueryData.ContainsKey("total_amount_lte"));
+        Assert.Null(parameters.Upsell);
+        Assert.False(parameters.RawQueryData.ContainsKey("upsell"));
+        Assert.Null(parameters.UpsellJourneyID);
+        Assert.False(parameters.RawQueryData.ContainsKey("upsell_journey_id"));
     }
 
     [Fact]
@@ -250,6 +266,8 @@ public class PaymentListParamsTest : TestBase
             SubscriptionID = "subscription_id",
             TotalAmountGte = 0,
             TotalAmountLte = 0,
+            Upsell = true,
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
@@ -257,7 +275,7 @@ public class PaymentListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://live.dodopayments.com/payments?billing_country=AF&brand_id=brand_id&card_network=string&created_at_gte=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at_lte=2019-12-27T18%3a11%3a19.117%2b00%3a00&currency=AED&customer_id=customer_id&has_dispute=true&has_refund=true&page_number=0&page_size=0&payment_method_type=string&product_id=product_id&q=q&sort_by=created_at&sort_order=asc&status=succeeded&statuses=succeeded&subscription_id=subscription_id&total_amount_gte=0&total_amount_lte=0"
+                    "https://live.dodopayments.com/payments?billing_country=AF&brand_id=brand_id&card_network=string&created_at_gte=2019-12-27T18%3a11%3a19.117%2b00%3a00&created_at_lte=2019-12-27T18%3a11%3a19.117%2b00%3a00&currency=AED&customer_id=customer_id&has_dispute=true&has_refund=true&page_number=0&page_size=0&payment_method_type=string&product_id=product_id&q=q&sort_by=created_at&sort_order=asc&status=succeeded&statuses=succeeded&subscription_id=subscription_id&total_amount_gte=0&total_amount_lte=0&upsell=true&upsell_journey_id=upsell_journey_id"
                 ),
                 url
             )
@@ -290,6 +308,8 @@ public class PaymentListParamsTest : TestBase
             SubscriptionID = "subscription_id",
             TotalAmountGte = 0,
             TotalAmountLte = 0,
+            Upsell = true,
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         PaymentListParams copied = new(parameters);

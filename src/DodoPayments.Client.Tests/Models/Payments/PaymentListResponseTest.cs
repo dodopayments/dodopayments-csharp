@@ -66,6 +66,7 @@ public class PaymentListResponseTest : TestBase
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         ApiEnum<string, CountryCode> expectedBillingCountry = CountryCode.Af;
@@ -123,6 +124,7 @@ public class PaymentListResponseTest : TestBase
         ApiEnum<string, Payments::ThreeDSStatus> expectedThreeDSStatus =
             Payments::ThreeDSStatus.Authenticated;
         string expectedThreeDSVersion = "three_ds_version";
+        string expectedUpsellJourneyID = "upsell_journey_id";
 
         Assert.Equal(expectedBillingCountry, model.BillingCountry);
         Assert.Equal(expectedBrandID, model.BrandID);
@@ -172,6 +174,7 @@ public class PaymentListResponseTest : TestBase
         Assert.Equal(expectedThreeDSFlow, model.ThreeDSFlow);
         Assert.Equal(expectedThreeDSStatus, model.ThreeDSStatus);
         Assert.Equal(expectedThreeDSVersion, model.ThreeDSVersion);
+        Assert.Equal(expectedUpsellJourneyID, model.UpsellJourneyID);
     }
 
     [Fact]
@@ -229,6 +232,7 @@ public class PaymentListResponseTest : TestBase
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -295,6 +299,7 @@ public class PaymentListResponseTest : TestBase
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -359,6 +364,7 @@ public class PaymentListResponseTest : TestBase
         ApiEnum<string, Payments::ThreeDSStatus> expectedThreeDSStatus =
             Payments::ThreeDSStatus.Authenticated;
         string expectedThreeDSVersion = "three_ds_version";
+        string expectedUpsellJourneyID = "upsell_journey_id";
 
         Assert.Equal(expectedBillingCountry, deserialized.BillingCountry);
         Assert.Equal(expectedBrandID, deserialized.BrandID);
@@ -408,6 +414,7 @@ public class PaymentListResponseTest : TestBase
         Assert.Equal(expectedThreeDSFlow, deserialized.ThreeDSFlow);
         Assert.Equal(expectedThreeDSStatus, deserialized.ThreeDSStatus);
         Assert.Equal(expectedThreeDSVersion, deserialized.ThreeDSVersion);
+        Assert.Equal(expectedUpsellJourneyID, deserialized.UpsellJourneyID);
     }
 
     [Fact]
@@ -465,6 +472,7 @@ public class PaymentListResponseTest : TestBase
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         model.Validate();
@@ -545,6 +553,8 @@ public class PaymentListResponseTest : TestBase
         Assert.False(model.RawData.ContainsKey("three_ds_status"));
         Assert.Null(model.ThreeDSVersion);
         Assert.False(model.RawData.ContainsKey("three_ds_version"));
+        Assert.Null(model.UpsellJourneyID);
+        Assert.False(model.RawData.ContainsKey("upsell_journey_id"));
     }
 
     [Fact]
@@ -645,6 +655,7 @@ public class PaymentListResponseTest : TestBase
             ThreeDSFlow = null,
             ThreeDSStatus = null,
             ThreeDSVersion = null,
+            UpsellJourneyID = null,
         };
 
         Assert.Null(model.CardExpMonth);
@@ -683,6 +694,8 @@ public class PaymentListResponseTest : TestBase
         Assert.True(model.RawData.ContainsKey("three_ds_status"));
         Assert.Null(model.ThreeDSVersion);
         Assert.True(model.RawData.ContainsKey("three_ds_version"));
+        Assert.Null(model.UpsellJourneyID);
+        Assert.True(model.RawData.ContainsKey("upsell_journey_id"));
     }
 
     [Fact]
@@ -741,6 +754,7 @@ public class PaymentListResponseTest : TestBase
             ThreeDSFlow = null,
             ThreeDSStatus = null,
             ThreeDSVersion = null,
+            UpsellJourneyID = null,
         };
 
         model.Validate();
@@ -801,6 +815,7 @@ public class PaymentListResponseTest : TestBase
             ThreeDSFlow = Payments::ThreeDSFlow.Challenge,
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         Payments::PaymentListResponse copied = new(model);

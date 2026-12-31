@@ -26,6 +26,7 @@ public class SubscriptionCreateParamsTest : TestBase
             ProductID = "product_id",
             Quantity = 0,
             Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            AllowUpsell = true,
             AllowedPaymentMethodTypes = [Payments::PaymentMethodTypes.Ach],
             BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",
@@ -77,6 +78,7 @@ public class SubscriptionCreateParamsTest : TestBase
         string expectedProductID = "product_id";
         int expectedQuantity = 0;
         List<AttachAddon> expectedAddons = [new() { AddonID = "addon_id", Quantity = 0 }];
+        bool expectedAllowUpsell = true;
         List<ApiEnum<string, Payments::PaymentMethodTypes>> expectedAllowedPaymentMethodTypes =
         [
             Payments::PaymentMethodTypes.Ach,
@@ -126,6 +128,7 @@ public class SubscriptionCreateParamsTest : TestBase
         {
             Assert.Equal(expectedAddons[i], parameters.Addons[i]);
         }
+        Assert.Equal(expectedAllowUpsell, parameters.AllowUpsell);
         Assert.NotNull(parameters.AllowedPaymentMethodTypes);
         Assert.Equal(
             expectedAllowedPaymentMethodTypes.Count,
@@ -192,6 +195,7 @@ public class SubscriptionCreateParamsTest : TestBase
             ProductID = "product_id",
             Quantity = 0,
             Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            AllowUpsell = true,
             AllowedPaymentMethodTypes = [Payments::PaymentMethodTypes.Ach],
             BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",
@@ -252,6 +256,7 @@ public class SubscriptionCreateParamsTest : TestBase
             ProductID = "product_id",
             Quantity = 0,
             Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            AllowUpsell = true,
             AllowedPaymentMethodTypes = [Payments::PaymentMethodTypes.Ach],
             BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",
@@ -325,6 +330,8 @@ public class SubscriptionCreateParamsTest : TestBase
 
         Assert.Null(parameters.Addons);
         Assert.False(parameters.RawBodyData.ContainsKey("addons"));
+        Assert.Null(parameters.AllowUpsell);
+        Assert.False(parameters.RawBodyData.ContainsKey("allow_upsell"));
         Assert.Null(parameters.AllowedPaymentMethodTypes);
         Assert.False(parameters.RawBodyData.ContainsKey("allowed_payment_method_types"));
         Assert.Null(parameters.BillingCurrency);
@@ -379,6 +386,7 @@ public class SubscriptionCreateParamsTest : TestBase
             ShowSavedPaymentMethods = true,
 
             Addons = null,
+            AllowUpsell = null,
             AllowedPaymentMethodTypes = null,
             BillingCurrency = null,
             CustomerBusinessName = null,
@@ -398,6 +406,8 @@ public class SubscriptionCreateParamsTest : TestBase
 
         Assert.Null(parameters.Addons);
         Assert.True(parameters.RawBodyData.ContainsKey("addons"));
+        Assert.Null(parameters.AllowUpsell);
+        Assert.True(parameters.RawBodyData.ContainsKey("allow_upsell"));
         Assert.Null(parameters.AllowedPaymentMethodTypes);
         Assert.True(parameters.RawBodyData.ContainsKey("allowed_payment_method_types"));
         Assert.Null(parameters.BillingCurrency);
@@ -472,6 +482,7 @@ public class SubscriptionCreateParamsTest : TestBase
             ProductID = "product_id",
             Quantity = 0,
             Addons = [new() { AddonID = "addon_id", Quantity = 0 }],
+            AllowUpsell = true,
             AllowedPaymentMethodTypes = [Payments::PaymentMethodTypes.Ach],
             BillingCurrency = Misc::Currency.Aed,
             CustomerBusinessName = "customer_business_name",
