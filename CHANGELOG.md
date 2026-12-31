@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.52.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.51.0...v6.52.0) (2026-12-31)
+
+
+### Features
+
+* **api:** trial dates on subscriptions, dispute list filters and network details, Google Pay button style; sync spec to prod 1.129.15 ([970f8ec](https://github.com/dodopayments/dodopayments-csharp/commit/970f8ecb2c2006a369f3e9ad56bf99751610203b))
+
 ## [6.51.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.50.0...v6.51.0) (2026-12-31)
 
 
