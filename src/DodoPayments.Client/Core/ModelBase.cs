@@ -18,6 +18,8 @@ using DodoPayments.Client.Models.ProductCollections;
 using DodoPayments.Client.Models.Products;
 using DodoPayments.Client.Models.Products.LocalizedPrices;
 using DodoPayments.Client.Models.SecurityHistory;
+using DodoPayments.Client.Models.UpsellFunnels;
+using DodoPayments.Client.Models.UpsellJourneys;
 using DodoPayments.Client.Models.WebhookEvents;
 using Balances = DodoPayments.Client.Models.Balances;
 using CreditEntitlementsBalances = DodoPayments.Client.Models.CreditEntitlements.Balances;
@@ -124,6 +126,12 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, DiscountType>(),
             new ApiEnumConverter<string, CustomerEligibility>(),
             new ApiEnumConverter<string, DiscountUpdateParamsCustomerEligibility>(),
+            new ApiEnumConverter<string, UpsellFunnelStatus>(),
+            new ApiEnumConverter<string, UpsellOfferKind>(),
+            new ApiEnumConverter<string, UpsellTriggerScope>(),
+            new ApiEnumConverter<string, UpsellJourneyStatus>(),
+            new ApiEnumConverter<string, UpsellPayMode>(),
+            new ApiEnumConverter<string, UpsellStepOutcome>(),
             new ApiEnumConverter<string, AddonPricingModel>(),
             new ApiEnumConverter<string, AddonTrialBilling>(),
             new ApiEnumConverter<string, WebhookEventType>(),

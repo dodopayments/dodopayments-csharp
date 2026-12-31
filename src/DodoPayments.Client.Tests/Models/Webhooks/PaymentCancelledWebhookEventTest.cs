@@ -175,6 +175,7 @@ public class PaymentCancelledWebhookEventTest : TestBase
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                UpsellJourneyID = "upsell_journey_id",
             },
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -334,6 +335,7 @@ public class PaymentCancelledWebhookEventTest : TestBase
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            UpsellJourneyID = "upsell_journey_id",
         };
         DateTimeOffset expectedTimestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedType = JsonSerializer.SerializeToElement("payment.cancelled");
@@ -506,6 +508,7 @@ public class PaymentCancelledWebhookEventTest : TestBase
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                UpsellJourneyID = "upsell_journey_id",
             },
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -681,6 +684,7 @@ public class PaymentCancelledWebhookEventTest : TestBase
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                UpsellJourneyID = "upsell_journey_id",
             },
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -847,6 +851,7 @@ public class PaymentCancelledWebhookEventTest : TestBase
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            UpsellJourneyID = "upsell_journey_id",
         };
         DateTimeOffset expectedTimestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         JsonElement expectedType = JsonSerializer.SerializeToElement("payment.cancelled");
@@ -1019,6 +1024,7 @@ public class PaymentCancelledWebhookEventTest : TestBase
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                UpsellJourneyID = "upsell_journey_id",
             },
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };
@@ -1188,6 +1194,7 @@ public class PaymentCancelledWebhookEventTest : TestBase
                 ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
                 ThreeDSVersion = "three_ds_version",
                 UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+                UpsellJourneyID = "upsell_journey_id",
             },
             Timestamp = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
         };

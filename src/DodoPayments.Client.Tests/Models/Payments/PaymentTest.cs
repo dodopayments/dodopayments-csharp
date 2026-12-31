@@ -171,6 +171,7 @@ public class PaymentTest : TestBase
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         List<Payments::AcceptedPolicy> expectedAcceptedPolicies =
@@ -331,6 +332,7 @@ public class PaymentTest : TestBase
             Payments::ThreeDSStatus.Authenticated;
         string expectedThreeDSVersion = "three_ds_version";
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedUpsellJourneyID = "upsell_journey_id";
 
         Assert.Equal(expectedAcceptedPolicies.Count, model.AcceptedPolicies.Count);
         for (int i = 0; i < expectedAcceptedPolicies.Count; i++)
@@ -428,6 +430,7 @@ public class PaymentTest : TestBase
         Assert.Equal(expectedThreeDSStatus, model.ThreeDSStatus);
         Assert.Equal(expectedThreeDSVersion, model.ThreeDSVersion);
         Assert.Equal(expectedUpdatedAt, model.UpdatedAt);
+        Assert.Equal(expectedUpsellJourneyID, model.UpsellJourneyID);
     }
 
     [Fact]
@@ -587,6 +590,7 @@ public class PaymentTest : TestBase
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         string json = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -755,6 +759,7 @@ public class PaymentTest : TestBase
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
@@ -922,6 +927,7 @@ public class PaymentTest : TestBase
             Payments::ThreeDSStatus.Authenticated;
         string expectedThreeDSVersion = "three_ds_version";
         DateTimeOffset expectedUpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
+        string expectedUpsellJourneyID = "upsell_journey_id";
 
         Assert.Equal(expectedAcceptedPolicies.Count, deserialized.AcceptedPolicies.Count);
         for (int i = 0; i < expectedAcceptedPolicies.Count; i++)
@@ -1019,6 +1025,7 @@ public class PaymentTest : TestBase
         Assert.Equal(expectedThreeDSStatus, deserialized.ThreeDSStatus);
         Assert.Equal(expectedThreeDSVersion, deserialized.ThreeDSVersion);
         Assert.Equal(expectedUpdatedAt, deserialized.UpdatedAt);
+        Assert.Equal(expectedUpsellJourneyID, deserialized.UpsellJourneyID);
     }
 
     [Fact]
@@ -1178,6 +1185,7 @@ public class PaymentTest : TestBase
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         model.Validate();
@@ -1345,6 +1353,8 @@ public class PaymentTest : TestBase
         Assert.False(model.RawData.ContainsKey("three_ds_version"));
         Assert.Null(model.UpdatedAt);
         Assert.False(model.RawData.ContainsKey("updated_at"));
+        Assert.Null(model.UpsellJourneyID);
+        Assert.False(model.RawData.ContainsKey("upsell_journey_id"));
     }
 
     [Fact]
@@ -1577,6 +1587,7 @@ public class PaymentTest : TestBase
             ThreeDSStatus = null,
             ThreeDSVersion = null,
             UpdatedAt = null,
+            UpsellJourneyID = null,
         };
 
         Assert.Null(model.CardExpMonth);
@@ -1643,6 +1654,8 @@ public class PaymentTest : TestBase
         Assert.True(model.RawData.ContainsKey("three_ds_version"));
         Assert.Null(model.UpdatedAt);
         Assert.True(model.RawData.ContainsKey("updated_at"));
+        Assert.Null(model.UpsellJourneyID);
+        Assert.True(model.RawData.ContainsKey("upsell_journey_id"));
     }
 
     [Fact]
@@ -1774,6 +1787,7 @@ public class PaymentTest : TestBase
             ThreeDSStatus = null,
             ThreeDSVersion = null,
             UpdatedAt = null,
+            UpsellJourneyID = null,
         };
 
         model.Validate();
@@ -1936,6 +1950,7 @@ public class PaymentTest : TestBase
             ThreeDSStatus = Payments::ThreeDSStatus.Authenticated,
             ThreeDSVersion = "three_ds_version",
             UpdatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
+            UpsellJourneyID = "upsell_journey_id",
         };
 
         Payments::Payment copied = new(model);

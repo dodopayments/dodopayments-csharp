@@ -176,6 +176,18 @@ public sealed class DodoPaymentsClient : IDodoPaymentsClient
         get { return _discounts.Value; }
     }
 
+    readonly Lazy<IUpsellFunnelService> _upsellFunnels;
+    public IUpsellFunnelService UpsellFunnels
+    {
+        get { return _upsellFunnels.Value; }
+    }
+
+    readonly Lazy<IUpsellJourneyService> _upsellJourneys;
+    public IUpsellJourneyService UpsellJourneys
+    {
+        get { return _upsellJourneys.Value; }
+    }
+
     readonly Lazy<IAddonService> _addons;
     public IAddonService Addons
     {
@@ -296,6 +308,8 @@ public sealed class DodoPaymentsClient : IDodoPaymentsClient
         _products = new(() => new ProductService(this));
         _misc = new(() => new MiscService(this));
         _discounts = new(() => new DiscountService(this));
+        _upsellFunnels = new(() => new UpsellFunnelService(this));
+        _upsellJourneys = new(() => new UpsellJourneyService(this));
         _addons = new(() => new AddonService(this));
         _brands = new(() => new BrandService(this));
         _webhooks = new(() => new WebhookService(this));
@@ -490,6 +504,18 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
     public IDiscountServiceWithRawResponse Discounts
     {
         get { return _discounts.Value; }
+    }
+
+    readonly Lazy<IUpsellFunnelServiceWithRawResponse> _upsellFunnels;
+    public IUpsellFunnelServiceWithRawResponse UpsellFunnels
+    {
+        get { return _upsellFunnels.Value; }
+    }
+
+    readonly Lazy<IUpsellJourneyServiceWithRawResponse> _upsellJourneys;
+    public IUpsellJourneyServiceWithRawResponse UpsellJourneys
+    {
+        get { return _upsellJourneys.Value; }
     }
 
     readonly Lazy<IAddonServiceWithRawResponse> _addons;
@@ -884,6 +910,8 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         _products = new(() => new ProductServiceWithRawResponse(this));
         _misc = new(() => new MiscServiceWithRawResponse(this));
         _discounts = new(() => new DiscountServiceWithRawResponse(this));
+        _upsellFunnels = new(() => new UpsellFunnelServiceWithRawResponse(this));
+        _upsellJourneys = new(() => new UpsellJourneyServiceWithRawResponse(this));
         _addons = new(() => new AddonServiceWithRawResponse(this));
         _brands = new(() => new BrandServiceWithRawResponse(this));
         _webhooks = new(() => new WebhookServiceWithRawResponse(this));
