@@ -101,7 +101,10 @@ public record class DiscountRetrieveByCodeParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/discounts/code/{0}", this.Code)
+                + string.Format(
+                    "/discounts/code/{0}",
+                    ParamsBase.PathSegment(nameof(this.Code), this.Code)
+                )
         )
         {
             Query = this.QueryString(options),

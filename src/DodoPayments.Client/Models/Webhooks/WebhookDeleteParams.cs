@@ -98,7 +98,11 @@ public record class WebhookDeleteParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/webhooks/{0}", this.WebhookID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format(
+                    "/webhooks/{0}",
+                    ParamsBase.PathSegment(nameof(this.WebhookID), this.WebhookID)
+                )
         )
         {
             Query = this.QueryString(options),

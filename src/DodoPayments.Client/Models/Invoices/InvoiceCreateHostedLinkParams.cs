@@ -102,7 +102,10 @@ public record class InvoiceCreateHostedLinkParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/billing/invoices/{0}/hosted-link", this.InvoiceID)
+                + string.Format(
+                    "/billing/invoices/{0}/hosted-link",
+                    ParamsBase.PathSegment(nameof(this.InvoiceID), this.InvoiceID)
+                )
         )
         {
             Query = this.QueryString(options),

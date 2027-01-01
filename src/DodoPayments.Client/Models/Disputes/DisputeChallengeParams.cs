@@ -192,7 +192,10 @@ public record class DisputeChallengeParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/disputes/{0}/challenge", this.DisputeID)
+                + string.Format(
+                    "/disputes/{0}/challenge",
+                    ParamsBase.PathSegment(nameof(this.DisputeID), this.DisputeID)
+                )
         )
         {
             Query = this.QueryString(options),

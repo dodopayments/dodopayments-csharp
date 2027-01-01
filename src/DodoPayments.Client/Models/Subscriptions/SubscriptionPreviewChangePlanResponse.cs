@@ -332,11 +332,11 @@ public record class LineItem : ModelBase
         }
     }
 
-    public double? TaxRate
+    public float? TaxRate
     {
         get
         {
-            return Match<double?>(
+            return Match<float?>(
                 subscription: (x) => x.TaxRate,
                 addon: (x) => x.TaxRate,
                 meter: (x) => x.TaxRate
@@ -774,12 +774,12 @@ public sealed record class LineItemSubscription : JsonModel
         init { this._rawData.Set("tax", value); }
     }
 
-    public double? TaxRate
+    public float? TaxRate
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<double>("tax_rate");
+            return this._rawData.GetNullableStruct<float>("tax_rate");
         }
         init { this._rawData.Set("tax_rate", value); }
     }
@@ -941,12 +941,12 @@ public sealed record class LineItemAddon : JsonModel
         init { this._rawData.Set("tax_inclusive", value); }
     }
 
-    public required double TaxRate
+    public required float TaxRate
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<double>("tax_rate");
+            return this._rawData.GetNotNullStruct<float>("tax_rate");
         }
         init { this._rawData.Set("tax_rate", value); }
     }
@@ -1167,12 +1167,12 @@ public sealed record class Meter : JsonModel
         init { this._rawData.Set("tax_inclusive", value); }
     }
 
-    public required double TaxRate
+    public required float TaxRate
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<double>("tax_rate");
+            return this._rawData.GetNotNullStruct<float>("tax_rate");
         }
         init { this._rawData.Set("tax_rate", value); }
     }

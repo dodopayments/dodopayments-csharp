@@ -449,7 +449,10 @@ public record class SubscriptionPreviewChangePlanParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/change-plan/preview", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/change-plan/preview",
+                    ParamsBase.PathSegment(nameof(this.SubscriptionID), this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

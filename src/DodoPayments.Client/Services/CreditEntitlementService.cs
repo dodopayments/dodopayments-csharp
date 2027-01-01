@@ -88,12 +88,14 @@ public sealed class CreditEntitlementService : ICreditEntitlementService
     }
 
     /// <inheritdoc/>
-    public Task Update(
+    public async Task Update(
         CreditEntitlementUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Update(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Update(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -121,12 +123,14 @@ public sealed class CreditEntitlementService : ICreditEntitlementService
     }
 
     /// <inheritdoc/>
-    public Task Delete(
+    public async Task Delete(
         CreditEntitlementDeleteParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Delete(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Delete(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -142,12 +146,14 @@ public sealed class CreditEntitlementService : ICreditEntitlementService
     }
 
     /// <inheritdoc/>
-    public Task Undelete(
+    public async Task Undelete(
         CreditEntitlementUndeleteParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Undelete(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Undelete(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

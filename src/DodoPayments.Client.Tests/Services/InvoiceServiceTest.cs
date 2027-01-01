@@ -213,4 +213,16 @@ public class InvoiceServiceTest : TestBase
         );
         invoice.Validate();
     }
+
+    [Fact]
+    public async Task Delete_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Invoices.Delete(
+                "invoice_id",
+                new() { IfMatch = "If-Match" },
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -83,7 +84,7 @@ public sealed class DodoPaymentsClient : IDodoPaymentsClient
     /// <inheritdoc/>
     public IDodoPaymentsClient WithOptions(Func<ClientOptions, ClientOptions> modifier)
     {
-        return new DodoPaymentsClient(modifier(this._options));
+        return new DodoPaymentsClient(modifier(this._options with { OwnsHttpClient = false }));
     }
 
     readonly Lazy<ICheckoutSessionService> _checkoutSessions;
@@ -266,6 +267,14 @@ public sealed class DodoPaymentsClient : IDodoPaymentsClient
         get { return _me.Value; }
     }
 
+    public void Dispose()
+    {
+        if (this._options.OwnsHttpClient)
+        {
+            this.HttpClient.Dispose();
+        }
+    }
+
     /// <inheritdoc/>
     public Task RevokeWorkloadIdentityToken(CancellationToken cancellationToken = default)
     {
@@ -274,13 +283,13 @@ public sealed class DodoPaymentsClient : IDodoPaymentsClient
         );
     }
 
-    public void Dispose() => this.HttpClient.Dispose();
-
     public DodoPaymentsClient()
     {
         _options = new();
 
-        _withRawResponse = new(() => new DodoPaymentsClientWithRawResponse(this._options));
+        _withRawResponse = new(() =>
+            new DodoPaymentsClientWithRawResponse(this._options with { OwnsHttpClient = false })
+        );
         _checkoutSessions = new(() => new CheckoutSessionService(this));
         _payments = new(() => new PaymentService(this));
         _subscriptions = new(() => new SubscriptionService(this));
@@ -399,7 +408,9 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         Func<ClientOptions, ClientOptions> modifier
     )
     {
-        return new DodoPaymentsClientWithRawResponse(modifier(this._options));
+        return new DodoPaymentsClientWithRawResponse(
+            modifier(this._options with { OwnsHttpClient = false })
+        );
     }
 
     readonly Lazy<ICheckoutSessionServiceWithRawResponse> _checkoutSessions;
@@ -589,10 +600,18 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
     )
         where T : ParamsBase
     {
+        // A call keeps its key when it is sent again with a new access token.
+        var idempotencyHeaderValue = NewIdempotencyHeaderValue();
         var workloadIdentity = this._options.ResolvedWorkloadIdentity;
         if (workloadIdentity == null)
         {
-            return await this.ExecuteWithRetries(request, null, true, cancellationToken)
+            return await this.ExecuteWithRetries(
+                    request,
+                    null,
+                    true,
+                    idempotencyHeaderValue,
+                    cancellationToken
+                )
                 .ConfigureAwait(false);
         }
 
@@ -601,7 +620,13 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
             .ConfigureAwait(false);
         try
         {
-            return await this.ExecuteWithRetries(request, accessToken, true, cancellationToken)
+            return await this.ExecuteWithRetries(
+                    request,
+                    accessToken,
+                    true,
+                    idempotencyHeaderValue,
+                    cancellationToken
+                )
                 .ConfigureAwait(false);
         }
         catch (DodoPaymentsUnauthorizedException)
@@ -612,19 +637,28 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         accessToken = await workloadIdentity
             .Cache.GetAccessToken(workloadIdentity, this._options, cancellationToken)
             .ConfigureAwait(false);
-        return await this.ExecuteWithRetries(request, accessToken, true, cancellationToken)
+        return await this.ExecuteWithRetries(
+                request,
+                accessToken,
+                true,
+                idempotencyHeaderValue,
+                cancellationToken
+            )
             .ConfigureAwait(false);
     }
+
+    internal static string NewIdempotencyHeaderValue() =>
+        string.Format("stainless-csharp-retry-{0}", Guid.NewGuid());
 
     internal async Task<HttpResponse> ExecuteWithRetries<T>(
         HttpRequest<T> request,
         string? accessToken,
         bool retryClientErrors,
+        string idempotencyHeaderValue,
         CancellationToken cancellationToken = default
     )
         where T : ParamsBase
     {
-        var idempotencyHeaderValue = string.Format("stainless-csharp-retry-{0}", Guid.NewGuid());
         var maxRetries = this.MaxRetries ?? ClientOptions.DefaultMaxRetries;
         var retries = 0;
         while (true)
@@ -654,7 +688,11 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
                 && (
                     ++retries > maxRetries
                     || !ShouldRetry(response)
-                    || (!retryClientErrors && (int)response.StatusCode < 500)
+                    || (
+                        !retryClientErrors
+                        && (int)response.StatusCode < 500
+                        && (int)response.StatusCode != 429
+                    )
                 )
             )
             {
@@ -665,14 +703,12 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
 
                 try
                 {
-                    throw DodoPaymentsExceptionFactory.CreateApiException(
+                    var exception = DodoPaymentsExceptionFactory.CreateApiException(
                         response.StatusCode,
                         await response.ReadAsString(cancellationToken).ConfigureAwait(false)
                     );
-                }
-                catch (HttpRequestException e)
-                {
-                    throw new DodoPaymentsIOException("I/O Exception", e);
+                    exception.Headers = response.RawMessage.Headers;
+                    throw exception;
                 }
                 finally
                 {
@@ -706,7 +742,11 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         if (accessToken != null)
         {
             requestMessage.Headers.Remove("Authorization");
-            requestMessage.Headers.Add("Authorization", string.Format("Bearer {0}", accessToken));
+            ParamsBase.AddHeader(
+                requestMessage,
+                "Authorization",
+                string.Format("Bearer {0}", accessToken)
+            );
         }
         if (!requestMessage.Headers.Contains("x-stainless-retry-count"))
         {
@@ -716,39 +756,43 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         {
             requestMessage.Headers.Add("X-Idempotency-Key", idempotencyHeaderValue);
         }
-        using CancellationTokenSource timeoutCts = new(
-            this.Timeout ?? ClientOptions.DefaultTimeout
-        );
-        using var cts = CancellationTokenSource.CreateLinkedTokenSource(
-            timeoutCts.Token,
-            cancellationToken
-        );
-        HttpResponseMessage responseMessage;
+        var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         try
         {
-            responseMessage = await this
+            timeoutSource.CancelAfter(this.Timeout ?? ClientOptions.DefaultTimeout);
+            var responseMessage = await this
                 .HttpClient.SendAsync(
                     requestMessage,
                     HttpCompletionOption.ResponseHeadersRead,
-                    cts.Token
+                    timeoutSource.Token
                 )
                 .ConfigureAwait(false);
+            return new()
+            {
+                RawMessage = responseMessage,
+                CancellationToken = timeoutSource.Token,
+                TimeoutSource = timeoutSource,
+                CallerToken = cancellationToken,
+            };
         }
-        catch (HttpRequestException e)
+        catch (Exception e)
         {
-            throw new DodoPaymentsIOException("I/O exception", e);
+            timeoutSource.Dispose();
+            if (
+                e is HttpRequestException
+                || (e is OperationCanceledException && !cancellationToken.IsCancellationRequested)
+            )
+            {
+                throw DodoPaymentsIOException.From(e);
+            }
+            throw;
         }
-        return new() { RawMessage = responseMessage, CancellationToken = cts.Token };
     }
 
-    static TimeSpan ComputeRetryBackoff(int retries, HttpResponse? response)
+    internal static TimeSpan ComputeRetryBackoff(int retries, HttpResponse? response)
     {
         TimeSpan? apiBackoff = ParseRetryAfterMsHeader(response) ?? ParseRetryAfterHeader(response);
-        if (
-            apiBackoff != null
-            && apiBackoff > TimeSpan.Zero
-            && apiBackoff < TimeSpan.FromMinutes(1)
-        )
+        if (apiBackoff != null)
         {
             // If the API asks us to wait a certain amount of time (and it's a reasonable amount), then just
             // do what it says.
@@ -771,12 +815,15 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
             return null;
         }
 
-        if (float.TryParse(headerValue, out var retryAfterMs))
-        {
-            return TimeSpan.FromMilliseconds(retryAfterMs);
-        }
-
-        return null;
+        return
+            double.TryParse(
+                headerValue,
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture,
+                out var retryAfterMs
+            ) && retryAfterMs is >= 0 and <= 60_000
+            ? TimeSpan.FromMilliseconds(retryAfterMs)
+            : null;
     }
 
     static TimeSpan? ParseRetryAfterHeader(HttpResponse? response)
@@ -789,16 +836,30 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
             return null;
         }
 
-        if (float.TryParse(headerValue, out var retryAfterSeconds))
+        if (
+            !double.TryParse(
+                headerValue,
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture,
+                out var retryAfterSeconds
+            )
+        )
         {
-            return TimeSpan.FromSeconds(retryAfterSeconds);
-        }
-        else if (DateTimeOffset.TryParse(headerValue, out var retryAfterDate))
-        {
-            return retryAfterDate - DateTimeOffset.Now;
+            if (
+                !DateTimeOffset.TryParse(
+                    headerValue,
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.AssumeUniversal,
+                    out var retryAfterDate
+                )
+            )
+            {
+                return null;
+            }
+            retryAfterSeconds = (retryAfterDate - DateTimeOffset.UtcNow).TotalSeconds;
         }
 
-        return null;
+        return retryAfterSeconds is >= 0 and <= 60 ? TimeSpan.FromSeconds(retryAfterSeconds) : null;
     }
 
     static bool ShouldRetry(HttpResponse response)
@@ -848,6 +909,7 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
                     },
                     accessToken,
                     false,
+                    NewIdempotencyHeaderValue(),
                     cancellationToken
                 )
                 .ConfigureAwait(false);
@@ -863,7 +925,13 @@ public sealed class DodoPaymentsClientWithRawResponse : IDodoPaymentsClientWithR
         return e is IOException || e is DodoPaymentsIOException;
     }
 
-    public void Dispose() => this.HttpClient.Dispose();
+    public void Dispose()
+    {
+        if (this._options.OwnsHttpClient)
+        {
+            this.HttpClient.Dispose();
+        }
+    }
 
     public DodoPaymentsClientWithRawResponse()
     {

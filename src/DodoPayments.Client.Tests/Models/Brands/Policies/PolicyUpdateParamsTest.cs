@@ -80,6 +80,25 @@ public class PolicyUpdateParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        PolicyUpdateParams parameters = new()
+        {
+            ID = "../a b?c",
+            TermsOfService = "terms_of_service",
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/brands/..%2Fa%20b%3Fc/policies"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new PolicyUpdateParams

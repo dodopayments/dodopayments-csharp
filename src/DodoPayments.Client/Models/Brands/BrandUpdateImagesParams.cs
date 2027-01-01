@@ -96,7 +96,11 @@ public record class BrandUpdateImagesParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/brands/{0}/images", this.ID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format(
+                    "/brands/{0}/images",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

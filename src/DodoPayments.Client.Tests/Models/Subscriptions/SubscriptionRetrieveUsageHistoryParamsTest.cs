@@ -105,6 +105,31 @@ public class SubscriptionRetrieveUsageHistoryParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        SubscriptionRetrieveUsageHistoryParams parameters = new()
+        {
+            SubscriptionID = "../a b?c",
+            EndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
+            MeterID = "meter_id",
+            PageNumber = 0,
+            PageSize = 0,
+            StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/subscriptions/..%2Fa%20b%3Fc/usage-history?end_date=2019-12-27T18%3a11%3a19.117%2b00%3a00&meter_id=meter_id&page_number=0&page_size=0&start_date=2019-12-27T18%3a11%3a19.117%2b00%3a00"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new SubscriptionRetrieveUsageHistoryParams

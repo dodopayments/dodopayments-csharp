@@ -31,6 +31,21 @@ public class PolicyRetrieveParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        PolicyRetrieveParams parameters = new() { ID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/brands/..%2Fa%20b%3Fc/policies"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new PolicyRetrieveParams { ID = "brnd_8dFiAW42v28JzhlVSocjq" };

@@ -155,7 +155,11 @@ public record class GrantUpdateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/entitlements/{0}/grants/{1}", this.ID, this.GrantID)
+                + string.Format(
+                    "/entitlements/{0}/grants/{1}",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID),
+                    ParamsBase.PathSegment(nameof(this.GrantID), this.GrantID)
+                )
         )
         {
             Query = this.QueryString(options),

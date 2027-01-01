@@ -34,4 +34,16 @@ public class DetailServiceTest : TestBase
             TestContext.Current.CancellationToken
         );
     }
+
+    [Fact]
+    public async Task DownloadCsv_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Payouts.Breakup.Details.DownloadCsv(
+                "pyt_zFTrrn4sk3x3y2vjDBW3T",
+                new(),
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

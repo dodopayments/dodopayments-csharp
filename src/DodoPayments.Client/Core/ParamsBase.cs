@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Globalization;
 using System.Net.Http;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Web;
+using DodoPayments.Client.Exceptions;
 
 namespace DodoPayments.Client.Core;
 
@@ -126,17 +128,17 @@ public abstract record class ParamsBase
         {
             case JsonValueKind.Undefined:
             case JsonValueKind.Null:
-                request.Headers.Add(key, "");
+                AddHeader(request, key, "");
                 break;
             case JsonValueKind.String:
             case JsonValueKind.Number:
-                request.Headers.Add(key, element.ToString());
+                AddHeader(request, key, element.ToString());
                 break;
             case JsonValueKind.True:
-                request.Headers.Add(key, "true");
+                AddHeader(request, key, "true");
                 break;
             case JsonValueKind.False:
-                request.Headers.Add(key, "false");
+                AddHeader(request, key, "false");
                 break;
             case JsonValueKind.Object:
                 foreach (var item in element.EnumerateObject())
@@ -151,7 +153,8 @@ public abstract record class ParamsBase
             case JsonValueKind.Array:
                 foreach (var item in element.EnumerateArray())
                 {
-                    request.Headers.Add(
+                    AddHeader(
+                        request,
                         key,
                         item.ValueKind switch
                         {
@@ -164,6 +167,38 @@ public abstract record class ParamsBase
                 }
                 break;
         }
+    }
+
+    /// <summary>
+    /// Adds a header with the value that the caller gave. .NET wants some known
+    /// headers in the format of the HTTP standard, for example quotes around an If-Match
+    /// value, but the API defines the format of its own parameters.
+    /// </summary>
+    internal static void AddHeader(HttpRequestMessage request, string key, string? value)
+    {
+        if (
+            value?.IndexOfAny(['\r', '\n', '\0']) >= 0
+            || !request.Headers.TryAddWithoutValidation(key, value)
+        )
+        {
+            // The value can be a secret, so the message does not contain it.
+            throw new DodoPaymentsInvalidDataException(
+                $"The '{key}' header cannot be sent: its name or its value is not valid"
+            );
+        }
+    }
+
+    /// <summary>
+    /// Formats the value of a path parameter as one segment of the path.
+    /// </summary>
+    internal static string PathSegment(string name, object? value)
+    {
+        var segment = Convert.ToString(value, CultureInfo.InvariantCulture);
+        if (segment is null or "" or "." or "..")
+        {
+            throw new DodoPaymentsInvalidDataException($"'{name}' cannot be empty, '.' or '..'");
+        }
+        return Uri.EscapeDataString(segment);
     }
 
     internal string QueryString(ClientOptions options)
@@ -203,16 +238,18 @@ public abstract record class ParamsBase
     {
         foreach (var header in defaultHeaders)
         {
-            request.Headers.Add(header.Key, header.Value);
+            AddHeader(request, header.Key, header.Value);
         }
 
         if (options.ResolvedWorkloadIdentity == null && options.BearerToken != null)
         {
-            request.Headers.Add("Authorization", string.Format("Bearer {0}", options.BearerToken));
+            AddHeader(request, "Authorization", string.Format("Bearer {0}", options.BearerToken));
         }
         request.Headers.Add(
             "X-Stainless-Timeout",
-            (options.Timeout ?? ClientOptions.DefaultTimeout).TotalSeconds.ToString()
+            (options.Timeout ?? ClientOptions.DefaultTimeout).TotalSeconds.ToString(
+                CultureInfo.InvariantCulture
+            )
         );
     }
 

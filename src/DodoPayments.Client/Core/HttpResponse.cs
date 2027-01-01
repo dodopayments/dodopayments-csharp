@@ -33,6 +33,17 @@ public class HttpResponse : IDisposable
 
     public Threading::CancellationToken CancellationToken { get; init; } = default;
 
+    /// <summary>
+    /// Cancels the call at the end of its timeout. The timeout includes the body,
+    /// so it lives as long as the response.
+    /// </summary>
+    internal Threading::CancellationTokenSource? TimeoutSource { get; init; }
+
+    /// <summary>
+    /// The token that the caller gave to the call.
+    /// </summary>
+    internal Threading::CancellationToken CallerToken { get; init; }
+
     public IEnumerable<string> GetHeaderValues(string name) => RawMessage.Headers.GetValues(name);
 
     public bool TryGetHeaderValues(
@@ -56,60 +67,104 @@ public class HttpResponse : IDisposable
 
     public async Task<T> Deserialize<T>(Threading::CancellationToken cancellationToken = default)
     {
-        using var cts = Threading::CancellationTokenSource.CreateLinkedTokenSource(
-            this.CancellationToken,
-            cancellationToken
-        );
         try
         {
             return await JsonSerializer
                 .DeserializeAsync<T>(
-                    await this.ReadAsStream(cts.Token).ConfigureAwait(false),
+                    await this.ReadAsStream(cancellationToken).ConfigureAwait(false),
                     ModelBase.SerializerOptions,
-                    cts.Token
+                    cancellationToken
                 )
                 .ConfigureAwait(false)
                 ?? throw new DodoPaymentsInvalidDataException("Response cannot be null");
         }
-        catch (HttpRequestException e)
+        catch (JsonException e)
         {
-            throw new DodoPaymentsIOException("I/O Exception", e);
+            throw new DodoPaymentsInvalidDataException("Response is not valid JSON", e);
         }
     }
 
     public async Task<Stream> ReadAsStream(Threading::CancellationToken cancellationToken = default)
     {
-        using var cts = Threading::CancellationTokenSource.CreateLinkedTokenSource(
-            this.CancellationToken,
-            cancellationToken
-        );
-        return await RawMessage
-            .Content.ReadAsStreamAsync(
+        var stream = await this.ReadBody(
+                (token) =>
+                    RawMessage.Content.ReadAsStreamAsync(
 #if NET
-                cts.Token
+                        token
 #endif
+                    ),
+                cancellationToken
+            )
+            .ConfigureAwait(false);
+        return new ResponseStream(this, stream);
+    }
+
+    public async Task<string> ReadAsString(Threading::CancellationToken cancellationToken = default)
+    {
+        return await this.ReadBody(
+                (token) =>
+                    RawMessage.Content.ReadAsStringAsync(
+#if NET
+                        token
+#endif
+                    ),
+                cancellationToken
             )
             .ConfigureAwait(false);
     }
 
-    public async Task<string> ReadAsString(Threading::CancellationToken cancellationToken = default)
+    /// <summary>
+    /// Runs one read of the body. It stops at the end of the timeout or when the
+    /// caller cancels, and an error of the connection becomes an SDK exception.
+    /// </summary>
+    internal async Task<TResult> ReadBody<TResult>(
+        Func<Threading::CancellationToken, Task<TResult>> read,
+        Threading::CancellationToken cancellationToken
+    )
     {
         using var cts = Threading::CancellationTokenSource.CreateLinkedTokenSource(
             this.CancellationToken,
             cancellationToken
         );
-        return await RawMessage
-            .Content.ReadAsStringAsync(
-#if NET
-                cts.Token
+
+#if !NET
+        // A read on .NET Framework can ignore its token, so the response is closed instead.
+        using var registration = cts.Token.Register(this.RawMessage.Dispose);
 #endif
+
+        try
+        {
+            return await read(cts.Token).ConfigureAwait(false);
+        }
+        catch (Exception e) when (cts.IsCancellationRequested)
+        {
+            var canceled =
+                e as OperationCanceledException
+                ?? new OperationCanceledException(e.Message, e, cts.Token);
+            if (
+                this.TimeoutSource?.IsCancellationRequested == true
+                && !this.CallerToken.IsCancellationRequested
+                && !cancellationToken.IsCancellationRequested
             )
-            .ConfigureAwait(false);
+            {
+                throw DodoPaymentsIOException.From(canceled);
+            }
+            if (canceled == e)
+            {
+                throw;
+            }
+            throw canceled;
+        }
+        catch (Exception e) when (e is HttpRequestException or IOException)
+        {
+            throw DodoPaymentsIOException.From(e);
+        }
     }
 
     public void Dispose()
     {
         this.RawMessage.Dispose();
+        this.TimeoutSource?.Dispose();
         GC.SuppressFinalize(this);
     }
 }
@@ -132,15 +187,13 @@ public sealed class HttpResponse<T> : HttpResponse
     {
         this.RawMessage = response.RawMessage;
         this.CancellationToken = response.CancellationToken;
+        this.TimeoutSource = response.TimeoutSource;
+        this.CallerToken = response.CallerToken;
     }
 
     public Task<T> Deserialize(Threading::CancellationToken cancellationToken = default)
     {
-        using var cts = Threading::CancellationTokenSource.CreateLinkedTokenSource(
-            this.CancellationToken,
-            cancellationToken
-        );
-        return this._deserialize(cts.Token);
+        return this._deserialize(cancellationToken);
     }
 }
 
@@ -164,6 +217,10 @@ public sealed class StreamingHttpResponse<T> : HttpResponse
     {
         this.RawMessage = response.RawMessage;
         this.CancellationToken = response.CancellationToken;
+        this.TimeoutSource = response.TimeoutSource;
+        this.CallerToken = response.CallerToken;
+        // A stream of events has no end that is known, so its timeout is over when it starts.
+        this.TimeoutSource?.CancelAfter(global::System.Threading.Timeout.InfiniteTimeSpan);
     }
 
     public async IAsyncEnumerable<T> Enumerate(

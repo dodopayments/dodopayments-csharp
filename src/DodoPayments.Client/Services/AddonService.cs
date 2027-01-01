@@ -115,9 +115,14 @@ public sealed class AddonService : IAddonService
     }
 
     /// <inheritdoc/>
-    public Task Delete(AddonDeleteParams parameters, CancellationToken cancellationToken = default)
+    public async Task Delete(
+        AddonDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
-        return this.WithRawResponse.Delete(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Delete(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -133,12 +138,14 @@ public sealed class AddonService : IAddonService
     }
 
     /// <inheritdoc/>
-    public Task Unarchive(
+    public async Task Unarchive(
         AddonUnarchiveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Unarchive(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Unarchive(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

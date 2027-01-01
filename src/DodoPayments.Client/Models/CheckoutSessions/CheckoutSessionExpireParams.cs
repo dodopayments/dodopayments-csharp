@@ -97,7 +97,10 @@ public record class CheckoutSessionExpireParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/checkouts/{0}/expire", this.ID)
+                + string.Format(
+                    "/checkouts/{0}/expire",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

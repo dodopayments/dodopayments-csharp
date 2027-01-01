@@ -96,7 +96,8 @@ public record class ProductArchiveParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/products/{0}", this.ID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format("/products/{0}", ParamsBase.PathSegment(nameof(this.ID), this.ID))
         )
         {
             Query = this.QueryString(options),

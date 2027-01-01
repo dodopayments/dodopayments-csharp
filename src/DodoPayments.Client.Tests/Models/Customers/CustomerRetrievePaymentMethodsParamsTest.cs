@@ -81,6 +81,28 @@ public class CustomerRetrievePaymentMethodsParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        CustomerRetrievePaymentMethodsParams parameters = new()
+        {
+            CustomerID = "../a b?c",
+            BillingCountry = CountryCode.Af,
+            Currency = Currency.Aed,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/customers/..%2Fa%20b%3Fc/payment-methods?billing_country=AF&currency=AED"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new CustomerRetrievePaymentMethodsParams

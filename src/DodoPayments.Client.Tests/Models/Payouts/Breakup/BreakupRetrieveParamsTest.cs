@@ -31,6 +31,21 @@ public class BreakupRetrieveParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        BreakupRetrieveParams parameters = new() { PayoutID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/payouts/..%2Fa%20b%3Fc/breakup"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new BreakupRetrieveParams { PayoutID = "pyt_zFTrrn4sk3x3y2vjDBW3T" };

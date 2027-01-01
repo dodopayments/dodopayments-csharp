@@ -123,7 +123,11 @@ public record class ProductUpdateFilesParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/products/{0}/files", this.ID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format(
+                    "/products/{0}/files",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

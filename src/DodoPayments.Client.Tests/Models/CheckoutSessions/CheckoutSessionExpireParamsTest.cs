@@ -31,6 +31,21 @@ public class CheckoutSessionExpireParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        CheckoutSessionExpireParams parameters = new() { ID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/checkouts/..%2Fa%20b%3Fc/expire"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new CheckoutSessionExpireParams { ID = "cks_n010SZaY4NXc7F1ck3Tq1" };

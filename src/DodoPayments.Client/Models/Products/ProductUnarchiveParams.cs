@@ -97,7 +97,10 @@ public record class ProductUnarchiveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/products/{0}/unarchive", this.ID)
+                + string.Format(
+                    "/products/{0}/unarchive",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),
