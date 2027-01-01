@@ -182,20 +182,15 @@ public sealed class DisputeServiceWithRawResponse : IDisputeServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var getDispute = await response.Deserialize<GetDispute>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var getDispute = await response
-                    .Deserialize<GetDispute>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    getDispute.Validate();
-                }
-                return getDispute;
+                getDispute.Validate();
             }
-        );
+            return getDispute;
+        });
     }
 
     /// <inheritdoc/>
@@ -224,20 +219,17 @@ public sealed class DisputeServiceWithRawResponse : IDisputeServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<DisputeListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<DisputeListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new DisputeListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new DisputeListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -257,20 +249,15 @@ public sealed class DisputeServiceWithRawResponse : IDisputeServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var getDispute = await response.Deserialize<GetDispute>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var getDispute = await response
-                    .Deserialize<GetDispute>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    getDispute.Validate();
-                }
-                return getDispute;
+                getDispute.Validate();
             }
-        );
+            return getDispute;
+        });
     }
 
     /// <inheritdoc/>
@@ -302,20 +289,15 @@ public sealed class DisputeServiceWithRawResponse : IDisputeServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var getDispute = await response.Deserialize<GetDispute>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var getDispute = await response
-                    .Deserialize<GetDispute>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    getDispute.Validate();
-                }
-                return getDispute;
+                getDispute.Validate();
             }
-        );
+            return getDispute;
+        });
     }
 
     /// <inheritdoc/>

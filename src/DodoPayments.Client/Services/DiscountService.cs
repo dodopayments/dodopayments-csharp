@@ -211,18 +211,15 @@ public sealed class DiscountServiceWithRawResponse : IDiscountServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var discount = await response.Deserialize<Discount>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var discount = await response.Deserialize<Discount>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    discount.Validate();
-                }
-                return discount;
+                discount.Validate();
             }
-        );
+            return discount;
+        });
     }
 
     /// <inheritdoc/>
@@ -242,18 +239,15 @@ public sealed class DiscountServiceWithRawResponse : IDiscountServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var discount = await response.Deserialize<Discount>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var discount = await response.Deserialize<Discount>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    discount.Validate();
-                }
-                return discount;
+                discount.Validate();
             }
-        );
+            return discount;
+        });
     }
 
     /// <inheritdoc/>
@@ -285,18 +279,15 @@ public sealed class DiscountServiceWithRawResponse : IDiscountServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var discount = await response.Deserialize<Discount>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var discount = await response.Deserialize<Discount>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    discount.Validate();
-                }
-                return discount;
+                discount.Validate();
             }
-        );
+            return discount;
+        });
     }
 
     /// <inheritdoc/>
@@ -325,20 +316,17 @@ public sealed class DiscountServiceWithRawResponse : IDiscountServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<DiscountListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<DiscountListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new DiscountListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new DiscountListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -389,18 +377,15 @@ public sealed class DiscountServiceWithRawResponse : IDiscountServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var discount = await response.Deserialize<Discount>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var discount = await response.Deserialize<Discount>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    discount.Validate();
-                }
-                return discount;
+                discount.Validate();
             }
-        );
+            return discount;
+        });
     }
 
     /// <inheritdoc/>
@@ -432,20 +417,17 @@ public sealed class DiscountServiceWithRawResponse : IDiscountServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<DiscountRetrieveReservationsResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<DiscountRetrieveReservationsResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>

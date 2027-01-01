@@ -48,8 +48,8 @@ public sealed class WebhookListPage(
     /// <inheritdoc cref="IPage{T}.Next"/>
     public async Task<WebhookListPage> Next(CancellationToken cancellationToken = default)
     {
-        var nextCursor =
-            response.Iterator ?? throw new InvalidOperationException("Cannot request next page");
+        var nextCursor = response.Iterator
+            ?? throw new InvalidOperationException("Cannot request next page");
         using var nextResponse = await service
             .List(parameters with { Iterator = nextCursor }, cancellationToken)
             .ConfigureAwait(false);

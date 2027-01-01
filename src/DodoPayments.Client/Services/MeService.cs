@@ -76,19 +76,14 @@ public sealed class MeServiceWithRawResponse : IMeServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var meResponse = await response.Deserialize<MeResponse>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var meResponse = await response
-                    .Deserialize<MeResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    meResponse.Validate();
-                }
-                return meResponse;
+                meResponse.Validate();
             }
-        );
+            return meResponse;
+        });
     }
 }

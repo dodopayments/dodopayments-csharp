@@ -325,18 +325,15 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var customer = await response.Deserialize<Customer>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var customer = await response.Deserialize<Customer>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    customer.Validate();
-                }
-                return customer;
+                customer.Validate();
             }
-        );
+            return customer;
+        });
     }
 
     /// <inheritdoc/>
@@ -356,18 +353,15 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var customer = await response.Deserialize<Customer>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var customer = await response.Deserialize<Customer>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    customer.Validate();
-                }
-                return customer;
+                customer.Validate();
             }
-        );
+            return customer;
+        });
     }
 
     /// <inheritdoc/>
@@ -399,18 +393,15 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var customer = await response.Deserialize<Customer>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var customer = await response.Deserialize<Customer>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    customer.Validate();
-                }
-                return customer;
+                customer.Validate();
             }
-        );
+            return customer;
+        });
     }
 
     /// <inheritdoc/>
@@ -439,20 +430,17 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<CustomerListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<CustomerListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new CustomerListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new CustomerListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -509,20 +497,17 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<CustomerListCreditEntitlementsResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<CustomerListCreditEntitlementsResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -560,20 +545,17 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<CustomerListEntitlementGrantsPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<CustomerListEntitlementGrantsPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new CustomerListEntitlementGrantsPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new CustomerListEntitlementGrantsPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -611,20 +593,17 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<CustomerListEntitlementsResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<CustomerListEntitlementsResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -662,20 +641,17 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<CustomerRetrievePaymentMethodsResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<CustomerRetrievePaymentMethodsResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>

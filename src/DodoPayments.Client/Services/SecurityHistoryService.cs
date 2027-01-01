@@ -80,19 +80,16 @@ public sealed class SecurityHistoryServiceWithRawResponse : ISecurityHistoryServ
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<SecurityHistoryListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<SecurityHistoryListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new SecurityHistoryListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new SecurityHistoryListPage(this, parameters, page);
+        });
     }
 }

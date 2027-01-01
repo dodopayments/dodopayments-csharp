@@ -111,18 +111,15 @@ public sealed class RefundServiceWithRawResponse : IRefundServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var refund = await response.Deserialize<Refund>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var refund = await response.Deserialize<Refund>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    refund.Validate();
-                }
-                return refund;
+                refund.Validate();
             }
-        );
+            return refund;
+        });
     }
 
     /// <inheritdoc/>
@@ -142,18 +139,15 @@ public sealed class RefundServiceWithRawResponse : IRefundServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var refund = await response.Deserialize<Refund>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var refund = await response.Deserialize<Refund>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    refund.Validate();
-                }
-                return refund;
+                refund.Validate();
             }
-        );
+            return refund;
+        });
     }
 
     /// <inheritdoc/>
@@ -182,19 +176,16 @@ public sealed class RefundServiceWithRawResponse : IRefundServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<RefundListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<RefundListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new RefundListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new RefundListPage(this, parameters, page);
+        });
     }
 }
