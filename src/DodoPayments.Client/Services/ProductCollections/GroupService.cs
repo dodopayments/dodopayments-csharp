@@ -140,20 +140,17 @@ public sealed class GroupServiceWithRawResponse : IGroupServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var productCollectionGroupResponse = await response
+                .Deserialize<ProductCollectionGroupResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var productCollectionGroupResponse = await response
-                    .Deserialize<ProductCollectionGroupResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    productCollectionGroupResponse.Validate();
-                }
-                return productCollectionGroupResponse;
+                productCollectionGroupResponse.Validate();
             }
-        );
+            return productCollectionGroupResponse;
+        });
     }
 
     /// <inheritdoc/>

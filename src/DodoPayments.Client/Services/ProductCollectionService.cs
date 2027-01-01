@@ -236,20 +236,17 @@ public sealed class ProductCollectionServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var productCollection = await response
+                .Deserialize<ProductCollection>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var productCollection = await response
-                    .Deserialize<ProductCollection>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    productCollection.Validate();
-                }
-                return productCollection;
+                productCollection.Validate();
             }
-        );
+            return productCollection;
+        });
     }
 
     /// <inheritdoc/>
@@ -269,20 +266,17 @@ public sealed class ProductCollectionServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var productCollection = await response
+                .Deserialize<ProductCollection>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var productCollection = await response
-                    .Deserialize<ProductCollection>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    productCollection.Validate();
-                }
-                return productCollection;
+                productCollection.Validate();
             }
-        );
+            return productCollection;
+        });
     }
 
     /// <inheritdoc/>
@@ -342,20 +336,17 @@ public sealed class ProductCollectionServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<ProductCollectionListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<ProductCollectionListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new ProductCollectionListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new ProductCollectionListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -406,20 +397,17 @@ public sealed class ProductCollectionServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<ProductCollectionUnarchiveResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<ProductCollectionUnarchiveResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -451,20 +439,17 @@ public sealed class ProductCollectionServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<ProductCollectionUpdateImagesResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<ProductCollectionUpdateImagesResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>

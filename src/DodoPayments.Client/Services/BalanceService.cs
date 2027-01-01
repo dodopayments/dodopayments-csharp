@@ -76,19 +76,16 @@ public sealed class BalanceServiceWithRawResponse : IBalanceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<BalanceRetrieveLedgerPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<BalanceRetrieveLedgerPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new BalanceRetrieveLedgerPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new BalanceRetrieveLedgerPage(this, parameters, page);
+        });
     }
 }

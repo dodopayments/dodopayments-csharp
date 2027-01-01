@@ -117,20 +117,17 @@ public sealed class LedgerEntryServiceWithRawResponse : ILedgerEntryServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var customerWallet = await response
+                .Deserialize<CustomerWallet>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var customerWallet = await response
-                    .Deserialize<CustomerWallet>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    customerWallet.Validate();
-                }
-                return customerWallet;
+                customerWallet.Validate();
             }
-        );
+            return customerWallet;
+        });
     }
 
     /// <inheritdoc/>
@@ -160,20 +157,17 @@ public sealed class LedgerEntryServiceWithRawResponse : ILedgerEntryServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<LedgerEntryListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<LedgerEntryListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new LedgerEntryListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new LedgerEntryListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>

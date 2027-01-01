@@ -142,20 +142,15 @@ public sealed class LicenseKeyServiceWithRawResponse : ILicenseKeyServiceWithRaw
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var licenseKey = await response.Deserialize<LicenseKey>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var licenseKey = await response
-                    .Deserialize<LicenseKey>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    licenseKey.Validate();
-                }
-                return licenseKey;
+                licenseKey.Validate();
             }
-        );
+            return licenseKey;
+        });
     }
 
     /// <inheritdoc/>
@@ -176,20 +171,15 @@ public sealed class LicenseKeyServiceWithRawResponse : ILicenseKeyServiceWithRaw
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var licenseKey = await response.Deserialize<LicenseKey>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var licenseKey = await response
-                    .Deserialize<LicenseKey>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    licenseKey.Validate();
-                }
-                return licenseKey;
+                licenseKey.Validate();
             }
-        );
+            return licenseKey;
+        });
     }
 
     /// <inheritdoc/>
@@ -223,20 +213,15 @@ public sealed class LicenseKeyServiceWithRawResponse : ILicenseKeyServiceWithRaw
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var licenseKey = await response.Deserialize<LicenseKey>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var licenseKey = await response
-                    .Deserialize<LicenseKey>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    licenseKey.Validate();
-                }
-                return licenseKey;
+                licenseKey.Validate();
             }
-        );
+            return licenseKey;
+        });
     }
 
     /// <inheritdoc/>
@@ -267,19 +252,16 @@ public sealed class LicenseKeyServiceWithRawResponse : ILicenseKeyServiceWithRaw
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<LicenseKeyListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<LicenseKeyListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new LicenseKeyListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new LicenseKeyListPage(this, parameters, page);
+        });
     }
 }

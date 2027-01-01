@@ -125,23 +125,20 @@ public sealed class ItemServiceWithRawResponse : IItemServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var productCollectionProducts = await response
+                .Deserialize<List<ProductCollectionProduct>>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var productCollectionProducts = await response
-                    .Deserialize<List<ProductCollectionProduct>>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
+                foreach (var item in productCollectionProducts)
                 {
-                    foreach (var item in productCollectionProducts)
-                    {
-                        item.Validate();
-                    }
+                    item.Validate();
                 }
-                return productCollectionProducts;
             }
-        );
+            return productCollectionProducts;
+        });
     }
 
     /// <inheritdoc/>

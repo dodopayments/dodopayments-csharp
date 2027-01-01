@@ -202,20 +202,15 @@ public sealed class EntitlementServiceWithRawResponse : IEntitlementServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var entitlement = await response.Deserialize<Entitlement>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var entitlement = await response
-                    .Deserialize<Entitlement>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    entitlement.Validate();
-                }
-                return entitlement;
+                entitlement.Validate();
             }
-        );
+            return entitlement;
+        });
     }
 
     /// <inheritdoc/>
@@ -235,20 +230,15 @@ public sealed class EntitlementServiceWithRawResponse : IEntitlementServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var entitlement = await response.Deserialize<Entitlement>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var entitlement = await response
-                    .Deserialize<Entitlement>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    entitlement.Validate();
-                }
-                return entitlement;
+                entitlement.Validate();
             }
-        );
+            return entitlement;
+        });
     }
 
     /// <inheritdoc/>
@@ -280,20 +270,15 @@ public sealed class EntitlementServiceWithRawResponse : IEntitlementServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var entitlement = await response.Deserialize<Entitlement>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var entitlement = await response
-                    .Deserialize<Entitlement>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    entitlement.Validate();
-                }
-                return entitlement;
+                entitlement.Validate();
             }
-        );
+            return entitlement;
+        });
     }
 
     /// <inheritdoc/>
@@ -322,20 +307,17 @@ public sealed class EntitlementServiceWithRawResponse : IEntitlementServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<EntitlementListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<EntitlementListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new EntitlementListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new EntitlementListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
