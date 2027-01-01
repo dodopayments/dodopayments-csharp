@@ -301,6 +301,30 @@ public class SubscriptionPreviewChangePlanParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        SubscriptionPreviewChangePlanParams parameters = new()
+        {
+            SubscriptionID = "../a b?c",
+            ProductID = "product_id",
+            ProrationBillingMode =
+                SubscriptionPreviewChangePlanParamsProrationBillingMode.ProratedImmediately,
+            Quantity = 0,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/subscriptions/..%2Fa%20b%3Fc/change-plan/preview"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new SubscriptionPreviewChangePlanParams

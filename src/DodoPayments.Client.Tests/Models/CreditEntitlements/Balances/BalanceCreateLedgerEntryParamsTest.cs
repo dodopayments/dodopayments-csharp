@@ -120,6 +120,29 @@ public class BalanceCreateLedgerEntryParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        BalanceCreateLedgerEntryParams parameters = new()
+        {
+            CreditEntitlementID = "../a b?c",
+            CustomerID = "../a b?c",
+            Amount = "amount",
+            EntryType = LedgerEntryType.Credit,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/credit-entitlements/..%2Fa%20b%3Fc/balances/..%2Fa%20b%3Fc/ledger-entries"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new BalanceCreateLedgerEntryParams

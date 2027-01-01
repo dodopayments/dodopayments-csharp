@@ -99,7 +99,10 @@ public record class WebhookRetrieveSecretParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/webhooks/{0}/secret", this.WebhookID)
+                + string.Format(
+                    "/webhooks/{0}/secret",
+                    ParamsBase.PathSegment(nameof(this.WebhookID), this.WebhookID)
+                )
         )
         {
             Query = this.QueryString(options),

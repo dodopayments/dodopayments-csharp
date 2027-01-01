@@ -1,21 +1,14 @@
-using System;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 
 namespace DodoPayments.Client.Exceptions;
 
 public class DodoPaymentsApiException : DodoPaymentsException
 {
-    public new HttpRequestException InnerException
+    public new HttpRequestException? InnerException
     {
-        get
-        {
-            if (base.InnerException == null)
-            {
-                throw new ArgumentNullException();
-            }
-            return (HttpRequestException)base.InnerException;
-        }
+        get { return (HttpRequestException?)base.InnerException; }
     }
 
     public DodoPaymentsApiException(string message, HttpRequestException? innerException = null)
@@ -27,6 +20,11 @@ public class DodoPaymentsApiException : DodoPaymentsException
     public required HttpStatusCode StatusCode { get; init; }
 
     public required string ResponseBody { get; init; }
+
+    /// <summary>
+    /// The headers of the response, for example with the ID of the request.
+    /// </summary>
+    public HttpResponseHeaders? Headers { get; internal set; }
 
     public override string Message
     {

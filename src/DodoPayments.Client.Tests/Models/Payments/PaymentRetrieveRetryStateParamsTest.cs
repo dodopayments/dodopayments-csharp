@@ -31,6 +31,21 @@ public class PaymentRetrieveRetryStateParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        PaymentRetrieveRetryStateParams parameters = new() { PaymentID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/payments/..%2Fa%20b%3Fc/retry"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new PaymentRetrieveRetryStateParams { PaymentID = "payment_id" };

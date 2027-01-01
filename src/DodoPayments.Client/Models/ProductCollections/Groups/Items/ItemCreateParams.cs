@@ -143,7 +143,11 @@ public record class ItemCreateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/product-collections/{0}/groups/{1}/items", this.ID, this.GroupID)
+                + string.Format(
+                    "/product-collections/{0}/groups/{1}/items",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID),
+                    ParamsBase.PathSegment(nameof(this.GroupID), this.GroupID)
+                )
         )
         {
             Query = this.QueryString(options),

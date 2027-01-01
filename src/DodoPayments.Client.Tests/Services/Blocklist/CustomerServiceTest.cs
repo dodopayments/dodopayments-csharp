@@ -53,4 +53,16 @@ public class CustomerServiceTest : TestBase
             TestContext.Current.CancellationToken
         );
     }
+
+    [Fact]
+    public async Task Delete_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Blocklist.Customers.Delete(
+                "entry_id",
+                new(),
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

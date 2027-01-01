@@ -176,7 +176,10 @@ public record class LedgerEntryCreateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/wallets/ledger-entries", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/wallets/ledger-entries",
+                    ParamsBase.PathSegment(nameof(this.CustomerID), this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -183,4 +183,16 @@ public class SubscriptionServiceTest : TestBase
         );
         response.Validate();
     }
+
+    [Fact]
+    public async Task CancelChangePlan_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Subscriptions.CancelChangePlan(
+                "sub_Iuaq622bbmmfOGrVTqdXv",
+                new(),
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

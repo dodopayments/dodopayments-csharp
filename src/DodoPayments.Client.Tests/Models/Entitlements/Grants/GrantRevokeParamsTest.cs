@@ -43,6 +43,23 @@ public class GrantRevokeParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        GrantRevokeParams parameters = new() { ID = "../a b?c", GrantID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/entitlements/..%2Fa%20b%3Fc/grants/..%2Fa%20b%3Fc"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new GrantRevokeParams

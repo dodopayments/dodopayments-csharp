@@ -75,4 +75,16 @@ public class DiscountServiceTest : TestBase
         );
         response.Validate();
     }
+
+    [Fact]
+    public async Task Delete_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Discounts.Delete(
+                "dsc_qxxEmg5PuM1uNTE0LgkP9",
+                new(),
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

@@ -141,7 +141,10 @@ public record class CustomerRetrievePaymentMethodsParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/payment-methods", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/payment-methods",
+                    ParamsBase.PathSegment(nameof(this.CustomerID), this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

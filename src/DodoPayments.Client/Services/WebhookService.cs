@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
@@ -115,12 +117,14 @@ public sealed class WebhookService : IWebhookService
     }
 
     /// <inheritdoc/>
-    public Task Delete(
+    public async Task Delete(
         WebhookDeleteParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Delete(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Delete(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -158,6 +162,30 @@ public sealed class WebhookService : IWebhookService
         parameters ??= new();
 
         return this.RetrieveSecret(parameters with { WebhookID = webhookID }, cancellationToken);
+    }
+
+    /// <inheritdoc/>
+    public UnsafeUnwrapWebhookEvent UnsafeUnwrap(string body)
+    {
+        return WebhookUnwrapper.Parse<UnsafeUnwrapWebhookEvent>(body);
+    }
+
+    /// <inheritdoc/>
+    public UnwrapWebhookEvent Unwrap<TValue>(
+        string body,
+        IEnumerable<KeyValuePair<string, TValue>> headers,
+        string? key = null
+    )
+    {
+        WebhookUnwrapper.Verify(body, headers, key ?? this._client.WebhookKey);
+        return WebhookUnwrapper.Parse<UnwrapWebhookEvent>(body);
+    }
+
+    /// <inheritdoc/>
+    public UnwrapWebhookEvent Unwrap(string body, NameValueCollection headers, string? key = null)
+    {
+        WebhookUnwrapper.Verify(body, headers, key ?? this._client.WebhookKey);
+        return WebhookUnwrapper.Parse<UnwrapWebhookEvent>(body);
     }
 }
 

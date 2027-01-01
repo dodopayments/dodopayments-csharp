@@ -96,4 +96,16 @@ public class CustomerServiceTest : TestBase
         );
         response.Validate();
     }
+
+    [Fact]
+    public async Task DeletePaymentMethod_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Customers.DeletePaymentMethod(
+                "payment_method_id",
+                new() { CustomerID = "cus_TV52uJWWXt2yIoBBxpjaa" },
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

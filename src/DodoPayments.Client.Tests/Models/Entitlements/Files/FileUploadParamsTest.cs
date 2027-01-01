@@ -33,6 +33,21 @@ public class FileUploadParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        FileUploadParams parameters = new() { ID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/entitlements/..%2Fa%20b%3Fc/files"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new FileUploadParams { ID = "ent_jt7jcvI79Xh8eehqgWdcm" };

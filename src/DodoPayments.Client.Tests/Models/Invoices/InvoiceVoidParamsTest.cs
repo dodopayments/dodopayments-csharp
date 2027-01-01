@@ -34,6 +34,21 @@ public class InvoiceVoidParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        InvoiceVoidParams parameters = new() { InvoiceID = "../a b?c", IfMatch = "If-Match" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/billing/invoices/..%2Fa%20b%3Fc/void"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void AddHeadersToRequest_Works()
     {
         HttpRequestMessage requestMessage = new();

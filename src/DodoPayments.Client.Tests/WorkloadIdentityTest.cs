@@ -13,6 +13,45 @@ using Moq.Protected;
 
 namespace DodoPayments.Client.Tests;
 
+// The environment belongs to the whole process, so this test does not run next to others.
+[CollectionDefinition(nameof(WorkloadIdentityEnvironmentTest), DisableParallelization = true)]
+[Collection(nameof(WorkloadIdentityEnvironmentTest))]
+public class WorkloadIdentityEnvironmentTest
+{
+    [Theory]
+    [InlineData(null, true)]
+    [InlineData("", true)]
+    [InlineData("My Bearer Token", false)]
+    public void EmptyApiKey_IsNotSet(string? apiKey, bool usesWorkloadIdentity)
+    {
+        var tokenFileEnv = "DODO_PAYMENTS_IDENTITY_TOKEN_FILE";
+        string[] names =
+        [
+            "DODO_PAYMENTS_API_KEY",
+            "DODO_PAYMENTS_IDENTITY_PROVIDER_ID",
+            tokenFileEnv,
+        ];
+        string?[] values = [apiKey, "wip_test", "token.jwt"];
+        string?[] before = [.. names.Select(Environment.GetEnvironmentVariable)];
+        try
+        {
+            for (var i = 0; i < names.Length; i++)
+            {
+                Environment.SetEnvironmentVariable(names[i], values[i]);
+            }
+
+            Assert.Equal(usesWorkloadIdentity, WorkloadIdentityOptions.FromEnvironment() != null);
+        }
+        finally
+        {
+            for (var i = 0; i < names.Length; i++)
+            {
+                Environment.SetEnvironmentVariable(names[i], before[i]);
+            }
+        }
+    }
+}
+
 public class WorkloadIdentityTest
 {
     const string SubjectToken = "test-subject-token";
@@ -21,12 +60,18 @@ public class WorkloadIdentityTest
 
     record class ApiParams : ParamsBase
     {
+        public string? IdempotencyKey { get; init; }
+
         internal override void AddHeadersToRequest(
             HttpRequestMessage request,
             ClientOptions options
         )
         {
             ParamsBase.AddDefaultHeaders(request, options);
+            if (this.IdempotencyKey != null)
+            {
+                request.Headers.Add("X-Idempotency-Key", this.IdempotencyKey);
+            }
         }
 
         public override Uri Url(ClientOptions options)
@@ -37,16 +82,24 @@ public class WorkloadIdentityTest
 
     sealed class RecordedRequest
     {
-        public RecordedRequest(string path, string? authorization, string? body)
+        public RecordedRequest(
+            string path,
+            string? authorization,
+            string idempotencyKey,
+            string? body
+        )
         {
             Path = path;
             Authorization = authorization;
+            IdempotencyKey = idempotencyKey;
             Body = body;
         }
 
         public string Path { get; }
 
         public string? Authorization { get; }
+
+        public string IdempotencyKey { get; }
 
         public string? Body { get; }
     }
@@ -57,9 +110,11 @@ public class WorkloadIdentityTest
 
         public int ExpiresIn { get; set; } = 3600;
 
+        public string AccessTokenSuffix { get; set; } = "";
+
         public TimeSpan ExchangeDelay { get; set; } = TimeSpan.Zero;
 
-        public HttpStatusCode ExchangeStatus { get; set; } = HttpStatusCode.OK;
+        public Func<int, HttpStatusCode> ExchangeStatus { get; set; } = _ => HttpStatusCode.OK;
 
         public string ExchangeErrorBody { get; set; } = "";
 
@@ -106,18 +161,19 @@ public class WorkloadIdentityTest
                 request.Content == null
                     ? null
                     : await request.Content.ReadAsStringAsync().ConfigureAwait(false);
-            Requests.Enqueue(new(path, authorization, body));
+            var idempotencyKey = request.Headers.GetValues("X-Idempotency-Key").Single();
+            Requests.Enqueue(new(path, authorization, idempotencyKey, body));
 
             switch (path)
             {
                 case "/workload-identity/token":
                     var exchange = Interlocked.Increment(ref _exchanges);
                     await Task.Delay(ExchangeDelay).ConfigureAwait(false);
-                    if (ExchangeStatus != HttpStatusCode.OK)
+                    if (ExchangeStatus(exchange) != HttpStatusCode.OK)
                     {
                         return new()
                         {
-                            StatusCode = ExchangeStatus,
+                            StatusCode = ExchangeStatus(exchange),
                             Content = new StringContent(ExchangeErrorBody),
                         };
                     }
@@ -126,7 +182,7 @@ public class WorkloadIdentityTest
                     {
                         StatusCode = HttpStatusCode.OK,
                         Content = new StringContent(
-                            $"{{\"access_token\":\"access-token-{exchange}\",\"issued_token_type\":\"urn:ietf:params:oauth:token-type:access_token\",\"token_type\":\"Bearer\",\"expires_in\":{ExpiresIn},\"expires_at\":\"{expiresAt}\",\"scope\":\"payments:read\"}}"
+                            $"{{\"access_token\":\"access-token-{exchange}{AccessTokenSuffix}\",\"issued_token_type\":\"urn:ietf:params:oauth:token-type:access_token\",\"token_type\":\"Bearer\",\"expires_in\":{ExpiresIn},\"expires_at\":\"{expiresAt}\",\"scope\":\"payments:read\"}}"
                         ),
                     };
                 case "/workload-identity/token/revoke":
@@ -158,11 +214,16 @@ public class WorkloadIdentityTest
 
     static Task<HttpResponse> CallApi(
         DodoPaymentsClient client,
-        CancellationToken cancellationToken
+        CancellationToken cancellationToken,
+        string? idempotencyKey = null
     )
     {
         return client.WithRawResponse.Execute(
-            new HttpRequest<ApiParams> { Method = HttpMethod.Get, Params = new() },
+            new HttpRequest<ApiParams>
+            {
+                Method = HttpMethod.Get,
+                Params = new() { IdempotencyKey = idempotencyKey },
+            },
             cancellationToken
         );
     }
@@ -249,6 +310,34 @@ public class WorkloadIdentityTest
         Assert.Equal("Bearer access-token-2", api.ApiCalls[1].Authorization);
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("my-key")]
+    public async Task EachCall_KeepsItsIdempotencyKey(string? idempotencyKey)
+    {
+        var api = new FakeApi
+        {
+            ApiStatus = call =>
+                call switch
+                {
+                    1 => HttpStatusCode.ServiceUnavailable,
+                    2 => HttpStatusCode.Unauthorized,
+                    _ => HttpStatusCode.OK,
+                },
+        };
+        var client = api.Client();
+
+        (await CallApi(client, TestContext.Current.CancellationToken, idempotencyKey)).Dispose();
+        (await CallApi(client, TestContext.Current.CancellationToken)).Dispose();
+
+        string[] keys = [.. api.ApiCalls.Select(call => call.IdempotencyKey)];
+        Assert.Equal(4, keys.Length);
+        Assert.Equal(idempotencyKey ?? keys[0], keys[0]);
+        Assert.Equal(keys[0], keys[1]);
+        Assert.Equal(keys[0], keys[2]);
+        Assert.NotEqual(keys[0], keys[3]);
+    }
+
     [Fact]
     public async Task ApiUnauthorizedTwice_SurfacesSecondUnauthorized()
     {
@@ -293,7 +382,7 @@ public class WorkloadIdentityTest
     {
         var api = new FakeApi
         {
-            ExchangeStatus = HttpStatusCode.Forbidden,
+            ExchangeStatus = _ => HttpStatusCode.Forbidden,
             ExchangeErrorBody =
                 "{\"error\":\"invalid_grant\",\"error_description\":\"No mapping matches the token claims.\"}",
         };
@@ -307,6 +396,36 @@ public class WorkloadIdentityTest
         Assert.Contains("No mapping matches the token claims.", exception.Message);
         Assert.Single(api.Exchanges);
         Assert.Empty(api.ApiCalls);
+    }
+
+    [Fact]
+    public async Task ExchangeRateLimited_IsRetried()
+    {
+        var api = new FakeApi
+        {
+            ExchangeStatus = exchange => exchange == 1 ? (HttpStatusCode)429 : HttpStatusCode.OK,
+        };
+        var client = api.Client();
+
+        using var response = await CallApi(client, TestContext.Current.CancellationToken);
+
+        Assert.Equal(2, api.Exchanges.Length);
+        Assert.Equal(api.Exchanges[0].IdempotencyKey, api.Exchanges[1].IdempotencyKey);
+        Assert.Equal("Bearer access-token-2", Assert.Single(api.ApiCalls).Authorization);
+    }
+
+    [Fact]
+    public async Task AccessTokenThatCannotBeSent_ThrowsWithoutTheValue()
+    {
+        var api = new FakeApi { AccessTokenSuffix = "\\n" };
+        var client = api.Client();
+
+        var exception = await Assert.ThrowsAsync<DodoPaymentsInvalidDataException>(() =>
+            CallApi(client, TestContext.Current.CancellationToken)
+        );
+
+        Assert.Contains("Authorization", exception.Message);
+        Assert.DoesNotContain("access-token", exception.ToString());
     }
 
     [Fact]

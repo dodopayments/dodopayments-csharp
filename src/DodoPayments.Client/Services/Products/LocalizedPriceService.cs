@@ -127,12 +127,14 @@ public sealed class LocalizedPriceService : ILocalizedPriceService
     }
 
     /// <inheritdoc/>
-    public Task Archive(
+    public async Task Archive(
         LocalizedPriceArchiveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Archive(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Archive(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
