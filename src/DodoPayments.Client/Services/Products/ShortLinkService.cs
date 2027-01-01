@@ -102,20 +102,17 @@ public sealed class ShortLinkServiceWithRawResponse : IShortLinkServiceWithRawRe
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var shortLink = await response
+                .Deserialize<ShortLinkCreateResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var shortLink = await response
-                    .Deserialize<ShortLinkCreateResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    shortLink.Validate();
-                }
-                return shortLink;
+                shortLink.Validate();
             }
-        );
+            return shortLink;
+        });
     }
 
     /// <inheritdoc/>
@@ -142,19 +139,16 @@ public sealed class ShortLinkServiceWithRawResponse : IShortLinkServiceWithRawRe
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<ShortLinkListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<ShortLinkListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new ShortLinkListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new ShortLinkListPage(this, parameters, page);
+        });
     }
 }

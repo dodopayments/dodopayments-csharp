@@ -137,20 +137,15 @@ public sealed class TranslationServiceWithRawResponse : ITranslationServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var translation = await response.Deserialize<Translation>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var translation = await response
-                    .Deserialize<Translation>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    translation.Validate();
-                }
-                return translation;
+                translation.Validate();
             }
-        );
+            return translation;
+        });
     }
 
     /// <inheritdoc/>
@@ -180,20 +175,17 @@ public sealed class TranslationServiceWithRawResponse : ITranslationServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var translationsListResponse = await response
+                .Deserialize<TranslationsListResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var translationsListResponse = await response
-                    .Deserialize<TranslationsListResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    translationsListResponse.Validate();
-                }
-                return translationsListResponse;
+                translationsListResponse.Validate();
             }
-        );
+            return translationsListResponse;
+        });
     }
 
     /// <inheritdoc/>

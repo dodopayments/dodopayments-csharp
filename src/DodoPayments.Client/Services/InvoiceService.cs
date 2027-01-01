@@ -425,18 +425,15 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>
@@ -456,18 +453,15 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>
@@ -499,18 +493,15 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>
@@ -537,20 +528,17 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<InvoiceListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<InvoiceListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new InvoiceListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new InvoiceListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -599,18 +587,15 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>
@@ -640,20 +625,17 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<InvoiceCreateHostedLinkResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<InvoiceCreateHostedLinkResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -685,18 +667,15 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>
@@ -728,18 +707,15 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>
@@ -769,20 +745,17 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<InvoiceListEventsResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<InvoiceListEventsResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -814,18 +787,15 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>
@@ -900,18 +870,15 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>
@@ -941,18 +908,15 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>
@@ -982,18 +946,15 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>
@@ -1023,18 +984,15 @@ public sealed class InvoiceServiceWithRawResponse : IInvoiceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response.Deserialize<Invoice>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>

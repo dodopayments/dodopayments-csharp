@@ -211,20 +211,17 @@ public sealed class CreditEntitlementServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var creditEntitlement = await response
+                .Deserialize<CreditEntitlement>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var creditEntitlement = await response
-                    .Deserialize<CreditEntitlement>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    creditEntitlement.Validate();
-                }
-                return creditEntitlement;
+                creditEntitlement.Validate();
             }
-        );
+            return creditEntitlement;
+        });
     }
 
     /// <inheritdoc/>
@@ -244,20 +241,17 @@ public sealed class CreditEntitlementServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var creditEntitlement = await response
+                .Deserialize<CreditEntitlement>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var creditEntitlement = await response
-                    .Deserialize<CreditEntitlement>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    creditEntitlement.Validate();
-                }
-                return creditEntitlement;
+                creditEntitlement.Validate();
             }
-        );
+            return creditEntitlement;
+        });
     }
 
     /// <inheritdoc/>
@@ -317,20 +311,17 @@ public sealed class CreditEntitlementServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<CreditEntitlementListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<CreditEntitlementListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new CreditEntitlementListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new CreditEntitlementListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>

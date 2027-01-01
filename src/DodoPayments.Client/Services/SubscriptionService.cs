@@ -384,20 +384,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var subscription = await response
+                .Deserialize<SubscriptionCreateResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var subscription = await response
-                    .Deserialize<SubscriptionCreateResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    subscription.Validate();
-                }
-                return subscription;
+                subscription.Validate();
             }
-        );
+            return subscription;
+        });
     }
 
     /// <inheritdoc/>
@@ -419,20 +416,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var subscription = await response
+                .Deserialize<Subscription>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var subscription = await response
-                    .Deserialize<Subscription>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    subscription.Validate();
-                }
-                return subscription;
+                subscription.Validate();
             }
-        );
+            return subscription;
+        });
     }
 
     /// <inheritdoc/>
@@ -472,20 +466,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var subscription = await response
+                .Deserialize<Subscription>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var subscription = await response
-                    .Deserialize<Subscription>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    subscription.Validate();
-                }
-                return subscription;
+                subscription.Validate();
             }
-        );
+            return subscription;
+        });
     }
 
     /// <inheritdoc/>
@@ -514,20 +505,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<SubscriptionListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<SubscriptionListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new SubscriptionListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new SubscriptionListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -588,20 +576,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<SubscriptionChangePlanResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<SubscriptionChangePlanResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -639,20 +624,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<SubscriptionChargeResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<SubscriptionChargeResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -684,20 +666,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<SubscriptionPreviewChangePlanResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<SubscriptionPreviewChangePlanResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -735,20 +714,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<SubscriptionRetrieveCreditUsageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<SubscriptionRetrieveCreditUsageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -788,20 +764,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var invoice = await response
+                .Deserialize<Invoices::Invoice>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var invoice = await response
-                    .Deserialize<Invoices::Invoice>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    invoice.Validate();
-                }
-                return invoice;
+                invoice.Validate();
             }
-        );
+            return invoice;
+        });
     }
 
     /// <inheritdoc/>
@@ -841,20 +814,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<SubscriptionRetrieveUsageHistoryPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<SubscriptionRetrieveUsageHistoryPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new SubscriptionRetrieveUsageHistoryPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new SubscriptionRetrieveUsageHistoryPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -887,20 +857,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<SubscriptionStartTrialResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<SubscriptionStartTrialResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -922,20 +889,17 @@ public sealed class SubscriptionServiceWithRawResponse : ISubscriptionServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<SubscriptionUpdatePaymentMethodResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<SubscriptionUpdatePaymentMethodResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>

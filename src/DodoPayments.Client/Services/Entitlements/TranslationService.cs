@@ -137,20 +137,17 @@ public sealed class TranslationServiceWithRawResponse : ITranslationServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var entitlementTranslation = await response
+                .Deserialize<EntitlementTranslation>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var entitlementTranslation = await response
-                    .Deserialize<EntitlementTranslation>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    entitlementTranslation.Validate();
-                }
-                return entitlementTranslation;
+                entitlementTranslation.Validate();
             }
-        );
+            return entitlementTranslation;
+        });
     }
 
     /// <inheritdoc/>
@@ -180,20 +177,17 @@ public sealed class TranslationServiceWithRawResponse : ITranslationServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var entitlementTranslationsListResponse = await response
+                .Deserialize<EntitlementTranslationsListResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var entitlementTranslationsListResponse = await response
-                    .Deserialize<EntitlementTranslationsListResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    entitlementTranslationsListResponse.Validate();
-                }
-                return entitlementTranslationsListResponse;
+                entitlementTranslationsListResponse.Validate();
             }
-        );
+            return entitlementTranslationsListResponse;
+        });
     }
 
     /// <inheritdoc/>

@@ -201,18 +201,15 @@ public sealed class BrandServiceWithRawResponse : IBrandServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var brand = await response.Deserialize<Brand>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var brand = await response.Deserialize<Brand>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    brand.Validate();
-                }
-                return brand;
+                brand.Validate();
             }
-        );
+            return brand;
+        });
     }
 
     /// <inheritdoc/>
@@ -232,18 +229,15 @@ public sealed class BrandServiceWithRawResponse : IBrandServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var brand = await response.Deserialize<Brand>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var brand = await response.Deserialize<Brand>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    brand.Validate();
-                }
-                return brand;
+                brand.Validate();
             }
-        );
+            return brand;
+        });
     }
 
     /// <inheritdoc/>
@@ -275,18 +269,15 @@ public sealed class BrandServiceWithRawResponse : IBrandServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var brand = await response.Deserialize<Brand>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var brand = await response.Deserialize<Brand>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    brand.Validate();
-                }
-                return brand;
+                brand.Validate();
             }
-        );
+            return brand;
+        });
     }
 
     /// <inheritdoc/>
@@ -315,20 +306,15 @@ public sealed class BrandServiceWithRawResponse : IBrandServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var brands = await response.Deserialize<BrandListResponse>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var brands = await response
-                    .Deserialize<BrandListResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    brands.Validate();
-                }
-                return brands;
+                brands.Validate();
             }
-        );
+            return brands;
+        });
     }
 
     /// <inheritdoc/>
@@ -348,20 +334,17 @@ public sealed class BrandServiceWithRawResponse : IBrandServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<BrandArchiveResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<BrandArchiveResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -393,20 +376,17 @@ public sealed class BrandServiceWithRawResponse : IBrandServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<BrandUpdateImagesResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<BrandUpdateImagesResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
