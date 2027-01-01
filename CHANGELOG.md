@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.52.1](https://github.com/dodopayments/dodopayments-csharp/compare/v6.52.0...v6.52.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update System.Collections.Immutable to 10.0.16 for .NET Standard 2.0 ([6a1e10e](https://github.com/dodopayments/dodopayments-csharp/commit/6a1e10e893bb69534152698a5de2cc9f84f48bc3))
+
 ## [6.52.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.51.0...v6.52.0) (2026-12-31)
 
 
