@@ -100,12 +100,14 @@ public sealed class ProductService : IProductService
     }
 
     /// <inheritdoc/>
-    public Task Update(
+    public async Task Update(
         ProductUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Update(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Update(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -133,12 +135,14 @@ public sealed class ProductService : IProductService
     }
 
     /// <inheritdoc/>
-    public Task Archive(
+    public async Task Archive(
         ProductArchiveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Archive(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Archive(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -154,12 +158,14 @@ public sealed class ProductService : IProductService
     }
 
     /// <inheritdoc/>
-    public Task Unarchive(
+    public async Task Unarchive(
         ProductUnarchiveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Unarchive(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Unarchive(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

@@ -32,4 +32,19 @@ public class LicenseServiceTest : TestBase
         );
         response.Validate();
     }
+
+    [Fact]
+    public async Task Deactivate_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Licenses.Deactivate(
+                new()
+                {
+                    LicenseKey = "license_key",
+                    LicenseKeyInstanceID = "license_key_instance_id",
+                },
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

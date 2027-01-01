@@ -97,6 +97,30 @@ public class BalanceListGrantsParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        BalanceListGrantsParams parameters = new()
+        {
+            CreditEntitlementID = "../a b?c",
+            CustomerID = "../a b?c",
+            PageNumber = 0,
+            PageSize = 0,
+            Status = Status.Active,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/credit-entitlements/..%2Fa%20b%3Fc/balances/..%2Fa%20b%3Fc/grants?page_number=0&page_size=0&status=active"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new BalanceListGrantsParams

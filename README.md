@@ -205,6 +205,41 @@ CheckoutSessionResponse deserialized = await response.Deserialize();
 Console.WriteLine(deserialized);
 ```
 
+## Webhooks
+
+To verify a webhook and read its event, call `client.Webhooks.Unwrap` with the body and the headers of the request. It uses the `WebhookKey` of the client, unless you give the key to the call. For example, with ASP.NET Core:
+
+```csharp
+using DodoPayments.Client.Exceptions;
+using DodoPayments.Client.Models.Webhooks;
+
+app.MapPost("/webhooks", async (HttpRequest request) =>
+{
+    using StreamReader reader = new(request.Body);
+    var body = await reader.ReadToEndAsync();
+
+    try
+    {
+        var webhookEvent = client.Webhooks.Unwrap(body, request.Headers);
+        if (webhookEvent.Value is AbandonedCheckoutDetectedWebhookEvent value)
+        {
+            Console.WriteLine(value);
+        }
+        return Results.Ok();
+    }
+    catch (DodoPaymentsWebhookException)
+    {
+        return Results.BadRequest();
+    }
+});
+```
+
+The method throws `DodoPaymentsWebhookException` when the signature is not valid, when its time is more than 5 minutes from now, and when a header or the key is missing.
+
+An event whose type this version of the SDK does not know has no `Value`. Its JSON is in `Json`.
+
+`client.Webhooks.UnsafeUnwrap` reads an event and does not verify the signature. Use it only for a body that you already trust.
+
 ## Error handling
 
 The SDK throws custom unchecked exception types:
@@ -224,7 +259,9 @@ The SDK throws custom unchecked exception types:
 
 Additionally, all 4xx errors inherit from `DodoPayments4xxException`.
 
-- `DodoPaymentsIOException`: I/O networking errors.
+- `DodoPaymentsIOException`: I/O networking errors and timeouts.
+
+- `DodoPaymentsWebhookException`: A webhook that could not be verified.
 
 - `DodoPaymentsInvalidDataException`: Failure to interpret successfully parsed data. For example, when accessing a property that's supposed to be required, but the API unexpectedly omitted it from the response.
 

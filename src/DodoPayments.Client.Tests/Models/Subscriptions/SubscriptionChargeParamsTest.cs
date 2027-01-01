@@ -128,6 +128,25 @@ public class SubscriptionChargeParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        SubscriptionChargeParams parameters = new()
+        {
+            SubscriptionID = "../a b?c",
+            ProductPrice = 0,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/subscriptions/..%2Fa%20b%3Fc/charge"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new SubscriptionChargeParams

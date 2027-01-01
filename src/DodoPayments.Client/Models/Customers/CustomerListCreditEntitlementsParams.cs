@@ -101,7 +101,10 @@ public record class CustomerListCreditEntitlementsParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/credit-entitlements", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/credit-entitlements",
+                    ParamsBase.PathSegment(nameof(this.CustomerID), this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

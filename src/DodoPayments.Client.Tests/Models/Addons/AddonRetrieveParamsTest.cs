@@ -67,6 +67,21 @@ public class AddonRetrieveParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        AddonRetrieveParams parameters = new() { ID = "../a b?c", Locale = "locale" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/addons/..%2Fa%20b%3Fc?locale=locale"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new AddonRetrieveParams

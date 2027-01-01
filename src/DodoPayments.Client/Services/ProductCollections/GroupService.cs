@@ -65,9 +65,14 @@ public sealed class GroupService : IGroupService
     }
 
     /// <inheritdoc/>
-    public Task Update(GroupUpdateParams parameters, CancellationToken cancellationToken = default)
+    public async Task Update(
+        GroupUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
-        return this.WithRawResponse.Update(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Update(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -82,9 +87,14 @@ public sealed class GroupService : IGroupService
     }
 
     /// <inheritdoc/>
-    public Task Delete(GroupDeleteParams parameters, CancellationToken cancellationToken = default)
+    public async Task Delete(
+        GroupDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
-        return this.WithRawResponse.Delete(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Delete(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

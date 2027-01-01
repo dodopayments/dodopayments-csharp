@@ -113,12 +113,14 @@ public sealed class InvoiceService : IInvoiceService
     }
 
     /// <inheritdoc/>
-    public Task Delete(
+    public async Task Delete(
         InvoiceDeleteParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Delete(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Delete(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

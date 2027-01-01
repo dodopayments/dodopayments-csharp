@@ -125,7 +125,10 @@ public record class TranslationListParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/product-collections/{0}/translations", this.ID)
+                + string.Format(
+                    "/product-collections/{0}/translations",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

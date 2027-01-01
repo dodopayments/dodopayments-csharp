@@ -126,7 +126,10 @@ public record class InvoiceAddNoteParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/billing/invoices/{0}/notes", this.InvoiceID)
+                + string.Format(
+                    "/billing/invoices/{0}/notes",
+                    ParamsBase.PathSegment(nameof(this.InvoiceID), this.InvoiceID)
+                )
         )
         {
             Query = this.QueryString(options),

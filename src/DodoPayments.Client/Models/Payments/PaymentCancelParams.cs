@@ -97,7 +97,10 @@ public record class PaymentCancelParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/payments/{0}/cancel", this.PaymentID)
+                + string.Format(
+                    "/payments/{0}/cancel",
+                    ParamsBase.PathSegment(nameof(this.PaymentID), this.PaymentID)
+                )
         )
         {
             Query = this.QueryString(options),

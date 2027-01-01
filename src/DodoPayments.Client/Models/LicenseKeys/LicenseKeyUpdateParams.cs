@@ -156,7 +156,11 @@ public record class LicenseKeyUpdateParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/license_keys/{0}", this.ID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format(
+                    "/license_keys/{0}",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

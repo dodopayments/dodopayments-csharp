@@ -106,7 +106,11 @@ public record class LocalizedPriceArchiveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/products/{0}/localized-prices/{1}", this.ProductID, this.ID)
+                + string.Format(
+                    "/products/{0}/localized-prices/{1}",
+                    ParamsBase.PathSegment(nameof(this.ProductID), this.ProductID),
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -65,4 +65,16 @@ public class EntitlementServiceTest : TestBase
             TestContext.Current.CancellationToken
         );
     }
+
+    [Fact]
+    public async Task Delete_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Entitlements.Delete(
+                "ent_jt7jcvI79Xh8eehqgWdcm",
+                new(),
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

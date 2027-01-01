@@ -46,12 +46,14 @@ public sealed class LicenseService : ILicenseService
     }
 
     /// <inheritdoc/>
-    public Task Deactivate(
+    public async Task Deactivate(
         LicenseDeactivateParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Deactivate(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Deactivate(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

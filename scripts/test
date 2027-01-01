@@ -57,4 +57,13 @@ else
 fi
 
 echo "==> Running tests"
-dotnet test
+case "$(uname)" in
+  Linux | Darwin)
+    # The net472 tests need .NET Framework, which only runs on Windows.
+    dotnet test --framework net8.0
+    dotnet test --framework net10.0
+    ;;
+  *)
+    dotnet test
+    ;;
+esac

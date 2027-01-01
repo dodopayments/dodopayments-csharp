@@ -109,7 +109,10 @@ public record class InvoiceVoidParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/billing/invoices/{0}/void", this.InvoiceID)
+                + string.Format(
+                    "/billing/invoices/{0}/void",
+                    ParamsBase.PathSegment(nameof(this.InvoiceID), this.InvoiceID)
+                )
         )
         {
             Query = this.QueryString(options),

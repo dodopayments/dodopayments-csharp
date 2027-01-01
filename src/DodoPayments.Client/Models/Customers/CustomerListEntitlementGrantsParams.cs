@@ -190,7 +190,10 @@ public record class CustomerListEntitlementGrantsParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/entitlement-grants", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/entitlement-grants",
+                    ParamsBase.PathSegment(nameof(this.CustomerID), this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

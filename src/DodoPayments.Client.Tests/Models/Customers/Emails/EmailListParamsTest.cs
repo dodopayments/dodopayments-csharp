@@ -76,6 +76,28 @@ public class EmailListParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        EmailListParams parameters = new()
+        {
+            CustomerID = "../a b?c",
+            PageNumber = 0,
+            PageSize = 0,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/customers/..%2Fa%20b%3Fc/emails?page_number=0&page_size=0"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new EmailListParams
