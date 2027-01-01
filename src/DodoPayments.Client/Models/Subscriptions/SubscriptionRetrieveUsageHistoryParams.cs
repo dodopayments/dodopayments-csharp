@@ -192,7 +192,10 @@ public record class SubscriptionRetrieveUsageHistoryParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/usage-history", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/usage-history",
+                    ParamsBase.PathSegment(nameof(this.SubscriptionID), this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -100,7 +100,10 @@ public record class EvidenceFileCreateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/disputes/{0}/evidence-files", this.DisputeID)
+                + string.Format(
+                    "/disputes/{0}/evidence-files",
+                    ParamsBase.PathSegment(nameof(this.DisputeID), this.DisputeID)
+                )
         )
         {
             Query = this.QueryString(options),

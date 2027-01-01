@@ -99,7 +99,10 @@ public record class DiscountDeleteParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/discounts/{0}", this.DiscountID)
+                + string.Format(
+                    "/discounts/{0}",
+                    ParamsBase.PathSegment(nameof(this.DiscountID), this.DiscountID)
+                )
         )
         {
             Query = this.QueryString(options),

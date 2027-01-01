@@ -43,6 +43,27 @@ public class EvidenceRetrieveParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        EvidenceRetrieveParams parameters = new()
+        {
+            DisputeID = "../a b?c",
+            EvidenceID = "../a b?c",
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/disputes/..%2Fa%20b%3Fc/evidences/..%2Fa%20b%3Fc"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new EvidenceRetrieveParams

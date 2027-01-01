@@ -97,7 +97,10 @@ public record class CustomerRetrieveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/blocklist/customers/{0}", this.EntryID)
+                + string.Format(
+                    "/blocklist/customers/{0}",
+                    ParamsBase.PathSegment(nameof(this.EntryID), this.EntryID)
+                )
         )
         {
             Query = this.QueryString(options),

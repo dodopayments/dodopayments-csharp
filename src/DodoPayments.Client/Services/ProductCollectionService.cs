@@ -88,12 +88,14 @@ public sealed class ProductCollectionService : IProductCollectionService
     }
 
     /// <inheritdoc/>
-    public Task Update(
+    public async Task Update(
         ProductCollectionUpdateParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Update(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Update(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -121,12 +123,14 @@ public sealed class ProductCollectionService : IProductCollectionService
     }
 
     /// <inheritdoc/>
-    public Task Delete(
+    public async Task Delete(
         ProductCollectionDeleteParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Delete(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Delete(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

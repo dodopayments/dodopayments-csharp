@@ -24,4 +24,16 @@ public class FileServiceTest : TestBase
         );
         response.Validate();
     }
+
+    [Fact]
+    public async Task Delete_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Entitlements.Files.Delete(
+                "file_id",
+                new() { ID = "ent_jt7jcvI79Xh8eehqgWdcm" },
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

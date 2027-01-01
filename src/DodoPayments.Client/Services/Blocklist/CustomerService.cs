@@ -91,12 +91,14 @@ public sealed class CustomerService : ICustomerService
     }
 
     /// <inheritdoc/>
-    public Task Delete(
+    public async Task Delete(
         CustomerDeleteParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Delete(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Delete(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

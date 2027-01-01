@@ -58,9 +58,14 @@ public sealed class ItemService : IItemService
     }
 
     /// <inheritdoc/>
-    public Task Update(ItemUpdateParams parameters, CancellationToken cancellationToken = default)
+    public async Task Update(
+        ItemUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
-        return this.WithRawResponse.Update(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Update(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -75,9 +80,14 @@ public sealed class ItemService : IItemService
     }
 
     /// <inheritdoc/>
-    public Task Delete(ItemDeleteParams parameters, CancellationToken cancellationToken = default)
+    public async Task Delete(
+        ItemDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
-        return this.WithRawResponse.Delete(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Delete(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

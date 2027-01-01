@@ -155,8 +155,8 @@ public record class TranslationUpdateParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/product-collections/{0}/translations/{1}",
-                    this.ID,
-                    this.Locale?.Raw()
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID),
+                    ParamsBase.PathSegment(nameof(this.Locale), this.Locale?.Raw())
                 )
         )
         {

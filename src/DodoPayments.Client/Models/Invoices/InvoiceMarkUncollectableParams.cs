@@ -111,7 +111,10 @@ public record class InvoiceMarkUncollectableParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/billing/invoices/{0}/mark-uncollectable", this.InvoiceID)
+                + string.Format(
+                    "/billing/invoices/{0}/mark-uncollectable",
+                    ParamsBase.PathSegment(nameof(this.InvoiceID), this.InvoiceID)
+                )
         )
         {
             Query = this.QueryString(options),

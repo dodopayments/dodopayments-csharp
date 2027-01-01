@@ -43,6 +43,21 @@ public class LicenseKeyInstanceUpdateParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        LicenseKeyInstanceUpdateParams parameters = new() { ID = "../a b?c", Name = "name" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/license_key_instances/..%2Fa%20b%3Fc"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new LicenseKeyInstanceUpdateParams

@@ -19,18 +19,37 @@ public record struct ClientOptions()
     /// </summary>
     public static readonly TimeSpan DefaultTimeout = TimeSpan.FromMinutes(1);
 
+    HttpClient _httpClient = new(
+        new HttpClientHandler() { AutomaticDecompression = DecompressionMethods.Available }
+    )
+    {
+        Timeout = global::System.Threading.Timeout.InfiniteTimeSpan,
+    };
+
+    /// <summary>
+    /// Whether the client disposes the HTTP client: only one that the SDK created,
+    /// and only in the client that it was created for.
+    /// </summary>
+    internal bool OwnsHttpClient { get; set; } = true;
+
     /// <summary>
     /// The HTTP client to use for making requests in the SDK.
     ///
     /// <para>Note: The HttpClient has a built-in timeout, which defaults to 100 seconds.
     /// When passing a custom HttpClient, this timeout may conflict with the SDK's
     /// own timeout handler and cause premature cancellation.</para>
+    ///
+    /// <para>The SDK does not dispose an HttpClient that you set.</para>
     /// </summary>
-    public HttpClient HttpClient { get; set; } =
-        new(new HttpClientHandler() { AutomaticDecompression = DecompressionMethods.Available })
+    public HttpClient HttpClient
+    {
+        readonly get { return _httpClient; }
+        set
         {
-            Timeout = global::System.Threading.Timeout.InfiniteTimeSpan,
-        };
+            _httpClient = value;
+            OwnsHttpClient = false;
+        }
+    }
 
     Lazy<string> _baseUrl = new(() =>
         Environment.GetEnvironmentVariable("DODO_PAYMENTS_BASE_URL") ?? EnvironmentUrl.LiveMode
@@ -74,6 +93,7 @@ public record struct ClientOptions()
     /// Only the following error types are retried:
     /// <list type="bullet">
     ///   <item>Connection errors (for example, due to a network connectivity problem)</item>
+    ///   <item>Timeouts before the response starts</item>
     ///   <item>408 Request Timeout</item>
     ///   <item>409 Conflict</item>
     ///   <item>429 Rate Limit</item>
@@ -171,5 +191,13 @@ public record struct ClientOptions()
     {
         readonly get { return _webhookKey.Value; }
         set { _webhookKey = new(() => value); }
+    }
+
+    /// <summary>
+    /// Returns the options as text, without the ones that can hold a secret.
+    /// </summary>
+    public override readonly string ToString()
+    {
+        return $"ClientOptions {{ HttpClient = {HttpClient}, BaseUrl = {BaseUrl}, ResponseValidation = {ResponseValidation}, MaxRetries = {MaxRetries}, Timeout = {Timeout} }}";
     }
 }

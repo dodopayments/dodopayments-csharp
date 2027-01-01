@@ -117,9 +117,9 @@ public record class ItemDeleteParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/product-collections/{0}/groups/{1}/items/{2}",
-                    this.ID,
-                    this.GroupID,
-                    this.ItemID
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID),
+                    ParamsBase.PathSegment(nameof(this.GroupID), this.GroupID),
+                    ParamsBase.PathSegment(nameof(this.ItemID), this.ItemID)
                 )
         )
         {

@@ -106,7 +106,11 @@ public record class GroupDeleteParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/product-collections/{0}/groups/{1}", this.ID, this.GroupID)
+                + string.Format(
+                    "/product-collections/{0}/groups/{1}",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID),
+                    ParamsBase.PathSegment(nameof(this.GroupID), this.GroupID)
+                )
         )
         {
             Query = this.QueryString(options),

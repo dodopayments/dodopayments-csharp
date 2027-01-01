@@ -59,12 +59,14 @@ public sealed class DetailService : IDetailService
     }
 
     /// <inheritdoc/>
-    public Task DownloadCsv(
+    public async Task DownloadCsv(
         DetailDownloadCsvParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.DownloadCsv(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.DownloadCsv(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

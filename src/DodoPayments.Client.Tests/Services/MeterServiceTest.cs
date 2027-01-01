@@ -69,4 +69,16 @@ public class MeterServiceTest : TestBase
             TestContext.Current.CancellationToken
         );
     }
+
+    [Fact]
+    public async Task Archive_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Meters.Archive(
+                "mtr_h5tgTWL55OyMO0L2Q9w9v",
+                new(),
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

@@ -141,7 +141,10 @@ public record class EvidenceListParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/disputes/{0}/evidences", this.DisputeID)
+                + string.Format(
+                    "/disputes/{0}/evidences",
+                    ParamsBase.PathSegment(nameof(this.DisputeID), this.DisputeID)
+                )
         )
         {
             Query = this.QueryString(options),
