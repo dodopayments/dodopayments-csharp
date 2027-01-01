@@ -92,20 +92,17 @@ public sealed class ImageServiceWithRawResponse : IImageServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var image = await response
+                .Deserialize<ImageUpdateResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var image = await response
-                    .Deserialize<ImageUpdateResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    image.Validate();
-                }
-                return image;
+                image.Validate();
             }
-        );
+            return image;
+        });
     }
 
     /// <inheritdoc/>

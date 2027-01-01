@@ -192,20 +192,17 @@ public sealed class BalanceServiceWithRawResponse : IBalanceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var customerCreditBalance = await response
+                .Deserialize<CustomerCreditBalance>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var customerCreditBalance = await response
-                    .Deserialize<CustomerCreditBalance>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    customerCreditBalance.Validate();
-                }
-                return customerCreditBalance;
+                customerCreditBalance.Validate();
             }
-        );
+            return customerCreditBalance;
+        });
     }
 
     /// <inheritdoc/>
@@ -237,20 +234,17 @@ public sealed class BalanceServiceWithRawResponse : IBalanceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<BalanceListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<BalanceListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new BalanceListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new BalanceListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -288,20 +282,17 @@ public sealed class BalanceServiceWithRawResponse : IBalanceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<BalanceCreateLedgerEntryResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<BalanceCreateLedgerEntryResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -337,20 +328,17 @@ public sealed class BalanceServiceWithRawResponse : IBalanceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<BalanceListGrantsPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<BalanceListGrantsPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new BalanceListGrantsPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new BalanceListGrantsPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -380,20 +368,17 @@ public sealed class BalanceServiceWithRawResponse : IBalanceServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<BalanceListLedgerPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<BalanceListLedgerPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new BalanceListLedgerPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new BalanceListLedgerPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>

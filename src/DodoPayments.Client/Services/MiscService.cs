@@ -89,23 +89,20 @@ public sealed class MiscServiceWithRawResponse : IMiscServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var localeInfos = await response
+                .Deserialize<List<LocaleInfo>>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var localeInfos = await response
-                    .Deserialize<List<LocaleInfo>>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
+                foreach (var item in localeInfos)
                 {
-                    foreach (var item in localeInfos)
-                    {
-                        item.Validate();
-                    }
+                    item.Validate();
                 }
-                return localeInfos;
             }
-        );
+            return localeInfos;
+        });
     }
 
     /// <inheritdoc/>
@@ -122,22 +119,19 @@ public sealed class MiscServiceWithRawResponse : IMiscServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var countryCodes = await response
+                .Deserialize<List<ApiEnum<string, CountryCode>>>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var countryCodes = await response
-                    .Deserialize<List<ApiEnum<string, CountryCode>>>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
+                foreach (var item in countryCodes)
                 {
-                    foreach (var item in countryCodes)
-                    {
-                        item.Validate();
-                    }
+                    item.Validate();
                 }
-                return countryCodes;
             }
-        );
+            return countryCodes;
+        });
     }
 }

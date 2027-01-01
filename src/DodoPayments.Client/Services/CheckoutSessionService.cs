@@ -139,20 +139,17 @@ public sealed class CheckoutSessionServiceWithRawResponse : ICheckoutSessionServ
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var checkoutSessionResponse = await response
+                .Deserialize<CheckoutSessionResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var checkoutSessionResponse = await response
-                    .Deserialize<CheckoutSessionResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    checkoutSessionResponse.Validate();
-                }
-                return checkoutSessionResponse;
+                checkoutSessionResponse.Validate();
             }
-        );
+            return checkoutSessionResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -172,20 +169,17 @@ public sealed class CheckoutSessionServiceWithRawResponse : ICheckoutSessionServ
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var checkoutSessionStatus = await response
+                .Deserialize<CheckoutSessionStatus>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var checkoutSessionStatus = await response
-                    .Deserialize<CheckoutSessionStatus>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    checkoutSessionStatus.Validate();
-                }
-                return checkoutSessionStatus;
+                checkoutSessionStatus.Validate();
             }
-        );
+            return checkoutSessionStatus;
+        });
     }
 
     /// <inheritdoc/>
@@ -217,20 +211,17 @@ public sealed class CheckoutSessionServiceWithRawResponse : ICheckoutSessionServ
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var checkoutSessionStatus = await response
+                .Deserialize<CheckoutSessionStatus>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var checkoutSessionStatus = await response
-                    .Deserialize<CheckoutSessionStatus>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    checkoutSessionStatus.Validate();
-                }
-                return checkoutSessionStatus;
+                checkoutSessionStatus.Validate();
             }
-        );
+            return checkoutSessionStatus;
+        });
     }
 
     /// <inheritdoc/>
@@ -257,19 +248,16 @@ public sealed class CheckoutSessionServiceWithRawResponse : ICheckoutSessionServ
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<CheckoutSessionPreviewResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<CheckoutSessionPreviewResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 }

@@ -181,20 +181,17 @@ public sealed class LocalizedPriceServiceWithRawResponse : ILocalizedPriceServic
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var localizedPrice = await response
+                .Deserialize<LocalizedPrice>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var localizedPrice = await response
-                    .Deserialize<LocalizedPrice>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    localizedPrice.Validate();
-                }
-                return localizedPrice;
+                localizedPrice.Validate();
             }
-        );
+            return localizedPrice;
+        });
     }
 
     /// <inheritdoc/>
@@ -224,20 +221,17 @@ public sealed class LocalizedPriceServiceWithRawResponse : ILocalizedPriceServic
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var localizedPrice = await response
+                .Deserialize<LocalizedPrice>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var localizedPrice = await response
-                    .Deserialize<LocalizedPrice>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    localizedPrice.Validate();
-                }
-                return localizedPrice;
+                localizedPrice.Validate();
             }
-        );
+            return localizedPrice;
+        });
     }
 
     /// <inheritdoc/>
@@ -267,20 +261,17 @@ public sealed class LocalizedPriceServiceWithRawResponse : ILocalizedPriceServic
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var localizedPrice = await response
+                .Deserialize<LocalizedPrice>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var localizedPrice = await response
-                    .Deserialize<LocalizedPrice>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    localizedPrice.Validate();
-                }
-                return localizedPrice;
+                localizedPrice.Validate();
             }
-        );
+            return localizedPrice;
+        });
     }
 
     /// <inheritdoc/>
@@ -310,20 +301,17 @@ public sealed class LocalizedPriceServiceWithRawResponse : ILocalizedPriceServic
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var listLocalizedPricesResponse = await response
+                .Deserialize<ListLocalizedPricesResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var listLocalizedPricesResponse = await response
-                    .Deserialize<ListLocalizedPricesResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    listLocalizedPricesResponse.Validate();
-                }
-                return listLocalizedPricesResponse;
+                listLocalizedPricesResponse.Validate();
             }
-        );
+            return listLocalizedPricesResponse;
+        });
     }
 
     /// <inheritdoc/>

@@ -48,8 +48,8 @@ public sealed class SecurityHistoryListPage(
     /// <inheritdoc cref="IPage{T}.Next"/>
     public async Task<SecurityHistoryListPage> Next(CancellationToken cancellationToken = default)
     {
-        var nextCursor =
-            response.NextCursor ?? throw new InvalidOperationException("Cannot request next page");
+        var nextCursor = response.NextCursor
+            ?? throw new InvalidOperationException("Cannot request next page");
         using var nextResponse = await service
             .List(parameters with { Cursor = nextCursor }, cancellationToken)
             .ConfigureAwait(false);
