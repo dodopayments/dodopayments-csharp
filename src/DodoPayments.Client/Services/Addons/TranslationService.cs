@@ -82,12 +82,14 @@ public sealed class TranslationService : ITranslationService
     }
 
     /// <inheritdoc/>
-    public Task Delete(
+    public async Task Delete(
         TranslationDeleteParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Delete(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Delete(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

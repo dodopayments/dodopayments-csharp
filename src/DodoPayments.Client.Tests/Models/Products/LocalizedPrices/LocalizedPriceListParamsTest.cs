@@ -33,6 +33,21 @@ public class LocalizedPriceListParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        LocalizedPriceListParams parameters = new() { ProductID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/products/..%2Fa%20b%3Fc/localized-prices"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new LocalizedPriceListParams { ProductID = "pdt_R8AWMPiV8RyJElcCKvAID" };

@@ -135,7 +135,10 @@ public record class HeaderUpdateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/webhooks/{0}/headers", this.WebhookID)
+                + string.Format(
+                    "/webhooks/{0}/headers",
+                    ParamsBase.PathSegment(nameof(this.WebhookID), this.WebhookID)
+                )
         )
         {
             Query = this.QueryString(options),

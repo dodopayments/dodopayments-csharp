@@ -153,7 +153,11 @@ public record class TranslationUpdateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/meters/{0}/translations/{1}", this.ID, this.Locale?.Raw())
+                + string.Format(
+                    "/meters/{0}/translations/{1}",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID),
+                    ParamsBase.PathSegment(nameof(this.Locale), this.Locale?.Raw())
+                )
         )
         {
             Query = this.QueryString(options),

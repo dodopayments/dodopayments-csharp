@@ -67,6 +67,23 @@ public class PaymentRetrieveParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        PaymentRetrieveParams parameters = new() { PaymentID = "../a b?c", Token = "token" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/invoices/payments/..%2Fa%20b%3Fc?token=token"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new PaymentRetrieveParams

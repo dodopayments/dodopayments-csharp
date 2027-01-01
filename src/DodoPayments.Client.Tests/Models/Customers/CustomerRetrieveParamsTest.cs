@@ -31,6 +31,21 @@ public class CustomerRetrieveParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        CustomerRetrieveParams parameters = new() { CustomerID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/customers/..%2Fa%20b%3Fc"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new CustomerRetrieveParams { CustomerID = "cus_TV52uJWWXt2yIoBBxpjaa" };

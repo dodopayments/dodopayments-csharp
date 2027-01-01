@@ -50,4 +50,21 @@ public class ItemServiceTest : TestBase
             TestContext.Current.CancellationToken
         );
     }
+
+    [Fact]
+    public async Task Update_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.ProductCollections.Groups.Items.Update(
+                "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                new()
+                {
+                    ID = "pdc_8BWv0hojwUH7iCDabr0NI",
+                    GroupID = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    Status = true,
+                },
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

@@ -123,7 +123,10 @@ public record class SubscriptionRetrieveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}",
+                    ParamsBase.PathSegment(nameof(this.SubscriptionID), this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

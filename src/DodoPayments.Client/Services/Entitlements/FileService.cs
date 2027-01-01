@@ -35,9 +35,14 @@ public sealed class FileService : IFileService
     }
 
     /// <inheritdoc/>
-    public Task Delete(FileDeleteParams parameters, CancellationToken cancellationToken = default)
+    public async Task Delete(
+        FileDeleteParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
-        return this.WithRawResponse.Delete(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Delete(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

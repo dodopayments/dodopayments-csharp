@@ -106,6 +106,31 @@ public class GrantListParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        GrantListParams parameters = new()
+        {
+            ID = "../a b?c",
+            CustomerID = "customer_id",
+            ExternalLicenseID = "external_license_id",
+            PageNumber = 0,
+            PageSize = 0,
+            Status = Status.Pending,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/entitlements/..%2Fa%20b%3Fc/grants?customer_id=customer_id&external_license_id=external_license_id&page_number=0&page_size=0&status=Pending"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new GrantListParams

@@ -117,12 +117,14 @@ public sealed class SubscriptionService : ISubscriptionService
     }
 
     /// <inheritdoc/>
-    public Task CancelChangePlan(
+    public async Task CancelChangePlan(
         SubscriptionCancelChangePlanParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.CancelChangePlan(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.CancelChangePlan(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

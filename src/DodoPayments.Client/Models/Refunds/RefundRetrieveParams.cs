@@ -96,7 +96,11 @@ public record class RefundRetrieveParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/refunds/{0}", this.RefundID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format(
+                    "/refunds/{0}",
+                    ParamsBase.PathSegment(nameof(this.RefundID), this.RefundID)
+                )
         )
         {
             Query = this.QueryString(options),

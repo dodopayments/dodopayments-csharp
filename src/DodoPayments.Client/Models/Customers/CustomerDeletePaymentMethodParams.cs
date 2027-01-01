@@ -112,8 +112,8 @@ public record class CustomerDeletePaymentMethodParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/customers/{0}/payment-methods/{1}",
-                    this.CustomerID,
-                    this.PaymentMethodID
+                    ParamsBase.PathSegment(nameof(this.CustomerID), this.CustomerID),
+                    ParamsBase.PathSegment(nameof(this.PaymentMethodID), this.PaymentMethodID)
                 )
         )
         {

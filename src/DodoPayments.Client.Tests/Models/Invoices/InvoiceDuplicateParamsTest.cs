@@ -31,6 +31,21 @@ public class InvoiceDuplicateParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        InvoiceDuplicateParams parameters = new() { InvoiceID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/billing/invoices/..%2Fa%20b%3Fc/duplicate"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new InvoiceDuplicateParams { InvoiceID = "invoice_id" };

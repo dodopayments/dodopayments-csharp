@@ -118,7 +118,10 @@ public record class PaymentRetrieveRefundParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/invoices/refunds/{0}", this.RefundID)
+                + string.Format(
+                    "/invoices/refunds/{0}",
+                    ParamsBase.PathSegment(nameof(this.RefundID), this.RefundID)
+                )
         )
         {
             Query = this.QueryString(options),

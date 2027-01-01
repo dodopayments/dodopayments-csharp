@@ -74,6 +74,21 @@ public class GrantCreateParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        GrantCreateParams parameters = new() { ID = "../a b?c", CustomerID = "customer_id" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/entitlements/..%2Fa%20b%3Fc/grants"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new GrantCreateParams
