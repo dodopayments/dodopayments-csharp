@@ -71,6 +71,20 @@ public sealed record class ModerationScreenResponse : JsonModel
     }
 
     /// <summary>
+    /// True for a mock verdict of test mode, which does not come from the moderation
+    /// model. It is always false in live mode.
+    /// </summary>
+    public required bool Mock
+    {
+        get
+        {
+            this._rawData.Freeze();
+            return this._rawData.GetNotNullStruct<bool>("mock");
+        }
+        init { this._rawData.Set("mock", value); }
+    }
+
+    /// <summary>
     /// True when the text was also screened in a normalized form, with obfuscation
     /// such as invisible or look-alike characters removed.
     /// </summary>
@@ -172,6 +186,7 @@ public sealed record class ModerationScreenResponse : JsonModel
         _ = this.CompoundTriggered;
         this.Decision.Validate();
         _ = this.LatencyMs;
+        _ = this.Mock;
         _ = this.NormalizedApplied;
         _ = this.Notes;
         _ = this.Passes;
