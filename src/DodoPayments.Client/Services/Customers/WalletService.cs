@@ -108,20 +108,17 @@ public sealed class WalletServiceWithRawResponse : IWalletServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var wallets = await response
+                .Deserialize<WalletListResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var wallets = await response
-                    .Deserialize<WalletListResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    wallets.Validate();
-                }
-                return wallets;
+                wallets.Validate();
             }
-        );
+            return wallets;
+        });
     }
 
     /// <inheritdoc/>

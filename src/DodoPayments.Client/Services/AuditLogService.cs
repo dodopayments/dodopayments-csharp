@@ -104,20 +104,15 @@ public sealed class AuditLogServiceWithRawResponse : IAuditLogServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var auditEntry = await response.Deserialize<AuditEntry>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var auditEntry = await response
-                    .Deserialize<AuditEntry>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    auditEntry.Validate();
-                }
-                return auditEntry;
+                auditEntry.Validate();
             }
-        );
+            return auditEntry;
+        });
     }
 
     /// <inheritdoc/>
@@ -146,19 +141,16 @@ public sealed class AuditLogServiceWithRawResponse : IAuditLogServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<AuditLogListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<AuditLogListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new AuditLogListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new AuditLogListPage(this, parameters, page);
+        });
     }
 }

@@ -15,8 +15,7 @@ sealed class WrappedJsonSerializer
         T deserialized;
         try
         {
-            deserialized =
-                JsonSerializer.Deserialize<T>(element, ModelBase.SerializerOptions)
+            deserialized = JsonSerializer.Deserialize<T>(element, ModelBase.SerializerOptions)
                 ?? throw new DodoPaymentsInvalidDataException($"'{name}' cannot be null");
         }
         catch (JsonException e)
@@ -35,8 +34,7 @@ sealed class WrappedJsonSerializer
         T deserialized;
         try
         {
-            deserialized =
-                JsonSerializer.Deserialize<T?>(element, ModelBase.SerializerOptions)
+            deserialized = JsonSerializer.Deserialize<T?>(element, ModelBase.SerializerOptions)
                 ?? throw new DodoPaymentsInvalidDataException($"'{name}' cannot be null");
         }
         catch (JsonException e)

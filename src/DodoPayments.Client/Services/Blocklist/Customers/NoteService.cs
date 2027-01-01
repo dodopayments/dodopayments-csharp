@@ -112,20 +112,17 @@ public sealed class NoteServiceWithRawResponse : INoteServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var blockedCustomerNote = await response
+                .Deserialize<BlockedCustomerNote>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var blockedCustomerNote = await response
-                    .Deserialize<BlockedCustomerNote>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    blockedCustomerNote.Validate();
-                }
-                return blockedCustomerNote;
+                blockedCustomerNote.Validate();
             }
-        );
+            return blockedCustomerNote;
+        });
     }
 
     /// <inheritdoc/>
@@ -155,20 +152,17 @@ public sealed class NoteServiceWithRawResponse : INoteServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var blockedCustomerNote = await response
+                .Deserialize<BlockedCustomerNote>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var blockedCustomerNote = await response
-                    .Deserialize<BlockedCustomerNote>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    blockedCustomerNote.Validate();
-                }
-                return blockedCustomerNote;
+                blockedCustomerNote.Validate();
             }
-        );
+            return blockedCustomerNote;
+        });
     }
 
     /// <inheritdoc/>

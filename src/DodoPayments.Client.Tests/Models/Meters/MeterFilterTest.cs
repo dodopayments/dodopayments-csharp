@@ -11,27 +11,7 @@ public class MeterFilterTest : TestBase
     {
         var model = new MeterFilter
         {
-            Clauses = new(
-                [
-                    new MeterFilterCondition()
-                    {
-                        Key = "user_id",
-                        Operator = FilterOperator.Equals,
-                        Value = "user123",
-                    },
-                    new MeterFilterCondition()
-                    {
-                        Key = "amount",
-                        Operator = FilterOperator.GreaterThan,
-                        Value = 100,
-                    },
-                ]
-            ),
-            Conjunction = Conjunction.And,
-        };
-
-        FilterType expectedClauses = new(
-            [
+            Clauses = new([
                 new MeterFilterCondition()
                 {
                     Key = "user_id",
@@ -44,8 +24,24 @@ public class MeterFilterTest : TestBase
                     Operator = FilterOperator.GreaterThan,
                     Value = 100,
                 },
-            ]
-        );
+            ]),
+            Conjunction = Conjunction.And,
+        };
+
+        FilterType expectedClauses = new([
+            new MeterFilterCondition()
+            {
+                Key = "user_id",
+                Operator = FilterOperator.Equals,
+                Value = "user123",
+            },
+            new MeterFilterCondition()
+            {
+                Key = "amount",
+                Operator = FilterOperator.GreaterThan,
+                Value = 100,
+            },
+        ]);
         ApiEnum<string, Conjunction> expectedConjunction = Conjunction.And;
 
         Assert.Equal(expectedClauses, model.Clauses);
@@ -57,22 +53,20 @@ public class MeterFilterTest : TestBase
     {
         var model = new MeterFilter
         {
-            Clauses = new(
-                [
-                    new MeterFilterCondition()
-                    {
-                        Key = "user_id",
-                        Operator = FilterOperator.Equals,
-                        Value = "user123",
-                    },
-                    new MeterFilterCondition()
-                    {
-                        Key = "amount",
-                        Operator = FilterOperator.GreaterThan,
-                        Value = 100,
-                    },
-                ]
-            ),
+            Clauses = new([
+                new MeterFilterCondition()
+                {
+                    Key = "user_id",
+                    Operator = FilterOperator.Equals,
+                    Value = "user123",
+                },
+                new MeterFilterCondition()
+                {
+                    Key = "amount",
+                    Operator = FilterOperator.GreaterThan,
+                    Value = 100,
+                },
+            ]),
             Conjunction = Conjunction.And,
         };
 
@@ -90,34 +84,7 @@ public class MeterFilterTest : TestBase
     {
         var model = new MeterFilter
         {
-            Clauses = new(
-                [
-                    new MeterFilterCondition()
-                    {
-                        Key = "user_id",
-                        Operator = FilterOperator.Equals,
-                        Value = "user123",
-                    },
-                    new MeterFilterCondition()
-                    {
-                        Key = "amount",
-                        Operator = FilterOperator.GreaterThan,
-                        Value = 100,
-                    },
-                ]
-            ),
-            Conjunction = Conjunction.And,
-        };
-
-        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
-        var deserialized = JsonSerializer.Deserialize<MeterFilter>(
-            element,
-            ModelBase.SerializerOptions
-        );
-        Assert.NotNull(deserialized);
-
-        FilterType expectedClauses = new(
-            [
+            Clauses = new([
                 new MeterFilterCondition()
                 {
                     Key = "user_id",
@@ -130,8 +97,31 @@ public class MeterFilterTest : TestBase
                     Operator = FilterOperator.GreaterThan,
                     Value = 100,
                 },
-            ]
+            ]),
+            Conjunction = Conjunction.And,
+        };
+
+        string element = JsonSerializer.Serialize(model, ModelBase.SerializerOptions);
+        var deserialized = JsonSerializer.Deserialize<MeterFilter>(
+            element,
+            ModelBase.SerializerOptions
         );
+        Assert.NotNull(deserialized);
+
+        FilterType expectedClauses = new([
+            new MeterFilterCondition()
+            {
+                Key = "user_id",
+                Operator = FilterOperator.Equals,
+                Value = "user123",
+            },
+            new MeterFilterCondition()
+            {
+                Key = "amount",
+                Operator = FilterOperator.GreaterThan,
+                Value = 100,
+            },
+        ]);
         ApiEnum<string, Conjunction> expectedConjunction = Conjunction.And;
 
         Assert.Equal(expectedClauses, deserialized.Clauses);
@@ -143,22 +133,20 @@ public class MeterFilterTest : TestBase
     {
         var model = new MeterFilter
         {
-            Clauses = new(
-                [
-                    new MeterFilterCondition()
-                    {
-                        Key = "user_id",
-                        Operator = FilterOperator.Equals,
-                        Value = "user123",
-                    },
-                    new MeterFilterCondition()
-                    {
-                        Key = "amount",
-                        Operator = FilterOperator.GreaterThan,
-                        Value = 100,
-                    },
-                ]
-            ),
+            Clauses = new([
+                new MeterFilterCondition()
+                {
+                    Key = "user_id",
+                    Operator = FilterOperator.Equals,
+                    Value = "user123",
+                },
+                new MeterFilterCondition()
+                {
+                    Key = "amount",
+                    Operator = FilterOperator.GreaterThan,
+                    Value = 100,
+                },
+            ]),
             Conjunction = Conjunction.And,
         };
 
@@ -170,22 +158,20 @@ public class MeterFilterTest : TestBase
     {
         var model = new MeterFilter
         {
-            Clauses = new(
-                [
-                    new MeterFilterCondition()
-                    {
-                        Key = "user_id",
-                        Operator = FilterOperator.Equals,
-                        Value = "user123",
-                    },
-                    new MeterFilterCondition()
-                    {
-                        Key = "amount",
-                        Operator = FilterOperator.GreaterThan,
-                        Value = 100,
-                    },
-                ]
-            ),
+            Clauses = new([
+                new MeterFilterCondition()
+                {
+                    Key = "user_id",
+                    Operator = FilterOperator.Equals,
+                    Value = "user123",
+                },
+                new MeterFilterCondition()
+                {
+                    Key = "amount",
+                    Operator = FilterOperator.GreaterThan,
+                    Value = 100,
+                },
+            ]),
             Conjunction = Conjunction.And,
         };
 

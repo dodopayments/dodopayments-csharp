@@ -149,20 +149,17 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var blockedCustomer = await response
+                .Deserialize<BlockedCustomer>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var blockedCustomer = await response
-                    .Deserialize<BlockedCustomer>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    blockedCustomer.Validate();
-                }
-                return blockedCustomer;
+                blockedCustomer.Validate();
             }
-        );
+            return blockedCustomer;
+        });
     }
 
     /// <inheritdoc/>
@@ -182,20 +179,17 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var blockedCustomer = await response
+                .Deserialize<BlockedCustomer>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var blockedCustomer = await response
-                    .Deserialize<BlockedCustomer>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    blockedCustomer.Validate();
-                }
-                return blockedCustomer;
+                blockedCustomer.Validate();
             }
-        );
+            return blockedCustomer;
+        });
     }
 
     /// <inheritdoc/>
@@ -224,20 +218,17 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<CustomerListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<CustomerListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new CustomerListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new CustomerListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>

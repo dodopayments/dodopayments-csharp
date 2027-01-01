@@ -97,20 +97,17 @@ public sealed class CustomerPortalServiceWithRawResponse : ICustomerPortalServic
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var customerPortalSession = await response
+                .Deserialize<CustomerPortalSession>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var customerPortalSession = await response
-                    .Deserialize<CustomerPortalSession>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    customerPortalSession.Validate();
-                }
-                return customerPortalSession;
+                customerPortalSession.Validate();
             }
-        );
+            return customerPortalSession;
+        });
     }
 
     /// <inheritdoc/>

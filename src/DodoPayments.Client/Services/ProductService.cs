@@ -254,18 +254,15 @@ public sealed class ProductServiceWithRawResponse : IProductServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var product = await response.Deserialize<Product>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var product = await response.Deserialize<Product>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    product.Validate();
-                }
-                return product;
+                product.Validate();
             }
-        );
+            return product;
+        });
     }
 
     /// <inheritdoc/>
@@ -285,18 +282,15 @@ public sealed class ProductServiceWithRawResponse : IProductServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var product = await response.Deserialize<Product>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var product = await response.Deserialize<Product>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    product.Validate();
-                }
-                return product;
+                product.Validate();
             }
-        );
+            return product;
+        });
     }
 
     /// <inheritdoc/>
@@ -356,20 +350,17 @@ public sealed class ProductServiceWithRawResponse : IProductServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<ProductListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<ProductListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new ProductListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new ProductListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -451,20 +442,17 @@ public sealed class ProductServiceWithRawResponse : IProductServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<ProductUpdateFilesResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<ProductUpdateFilesResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>

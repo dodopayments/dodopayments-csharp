@@ -193,18 +193,15 @@ public sealed class MeterServiceWithRawResponse : IMeterServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var meter = await response.Deserialize<Meter>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var meter = await response.Deserialize<Meter>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    meter.Validate();
-                }
-                return meter;
+                meter.Validate();
             }
-        );
+            return meter;
+        });
     }
 
     /// <inheritdoc/>
@@ -224,18 +221,15 @@ public sealed class MeterServiceWithRawResponse : IMeterServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var meter = await response.Deserialize<Meter>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var meter = await response.Deserialize<Meter>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    meter.Validate();
-                }
-                return meter;
+                meter.Validate();
             }
-        );
+            return meter;
+        });
     }
 
     /// <inheritdoc/>
@@ -267,18 +261,15 @@ public sealed class MeterServiceWithRawResponse : IMeterServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var meter = await response.Deserialize<Meter>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var meter = await response.Deserialize<Meter>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    meter.Validate();
-                }
-                return meter;
+                meter.Validate();
             }
-        );
+            return meter;
+        });
     }
 
     /// <inheritdoc/>
@@ -307,20 +298,17 @@ public sealed class MeterServiceWithRawResponse : IMeterServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<MeterListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<MeterListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new MeterListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new MeterListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>

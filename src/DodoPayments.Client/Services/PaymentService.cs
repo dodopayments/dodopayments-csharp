@@ -215,20 +215,17 @@ public sealed class PaymentServiceWithRawResponse : IPaymentServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var payment = await response
+                .Deserialize<PaymentCreateResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var payment = await response
-                    .Deserialize<PaymentCreateResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    payment.Validate();
-                }
-                return payment;
+                payment.Validate();
             }
-        );
+            return payment;
+        });
     }
 
     /// <inheritdoc/>
@@ -248,18 +245,15 @@ public sealed class PaymentServiceWithRawResponse : IPaymentServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var payment = await response.Deserialize<Payment>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var payment = await response.Deserialize<Payment>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    payment.Validate();
-                }
-                return payment;
+                payment.Validate();
             }
-        );
+            return payment;
+        });
     }
 
     /// <inheritdoc/>
@@ -288,20 +282,17 @@ public sealed class PaymentServiceWithRawResponse : IPaymentServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<PaymentListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<PaymentListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new PaymentListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new PaymentListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -321,18 +312,15 @@ public sealed class PaymentServiceWithRawResponse : IPaymentServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var payment = await response.Deserialize<Payment>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var payment = await response.Deserialize<Payment>(token).ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    payment.Validate();
-                }
-                return payment;
+                payment.Validate();
             }
-        );
+            return payment;
+        });
     }
 
     /// <inheritdoc/>
@@ -364,20 +352,17 @@ public sealed class PaymentServiceWithRawResponse : IPaymentServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<PaymentRetrieveLineItemsResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<PaymentRetrieveLineItemsResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -409,20 +394,17 @@ public sealed class PaymentServiceWithRawResponse : IPaymentServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var manualRetryState = await response
+                .Deserialize<ManualRetryState>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var manualRetryState = await response
-                    .Deserialize<ManualRetryState>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    manualRetryState.Validate();
-                }
-                return manualRetryState;
+                manualRetryState.Validate();
             }
-        );
+            return manualRetryState;
+        });
     }
 
     /// <inheritdoc/>
@@ -460,20 +442,15 @@ public sealed class PaymentServiceWithRawResponse : IPaymentServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var manualRetry = await response.Deserialize<ManualRetry>(token).ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var manualRetry = await response
-                    .Deserialize<ManualRetry>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    manualRetry.Validate();
-                }
-                return manualRetry;
+                manualRetry.Validate();
             }
-        );
+            return manualRetry;
+        });
     }
 
     /// <inheritdoc/>
