@@ -114,20 +114,17 @@ public sealed class EvidenceServiceWithRawResponse : IEvidenceServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var disputeEvidence = await response
+                .Deserialize<DisputeEvidence>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var disputeEvidence = await response
-                    .Deserialize<DisputeEvidence>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    disputeEvidence.Validate();
-                }
-                return disputeEvidence;
+                disputeEvidence.Validate();
             }
-        );
+            return disputeEvidence;
+        });
     }
 
     /// <inheritdoc/>
@@ -157,20 +154,17 @@ public sealed class EvidenceServiceWithRawResponse : IEvidenceServiceWithRawResp
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<EvidenceListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<EvidenceListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new EvidenceListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new EvidenceListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>

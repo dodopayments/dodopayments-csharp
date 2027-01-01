@@ -9,62 +9,54 @@ public class FilterTypeTest : TestBase
     [Fact]
     public void MeterFilterConditionListValidationWorks()
     {
-        FilterType value = new(
-            [
-                new MeterFilterCondition()
-                {
-                    Key = "x",
-                    Operator = FilterOperator.Equals,
-                    Value = "string",
-                },
-            ]
-        );
+        FilterType value = new([
+            new MeterFilterCondition()
+            {
+                Key = "x",
+                Operator = FilterOperator.Equals,
+                Value = "string",
+            },
+        ]);
         value.Validate();
     }
 
     [Fact]
     public void NestedMeterFilterListValidationWorks()
     {
-        FilterType value = new(
-            [
-                new MeterFilter()
-                {
-                    Clauses = new(
-                        [
-                            new MeterFilterCondition()
-                            {
-                                Key = "user_id",
-                                Operator = FilterOperator.Equals,
-                                Value = "user123",
-                            },
-                            new MeterFilterCondition()
-                            {
-                                Key = "amount",
-                                Operator = FilterOperator.GreaterThan,
-                                Value = 100,
-                            },
-                        ]
-                    ),
-                    Conjunction = Conjunction.And,
-                },
-            ]
-        );
+        FilterType value = new([
+            new MeterFilter()
+            {
+                Clauses = new([
+                    new MeterFilterCondition()
+                    {
+                        Key = "user_id",
+                        Operator = FilterOperator.Equals,
+                        Value = "user123",
+                    },
+                    new MeterFilterCondition()
+                    {
+                        Key = "amount",
+                        Operator = FilterOperator.GreaterThan,
+                        Value = 100,
+                    },
+                ]),
+                Conjunction = Conjunction.And,
+            },
+        ]);
         value.Validate();
     }
 
     [Fact]
     public void MeterFilterConditionListSerializationRoundtripWorks()
     {
-        FilterType value = new(
-            [
-                new MeterFilterCondition()
-                {
-                    Key = "x",
-                    Operator = FilterOperator.Equals,
-                    Value = "string",
-                },
-            ]
-        );
+        FilterType value = new([
+            new MeterFilterCondition()
+            {
+                Key = "x",
+                Operator = FilterOperator.Equals,
+                Value = "string",
+            },
+        ]);
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<FilterType>(
             element,
@@ -77,30 +69,26 @@ public class FilterTypeTest : TestBase
     [Fact]
     public void NestedMeterFilterListSerializationRoundtripWorks()
     {
-        FilterType value = new(
-            [
-                new MeterFilter()
-                {
-                    Clauses = new(
-                        [
-                            new MeterFilterCondition()
-                            {
-                                Key = "user_id",
-                                Operator = FilterOperator.Equals,
-                                Value = "user123",
-                            },
-                            new MeterFilterCondition()
-                            {
-                                Key = "amount",
-                                Operator = FilterOperator.GreaterThan,
-                                Value = 100,
-                            },
-                        ]
-                    ),
-                    Conjunction = Conjunction.And,
-                },
-            ]
-        );
+        FilterType value = new([
+            new MeterFilter()
+            {
+                Clauses = new([
+                    new MeterFilterCondition()
+                    {
+                        Key = "user_id",
+                        Operator = FilterOperator.Equals,
+                        Value = "user123",
+                    },
+                    new MeterFilterCondition()
+                    {
+                        Key = "amount",
+                        Operator = FilterOperator.GreaterThan,
+                        Value = 100,
+                    },
+                ]),
+                Conjunction = Conjunction.And,
+            },
+        ]);
         string element = JsonSerializer.Serialize(value, ModelBase.SerializerOptions);
         var deserialized = JsonSerializer.Deserialize<FilterType>(
             element,

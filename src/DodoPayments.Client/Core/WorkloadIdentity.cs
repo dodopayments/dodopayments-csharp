@@ -367,8 +367,7 @@ public static class WorkloadIdentityProviders
     {
         return (context, cancellationToken) =>
         {
-            var provider =
-                Detect()
+            var provider = Detect()
                 ?? throw new DodoPaymentsInvalidDataException(
                     "No workload identity subject token source was found in the environment."
                 );

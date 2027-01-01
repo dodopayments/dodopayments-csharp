@@ -109,23 +109,20 @@ public sealed class BreakupServiceWithRawResponse : IBreakupServiceWithRawRespon
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var breakups = await response
+                .Deserialize<List<BreakupRetrieveResponse>>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var breakups = await response
-                    .Deserialize<List<BreakupRetrieveResponse>>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
+                foreach (var item in breakups)
                 {
-                    foreach (var item in breakups)
-                    {
-                        item.Validate();
-                    }
+                    item.Validate();
                 }
-                return breakups;
             }
-        );
+            return breakups;
+        });
     }
 
     /// <inheritdoc/>

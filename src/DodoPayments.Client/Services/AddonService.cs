@@ -214,20 +214,17 @@ public sealed class AddonServiceWithRawResponse : IAddonServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var addonResponse = await response
+                .Deserialize<AddonResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var addonResponse = await response
-                    .Deserialize<AddonResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    addonResponse.Validate();
-                }
-                return addonResponse;
+                addonResponse.Validate();
             }
-        );
+            return addonResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -247,20 +244,17 @@ public sealed class AddonServiceWithRawResponse : IAddonServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var addonResponse = await response
+                .Deserialize<AddonResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var addonResponse = await response
-                    .Deserialize<AddonResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    addonResponse.Validate();
-                }
-                return addonResponse;
+                addonResponse.Validate();
             }
-        );
+            return addonResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -292,20 +286,17 @@ public sealed class AddonServiceWithRawResponse : IAddonServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var addonResponse = await response
+                .Deserialize<AddonResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var addonResponse = await response
-                    .Deserialize<AddonResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    addonResponse.Validate();
-                }
-                return addonResponse;
+                addonResponse.Validate();
             }
-        );
+            return addonResponse;
+        });
     }
 
     /// <inheritdoc/>
@@ -334,20 +325,17 @@ public sealed class AddonServiceWithRawResponse : IAddonServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<AddonListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<AddonListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new AddonListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new AddonListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -429,20 +417,17 @@ public sealed class AddonServiceWithRawResponse : IAddonServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var deserializedResponse = await response
+                .Deserialize<AddonUpdateImagesResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var deserializedResponse = await response
-                    .Deserialize<AddonUpdateImagesResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    deserializedResponse.Validate();
-                }
-                return deserializedResponse;
+                deserializedResponse.Validate();
             }
-        );
+            return deserializedResponse;
+        });
     }
 
     /// <inheritdoc/>

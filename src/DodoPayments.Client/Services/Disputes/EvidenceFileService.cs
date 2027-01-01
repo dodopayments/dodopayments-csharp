@@ -96,20 +96,17 @@ public sealed class EvidenceFileServiceWithRawResponse : IEvidenceFileServiceWit
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var evidenceFileUpload = await response
+                .Deserialize<EvidenceFileUpload>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var evidenceFileUpload = await response
-                    .Deserialize<EvidenceFileUpload>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    evidenceFileUpload.Validate();
-                }
-                return evidenceFileUpload;
+                evidenceFileUpload.Validate();
             }
-        );
+            return evidenceFileUpload;
+        });
     }
 
     /// <inheritdoc/>

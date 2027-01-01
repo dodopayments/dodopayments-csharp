@@ -17,22 +17,20 @@ public class MeterCreateParamsTest : TestBase
             Description = "description",
             Filter = new()
             {
-                Clauses = new(
-                    [
-                        new Meters::MeterFilterCondition()
-                        {
-                            Key = "user_id",
-                            Operator = Meters::FilterOperator.Equals,
-                            Value = "user123",
-                        },
-                        new Meters::MeterFilterCondition()
-                        {
-                            Key = "amount",
-                            Operator = Meters::FilterOperator.GreaterThan,
-                            Value = 100,
-                        },
-                    ]
-                ),
+                Clauses = new([
+                    new Meters::MeterFilterCondition()
+                    {
+                        Key = "user_id",
+                        Operator = Meters::FilterOperator.Equals,
+                        Value = "user123",
+                    },
+                    new Meters::MeterFilterCondition()
+                    {
+                        Key = "amount",
+                        Operator = Meters::FilterOperator.GreaterThan,
+                        Value = 100,
+                    },
+                ]),
                 Conjunction = Meters::Conjunction.And,
             },
         };
@@ -48,22 +46,20 @@ public class MeterCreateParamsTest : TestBase
         string expectedDescription = "description";
         Meters::MeterFilter expectedFilter = new()
         {
-            Clauses = new(
-                [
-                    new Meters::MeterFilterCondition()
-                    {
-                        Key = "user_id",
-                        Operator = Meters::FilterOperator.Equals,
-                        Value = "user123",
-                    },
-                    new Meters::MeterFilterCondition()
-                    {
-                        Key = "amount",
-                        Operator = Meters::FilterOperator.GreaterThan,
-                        Value = 100,
-                    },
-                ]
-            ),
+            Clauses = new([
+                new Meters::MeterFilterCondition()
+                {
+                    Key = "user_id",
+                    Operator = Meters::FilterOperator.Equals,
+                    Value = "user123",
+                },
+                new Meters::MeterFilterCondition()
+                {
+                    Key = "amount",
+                    Operator = Meters::FilterOperator.GreaterThan,
+                    Value = 100,
+                },
+            ]),
             Conjunction = Meters::Conjunction.And,
         };
 
@@ -140,22 +136,20 @@ public class MeterCreateParamsTest : TestBase
             Description = "description",
             Filter = new()
             {
-                Clauses = new(
-                    [
-                        new Meters::MeterFilterCondition()
-                        {
-                            Key = "user_id",
-                            Operator = Meters::FilterOperator.Equals,
-                            Value = "user123",
-                        },
-                        new Meters::MeterFilterCondition()
-                        {
-                            Key = "amount",
-                            Operator = Meters::FilterOperator.GreaterThan,
-                            Value = 100,
-                        },
-                    ]
-                ),
+                Clauses = new([
+                    new Meters::MeterFilterCondition()
+                    {
+                        Key = "user_id",
+                        Operator = Meters::FilterOperator.Equals,
+                        Value = "user123",
+                    },
+                    new Meters::MeterFilterCondition()
+                    {
+                        Key = "amount",
+                        Operator = Meters::FilterOperator.GreaterThan,
+                        Value = 100,
+                    },
+                ]),
                 Conjunction = Meters::Conjunction.And,
             },
         };

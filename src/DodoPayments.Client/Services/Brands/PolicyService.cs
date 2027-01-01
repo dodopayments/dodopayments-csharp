@@ -114,20 +114,17 @@ public sealed class PolicyServiceWithRawResponse : IPolicyServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var brandPolicies = await response
+                .Deserialize<BrandPolicies>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var brandPolicies = await response
-                    .Deserialize<BrandPolicies>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    brandPolicies.Validate();
-                }
-                return brandPolicies;
+                brandPolicies.Validate();
             }
-        );
+            return brandPolicies;
+        });
     }
 
     /// <inheritdoc/>
@@ -159,20 +156,17 @@ public sealed class PolicyServiceWithRawResponse : IPolicyServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var brandPolicies = await response
+                .Deserialize<BrandPolicies>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var brandPolicies = await response
-                    .Deserialize<BrandPolicies>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    brandPolicies.Validate();
-                }
-                return brandPolicies;
+                brandPolicies.Validate();
             }
-        );
+            return brandPolicies;
+        });
     }
 
     /// <inheritdoc/>

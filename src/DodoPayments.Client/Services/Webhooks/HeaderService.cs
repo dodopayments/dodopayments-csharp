@@ -109,20 +109,17 @@ public sealed class HeaderServiceWithRawResponse : IHeaderServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var header = await response
+                .Deserialize<HeaderRetrieveResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var header = await response
-                    .Deserialize<HeaderRetrieveResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    header.Validate();
-                }
-                return header;
+                header.Validate();
             }
-        );
+            return header;
+        });
     }
 
     /// <inheritdoc/>

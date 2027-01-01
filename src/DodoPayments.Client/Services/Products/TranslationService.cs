@@ -137,20 +137,17 @@ public sealed class TranslationServiceWithRawResponse : ITranslationServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var productTranslation = await response
+                .Deserialize<ProductTranslation>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var productTranslation = await response
-                    .Deserialize<ProductTranslation>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    productTranslation.Validate();
-                }
-                return productTranslation;
+                productTranslation.Validate();
             }
-        );
+            return productTranslation;
+        });
     }
 
     /// <inheritdoc/>
@@ -180,20 +177,17 @@ public sealed class TranslationServiceWithRawResponse : ITranslationServiceWithR
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var productTranslationsListResponse = await response
+                .Deserialize<ProductTranslationsListResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var productTranslationsListResponse = await response
-                    .Deserialize<ProductTranslationsListResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    productTranslationsListResponse.Validate();
-                }
-                return productTranslationsListResponse;
+                productTranslationsListResponse.Validate();
             }
-        );
+            return productTranslationsListResponse;
+        });
     }
 
     /// <inheritdoc/>

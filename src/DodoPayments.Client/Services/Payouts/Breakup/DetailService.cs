@@ -135,20 +135,17 @@ public sealed class DetailServiceWithRawResponse : IDetailServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<DetailListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<DetailListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new DetailListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new DetailListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>

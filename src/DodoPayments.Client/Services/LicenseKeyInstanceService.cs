@@ -131,20 +131,17 @@ public sealed class LicenseKeyInstanceServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var licenseKeyInstance = await response
+                .Deserialize<LicenseKeyInstance>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var licenseKeyInstance = await response
-                    .Deserialize<LicenseKeyInstance>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    licenseKeyInstance.Validate();
-                }
-                return licenseKeyInstance;
+                licenseKeyInstance.Validate();
             }
-        );
+            return licenseKeyInstance;
+        });
     }
 
     /// <inheritdoc/>
@@ -176,20 +173,17 @@ public sealed class LicenseKeyInstanceServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var licenseKeyInstance = await response
+                .Deserialize<LicenseKeyInstance>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var licenseKeyInstance = await response
-                    .Deserialize<LicenseKeyInstance>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    licenseKeyInstance.Validate();
-                }
-                return licenseKeyInstance;
+                licenseKeyInstance.Validate();
             }
-        );
+            return licenseKeyInstance;
+        });
     }
 
     /// <inheritdoc/>
@@ -216,19 +210,16 @@ public sealed class LicenseKeyInstanceServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<LicenseKeyInstanceListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<LicenseKeyInstanceListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new LicenseKeyInstanceListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new LicenseKeyInstanceListPage(this, parameters, page);
+        });
     }
 }

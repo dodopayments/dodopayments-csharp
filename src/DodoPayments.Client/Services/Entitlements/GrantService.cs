@@ -192,20 +192,17 @@ public sealed class GrantServiceWithRawResponse : IGrantServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var entitlementGrant = await response
+                .Deserialize<EntitlementGrant>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var entitlementGrant = await response
-                    .Deserialize<EntitlementGrant>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    entitlementGrant.Validate();
-                }
-                return entitlementGrant;
+                entitlementGrant.Validate();
             }
-        );
+            return entitlementGrant;
+        });
     }
 
     /// <inheritdoc/>
@@ -235,20 +232,17 @@ public sealed class GrantServiceWithRawResponse : IGrantServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var entitlementGrant = await response
+                .Deserialize<EntitlementGrant>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var entitlementGrant = await response
-                    .Deserialize<EntitlementGrant>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    entitlementGrant.Validate();
-                }
-                return entitlementGrant;
+                entitlementGrant.Validate();
             }
-        );
+            return entitlementGrant;
+        });
     }
 
     /// <inheritdoc/>
@@ -278,20 +272,17 @@ public sealed class GrantServiceWithRawResponse : IGrantServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<GrantListPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<GrantListPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new GrantListPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new GrantListPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -323,20 +314,17 @@ public sealed class GrantServiceWithRawResponse : IGrantServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var entitlementGrant = await response
+                .Deserialize<EntitlementGrant>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var entitlementGrant = await response
-                    .Deserialize<EntitlementGrant>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    entitlementGrant.Validate();
-                }
-                return entitlementGrant;
+                entitlementGrant.Validate();
             }
-        );
+            return entitlementGrant;
+        });
     }
 
     /// <inheritdoc/>
@@ -363,20 +351,17 @@ public sealed class GrantServiceWithRawResponse : IGrantServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var page = await response
+                .Deserialize<GrantListAllPageResponse>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var page = await response
-                    .Deserialize<GrantListAllPageResponse>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    page.Validate();
-                }
-                return new GrantListAllPage(this, parameters, page);
+                page.Validate();
             }
-        );
+            return new GrantListAllPage(this, parameters, page);
+        });
     }
 
     /// <inheritdoc/>
@@ -396,20 +381,17 @@ public sealed class GrantServiceWithRawResponse : IGrantServiceWithRawResponse
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
-        return new(
-            response,
-            async (token) =>
+        return new(response, async (token) =>
+        {
+            var entitlementGrant = await response
+                .Deserialize<EntitlementGrant>(token)
+                .ConfigureAwait(false);
+            if (this._client.ResponseValidation)
             {
-                var entitlementGrant = await response
-                    .Deserialize<EntitlementGrant>(token)
-                    .ConfigureAwait(false);
-                if (this._client.ResponseValidation)
-                {
-                    entitlementGrant.Validate();
-                }
-                return entitlementGrant;
+                entitlementGrant.Validate();
             }
-        );
+            return entitlementGrant;
+        });
     }
 
     /// <inheritdoc/>
