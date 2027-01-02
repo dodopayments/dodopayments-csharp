@@ -21,6 +21,12 @@
     <ProjectReference Include="..\DodoPayments.Client\DodoPayments.Client.csproj" />
     <Using Include="Xunit" />
   </ItemGroup>
+  <!-- `ReadmeTest` compiles the samples of the README. One of them is for ASP.NET Core. -->
+  <ItemGroup Condition="'$(TargetFramework)' != 'net472'">
+    <None Include="..\..\README.md" CopyToOutputDirectory="PreserveNewest" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
+  </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Net.Http" />
   </ItemGroup>
