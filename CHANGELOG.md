@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.54.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.53.0...v6.54.0) (2027-01-02)
+
+
+### Features
+
+* **api:** list, attach and detach the customers of a discount, with Discounts.Customers ([d2b8473](https://github.com/dodopayments/dodopayments-csharp/commit/d2b8473bebe49d5160a8b716da25d56d0b9f0c87))
+* **client:** DodoPaymentsApiException has Code, the error code of the API, for example NOT_FOUND. It is null when the response has none ([d2b8473](https://github.com/dodopayments/dodopayments-csharp/commit/d2b8473bebe49d5160a8b716da25d56d0b9f0c87))
+
+
+### Bug Fixes
+
+* **docs:** the samples in the README compile, and CI checks them. Projects for .NET Framework and .NET Standard need C# 9 or later ([d2b8473](https://github.com/dodopayments/dodopayments-csharp/commit/d2b8473bebe49d5160a8b716da25d56d0b9f0c87))
+
 ## [6.53.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.52.1...v6.53.0) (2027-01-02)
 
 
