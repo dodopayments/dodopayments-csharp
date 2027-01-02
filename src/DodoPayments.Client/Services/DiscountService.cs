@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Discounts;
+using Discounts = DodoPayments.Client.Services.Discounts;
 
 namespace DodoPayments.Client.Services;
 
@@ -32,6 +33,13 @@ public sealed class DiscountService : IDiscountService
         _client = client;
 
         _withRawResponse = new(() => new DiscountServiceWithRawResponse(client.WithRawResponse));
+        _customers = new(() => new Discounts::CustomerService(client));
+    }
+
+    readonly Lazy<Discounts::ICustomerService> _customers;
+    public Discounts::ICustomerService Customers
+    {
+        get { return _customers.Value; }
     }
 
     /// <inheritdoc/>
@@ -199,6 +207,14 @@ public sealed class DiscountServiceWithRawResponse : IDiscountServiceWithRawResp
     public DiscountServiceWithRawResponse(IDodoPaymentsClientWithRawResponse client)
     {
         _client = client;
+
+        _customers = new(() => new Discounts::CustomerServiceWithRawResponse(client));
+    }
+
+    readonly Lazy<Discounts::ICustomerServiceWithRawResponse> _customers;
+    public Discounts::ICustomerServiceWithRawResponse Customers
+    {
+        get { return _customers.Value; }
     }
 
     /// <inheritdoc/>
