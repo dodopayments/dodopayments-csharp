@@ -1,5 +1,28 @@
 # Changelog
 
+## [6.53.0](https://github.com/dodopayments/dodopayments-csharp/compare/v6.52.1...v6.53.0) (2027-01-02)
+
+
+### Features
+
+* **client:** API exceptions have the response headers in Headers, for example x-request-id ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+* **webhooks:** Webhooks.Unwrap verifies a webhook and returns its event. Webhooks.UnsafeUnwrap reads an event without the check. IWebhookService has these methods too ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+
+
+### Bug Fixes
+
+* **client:** a successful response that is not valid JSON throws DodoPaymentsInvalidDataException, not JsonException ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+* **client:** a timeout is retried and throws DodoPaymentsIOException, not TaskCanceledException. A cancel by the caller still throws OperationCanceledException ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+* **client:** an HttpClient that you give to the client stays open when the client is disposed ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+* **client:** ClientOptions.ToString() no longer contains the API key and the webhook key ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+* **client:** escape the IDs in a path. If your code escapes IDs itself, remove that. An empty ID, "." and ".." throw DodoPaymentsInvalidDataException ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+* **client:** libraries for .NET Standard 2.0 that use the SDK work in .NET 8 and .NET 10 apps ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+* **client:** the invoice methods that need If-Match take the plain row version ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+* **client:** Timeout includes the response body. Set a longer Timeout for a slow download ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+* **client:** use a Retry-After header only from 0 to 60 seconds, and the normal back-off otherwise ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+* **client:** with workload identity, a request that is sent again after a 401 keeps its idempotency key ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+* **client:** workload identity retries a rate-limited token exchange, and works when the API key variable is set but empty ([07d01dd](https://github.com/dodopayments/dodopayments-csharp/commit/07d01dda3c6e9c69e40ae1624274d87fbf49cb44))
+
 ## [6.52.1](https://github.com/dodopayments/dodopayments-csharp/compare/v6.52.0...v6.52.1) (2027-01-01)
 
 
