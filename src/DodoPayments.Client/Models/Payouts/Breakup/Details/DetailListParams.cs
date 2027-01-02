@@ -147,7 +147,10 @@ public record class DetailListParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/payouts/{0}/breakup/details", this.PayoutID)
+                + string.Format(
+                    "/payouts/{0}/breakup/details",
+                    ParamsBase.PathSegment(nameof(this.PayoutID), this.PayoutID)
+                )
         )
         {
             Query = this.QueryString(options),

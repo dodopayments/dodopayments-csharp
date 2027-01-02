@@ -102,7 +102,10 @@ public record class SubscriptionRetrieveUpcomingInvoiceParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/upcoming-invoice", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/upcoming-invoice",
+                    ParamsBase.PathSegment(nameof(this.SubscriptionID), this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

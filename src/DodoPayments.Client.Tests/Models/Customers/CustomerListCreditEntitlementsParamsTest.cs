@@ -39,6 +39,23 @@ public class CustomerListCreditEntitlementsParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        CustomerListCreditEntitlementsParams parameters = new() { CustomerID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/customers/..%2Fa%20b%3Fc/credit-entitlements"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new CustomerListCreditEntitlementsParams

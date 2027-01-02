@@ -47,4 +47,10 @@ namespace System.Diagnostics.CodeAnalysis
         public NotNullWhenAttribute(bool returnValue) { }
     }
 }
+#else
+// A library for .NET Standard 2.0 was compiled against the `IsExternalInit` above, which is part of the
+// signature of each `init` property. In a .NET app it must find the same type in this assembly.
+[assembly: System.Runtime.CompilerServices.TypeForwardedTo(
+    typeof(System.Runtime.CompilerServices.IsExternalInit)
+)]
 #endif

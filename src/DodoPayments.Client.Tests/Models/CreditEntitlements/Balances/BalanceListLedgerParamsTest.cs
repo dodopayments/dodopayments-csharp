@@ -112,6 +112,32 @@ public class BalanceListLedgerParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        BalanceListLedgerParams parameters = new()
+        {
+            CreditEntitlementID = "../a b?c",
+            CustomerID = "../a b?c",
+            EndDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
+            PageNumber = 0,
+            PageSize = 0,
+            StartDate = DateTimeOffset.Parse("2019-12-27T18:11:19.117+00:00"),
+            TransactionType = "transaction_type",
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/credit-entitlements/..%2Fa%20b%3Fc/balances/..%2Fa%20b%3Fc/ledger?end_date=2019-12-27T18%3a11%3a19.117%2b00%3a00&page_number=0&page_size=0&start_date=2019-12-27T18%3a11%3a19.117%2b00%3a00&transaction_type=transaction_type"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new BalanceListLedgerParams

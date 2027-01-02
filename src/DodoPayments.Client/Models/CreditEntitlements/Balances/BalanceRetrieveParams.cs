@@ -121,8 +121,11 @@ public record class BalanceRetrieveParams : ParamsBase
             options.BaseUrl.ToString().TrimEnd('/')
                 + string.Format(
                     "/credit-entitlements/{0}/balances/{1}",
-                    this.CreditEntitlementID,
-                    this.CustomerID
+                    ParamsBase.PathSegment(
+                        nameof(this.CreditEntitlementID),
+                        this.CreditEntitlementID
+                    ),
+                    ParamsBase.PathSegment(nameof(this.CustomerID), this.CustomerID)
                 )
         )
         {

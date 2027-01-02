@@ -88,6 +88,29 @@ public class BalanceListParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        BalanceListParams parameters = new()
+        {
+            CreditEntitlementID = "../a b?c",
+            CustomerID = "customer_id",
+            PageNumber = 0,
+            PageSize = 0,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/credit-entitlements/..%2Fa%20b%3Fc/balances?customer_id=customer_id&page_number=0&page_size=0"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new BalanceListParams

@@ -96,7 +96,11 @@ public record class DisputeRetrieveParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/disputes/{0}", this.DisputeID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format(
+                    "/disputes/{0}",
+                    ParamsBase.PathSegment(nameof(this.DisputeID), this.DisputeID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -96,7 +96,11 @@ public record class PaymentRetrieveParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/payments/{0}", this.PaymentID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format(
+                    "/payments/{0}",
+                    ParamsBase.PathSegment(nameof(this.PaymentID), this.PaymentID)
+                )
         )
         {
             Query = this.QueryString(options),

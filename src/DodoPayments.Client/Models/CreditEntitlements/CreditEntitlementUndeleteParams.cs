@@ -126,7 +126,10 @@ public record class CreditEntitlementUndeleteParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/credit-entitlements/{0}/undelete", this.ID)
+                + string.Format(
+                    "/credit-entitlements/{0}/undelete",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

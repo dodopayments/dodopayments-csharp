@@ -115,12 +115,14 @@ public sealed class MeterService : IMeterService
     }
 
     /// <inheritdoc/>
-    public Task Archive(
+    public async Task Archive(
         MeterArchiveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Archive(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Archive(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>
@@ -136,12 +138,14 @@ public sealed class MeterService : IMeterService
     }
 
     /// <inheritdoc/>
-    public Task Unarchive(
+    public async Task Unarchive(
         MeterUnarchiveParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.Unarchive(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Unarchive(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

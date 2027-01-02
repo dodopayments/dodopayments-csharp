@@ -109,7 +109,10 @@ public record class InvoiceDeleteParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/billing/invoices/{0}", this.InvoiceID)
+                + string.Format(
+                    "/billing/invoices/{0}",
+                    ParamsBase.PathSegment(nameof(this.InvoiceID), this.InvoiceID)
+                )
         )
         {
             Query = this.QueryString(options),

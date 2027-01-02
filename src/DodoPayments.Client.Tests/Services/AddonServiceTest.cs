@@ -79,4 +79,16 @@ public class AddonServiceTest : TestBase
         );
         response.Validate();
     }
+
+    [Fact]
+    public async Task Delete_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Addons.Delete(
+                "adn_NX1zdqW4Hbivsqz8vI9dc",
+                new(),
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

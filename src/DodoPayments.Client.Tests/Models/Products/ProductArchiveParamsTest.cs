@@ -31,6 +31,21 @@ public class ProductArchiveParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        ProductArchiveParams parameters = new() { ID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/products/..%2Fa%20b%3Fc"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new ProductArchiveParams { ID = "pdt_R8AWMPiV8RyJElcCKvAID" };

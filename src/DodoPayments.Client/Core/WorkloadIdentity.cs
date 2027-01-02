@@ -91,7 +91,8 @@ public sealed class WorkloadIdentityOptions
 
     internal static WorkloadIdentityOptions? FromEnvironment()
     {
-        if (Environment.GetEnvironmentVariable("DODO_PAYMENTS_API_KEY") != null)
+        // A CI variable that is not set is often an empty string.
+        if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DODO_PAYMENTS_API_KEY")))
         {
             return null;
         }
@@ -264,9 +265,15 @@ public static class WorkloadIdentityProviders
                 responseBody = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
 #endif
             }
-            catch (HttpRequestException e)
+            catch (Exception e)
+                when (e is HttpRequestException
+                    || (
+                        e is OperationCanceledException
+                        && !cancellationToken.IsCancellationRequested
+                    )
+                )
             {
-                throw new DodoPaymentsIOException("I/O exception", e);
+                throw DodoPaymentsIOException.From(e);
             }
             if (status < 200 || status > 299)
             {
@@ -453,9 +460,12 @@ public static class WorkloadIdentityProviders
             return await response.Content.ReadAsStringAsync().ConfigureAwait(false);
 #endif
         }
-        catch (HttpRequestException e)
+        catch (Exception e)
+            when (e is HttpRequestException
+                || (e is OperationCanceledException && !cancellationToken.IsCancellationRequested)
+            )
         {
-            throw new DodoPaymentsIOException("I/O exception", e);
+            throw DodoPaymentsIOException.From(e);
         }
     }
 }
@@ -556,19 +566,13 @@ sealed class WorkloadIdentityTokenCache
                 },
                 null,
                 false,
+                DodoPaymentsClientWithRawResponse.NewIdempotencyHeaderValue(),
                 cancellationToken
             )
             .ConfigureAwait(false);
-        string body;
-        try
-        {
-            body = await response.ReadAsString(cancellationToken).ConfigureAwait(false);
-        }
-        catch (HttpRequestException e)
-        {
-            throw new DodoPaymentsIOException("I/O Exception", e);
-        }
-        return ParseTokenResponse(body);
+        return ParseTokenResponse(
+            await response.ReadAsString(cancellationToken).ConfigureAwait(false)
+        );
     }
 
     static string ExchangeBody(string subjectToken, string identityProviderID)
@@ -586,9 +590,24 @@ sealed class WorkloadIdentityTokenCache
         return Encoding.UTF8.GetString(stream.ToArray());
     }
 
+    static JsonDocument ParseJson(string body)
+    {
+        try
+        {
+            return JsonDocument.Parse(body);
+        }
+        catch (JsonException e)
+        {
+            throw new DodoPaymentsInvalidDataException(
+                "The workload identity token response is not valid JSON.",
+                e
+            );
+        }
+    }
+
     static Entry ParseTokenResponse(string body)
     {
-        using var document = JsonDocument.Parse(body);
+        using var document = ParseJson(body);
         var root = document.RootElement;
         if (
             root.ValueKind != JsonValueKind.Object

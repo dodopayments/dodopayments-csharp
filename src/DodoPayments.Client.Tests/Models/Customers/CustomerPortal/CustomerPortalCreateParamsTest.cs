@@ -79,6 +79,28 @@ public class CustomerPortalCreateParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        CustomerPortalCreateParams parameters = new()
+        {
+            CustomerID = "../a b?c",
+            ReturnUrl = "return_url",
+            SendEmail = true,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/customers/..%2Fa%20b%3Fc/customer-portal/session?return_url=return_url&send_email=true"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new CustomerPortalCreateParams

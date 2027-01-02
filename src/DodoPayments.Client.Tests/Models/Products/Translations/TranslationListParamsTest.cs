@@ -63,6 +63,23 @@ public class TranslationListParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        TranslationListParams parameters = new() { ID = "../a b?c", Locale = ["string"] };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/products/..%2Fa%20b%3Fc/translations?locale=string"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new TranslationListParams { ID = "id", Locale = ["string"] };

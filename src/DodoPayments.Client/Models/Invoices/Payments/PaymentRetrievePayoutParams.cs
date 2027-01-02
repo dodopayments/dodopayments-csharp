@@ -118,7 +118,10 @@ public record class PaymentRetrievePayoutParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/invoices/payouts/{0}", this.PayoutID)
+                + string.Format(
+                    "/invoices/payouts/{0}",
+                    ParamsBase.PathSegment(nameof(this.PayoutID), this.PayoutID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -126,7 +126,10 @@ public record class LicenseKeyInstanceUpdateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/license_key_instances/{0}", this.ID)
+                + string.Format(
+                    "/license_key_instances/{0}",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),
