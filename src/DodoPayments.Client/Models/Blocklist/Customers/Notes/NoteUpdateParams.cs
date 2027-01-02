@@ -133,7 +133,11 @@ public record class NoteUpdateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/blocklist/customers/{0}/notes/{1}", this.EntryID, this.NoteID)
+                + string.Format(
+                    "/blocklist/customers/{0}/notes/{1}",
+                    ParamsBase.PathSegment(nameof(this.EntryID), this.EntryID),
+                    ParamsBase.PathSegment(nameof(this.NoteID), this.NoteID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -25,4 +25,16 @@ public class HeaderServiceTest : TestBase
             TestContext.Current.CancellationToken
         );
     }
+
+    [Fact]
+    public async Task Update_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Webhooks.Headers.Update(
+                "whk_YdWqVEGKmSYKbsIyDxEab",
+                new() { Headers = new Dictionary<string, string>() { { "foo", "string" } } },
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

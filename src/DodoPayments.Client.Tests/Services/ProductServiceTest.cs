@@ -89,4 +89,16 @@ public class ProductServiceTest : TestBase
         );
         response.Validate();
     }
+
+    [Fact]
+    public async Task Update_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Products.Update(
+                "pdt_R8AWMPiV8RyJElcCKvAID",
+                new(),
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

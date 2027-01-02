@@ -112,7 +112,10 @@ public record class ProductCollectionUpdateImagesParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/product-collections/{0}/images", this.ID)
+                + string.Format(
+                    "/product-collections/{0}/images",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

@@ -59,9 +59,14 @@ public sealed class HeaderService : IHeaderService
     }
 
     /// <inheritdoc/>
-    public Task Update(HeaderUpdateParams parameters, CancellationToken cancellationToken = default)
+    public async Task Update(
+        HeaderUpdateParams parameters,
+        CancellationToken cancellationToken = default
+    )
     {
-        return this.WithRawResponse.Update(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.Update(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

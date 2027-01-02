@@ -71,4 +71,16 @@ public class CreditEntitlementServiceTest : TestBase
             TestContext.Current.CancellationToken
         );
     }
+
+    [Fact]
+    public async Task Update_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.CreditEntitlements.Update(
+                "cde_ztxm5XJsKxWucRWA3rjdM",
+                new(),
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

@@ -82,6 +82,21 @@ public class ShortLinkCreateParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        ShortLinkCreateParams parameters = new() { ID = "../a b?c", Slug = "slug" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/products/..%2Fa%20b%3Fc/short_links"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new ShortLinkCreateParams

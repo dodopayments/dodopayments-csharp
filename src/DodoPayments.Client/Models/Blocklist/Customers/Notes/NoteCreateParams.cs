@@ -124,7 +124,10 @@ public record class NoteCreateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/blocklist/customers/{0}/notes", this.EntryID)
+                + string.Format(
+                    "/blocklist/customers/{0}/notes",
+                    ParamsBase.PathSegment(nameof(this.EntryID), this.EntryID)
+                )
         )
         {
             Query = this.QueryString(options),

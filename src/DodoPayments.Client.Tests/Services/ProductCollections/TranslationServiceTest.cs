@@ -36,4 +36,16 @@ public class TranslationServiceTest : TestBase
             TestContext.Current.CancellationToken
         );
     }
+
+    [Fact]
+    public async Task Delete_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.ProductCollections.Translations.Delete(
+                Locale.Ar,
+                new() { ID = "id" },
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

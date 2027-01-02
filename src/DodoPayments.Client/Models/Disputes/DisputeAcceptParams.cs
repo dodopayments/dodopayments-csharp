@@ -99,7 +99,10 @@ public record class DisputeAcceptParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/disputes/{0}/accept", this.DisputeID)
+                + string.Format(
+                    "/disputes/{0}/accept",
+                    ParamsBase.PathSegment(nameof(this.DisputeID), this.DisputeID)
+                )
         )
         {
             Query = this.QueryString(options),

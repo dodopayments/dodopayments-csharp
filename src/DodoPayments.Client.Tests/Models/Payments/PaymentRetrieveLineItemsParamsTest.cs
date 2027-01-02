@@ -72,6 +72,27 @@ public class PaymentRetrieveLineItemsParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        PaymentRetrieveLineItemsParams parameters = new()
+        {
+            PaymentID = "../a b?c",
+            Currency = Misc::Currency.Aed,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/payments/..%2Fa%20b%3Fc/line-items?currency=AED"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new PaymentRetrieveLineItemsParams

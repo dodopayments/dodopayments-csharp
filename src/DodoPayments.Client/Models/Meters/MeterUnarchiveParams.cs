@@ -97,7 +97,10 @@ public record class MeterUnarchiveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/meters/{0}/unarchive", this.ID)
+                + string.Format(
+                    "/meters/{0}/unarchive",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

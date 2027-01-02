@@ -99,7 +99,10 @@ public record class PaymentRetrieveRetryStateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/payments/{0}/retry", this.PaymentID)
+                + string.Format(
+                    "/payments/{0}/retry",
+                    ParamsBase.PathSegment(nameof(this.PaymentID), this.PaymentID)
+                )
         )
         {
             Query = this.QueryString(options),

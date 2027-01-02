@@ -111,7 +111,11 @@ public record class EmailRetrieveBodyParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/emails/{1}/body", this.CustomerID, this.EmailLogID)
+                + string.Format(
+                    "/customers/{0}/emails/{1}/body",
+                    ParamsBase.PathSegment(nameof(this.CustomerID), this.CustomerID),
+                    ParamsBase.PathSegment(nameof(this.EmailLogID), this.EmailLogID)
+                )
         )
         {
             Query = this.QueryString(options),

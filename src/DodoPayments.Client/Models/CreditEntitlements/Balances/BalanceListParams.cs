@@ -179,7 +179,13 @@ public record class BalanceListParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/credit-entitlements/{0}/balances", this.CreditEntitlementID)
+                + string.Format(
+                    "/credit-entitlements/{0}/balances",
+                    ParamsBase.PathSegment(
+                        nameof(this.CreditEntitlementID),
+                        this.CreditEntitlementID
+                    )
+                )
         )
         {
             Query = this.QueryString(options),

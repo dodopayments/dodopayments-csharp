@@ -129,12 +129,14 @@ public sealed class CustomerService : ICustomerService
     }
 
     /// <inheritdoc/>
-    public Task DeletePaymentMethod(
+    public async Task DeletePaymentMethod(
         CustomerDeletePaymentMethodParams parameters,
         CancellationToken cancellationToken = default
     )
     {
-        return this.WithRawResponse.DeletePaymentMethod(parameters, cancellationToken);
+        using var response = await this
+            .WithRawResponse.DeletePaymentMethod(parameters, cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc/>

@@ -33,6 +33,21 @@ public class DetailDownloadCsvParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        DetailDownloadCsvParams parameters = new() { PayoutID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/payouts/..%2Fa%20b%3Fc/breakup/details/csv"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new DetailDownloadCsvParams { PayoutID = "pyt_zFTrrn4sk3x3y2vjDBW3T" };

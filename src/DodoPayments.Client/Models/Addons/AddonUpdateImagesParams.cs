@@ -96,7 +96,11 @@ public record class AddonUpdateImagesParams : ParamsBase
     public override Uri Url(ClientOptions options)
     {
         return new UriBuilder(
-            options.BaseUrl.ToString().TrimEnd('/') + string.Format("/addons/{0}/images", this.ID)
+            options.BaseUrl.ToString().TrimEnd('/')
+                + string.Format(
+                    "/addons/{0}/images",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),
