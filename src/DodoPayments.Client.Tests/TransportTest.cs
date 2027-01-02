@@ -84,7 +84,7 @@ public class TransportTest
         }
 
         public override int Read(byte[] buffer, int offset, int count) =>
-            read(CancellationToken.None).GetAwaiter().GetResult();
+            this.ReadOnce(CancellationToken.None).GetAwaiter().GetResult();
 
         public override Task<int> ReadAsync(
             byte[] buffer,
