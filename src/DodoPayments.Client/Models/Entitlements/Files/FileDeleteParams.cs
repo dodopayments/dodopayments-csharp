@@ -109,7 +109,11 @@ public record class FileDeleteParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/entitlements/{0}/files/{1}", this.ID, this.FileID)
+                + string.Format(
+                    "/entitlements/{0}/files/{1}",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID),
+                    ParamsBase.PathSegment(nameof(this.FileID), this.FileID)
+                )
         )
         {
             Query = this.QueryString(options),

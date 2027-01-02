@@ -71,6 +71,27 @@ public class InvoicePreviewExistingParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        InvoicePreviewExistingParams parameters = new()
+        {
+            InvoiceID = "../a b?c",
+            Format = InvoicePreviewExistingParamsFormat.Json,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/billing/invoices/..%2Fa%20b%3Fc/preview?format=json"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new InvoicePreviewExistingParams

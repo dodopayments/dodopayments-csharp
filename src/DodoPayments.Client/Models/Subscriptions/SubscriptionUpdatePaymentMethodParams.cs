@@ -131,7 +131,10 @@ public record class SubscriptionUpdatePaymentMethodParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/subscriptions/{0}/update-payment-method", this.SubscriptionID)
+                + string.Format(
+                    "/subscriptions/{0}/update-payment-method",
+                    ParamsBase.PathSegment(nameof(this.SubscriptionID), this.SubscriptionID)
+                )
         )
         {
             Query = this.QueryString(options),

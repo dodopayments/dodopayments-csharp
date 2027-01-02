@@ -31,6 +31,18 @@ public class RefundRetrieveParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        RefundRetrieveParams parameters = new() { RefundID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(new Uri("https://live.dodopayments.com/refunds/..%2Fa%20b%3Fc"), url)
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new RefundRetrieveParams { RefundID = "ref_F0gZetLvTxxBrMU2CZcmy" };

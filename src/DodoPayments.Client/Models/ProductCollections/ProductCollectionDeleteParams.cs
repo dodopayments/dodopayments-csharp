@@ -99,7 +99,10 @@ public record class ProductCollectionDeleteParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/product-collections/{0}", this.ID)
+                + string.Format(
+                    "/product-collections/{0}",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

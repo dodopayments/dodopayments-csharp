@@ -158,7 +158,10 @@ public record class GrantFulfillLicenseKeyParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/grants/{0}/license-key", this.GrantID)
+                + string.Format(
+                    "/grants/{0}/license-key",
+                    ParamsBase.PathSegment(nameof(this.GrantID), this.GrantID)
+                )
         )
         {
             Query = this.QueryString(options),

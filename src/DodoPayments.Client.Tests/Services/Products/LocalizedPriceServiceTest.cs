@@ -58,4 +58,16 @@ public class LocalizedPriceServiceTest : TestBase
             TestContext.Current.CancellationToken
         );
     }
+
+    [Fact]
+    public async Task Archive_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Products.LocalizedPrices.Archive(
+                "lcp_3aOOT7ebrzBOV41yL2V6s",
+                new() { ProductID = "pdt_R8AWMPiV8RyJElcCKvAID" },
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

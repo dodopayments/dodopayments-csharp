@@ -34,6 +34,21 @@ public class WebhookRetrieveSecretParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        WebhookRetrieveSecretParams parameters = new() { WebhookID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/webhooks/..%2Fa%20b%3Fc/secret"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new WebhookRetrieveSecretParams

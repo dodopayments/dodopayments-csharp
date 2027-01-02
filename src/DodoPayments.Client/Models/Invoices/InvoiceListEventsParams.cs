@@ -99,7 +99,10 @@ public record class InvoiceListEventsParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/billing/invoices/{0}/events", this.InvoiceID)
+                + string.Format(
+                    "/billing/invoices/{0}/events",
+                    ParamsBase.PathSegment(nameof(this.InvoiceID), this.InvoiceID)
+                )
         )
         {
             Query = this.QueryString(options),

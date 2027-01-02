@@ -76,6 +76,18 @@ public class MeterUpdateParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        MeterUpdateParams parameters = new() { ID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(new Uri("https://live.dodopayments.com/meters/..%2Fa%20b%3Fc"), url)
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new MeterUpdateParams

@@ -140,7 +140,10 @@ public record class CustomerPortalCreateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/customers/{0}/customer-portal/session", this.CustomerID)
+                + string.Format(
+                    "/customers/{0}/customer-portal/session",
+                    ParamsBase.PathSegment(nameof(this.CustomerID), this.CustomerID)
+                )
         )
         {
             Query = this.QueryString(options),

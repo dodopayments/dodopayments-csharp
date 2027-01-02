@@ -122,7 +122,10 @@ public record class PaymentRetrieveLineItemsParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/payments/{0}/line-items", this.PaymentID)
+                + string.Format(
+                    "/payments/{0}/line-items",
+                    ParamsBase.PathSegment(nameof(this.PaymentID), this.PaymentID)
+                )
         )
         {
             Query = this.QueryString(options),

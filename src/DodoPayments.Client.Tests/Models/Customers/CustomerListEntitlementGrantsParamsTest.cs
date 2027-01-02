@@ -100,6 +100,30 @@ public class CustomerListEntitlementGrantsParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        CustomerListEntitlementGrantsParams parameters = new()
+        {
+            CustomerID = "../a b?c",
+            IntegrationType = IntegrationType.Discord,
+            PageNumber = 0,
+            PageSize = 0,
+            Status = Status.Pending,
+        };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri(
+                    "https://live.dodopayments.com/customers/..%2Fa%20b%3Fc/entitlement-grants?integration_type=discord&page_number=0&page_size=0&status=Pending"
+                ),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new CustomerListEntitlementGrantsParams

@@ -151,7 +151,10 @@ public record class ShortLinkCreateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/products/{0}/short_links", this.ID)
+                + string.Format(
+                    "/products/{0}/short_links",
+                    ParamsBase.PathSegment(nameof(this.ID), this.ID)
+                )
         )
         {
             Query = this.QueryString(options),

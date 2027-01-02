@@ -63,4 +63,16 @@ public class WebhookServiceTest : TestBase
         );
         response.Validate();
     }
+
+    [Fact]
+    public async Task Delete_DisposesTheResponse()
+    {
+        await TransportTest.DisposesTheResponse(this.client, client =>
+            client.Webhooks.Delete(
+                "whk_YdWqVEGKmSYKbsIyDxEab",
+                new(),
+                TestContext.Current.CancellationToken
+            )
+        );
+    }
 }

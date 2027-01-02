@@ -39,6 +39,21 @@ public class DiscountRetrieveReservationsParamsTest : TestBase
     }
 
     [Fact]
+    public void Url_EscapesPathParams()
+    {
+        DiscountRetrieveReservationsParams parameters = new() { DiscountID = "../a b?c" };
+
+        var url = parameters.Url(new() { BearerToken = "My Bearer Token" });
+
+        Assert.True(
+            TestBase.UrisEqual(
+                new Uri("https://live.dodopayments.com/discounts/..%2Fa%20b%3Fc/reservations"),
+                url
+            )
+        );
+    }
+
+    [Fact]
     public void CopyConstructor_Works()
     {
         var parameters = new DiscountRetrieveReservationsParams

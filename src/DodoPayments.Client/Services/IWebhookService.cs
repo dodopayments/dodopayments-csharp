@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Threading;
 using System.Threading.Tasks;
 using DodoPayments.Client.Core;
+using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Webhooks;
 using DodoPayments.Client.Services.Webhooks;
 
@@ -101,6 +104,47 @@ public interface IWebhookService
         WebhookRetrieveSecretParams? parameters = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// Reads the event of a webhook. This method does not verify the signature.
+    ///
+    /// <para>The event has no <c>Value</c> when this version does not know its type. <c>Json</c> has the JSON.</para>
+    /// </summary>
+    /// <param name="body">The body of the request, as it was received.</param>
+    /// <exception cref="DodoPaymentsInvalidDataException">The body is not valid JSON.</exception>
+    UnsafeUnwrapWebhookEvent UnsafeUnwrap(string body);
+
+    /// <summary>
+    /// Verifies the signature of a webhook and reads its event.
+    ///
+    /// <para>The event has no <c>Value</c> when this version does not know its type. <c>Json</c> has the JSON.</para>
+    /// </summary>
+    /// <param name="body">The body of the request, as it was received.</param>
+    /// <param name="headers">The headers of the request. Their names can have any casing.</param>
+    /// <param name="key">The webhook key. The key of the client is used when this is null.</param>
+    /// <exception cref="DodoPaymentsWebhookException">
+    /// The signature is not valid, its time is more than 5 minutes from now, or a header or the key is missing.
+    /// </exception>
+    /// <exception cref="DodoPaymentsInvalidDataException">The body is not valid JSON.</exception>
+    UnwrapWebhookEvent Unwrap<TValue>(
+        string body,
+        IEnumerable<KeyValuePair<string, TValue>> headers,
+        string? key = null
+    );
+
+    /// <summary>
+    /// Verifies the signature of a webhook and reads its event.
+    ///
+    /// <para>The event has no <c>Value</c> when this version does not know its type. <c>Json</c> has the JSON.</para>
+    /// </summary>
+    /// <param name="body">The body of the request, as it was received.</param>
+    /// <param name="headers">The headers of the request. Their names can have any casing.</param>
+    /// <param name="key">The webhook key. The key of the client is used when this is null.</param>
+    /// <exception cref="DodoPaymentsWebhookException">
+    /// The signature is not valid, its time is more than 5 minutes from now, or a header or the key is missing.
+    /// </exception>
+    /// <exception cref="DodoPaymentsInvalidDataException">The body is not valid JSON.</exception>
+    UnwrapWebhookEvent Unwrap(string body, NameValueCollection headers, string? key = null);
 }
 
 /// <summary>
