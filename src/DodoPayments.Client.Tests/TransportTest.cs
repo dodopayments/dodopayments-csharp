@@ -388,6 +388,28 @@ public class TransportTest
     }
 
     [Theory]
+    [InlineData("""{"code":"NOT_FOUND","message":"message"}""", "NOT_FOUND")]
+    [InlineData("""{"error":"Unauthorized"}""", null)]
+    [InlineData("""{"code":null}""", null)]
+    [InlineData("""{"code":404}""", null)]
+    [InlineData("""["NOT_FOUND"]""", null)]
+    [InlineData("NOT_FOUND", null)]
+    [InlineData("", null)]
+    public async Task ApiException_HasTheCodeOfTheError(string body, string? code)
+    {
+        HttpResponseMessage message = new(HttpStatusCode.NotFound)
+        {
+            Content = new StringContent(body),
+        };
+
+        var exception = await Assert.ThrowsAnyAsync<DodoPaymentsApiException>(() =>
+            Call(new() { Respond = (_, _) => Task.FromResult(message) })
+        );
+
+        Assert.Equal(code, exception.Code);
+    }
+
+    [Theory]
     [InlineData("stream")]
     [InlineData("stream,stream")]
     [InlineData("stream,response")]

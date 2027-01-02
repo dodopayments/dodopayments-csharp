@@ -16,9 +16,13 @@ dotnet add package DodoPayments.Client
 
 This library requires .NET Standard 2.0 or later.
 
-## Usage
+The samples in this README use C# 12, the default of .NET 8. Projects for .NET Framework and .NET Standard use C# 7.3 by default, which cannot set the options of the client or the properties of the parameters. In these projects, set C# 9 or later in the project file:
 
-See the [`examples`](examples) directory for complete and runnable examples.
+```xml
+<LangVersion>12</LangVersion>
+```
+
+## Usage
 
 ```csharp
 using System;
@@ -210,8 +214,13 @@ Console.WriteLine(deserialized);
 To verify a webhook and read its event, call `client.Webhooks.Unwrap` with the body and the headers of the request. It uses the `WebhookKey` of the client, unless you give the key to the call. For example, with ASP.NET Core:
 
 ```csharp
+using System;
+using System.IO;
 using DodoPayments.Client.Exceptions;
 using DodoPayments.Client.Models.Webhooks;
+
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
 
 app.MapPost("/webhooks", async (HttpRequest request) =>
 {
@@ -259,6 +268,31 @@ The SDK throws custom unchecked exception types:
 
 Additionally, all 4xx errors inherit from `DodoPayments4xxException`.
 
+`Code` of `DodoPaymentsApiException` is the [error code](https://docs.dodopayments.com/api-reference/error-codes) of the response, if it has one. For example, a plan change fails with `PREVIOUS_PAYMENT_PENDING` while the payment of the previous plan change is not complete:
+
+```csharp
+using System;
+using DodoPayments.Client.Exceptions;
+using DodoPayments.Client.Models.Subscriptions;
+
+SubscriptionChangePlanParams parameters = new()
+{
+    SubscriptionID = "sub_example",
+    ProductID = "pdt_example",
+    ProrationBillingMode = ProrationBillingMode.ProratedImmediately,
+    Quantity = 1,
+};
+
+try
+{
+    await client.Subscriptions.ChangePlan(parameters);
+}
+catch (DodoPaymentsApiException e) when (e.Code == "PREVIOUS_PAYMENT_PENDING")
+{
+    Console.WriteLine("The payment of the previous plan change is not complete. Try again later.");
+}
+```
+
 - `DodoPaymentsIOException`: I/O networking errors and timeouts.
 
 - `DodoPaymentsWebhookException`: A webhook that could not be verified.
@@ -277,6 +311,9 @@ To iterate through all results across all pages, use the `Paginate` method, whic
 
 ```csharp
 using System;
+using DodoPayments.Client;
+
+DodoPaymentsClient client = new();
 
 var page = await client.Payments.List(parameters);
 await foreach (var item in page.Paginate())
@@ -436,7 +473,15 @@ CheckoutSessionCreateParams parameters = new
 {
     // Documented properties can still be added here.
     // In case of conflict, these parameters take precedence over the custom parameters.
-    Confirm = true
+    ProductCart =
+    [
+        new()
+        {
+            ProductID = "pdt_example",
+            Quantity = 1,
+        },
+    ],
+    Confirm = true,
 };
 ```
 
@@ -472,9 +517,18 @@ Undocumented properties, or undocumented values of documented properties, on nes
 using System.Collections.Generic;
 using System.Text.Json;
 using DodoPayments.Client.Models.CheckoutSessions;
+using DodoPayments.Client.Models.Misc;
 
 CheckoutSessionCreateParams parameters = new()
 {
+    ProductCart =
+    [
+        new()
+        {
+            ProductID = "pdt_example",
+            Quantity = 1,
+        },
+    ],
     BillingAddress = new
     (
         new Dictionary<string, JsonElement>
@@ -482,6 +536,9 @@ CheckoutSessionCreateParams parameters = new()
             { "custom_nested_param", JsonSerializer.SerializeToElement(42) }
         }
     )
+    {
+        Country = CountryCode.Af
+    },
 };
 ```
 
@@ -494,13 +551,21 @@ using DodoPayments.Client.Models.CheckoutSessions;
 
 CheckoutSessionCreateParams parameters = new()
 {
+    ProductCart =
+    [
+        new()
+        {
+            ProductID = "pdt_example",
+            Quantity = 1,
+        },
+    ],
     BillingAddress = CheckoutSessionBillingAddress.FromRawUnchecked
     (
         new Dictionary<string, JsonElement>
         {
             { "required_property", JsonSerializer.SerializeToElement("custom value") }
         }
-    )
+    ),
 };
 ```
 
@@ -511,14 +576,14 @@ To access undocumented response properties, the `RawData` property can be used:
 ```csharp
 using System.Text.Json;
 
-var response = client.CheckoutSessions.Create(parameters)
+var response = await client.CheckoutSessions.Create(parameters);
 if (response.RawData.TryGetValue("my_custom_key", out JsonElement value))
 {
     // Do something with `value`
 }
 ```
 
-`RawData` is a `IReadonlyDictionary<string, JsonElement>`. It holds the full data received from the API server.
+`RawData` is an `IReadOnlyDictionary<string, JsonElement>`. It holds the full data received from the API server.
 
 ### Response validation
 
@@ -529,7 +594,7 @@ By default, the SDK will not throw an exception in this case. It will throw `Dod
 If you would prefer to check that the response is completely well-typed upfront, then either call `Validate`:
 
 ```csharp
-var checkoutSessionResponse = client.CheckoutSessions.Create(parameters);
+var checkoutSessionResponse = await client.CheckoutSessions.Create(parameters);
 checkoutSessionResponse.Validate();
 ```
 
