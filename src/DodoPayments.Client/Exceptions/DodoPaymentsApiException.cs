@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Text.Json;
 
 namespace DodoPayments.Client.Exceptions;
 
@@ -25,6 +26,30 @@ public class DodoPaymentsApiException : DodoPaymentsException
     /// The headers of the response, for example with the ID of the request.
     /// </summary>
     public HttpResponseHeaders? Headers { get; internal set; }
+
+    /// <summary>
+    /// The code of the API error, for example "NOT_FOUND". Null if the response has none.
+    /// </summary>
+    public string? Code
+    {
+        get
+        {
+            try
+            {
+                using var document = JsonDocument.Parse(ResponseBody);
+                return
+                    document.RootElement.ValueKind == JsonValueKind.Object
+                    && document.RootElement.TryGetProperty("code", out var code)
+                    && code.ValueKind == JsonValueKind.String
+                    ? code.GetString()
+                    : null;
+            }
+            catch (JsonException)
+            {
+                return null;
+            }
+        }
+    }
 
     public override string Message
     {
