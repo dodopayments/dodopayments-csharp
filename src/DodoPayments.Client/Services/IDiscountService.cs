@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using DodoPayments.Client.Core;
 using DodoPayments.Client.Models.Discounts;
+using Discounts = DodoPayments.Client.Services.Discounts;
 
 namespace DodoPayments.Client.Services;
 
@@ -25,6 +26,8 @@ public interface IDiscountService
     /// <para>The original service is not modified.</para>
     /// </summary>
     IDiscountService WithOptions(Func<ClientOptions, ClientOptions> modifier);
+
+    Discounts::ICustomerService Customers { get; }
 
     /// <summary>
     /// POST /discounts If `code` is omitted or empty, a random 16-char uppercase code
@@ -130,6 +133,8 @@ public interface IDiscountServiceWithRawResponse
     /// <para>The original service is not modified.</para>
     /// </summary>
     IDiscountServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
+
+    Discounts::ICustomerServiceWithRawResponse Customers { get; }
 
     /// <summary>
     /// Returns a raw HTTP response for <c>post /discounts</c>, but is otherwise the
